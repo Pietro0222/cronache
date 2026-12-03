@@ -113,7 +113,7 @@ main{padding:40px clamp(20px,4vw,64px) 80px}
 .map{position:relative;background:var(--panel);border:1px solid var(--line);aspect-ratio:1/1}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map .cap{position:absolute;left:12px;top:10px;font:500 10.5px/1 var(--f-d);letter-spacing:.22em;text-transform:uppercase;color:var(--holo-dim)}
-.map a text{fill:var(--ink);font:600 21px var(--f-d);letter-spacing:.04em;paint-order:stroke;stroke:#03070d;stroke-width:6px}
+.map a text{fill:var(--ink);font:600 18px var(--f-d);letter-spacing:.04em;paint-order:stroke;stroke:#03070d;stroke-width:6px}
 .map a:hover text,.map a:focus-visible text{fill:var(--holo)}
 .map a:hover .pin{r:13}
 
@@ -1896,7 +1896,7 @@ const drawMap=svg=>{const M0=MAPS[svg.dataset.map];if(!M0)return;
  let g=GALB+REGC.filter(x=>x[0]=='hutt'?M.hu:x[1]<=lv).map(([k,,c])=>`<path d="M${ps(REG[k=='mid'&&M.hu?'midH':k])}Z" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>`).join('')+ex;
  g+=DL.map(x=>x[0].map(q=>{const [a,c]=gp(q[0],q[1]);return `<circle cx="${a.toFixed(1)}" cy="${c.toFixed(1)}" r="3" fill="${x[2]}" opacity=".9"><title>${esc(q[2])}</title></circle>`}).join('')).join('');
  /* etichette senza sovrapposizioni: si prova la posizione migliore fra otto */
- const fs=15,boxes=P.map(p=>({x:p.xy[0]-7,y:p.xy[1]-7,w:14,h:14})),hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+ const fs=13,boxes=P.map(p=>({x:p.xy[0]-7,y:p.xy[1]-7,w:14,h:14})),hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
  const lab=P.map(p=>{const w=p.n.length*fs*.56,h=fs;const [x,y]=p.xy;
   const C=[[10,4,'start'],[-10,4,'end'],[0,-12,'middle'],[0,20,'middle'],[9,-9,'start'],[-9,-9,'end'],[9,17,'start'],[-9,17,'end']];
   for(const [dx,dy,an] of C){const bx=an==='start'?x+dx:an==='end'?x+dx-w:x+dx-w/2,b={x:bx,y:y+dy-h+3,w,h};
