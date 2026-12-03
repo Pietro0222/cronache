@@ -32,33 +32,29 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica). La vecchia numerazi
 21. **L'ultimo Sith**
 22. **La rinascita** *(ampliato: Tempio dei Quattro Maestri, Tempio di Ilum, Oo'ob)*
 
-## Legends [L] · bozza da approvare
-I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il capitolo canon n (L0.k = prologo, prima del capitolo 1). Visibili solo con l'Interruttore Legends.
+## Legends [L] · Volume I (scritto, 4 dicembre 2026)
+I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il capitolo canon n. Visibili solo con l'Interruttore Legends. Esclusi i fatti che contraddicono il canon o che ora sono canon (scoperta di Ilum nel 22.800 BBY, ecc.); dove le date divergono, una nota dice che vale quella canonica.
 
-### Prologo (volume canon, prima del Volume I) — 4 dicembre 2026
-- **1 La Forza e i mondi** (canon) · la galassia, i midi-chlorian e il Pozzo della Vita, Mortis, il kyber di Ilum, gli Exogorth, i primi popoli. *(scritto)*
-  - L1.1 Prima della storia · L1.2 La guerra di Notron · L1.3 Gli Architetti *(Legends, scritti)*
-- **2 I primi viaggiatori** (canon) · i Dathmiri da Peridea, Seatos e Arcana, Coruscant (100.000 BBY), Utapau (57.000), Batuu, i purrgil e l'iperguida, i Devaroniani, i Gossam su Felucia, Empress Teta. *(scritto)*
-  - L2.1 L'Impero Infinito · L2.2 I primi voli · L2.3 Xim il Despota *(Legends, scritti)*
-- I fatti diventati canon sono stati tolti dai capitoli Legends (Devaroniani, Gossam su Felucia). I Je'daii restano un Blocco Legends nel cap. 1 del Volume I.
-
-### Dentro il volume
-- **L3.1 La Costituzione Galattica** · la fondazione Legends (25.053 BBY, in nota; vale la data canon), i Fondatori del Nucleo, le Guerre di Unificazione.
-- **L4.1 Le prime grandi rotte** · Corellian Run e Perlemian Trade Route; il contatto con lo Spazio Hutt e il Tion.
-- **L6.1 Le guerre di Alsakan** · i conflitti tra Alsakan e Coruscant per il primato nel Nucleo (dal 17.000 BBY).
-- **L6.2 I Cataclismi Hutt** · c. 15.000 BBY: Varl devastato, gli Hutt su Nal Hutta, nasce lo Spazio Hutt. *(scritto)*
-- **L6.3 Le crociate di Pius Dea** · c. 12.000–11.000 BBY.
-- **L8.1 L'Impero Sith e la Grande Guerra Iperspaziale** · gli esuli dominano i Sith di Korriban; Naga Sadow, 5000 BBY.
-- **L9.1 La Grande Guerra Sith** · Exar Kun e Ulic Qel-Droma, 4000–3996 BBY.
-- **L9.2 Le Guerre Mandaloriane e la Guerra Civile Jedi** · Revan e Malak, 3976–3956 BBY.
-- **L9.3 La Grande Guerra Galattica** · il ritorno dell'Impero Sith e il sacco di Coruscant del 3653 BBY (evento diverso dal sacco mandaloriano del cap. 12).
-- **L13.1 Le Nuove Guerre Sith** · 2000–1000 BBY: Darth Ruin, la Fratellanza dell'Oscurità di Kaan.
+### Capitoli Legends
+- **L3.1 La Repubblica dei Fondatori** · iperguida corelliana, 25.053 BBY (vale il canon), colonie duros, Jedi di Ossus con Haune Tiar.
+- **L4.1 Lo Scisma e la guerra di Tion** · Legioni di Lettow (24.500), guerra di Tion (24.000–23.900).
+- **L7.1 Le guerre di Alsakan** · Grande Manifesto, Ufficio Navi e Servizi, guerre di Alsakan, Duinuogwuin e Università di Coruscant.
+- **L7.2 I Cataclismi Hutt** · (già scritto).
+- **L7.3 Le crociate di Pius Dea** · Contispex, Ricusazione, Rinuncianti, Uquine, Biel Ductavis.
+- **L7.4 Dai Cancellieri Jedi ai Tapani** · Ductavis, Kumauri, Waymancy, Impero Tapani.
+- **L10.1 I Signori dei Sith** · Secondo Grande Scisma, Corbos, Korriban, Impero Sith (date Legends in nota; vale c. 5000 BBY).
+- **L12.1 La Grande Guerra Iperspaziale** · Daragon, Naga Sadow, Primus Goluud.
+- **L12.2 La Grande Guerra Sith** · Freedon Nadd, Exar Kun, Ossus, Yavin 4.
+- **L14.1 Revan** · Guerre Mandaloriane, Guerra Civile Jedi, Forgia Stellare.
+- **L16.1 La Grande Guerra Galattica** · ritorno dell'Imperatore, sacco di Coruscant, Trattato.
+- **L20.1 Le Nuove Guerre Sith** · Darth Ruin, ritirata della Repubblica, Confraternita dell'Oscurità.
 
 ### Blocchi Legends nei capitoli canon
-- Cap. 3: data di fondazione Legends (nota: canon prevale).
-- Cap. 7: i Cent'anni di Oscurità nella versione Legends (le Legioni di Lettow).
-- Cap. 14: Ruusan secondo il Legends (Kaan, la bomba mentale); data Legends 1000 BBY, canon 1032 BBY prevale.
-- Cap. 15: la Riforma di Ruusan.
+- Cap. 1: i Je'daii di Tython (contraddice il canon, che prevale).
+- Cap. 9: i Taung e Mandalore il Primo (data canon 9991 BBY prevale).
+- Cap. 16: la ricerca di Freia Kallea (data canon 3705 BBY prevale).
+- Cap. 21: le sette battaglie di Ruusan (data canon 1032 BBY prevale).
+- Cap. 22: la Riforma di Ruusan.
 
 ## Frammenti dell'era
 - Da definire quando si scrivono i capitoli.
