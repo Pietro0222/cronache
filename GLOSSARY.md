@@ -24,6 +24,10 @@ _Avoid_: voce, pagina, articolo, riassunto
 Parte titolata di un **Capitolo**.
 _Avoid_: paragrafo
 
+**Frammento**:
+Il racconto di una storia a sé stante, che non incide sul resto della storia; i **Frammenti** di un'era stanno in fondo al suo **Volume**, non nei **Capitoli**.
+_Avoid_: storia breve, extra, racconto antologico
+
 ## Voce
 
 **Archivio**:
