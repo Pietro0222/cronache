@@ -24,6 +24,10 @@ _Avoid_: voce, pagina, articolo, riassunto
 Parte titolata di un **Capitolo**.
 _Avoid_: paragrafo
 
+**Nel frattempo**:
+Riquadro chiuso dentro un **Capitolo**, nel punto cronologico in cui accade, che racconta per esteso una piccola avventura di personaggi senza interrompere la storia principale.
+_Avoid_: digressione, box, approfondimento
+
 **Frammento**:
 Il racconto di una storia a sé stante, senza una data precisa.
 _Avoid_: storia breve, extra, racconto antologico
