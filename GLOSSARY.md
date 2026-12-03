@@ -77,5 +77,5 @@ Uno o più paragrafi interi di **Legends** dentro un **Capitolo**, distinti per 
 _Avoid_: nota legends, inserto
 
 **Capitolo Legends**:
-Un **Capitolo** interamente **Legends**, per i buchi che il canone lascia vuoti; esiste solo con l'**Interruttore Legends** acceso.
+Un **Capitolo** interamente **Legends**, per i buchi che il canone lascia vuoti; esiste solo con l'**Interruttore Legends** acceso. Si numera L<n>.<k> (k-esimo dopo il capitolo canon n; L0 è il **Prologo Legends**), così i capitoli canon non cambiano numero.
 _Avoid_: capitolo extra, capitolo bonus

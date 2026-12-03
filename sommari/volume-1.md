@@ -29,6 +29,31 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica).
 14. **L'ultimo Sith** · le guerre interne lasciano solo Darth Bane, che fonda la Regola dei Due; i Jedi credono estinti i Sith. *(scritto)*
 15. **La rinascita** · nel 1032 BBY la Repubblica si riorganizza: il Senato, Tarsus Valorum primo Cancelliere, i Quattro Saggi di Dwartii, la smilitarizzazione, l'inizio della Grande Pace. *(scritto)*
 
+## Legends [L] · bozza da approvare
+I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il capitolo canon n (L0.k = prologo, prima del capitolo 1). Visibili solo con l'Interruttore Legends.
+
+### Prologo Legends
+- **L0.1 I Je'daii di Tython** · dal 36.453 BBY i Tho Yor portano su Tython i sensibili alla Forza; l'equilibrio tra Ashla e Bogan; le Guerre della Forza (c. 25.793 BBY). *Contraddizione da valutare con il cap. 1 (origine dei Jedi su Ahch-To): se troppo forte, diventa solo un Blocco Legends nel cap. 1.*
+- **L0.2 L'Impero Infinito** · i Rakata e la Forgia Stellare; un impero di schiavi che crolla intorno al 25.200 BBY per la piaga e le rivolte.
+- **L0.3 Xim e gli Hutt** · Xim il Despota, l'Impero Hutt e le battaglie di Vontor (c. 25.100 BBY).
+
+### Dentro il volume
+- **L4.1 Le prime grandi rotte** · Corellian Run e Perlemian Trade Route; il contatto con lo Spazio Hutt e il Tion.
+- **L6.1 Le guerre di Alsakan** · i conflitti tra Alsakan e Coruscant per il primato nel Nucleo (dal 17.000 BBY).
+- **L6.2 I Cataclismi Hutt** · c. 15.000 BBY: Varl devastato, gli Hutt su Nal Hutta, nasce lo Spazio Hutt. *Capitolo pilota.*
+- **L6.3 Le crociate di Pius Dea** · c. 12.000–11.000 BBY.
+- **L8.1 L'Impero Sith e la Grande Guerra Iperspaziale** · gli esuli dominano i Sith di Korriban; Naga Sadow, 5000 BBY.
+- **L9.1 La Grande Guerra Sith** · Exar Kun e Ulic Qel-Droma, 4000–3996 BBY.
+- **L9.2 Le Guerre Mandaloriane e la Guerra Civile Jedi** · Revan e Malak, 3976–3956 BBY.
+- **L9.3 La Grande Guerra Galattica** · il ritorno dell'Impero Sith e il sacco di Coruscant del 3653 BBY (evento diverso dal sacco mandaloriano del cap. 12).
+- **L13.1 Le Nuove Guerre Sith** · 2000–1000 BBY: Darth Ruin, la Fratellanza dell'Oscurità di Kaan.
+
+### Blocchi Legends nei capitoli canon
+- Cap. 3: data di fondazione Legends (nota: canon prevale).
+- Cap. 7: i Cent'anni di Oscurità nella versione Legends (le Legioni di Lettow).
+- Cap. 14: Ruusan secondo il Legends (Kaan, la bomba mentale); data Legends 1000 BBY, canon 1032 BBY prevale.
+- Cap. 15: la Riforma di Ruusan.
+
 ## Frammenti dell'era
 - Da definire quando si scrivono i capitoli.
 
