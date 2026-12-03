@@ -51,7 +51,7 @@ _Avoid_: storico, autore, narratore
 ## Apparati
 
 **Nota a margine**:
-Breve nota accanto al testo che dice chi è una persona nel momento del **Capitolo** in cui compare per la prima volta; non porta a nessuna pagina.
+Breve nota accanto al testo che dice chi è una persona, o che cos'è una specie, un luogo o un termine poco noto, nel momento del **Capitolo** in cui compare per la prima volta; non porta a nessuna pagina. Solo le note sulle persone entrano nell'**Indice dei nomi**.
 _Avoid_: scheda, voce, biografia
 
 **Indice dei nomi**:
