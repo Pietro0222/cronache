@@ -7,7 +7,7 @@ Regole fissate con Pietro per scrivere le Cronache. I termini sono definiti in `
 - L'Archivio non spiega mai come sa le cose.
 
 ## Contenuto
-- Solo canone.
+- Il testo principale è canone. Il Legends (pre-2014, livelli C e S, compatibile) entra solo come Blocco Legends o Capitolo Legends, visibile con l'interruttore (ADR 0007).
 - Ordine cronologico degli eventi, mai ordine di uscita delle opere.
 - Date in BBY/ABY, come nella timeline.
 - Dove il canone tace non si inventa: formule vaghe («in quegli anni», «circa») oppure si omette.

@@ -61,3 +61,21 @@ _Avoid_: elenco dei personaggi
 **Fuori dagli archivi**:
 Il blocco in fondo a ogni **Capitolo**, l'unico scritto dal nostro mondo e non dall'**Archivio**: contiene «Dove vederlo o leggerlo» e la «Fonte» con i link alle pagine di Wookieepedia, obbligatoria.
 _Avoid_: bibliografia, note
+
+## Legends
+
+**Legends**:
+Il livello facoltativo delle **Cronache** con il materiale Legends ammesso (pre-2014, livelli C e S, compatibile col canone); visibile solo con l'**Interruttore Legends** acceso.
+_Avoid_: espanso, EU, apocrifo
+
+**Interruttore Legends**:
+Il comando globale, spento di default e ricordato tra le visite, che mostra o nasconde tutto il **Legends**, carte comprese.
+_Avoid_: filtro, modalità
+
+**Blocco Legends**:
+Uno o più paragrafi interi di **Legends** dentro un **Capitolo**, distinti per colore; non si mescolano mai a frasi canon.
+_Avoid_: nota legends, inserto
+
+**Capitolo Legends**:
+Un **Capitolo** interamente **Legends**, per i buchi che il canone lascia vuoti; esiste solo con l'**Interruttore Legends** acceso.
+_Avoid_: capitolo extra, capitolo bonus
