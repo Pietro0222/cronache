@@ -281,6 +281,27 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 .map .leg li{display:flex;align-items:center;gap:8px;font:500 12px/1.3 var(--f-d);color:var(--ink);letter-spacing:.02em}
 .map .leg i{flex:none;width:16px;height:9px;display:block}
 .map .leg li.lnote{font:400 11px var(--f-m);color:var(--ink-dim);letter-spacing:.04em;margin-top:2px}
+
+dd .ix:after{content:' · ';color:var(--ink-dim)}
+body:not(.lg) dd .ix:not(.lgonly):not(:has(~ .ix:not(.lgonly))):after,body.lg dd .ix:last-of-type:after{content:''}
+/* Legends */
+body.lg .nolg{display:none!important}
+:root{--lg:#7ee0b5}
+body:not(.lg) .lgonly{display:none!important}
+.lgbtn{margin-left:14px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--ink-dim);font:500 11px/1 var(--f-d);letter-spacing:.2em;text-transform:uppercase;padding:7px 11px;cursor:pointer}
+.lgbtn:before{content:"";width:22px;height:12px;border-radius:6px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px var(--line);transition:.2s;background-image:radial-gradient(circle at 6px 6px,#9fb3c2 4px,transparent 4.5px)}
+body.lg .lgbtn{color:var(--lg);border-color:color-mix(in srgb,var(--lg) 60%,transparent)}
+body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transparent);background-image:radial-gradient(circle at 16px 6px,var(--lg) 4px,transparent 4.5px)}
+.lgb{margin:26px 0 30px;max-width:68ch;padding:16px 20px 4px;border:1px solid color-mix(in srgb,var(--lg) 35%,transparent);border-left:3px solid var(--lg);background:color-mix(in srgb,var(--lg) 6%,rgba(4,12,20,.75))}
+.lgb>.k,.lgtag{font:500 10.5px/1 var(--f-d);letter-spacing:.22em;text-transform:uppercase;color:var(--lg)}
+.lgb>.k{margin-bottom:10px}
+.lgb h3{font:600 17px/1.3 var(--f-d);color:#eafaff;letter-spacing:.04em;margin-bottom:10px}
+.lgb p{font-size:16px}
+.lgb .lgn,.lgnote{font:400 12.5px/1.5 var(--f-m);color:var(--ink-dim)}
+.toc li.lgonly a,.toc li.lgonly span,.pt li.lgonly i,.pt li.lgonly a{color:var(--lg)}
+.pt li.lgonly em{color:var(--lg)}
+.oob .lgsrc h3{color:var(--lg)}
+.watch li.plain{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -289,6 +310,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
   <a class="home" href="https://cambusadelfalcon.it/" target="_blank" rel="noopener">← La Cambusa del Falcon</a>
   <a class="brand" href="#frontespizio">Cronache della Galassia</a>
   <div class="crumb" id="crumb"></div>
+  <button class="lgbtn" id="lgbtn" aria-pressed="false" title="Mostra o nascondi il materiale Legends">Legends</button>
 </header>
 <div class="shell">
 <nav class="toc" id="toc" aria-label="Sommario"></nav>
@@ -331,6 +353,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
     <h2>Prima dell'Ordine</h2>
     <p class="first">Di ciò che accadde prima della nascita dell'Ordine Jedi gli archivi conservano quasi nulla. Si sa che altri, prima dei Jedi, avevano cercato di comprendere la Forza: tra questi i <b>Dai Bendu</b>, che la tradizione indica come precursori dell'Ordine. Di loro restano soltanto il nome e quel legame.</p>
     <p>La storia dei Jedi comincia con una figura di cui non conosciamo il nome. Le fonti antiche la chiamano soltanto il <span class="nm" data-n="prime">Primo Jedi</span>: fu il primo a usare la Forza seguendo un codice, e il primo Gran Maestro dell'Ordine che sarebbe nato da quel gesto.</p>
+
+    <div class="lgb lgonly">
+      <div class="k">Legends</div>
+      <h3>I Je'daii di Tython</h3>
+      <p>Secondo le fonti Legends, la storia della Forza comincia su un altro mondo. Intorno al <span class="dt">36.453 BBY</span> misteriose astronavi, i <em>Tho Yor</em>, raccolsero esseri sensibili alla Forza da tutta la galassia e li portarono su <a class="pl" data-p="tython">Tython</a>, nel Nucleo Profondo.</p>
+      <p>Lì nacquero i <b>Je'daii</b>, che non servivano né la luce né l'oscurità ma l'equilibrio fra le due, simboleggiate dalle lune di Tython, Ashla e Bogan. Millenni dopo, intorno al <span class="dt">25.793 BBY</span>, le <b>Guerre della Forza</b> spaccarono l'ordine: dalla parte che scelse la luce sarebbero nati i Jedi.</p>
+      <p class="lgn">Questa versione contraddice il canone, che colloca l'origine dei Jedi su Ahch-To: vale il racconto canonico di questo capitolo. Fonte Legends: Wookieepedia, <a href="https://starwars.fandom.com/wiki/Je%27daii_Order" target="_blank" rel="noopener">Je'daii Order</a> (CC BY-SA 3.0); fumetto Dawn of the Jedi (2012–2013).</p>
+    </div>
 
     <h2>Il mondo dei Jedi</h2>
     <p>Intorno al <span class="dt">25.025 BBY</span> il Primo Jedi trovò su un pianeta remoto un punto in cui la Forza si concentrava con un'intensità rara: <em>un nesso della Forza</em>. Era <a class="pl" data-p="ahch-to">Ahch-To</a>, un mondo coperto quasi interamente dal mare e punteggiato di isole. Su una di queste, l'isola che sarebbe stata chiamata sacra, sorse <b>il primo Tempio Jedi</b>, e lì fu fondato l'Ordine.</p>
@@ -589,6 +619,68 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
     </div>
     <div class="pager">
       <a href="#schiavisti">Capitolo 5<b>La fine dell'impero degli schiavisti</b></a>
+      <a class="nx nolg" href="#centanni-oscurita">Capitolo 7<b>I Cent'anni di Oscurità</b></a>
+      <a class="nx lgonly" href="#cataclismi-hutt">Capitolo L6.2 · Legends<b>I Cataclismi Hutt</b></a>
+    </div>
+  </div>
+</article>
+</section>
+<section class="view" id="v-cataclismi-hutt" style="--era:#7ee0b5">
+<article class="chap">
+  <div class="chead">
+    <div class="cl">
+      <div class="k">Volume I · Parte II · Capitolo L6.2 · Legends</div>
+      <h1>I Cataclismi Hutt</h1>
+      <div class="aur">I Cataclismi Hutt</div>
+      <p class="pres">L'impero degli Hutt si distrugge da solo: Varl diventa un deserto, gli Hutt si prendono un nuovo mondo e nasce lo Spazio Hutt.</p>
+      <nav class="cidx" aria-label="In questo capitolo"><div class="lab">In questo capitolo</div><ol></ol></nav>
+    </div>
+    <div class="cr">
+      <figure class="map" aria-label="Carta del capitolo">
+        <span class="cap">Carta del capitolo</span>
+        <svg data-map="cataclismi-hutt" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      </figure>
+      <dl class="meta2">
+        <div><dt>Data</dt><dd><span class="yr">c. 15.000 BBY</span></dd></div>
+        <div><dt>Luogo</dt><dd>Varl, Nal Hutta</dd></div>
+        <div><dt>Lettura</dt><dd>4 minuti</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="body" data-ch="cataclismi-hutt">
+    <h2>Il mondo dei due soli</h2>
+    <p class="first">Gli Hutt vennero da <a class="pl" data-p="varl">Varl</a>, un mondo che girava intorno a due stelle, <b>Evona</b> e <b>Ardos</b>. Per gli Hutt le due stelle erano divinità, e anche amanti. Il loro mito racconta che Evona fu inghiottita dall'oscurità e che Ardos, nella sua furia, esplose, distruggendo gli altri mondi del sistema e strappando a Varl la sua atmosfera.</p>
+    <p>È il racconto che gli Hutt preferirono tramandare. Degli archivi che potrebbero smentirlo non resta nulla: nessuna testimonianza attendibile descrive davvero la fine di Varl.</p>
+
+    <h2>Un impero di schiavi</h2>
+    <p>Molto prima, gli Hutt avevano costruito uno degli imperi più antichi della galassia, esteso nella regione che più tardi avrebbe preso il loro nome. La sua prova più dura fu la guerra contro <span class="nm" data-n="xim">Xim il Despota</span>, il conquistatore umano che voleva il dominio sull'ammasso di Si'Klaata.</p>
+    <p>Gli Hutt vinsero con un accordo prima ancora che con le armi. Strinsero un patto con tre popoli guerrieri, i <em>Klatooiniani</em>, i <em>Vodran</em> e i <em>Nikto</em>, e con il loro esercito <span class="nm" data-n="kossak">Kossak</span> sconfisse le macchine da guerra di Xim nella terza battaglia di <a class="pl" data-p="vontor">Vontor</a>, intorno al <span class="dt">25.100 BBY</span>. Il <b>Trattato di Vontor</b>, firmato dopo la battaglia, fece degli Hutt i padroni perpetui dei tre popoli che li avevano salvati.</p>
+    <p>Eliminato Xim, gli Hutt devastarono buona parte dell'Ammasso di Tion. Nei millenni successivi il loro dominio continuò a crescere: decine di sistemi sotto il loro controllo, e affari criminali che arrivavano fin dentro lo spazio della Repubblica.</p>
+    <blockquote class="pq">Le rivalità fra i clan diventarono guerra aperta, e la guerra consumò l'impero.</blockquote>
+
+    <h2>I Cataclismi</h2>
+    <p>Fra i clan hutt le rivalità erano antiche. A un certo punto diventarono guerra aperta, e la guerra si allargò all'intero impero. Su molti mondi hutt furono scatenate armi devastanti. Le cause di quella <em>guerra civile</em> sono ignote; la sua fine, intorno al <span class="dt">15.000 BBY</span>, è nota dai suoi effetti.</p>
+    <p>Quando i <b>Cataclismi Hutt</b> si esaurirono, Varl era un deserto senza vita, e con lui centinaia di colonie hutt. La specie aveva perso il suo mondo d'origine.</p>
+
+    <h2>Il Gioiello Glorioso</h2>
+    <p>Gli Hutt cercarono una nuova casa e la trovarono su Evocar, un mondo temperato di foreste, oceani e catene montuose, abitato dal popolo umanoide degli <em>Evocii</em>. Non lo conquistarono: lo comprarono. Trattarono con ogni tribù separatamente, offrendo una tecnologia meravigliosa in cambio di terra, finché si ritrovarono padroni dell'intero pianeta.</p>
+    <p>Gli Evocii si appellarono alla Repubblica, ma le sue leggi diedero ragione agli Hutt. Chi aveva rifiutato di vendere fu caricato sulle navi hutt e trasferito sulla quinta luna del pianeta, la futura Nar Shaddaa. Evocar fu ribattezzato <a class="pl" data-p="nal-hutta">Nal Hutta</a>, che in huttese significa «Gioiello Glorioso».</p>
+
+    <h2>Il Consiglio e i confini</h2>
+    <p>Per impedire che la storia si ripetesse, <span class="nm" data-n="budhila">Budhila Hestilic Amura</span> fondò su Nal Hutta un <b>Consiglio degli Anziani</b> che rappresentava i clan. Le sue decisioni vincolavano ogni Hutt che rivendicasse i diritti di clan, così che nessuna rivalità potesse più diventare distruttiva. Gli Hutt adottarono anche una nuova filosofia, il <em>kajidic</em>.</p>
+    <p>Cambiò anche il loro modo di dominare. Invece di lanciare eserciti di schiavi contro gli umani, gli Hutt avrebbero governato dall'interno, con gli affari. Nei secoli seguenti una serie di trattati con la Repubblica fissò i confini fra i due territori: quello che restava dell'impero divenne lo <b>Spazio Hutt</b>.</p>
+
+    <div class="oob">
+      <div class="k">Fuori dagli archivi</div>
+      <div class="lgsrc">
+      <h3>Dove leggerlo (Legends)</h3>
+      <ul class="watch"><li class="plain">The Essential Atlas (2009)</li><li class="plain">Star Wars: The Old Republic (2011), codex di Hutta</li><li class="plain">The New Essential Guide to Alien Species (2006)</li></ul>
+      <h3>Fonte Legends</h3>
+      <p class="src">Testo originale basato su Wookieepedia (Legends): <a href="https://starwars.fandom.com/wiki/Hutt_Cataclysms" target="_blank" rel="noopener">Hutt Cataclysms</a>, <a href="https://starwars.fandom.com/wiki/Hutt_Empire" target="_blank" rel="noopener">Hutt Empire</a>, <a href="https://starwars.fandom.com/wiki/Hutt_Space/Legends" target="_blank" rel="noopener">Hutt Space</a>, <a href="https://starwars.fandom.com/wiki/Xim_Wars" target="_blank" rel="noopener">Xim Wars</a>, <a href="https://starwars.fandom.com/wiki/Nal_Hutta/Legends" target="_blank" rel="noopener">Nal Hutta</a> (CC BY-SA 3.0).</p>
+      </div>
+    </div>
+    <div class="pager">
+      <a href="#ordu-aspectu">Capitolo 6<b>Lo scisma dell'Ordu Aspectu</b></a>
       <a class="nx" href="#centanni-oscurita">Capitolo 7<b>I Cent'anni di Oscurità</b></a>
     </div>
   </div>
@@ -633,7 +725,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
       <p class="src">Testo originale basato su Wookieepedia: <a href="https://starwars.fandom.com/wiki/Hundred-Year_Darkness" target="_blank" rel="noopener">Hundred-Year Darkness</a>, <a href="https://starwars.fandom.com/wiki/Sith" target="_blank" rel="noopener">Sith</a>, <a href="https://starwars.fandom.com/wiki/Sith_war_(Old_Republic)" target="_blank" rel="noopener">Sith war (Old Republic)</a> (CC BY-SA 3.0).</p>
     </div>
     <div class="pager">
-      <a href="#ordu-aspectu">Capitolo 6<b>Lo scisma dell'Ordu Aspectu</b></a>
+      <a class="nolg" href="#ordu-aspectu">Capitolo 6<b>Lo scisma dell'Ordu Aspectu</b></a>
+      <a class="lgonly" href="#cataclismi-hutt">Capitolo L6.2 · Legends<b>I Cataclismi Hutt</b></a>
       <a class="nx" href="#tempio-coruscant">Capitolo 8<b>Il Tempio su Coruscant</b></a>
     </div>
   </div>
@@ -1192,7 +1285,7 @@ const HM='https://cambusadelfalcon.it/holomap/#';
 const VOLS=[
  {id:'vecchia',n:'I',t:'La Vecchia Repubblica',a:'Dalle origini al 1032 BBY',c:'#8D79C6',parts:[
   {n:'I',t:'Prima della Repubblica',a:'Origini',ch:[[1,'Il primo Tempio','primo-tempio'],[2,'Il mondo dei cristalli','mondo-cristalli']]},
-  {n:'II',t:'La nascita della Repubblica',a:'c. 25.000 BBY e oltre',ch:[[3,'I mondi fondatori','mondi-fondatori'],[4,"L'iperspazio",'iperspazio'],[5,"La fine dell'impero degli schiavisti",'schiavisti'],[6,"Lo scisma dell'Ordu Aspectu",'ordu-aspectu']]},
+  {n:'II',t:'La nascita della Repubblica',a:'c. 25.000 BBY e oltre',ch:[[3,'I mondi fondatori','mondi-fondatori'],[4,"L'iperspazio",'iperspazio'],[5,"La fine dell'impero degli schiavisti",'schiavisti'],[6,"Lo scisma dell'Ordu Aspectu",'ordu-aspectu'],['L6.1','Le guerre di Alsakan',0,1],['L6.2','I Cataclismi Hutt','cataclismi-hutt',1],['L6.3','Le crociate di Pius Dea',0,1]]},
   {n:'III',t:"L'ombra dei Sith",a:'c. 5000 BBY e oltre',ch:[[7,"I Cent'anni di Oscurità",'centanni-oscurita'],[8,'Il Tempio su Coruscant','tempio-coruscant'],[9,'Le guerre tra Jedi e Sith','guerre-jedi-sith']]},
   {n:'IV',t:'Mandalore',a:'Date incerte',ch:[[10,'Le crociate mandaloriane','crociate-mandaloriane'],[11,'La Spada Oscura','spada-oscura'],[12,'Il sacco del Tempio','sacco-tempio']]},
   {n:'V',t:"L'età oscura e la rinascita",a:'Fino al 1032 BBY',ch:[[13,'La caduta di Coruscant','caduta-coruscant'],[14,"L'ultimo Sith",'ultimo-sith'],[15,'La rinascita','rinascita']]}]},
@@ -1236,9 +1329,10 @@ const CH={
  'rinascita':{v:'vecchia',p:'V',n:15,t:"La rinascita"},
  'primo-tempio':{v:'vecchia',p:'I',n:1,t:'Il primo Tempio'},
  'ordine-66':{v:'caduta',p:'IV',n:15,t:"L'Ordine 66"},
- 'crisi-di-jedha':{v:'alta',p:'II',n:4,t:'La crisi di Jedha'}
+ 'crisi-di-jedha':{v:'alta',p:'II',n:4,t:'La crisi di Jedha'},
+ 'cataclismi-hutt':{v:'vecchia',p:'II',n:'L6.2',t:'I Cataclismi Hutt',lg:1}
 };
-const PL={coruscant:['Coruscant',771.8,826.6,'cw'],kamino:['Kamino',0,0,'cw'],christophsis:['Christophsis',0,0,'cw'],ryloth:['Ryloth',0,0,'cw'],umbara:['Umbara',0,0,'cw'],
+const PL={tython:['Tython',773.68,874.26,'hr'],varl:['Varl',1220.0,919.99,'hr'],'nal-hutta':['Nal Hutta',1182.18,948.89,'hr'],vontor:['Vontor',1213.98,820.62,'hr'],coruscant:['Coruscant',771.8,826.6,'cw'],kamino:['Kamino',0,0,'cw'],christophsis:['Christophsis',0,0,'cw'],ryloth:['Ryloth',0,0,'cw'],umbara:['Umbara',0,0,'cw'],
  utapau:['Utapau',890.4,1402.8,'cw'],kashyyyk:['Kashyyyk',1048,822.4,'cw'],felucia:['Felucia',1176,618,'cw'],mygeeto:['Mygeeto',740.1,538,'cw'],
  saleucami:['Saleucami',1199.7,728.8,'cw'],'cato-neimoidia':['Cato Neimoidia',894.9,903.3,'cw'],kaller:['Kaller',757,570.3,'cw'],bracca:['Bracca',1037,774,'cw'],
  ilum:['Ilum',529.4,682.4,'cw'],dagobah:['Dagobah',863.1,1384.1,'gcw'],tatooine:['Tatooine',1142.9,1219,'gcw'],
@@ -1260,6 +1354,7 @@ const PL={coruscant:['Coruscant',771.8,826.6,'cw'],kamino:['Kamino',0,0,'cw'],ch
 const AREAS={"proto": {"name": "Prima Repubblica", "note": "confini stimati", "col": "#ffb85c", "poly": [[889.8, 908.4], [889.2, 896.6], [887.3, 885.0], [884.4, 873.7], [880.2, 862.4], [875.1, 851.9], [869.0, 841.9], [861.9, 832.5], [853.9, 823.9], [845.1, 816.1], [835.6, 809.2], [825.5, 803.2], [814.9, 798.3], [803.8, 794.4], [792.3, 791.7], [780.7, 790.1], [769.0, 789.6], [757.2, 790.3], [745.6, 792.1], [734.3, 795.0], [723.3, 799.1], [712.7, 804.2], [702.7, 810.3], [693.5, 817.2], [684.6, 825.3], [676.8, 834.1], [669.9, 843.6], [663.9, 853.7], [659.0, 864.4], [655.1, 875.4], [652.3, 886.8], [650.7, 898.7], [650.2, 910.5], [650.9, 922.2], [652.8, 934.0], [655.7, 945.4], [659.8, 956.4], [664.9, 967.0], [671.1, 977.0], [678.1, 986.3], [686.1, 995.0], [694.9, 1002.8], [704.4, 1009.7], [714.5, 1015.6], [725.2, 1020.5], [736.3, 1024.4], [747.7, 1027.1], [759.3, 1028.8], [771.1, 1029.2], [782.8, 1028.5], [794.6, 1026.7], [806.0, 1023.7], [817.0, 1019.6], [827.6, 1014.5], [837.6, 1008.4], [846.9, 1001.3], [855.6, 993.3], [863.4, 984.5], [870.3, 975.0], [876.2, 964.9], [881.1, 954.2], [885.0, 943.1], [887.7, 931.7], [889.4, 920.1]]}, "zyg": {"name": "Impero Schiavista Zygerriano", "note": "confini stimati", "col": "#e0607a", "poly": [[1297.9, 520.0], [1293.2, 535.6], [1285.0, 549.5], [1275.7, 561.7], [1266.9, 573.1], [1258.6, 584.1], [1249.9, 594.9], [1239.6, 604.2], [1227.5, 610.9], [1214.0, 614.1], [1200.3, 614.3], [1187.3, 613.3], [1175.0, 613.0], [1162.5, 614.7], [1148.8, 618.0], [1133.2, 620.8], [1116.9, 620.6], [1102.0, 615.2], [1090.8, 604.2], [1085.0, 589.1], [1084.2, 572.4], [1086.4, 556.7], [1088.6, 543.1], [1088.4, 531.4], [1085.1, 520.0], [1079.7, 507.5], [1074.9, 493.2], [1073.3, 477.9], [1076.2, 463.0], [1083.7, 449.9], [1094.2, 439.2], [1106.3, 430.4], [1118.8, 422.6], [1131.6, 415.3], [1145.2, 409.0], [1159.9, 405.2], [1175.0, 405.8], [1189.2, 411.8], [1201.2, 422.3], [1210.1, 435.2], [1216.9, 447.5], [1223.4, 456.9], [1232.1, 462.9], [1244.4, 466.7], [1259.7, 471.1], [1275.6, 478.3], [1288.9, 489.5], [1296.7, 504.0]]}, "mand": {"name": "Spazio mandaloriano", "note": "confini stimati", "col": "#f28482", "poly": [[1068.6, 672.0], [1069.9, 683.2], [1066.3, 693.8], [1059.2, 702.7], [1050.3, 709.7], [1041.4, 715.3], [1033.4, 720.4], [1026.0, 725.4], [1018.6, 730.1], [1010.6, 733.9], [1002.1, 735.8], [993.4, 735.6], [985.0, 733.9], [977.1, 731.8], [969.3, 730.7], [960.7, 730.8], [950.7, 731.4], [939.7, 731.0], [928.9, 728.1], [920.0, 721.8], [914.8, 712.5], [913.7, 701.5], [916.0, 690.5], [919.9, 680.6], [923.3, 672.0], [924.8, 664.1], [924.4, 655.8], [923.4, 646.5], [923.4, 636.4], [925.8, 626.6], [931.2, 618.2], [938.9, 612.0], [948.0, 607.8], [957.3, 605.1], [966.5, 602.8], [975.6, 600.7], [985.0, 599.2], [994.6, 599.3], [1003.7, 602.1], [1011.6, 607.9], [1017.4, 615.8], [1021.5, 624.5], [1024.7, 632.3], [1028.8, 638.4], [1035.0, 643.1], [1043.6, 647.7], [1053.6, 653.6], [1062.7, 661.8]]}, "vecchia": {"name": "Vecchia Repubblica", "note": "confini stimati", "col": "#8D79C6", "poly": [[1047.9, 910.3], [1052.0, 938.1], [1049.2, 965.8], [1039.6, 992.1], [1024.5, 1015.7], [1005.6, 1036.3], [984.8, 1053.9], [963.7, 1069.3], [942.9, 1083.3], [922.8, 1096.6], [902.8, 1109.2], [882.5, 1120.9], [861.2, 1130.7], [838.9, 1137.9], [815.9, 1141.7], [792.7, 1142.2], [769.9, 1139.8], [747.7, 1135.7], [726.0, 1131.0], [704.2, 1126.7], [681.7, 1123.3], [657.6, 1120.4], [632.0, 1116.7], [605.3, 1110.9], [578.9, 1101.3], [554.7, 1086.9], [534.6, 1067.5], [520.2, 1043.8], [512.3, 1017.0], [510.6, 989.0], [513.9, 961.2], [520.3, 934.9], [527.9, 910.3], [534.9, 887.1], [540.7, 864.7], [545.2, 842.1], [549.5, 819.0], [554.8, 795.3], [562.7, 771.9], [574.1, 749.6], [589.4, 729.8], [608.1, 713.1], [629.3, 699.8], [652.0, 689.7], [675.3, 681.8], [698.6, 675.3], [722.0, 669.5], [745.7, 664.1], [769.9, 659.8], [794.8, 657.6], [819.9, 658.7], [844.6, 664.2], [867.6, 674.5], [888.1, 689.2], [905.5, 707.3], [920.0, 727.4], [932.5, 747.7], [944.2, 767.2], [956.7, 785.5], [971.0, 802.8], [987.3, 820.2], [1005.0, 839.0], [1022.4, 860.1], [1037.4, 883.9]]}};
 const ROUTES={"Rotta Corelliana": {"col": "#81d9e8", "lines": [[[771.8, 826.6], [777.5, 827.1], [786.2, 827.8], [788.9, 828.3], [790.9, 828.9], [793.6, 830.0], [795.4, 830.5], [800.1, 831.2], [801.5, 831.7], [803.6, 833.0], [810.7, 838.4], [816.8, 843.3], [821.0, 846.7], [825.7, 851.3], [829.2, 855.0], [834.3, 861.3], [837.5, 865.3], [840.2, 869.0], [841.8, 872.5], [843.3, 876.0], [844.9, 879.9], [847.6, 888.0], [850.0, 894.9], [851.6, 899.9], [852.0, 902.2], [853.6, 909.5], [854.6, 913.0], [855.5, 915.2], [856.2, 919.1], [857.0, 923.2], [857.5, 925.0], [858.4, 927.2], [860.8, 932.0], [862.7, 936.2], [866.4, 943.1], [867.3, 945.2], [870.5, 952.0], [871.6, 955.1], [874.5, 964.5], [875.7, 968.2], [877.2, 971.6], [881.5, 979.9], [884.3, 984.0], [891.6, 995.0], [894.3, 999.2], [896.6, 1002.8], [898.7, 1005.0], [899.7, 1006.5], [900.6, 1008.2], [901.5, 1009.2], [904.7, 1012.6], [909.1, 1017.4], [915.4, 1024.2], [920.4, 1029.8], [924.7, 1035.1], [927.4, 1037.9], [933.5, 1043.6], [937.4, 1047.1], [940.2, 1049.7], [947.1, 1057.2], [949.5, 1060.0], [952.0, 1063.0], [953.8, 1064.9], [955.5, 1066.4], [958.1, 1068.7], [969.6, 1080.5], [972.9, 1083.7], [974.5, 1084.8], [978.9, 1089.3], [981.3, 1091.2], [986.9, 1097.0], [988.5, 1099.1], [989.6, 1101.2], [990.8, 1102.5], [993.3, 1105.1]]]}, "Spina Commerciale Corelliana": {"col": "#c5a2ed", "lines": [[[861.5, 933.5], [860.0, 936.5], [857.7, 940.8], [856.9, 943.0], [856.0, 947.3], [855.1, 956.0], [854.6, 962.3], [853.7, 971.2], [852.5, 978.5], [851.4, 984.8], [851.4, 986.6], [851.5, 991.7], [851.3, 994.4], [850.7, 998.0], [849.4, 1003.1], [848.6, 1005.7], [845.4, 1012.7], [842.1, 1019.6], [841.0, 1022.6], [840.4, 1025.6], [840.0, 1030.3], [839.5, 1033.8], [838.5, 1037.9], [835.0, 1049.6], [833.5, 1055.4], [831.0, 1067.3], [829.8, 1072.7], [827.1, 1082.0], [826.0, 1086.9], [825.5, 1089.9], [824.9, 1098.0], [824.5, 1100.1], [824.0, 1101.8], [821.3, 1107.2], [818.7, 1112.9], [816.8, 1117.9], [815.5, 1120.2], [814.1, 1122.8], [812.7, 1127.5], [811.6, 1130.9], [810.3, 1133.8], [808.6, 1136.7], [805.9, 1140.8], [803.1, 1145.9], [801.4, 1148.4], [799.4, 1150.7], [796.0, 1153.8], [794.4, 1155.5], [792.9, 1157.5], [791.4, 1159.0], [786.7, 1163.0], [784.0, 1165.5], [780.5, 1169.0], [776.4, 1172.8], [766.6, 1184.3], [761.3, 1190.4], [756.2, 1196.6], [752.7, 1200.4], [750.5, 1202.9], [748.7, 1205.6], [746.5, 1209.1]]]}, "Strada Mandaloriana": {"col": "#f28482", "lines": [[[879.1, 690.6], [882.0, 689.8], [889.1, 688.9], [898.0, 687.5], [904.2, 686.6], [910.0, 684.7], [911.9, 683.8], [915.2, 681.5], [917.5, 679.9], [921.5, 677.9], [923.0, 676.9], [924.6, 675.6], [928.3, 671.8], [929.7, 669.5], [930.6, 667.1], [930.9, 665.5], [931.2, 662.6], [931.5, 661.9], [932.0, 661.2], [932.9, 660.6], [934.5, 660.0], [939.6, 658.5], [941.3, 657.7], [943.1, 656.5], [947.2, 652.9], [948.6, 651.8], [949.3, 651.5], [950.1, 651.5], [950.8, 651.7], [952.6, 652.9], [955.4, 655.3], [960.1, 657.9], [967.4, 662.0], [969.9, 663.0], [976.0, 664.8], [978.5, 665.7], [980.1, 666.4], [981.3, 667.4], [982.8, 668.0]]]}};
 const MAPS={
+ 'cataclismi-hutt':{c:'nal-hutta',col:'#7ee0b5',pts:['varl','nal-hutta','vontor','coruscant'],lab:{},lv:5,hu:1},
  'mondo-cristalli':{c:"ilum",col:'#8D79C6',pts:["ilum"],lab:{},lv:0},
  'mondi-fondatori':{c:"coruscant",col:'#8D79C6',pts:["coruscant", "alderaan", "chandrila", "thisspias"],lab:{},lv:2},
  'iperspazio':{c:"corellia",col:'#8D79C6',pts:["corellia", "coruscant"],lab:{},rt:['Rotta Corelliana','Spina Commerciale Corelliana'],lv:5},
@@ -1280,6 +1375,7 @@ const MAPS={
  jedha:{c:'jedha',col:'#F0C05A',pts:['jedha','coruscant','eiram','dalna'],lab:{jedha:[-18,8,'end'],eiram:[-18,-4,'end'],dalna:[18,26,'start'],coruscant:[16,8,'start']}}
 };
 const NOTE={
+ 'cataclismi-hutt':{"xim":["Xim il Despota","Conquistatore umano dell'Ammasso di Tion, sconfitto dagli Hutt a Vontor."],"kossak":["Kossak","Hutt che guidò la vittoria contro Xim nella terza battaglia di Vontor."],"budhila":["Budhila Hestilic Amura","Hutt che fondò il Consiglio degli Anziani su Nal Hutta dopo i Cataclismi."]},
  'mondo-cristalli':{"huyang": ["Huyang", "Droide architetto, custode dei progetti delle spade laser dei Jedi."]},
  'iperspazio':{"jonashe": ["Jonashe Solo", "Principe-ammiraglio della famiglia reale di Corellia."]},
  'ordu-aspectu':{"rur": ["Rur", "Jedi alla guida dell'Ordu Aspectu."], "amon": ["Amon", "Secondo di Rur nell'Ordu Aspectu."]},
@@ -1351,12 +1447,12 @@ const WATCH={
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vol=id=>VOLS.find(v=>v.id===id);
-const written=v=>(v.parts||[]).reduce((a,p)=>a+p.ch.filter(c=>c[2]).length,0);
-const total=v=>(v.parts||[]).reduce((a,p)=>a+p.ch.length,0);
+const written=v=>(v.parts||[]).reduce((a,p)=>a+p.ch.filter(c=>c[2]&&!c[3]).length,0);
+const total=v=>(v.parts||[]).reduce((a,p)=>a+p.ch.filter(c=>!c[3]).length,0);
 
 /* sommario laterale */
 $('#toc').innerHTML='<h3>Sommario</h3>'+VOLS.map(v=>`<details class="vol${v.parts?'':' wip'}" style="--c:${v.c}"${v.parts?' open':''}><summary><b>${v.n}</b><span>${esc(v.t)}</span></summary>`+
- (v.parts?`<div class="sec"><a href="#volume-${v.id}">Introduzione</a></div>`+v.parts.map(p=>`<details class="part"><summary>Parte ${p.n} · ${esc(p.t)}</summary><ol>`+p.ch.map(c=>c[2]?`<li><a href="#${c[2]}">${c[0]}. ${esc(c[1])}</a></li>`:`<li><span>${c[0]}. ${esc(c[1])}</span></li>`).join('')+'</ol></details>').join('')+`<div class="sec"><a href="#frammenti-${v.id}">Frammenti dell'era</a></div>`
+ (v.parts?`<div class="sec"><a href="#volume-${v.id}">Introduzione</a></div>`+v.parts.map(p=>`<details class="part"><summary>Parte ${p.n} · ${esc(p.t)}</summary><ol>`+p.ch.map(c=>`<li${c[3]?' class="lgonly"':''}>`+(c[2]?`<a href="#${c[2]}">${c[0]}. ${esc(c[1])}</a>`:`<span>${c[0]}. ${esc(c[1])}</span>`)+'</li>').join('')+'</ol></details>').join('')+`<div class="sec"><a href="#frammenti-${v.id}">Frammenti dell'era</a></div>`
   :'<ol><li><span>Volume da scrivere</span></li></ol>')+'</details>').join('')+
  '<div class="apx"><a href="#frontespizio">Frontespizio</a><a href="#frammenti">Frammenti</a><a href="#antologie">Antologie</a><a href="#nomi">Indice dei nomi</a><a href="#luoghi">Indice dei luoghi</a></div>';
 document.querySelectorAll('.toc .part').forEach(d=>{if(d.querySelector('a'))d.open=true});
@@ -1369,7 +1465,7 @@ const renderVol=v=>{
  $('#v-volume').style.setProperty('--era',v.c);
  $('#v-volume').innerHTML=`<div class="volhead"><div class="k">Volume ${v.n} · ${esc(v.a)}</div><h1>${esc(v.t)}</h1><div class="aur">${esc(v.t)}</div></div>`+
  (INTRO[v.id]||[]).map(t=>`<p class="lead">${esc(t)}</p>`).join('')+
- '<div class="parts">'+v.parts.map(p=>`<section class="pt cut"><h2><small>Parte ${p.n}</small>${esc(p.t)}</h2><div class="span">${esc(p.a)}</div><ol>`+p.ch.map(c=>`<li><i>${c[0]}</i>${c[2]?`<a href="#${c[2]}">${esc(c[1])}</a><em>scritto</em>`:`<span class="dr">${esc(c[1])}</span><em>in preparazione</em>`}</li>`).join('')+'</ol></section>').join('')+
+ '<div class="parts">'+v.parts.map(p=>`<section class="pt cut"><h2><small>Parte ${p.n}</small>${esc(p.t)}</h2><div class="span">${esc(p.a)}</div><ol>`+p.ch.map(c=>`<li${c[3]?' class="lgonly"':''}><i>${c[0]}</i>${c[2]?`<a href="#${c[2]}">${esc(c[1])}</a><em>${c[3]?'Legends · ':''}scritto</em>`:`<span class="dr">${esc(c[1])}</span><em>${c[3]?'Legends · ':''}in preparazione</em>`}</li>`).join('')+'</ol></section>').join('')+
  `<section class="pt cut"><h2><small>In fondo al volume</small>Frammenti dell'era</h2><div class="span">Storie dell'era senza un momento preciso</div><p class="nfl">Da definire mentre si scrivono i capitoli.</p></section></div>`};
 const renderFr=(v)=>{
  $('#v-sezione').innerHTML=v?`<div class="volhead" style="--era:${v.c}"><div class="k">Volume ${v.n} · in fondo al volume</div><h1>Frammenti dell'era</h1></div><p class="lead">Racconti di quest'era che gli archivi non sanno collocare in un momento preciso.</p><div class="empty">Nessun frammento ancora raccolto.</div>`:'' };
@@ -1399,11 +1495,12 @@ document.querySelectorAll('.body[data-ch]').forEach(b=>{
   s.addEventListener('focus',()=>on(true));s.addEventListener('blur',()=>on(false))})});
 
 /* indici */
-const nomi={};Object.entries(NOTE).forEach(([ch,N])=>Object.values(N).forEach(x=>{(nomi[x[0]]=nomi[x[0]]||[]).push(ch)}));
-const chl=ch=>{const c=CH[ch],v=vol(c.v);return `<a href="#${ch}">Vol. ${v.n}, cap. ${c.n} · ${esc(c.t)}</a>`};
-$('#nomi').innerHTML=Object.keys(nomi).sort((a,b)=>a.localeCompare(b,'it')).map(k=>`<div><dt>${esc(k)}</dt><dd>${nomi[k].map(chl).join(' · ')}</dd></div>`).join('');
-const luoghi={};document.querySelectorAll('.body[data-ch] a.pl').forEach(a=>{const ch=a.closest('.body').dataset.ch;(luoghi[a.dataset.p]=luoghi[a.dataset.p]||new Set()).add(ch)});
-$('#luoghi').innerHTML=Object.keys(luoghi).sort((a,b)=>PL[a][0].localeCompare(PL[b][0],'it')).map(k=>`<div><dt>${esc(PL[k][0])}</dt><dd>${[...luoghi[k]].map(chl).join(' · ')} · <a href="${HM}${k}/${PL[k][3]}" target="_blank" rel="noopener">HOLOMAP →</a></dd></div>`).join('');
+const nomi={};Object.entries(NOTE).forEach(([ch,N])=>Object.values(N).forEach(x=>{(nomi[x[0]]=nomi[x[0]]||[]).push([ch,0])}));
+const chl=(ch,l)=>{const c=CH[ch],v=vol(c.v);return `<span class="ix${c.lg||l?' lgonly':''}"><a href="#${ch}">Vol. ${v.n}, cap. ${c.n} · ${esc(c.t)}${c.lg||l?' (Legends)':''}</a></span>`};
+const ixd=(name,list,tail='')=>`<div${list.every(x=>CH[x[0]].lg||x[1])?' class="lgonly"':''}><dt>${esc(name)}</dt><dd>${list.map(x=>chl(x[0],x[1])).join('')}${tail}</dd></div>`;
+$('#nomi').innerHTML=Object.keys(nomi).sort((a,b)=>a.localeCompare(b,'it')).map(k=>ixd(k,nomi[k])).join('');
+const luoghi={};document.querySelectorAll('.body[data-ch] a.pl').forEach(a=>{const ch=a.closest('.body').dataset.ch,l=a.closest('.lgb')?1:0,L=(luoghi[a.dataset.p]=luoghi[a.dataset.p]||[]);if(!L.some(x=>x[0]==ch&&x[1]==l))L.push([ch,l])});
+$('#luoghi').innerHTML=Object.keys(luoghi).sort((a,b)=>PL[a][0].localeCompare(PL[b][0],'it')).map(k=>ixd(PL[k][0],luoghi[k],` <a class="hmx" href="${HM}${k}/${PL[k][3]}" target="_blank" rel="noopener">HOLOMAP →</a>`)).join('');
 
 /* carte dei capitoli: la galassia del menu vista dall'alto */
 const GALB="<path d=\"M-250.1 -0.3L-250.1 -0.3M0.4 -250.0L0.4 -250.0M-222.0 -115.0L-222.4 114.2M-114.1 -222.5L114.9 -222.1M-194.1 -157.4L-194.7 156.8M-156.7 -194.8L157.5 -194.2M-166.4 -186.5L-167.0 186.1M-186.1 -167.0L186.5 -166.2M-138.5 -208.1L-139.3 207.7M-207.6 -139.4L208.2 -138.7M-110.7 -224.1L-111.5 223.7M-223.8 -111.6L224.2 -110.8M-83.0 -235.7L-83.8 235.6M-235.6 -83.8L235.8 -82.9M-55.1 -243.8L-56.0 243.6M-243.6 -56.0L243.8 -55.1M-27.3 -248.5L-28.2 248.3M-248.4 -28.3L248.5 -27.3M0.4 -250.0L-0.4 250.0M-250.1 -0.3L250.1 0.3M28.2 -248.3L27.3 248.5M-248.5 27.3L248.4 28.3M56.0 -243.6L55.1 243.8M-243.8 55.1L243.6 56.0M83.8 -235.6L83.0 235.7M-235.8 82.9L235.6 83.8M111.5 -223.7L110.7 224.1M-224.2 110.8L223.8 111.6M139.3 -207.7L138.5 208.1M-208.2 138.7L207.6 139.4M167.0 -186.1L166.4 186.5M-186.5 166.2L186.1 167.0M194.7 -156.8L194.1 157.4M-157.5 194.2L156.7 194.8M222.4 -114.2L222.0 115.0M-114.9 222.1L114.1 222.5M250.1 0.3L250.1 0.3M-0.4 250.0L-0.4 250.0\" stroke=\"#6fd9ff\" stroke-opacity=\".07\" fill=\"none\"/><circle r=\"250\" fill=\"none\" stroke=\"#6fd9ff\" stroke-opacity=\".35\"/>";
@@ -1411,7 +1508,9 @@ const REG={"deep":[[842.8,909.3],[842.7,905.8],[842.4,902.0],[842.0,898.6],[841.
 const REGC=[['outer',7,'#a6bff0'],['hutt',7,'#e0607a'],['mid',6,'#f29cc0'],['exp',5,'#8fdcf0'],['inn',4,'#ffb88f'],['col',3,'#c9a6ff'],['core',2,'#f6dc94'],['deep',1,'#eef2fb']];
 const GK=.364,GT=0,GC=[769.9,910.29];
 const gp=(x,y)=>{const dx=x-GC[0],dy=y-GC[1];return [GK*(dx*Math.cos(GT)-dy*Math.sin(GT)),GK*(dx*Math.sin(GT)+dy*Math.cos(GT))]};
-document.querySelectorAll('svg[data-map]').forEach(svg=>{const M=MAPS[svg.dataset.map];if(!M)return;
+const LG=()=>document.body.classList.contains('lg');
+const drawMap=svg=>{const M0=MAPS[svg.dataset.map];if(!M0)return;
+ const M=LG()?{...M0,hu:M0.hu||(M0.lv??7)>=5,...(M0.lgm||{})}:M0;
  const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));
  const oc=P.find(p=>p.c);const o=oc?oc.xy:[0,0];
  const ps=pts=>pts.map(q=>gp(q[0],q[1]).map(v=>v.toFixed(1)).join(' ')).join(' L');
@@ -1420,7 +1519,7 @@ document.querySelectorAll('svg[data-map]').forEach(svg=>{const M=MAPS[svg.datase
  const leg=[...(M.ar||[]).map(k=>`<li><i style="background:${AREAS[k].col};opacity:.6;border:1px dashed ${AREAS[k].col}"></i>${esc(AREAS[k].name)}</li>`),...(M.rt||[]).map(k=>`<li><i style="background:${ROUTES[k].col};height:3px"></i>${esc(k)}</li>`)].join('')+((M.ar||[]).length?'<li class="lnote">Confini stimati</li>':'');
  const fig=svg.closest('.map');let ul=fig.querySelector('.leg');if(leg){if(!ul){ul=document.createElement('ul');ul.className='leg';fig.appendChild(ul)}ul.innerHTML=leg}
  const lv=M.lv??7;
- let g=GALB+REGC.filter(x=>x[1]<=lv&&(x[0]!='hutt'||M.hu)).map(([k,,c])=>`<path d="M${ps(REG[k=='mid'&&M.hu?'midH':k])}Z" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>`).join('')+ex;
+ let g=GALB+REGC.filter(x=>x[0]=='hutt'?M.hu:x[1]<=lv).map(([k,,c])=>`<path d="M${ps(REG[k=='mid'&&M.hu?'midH':k])}Z" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>`).join('')+ex;
  /* etichette senza sovrapposizioni: si prova la posizione migliore fra otto */
  const fs=15,boxes=P.map(p=>({x:p.xy[0]-7,y:p.xy[1]-7,w:14,h:14})),hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
  const lab=P.map(p=>{const w=p.n.length*fs*.56,h=fs;const [x,y]=p.xy;
@@ -1429,11 +1528,18 @@ document.querySelectorAll('svg[data-map]').forEach(svg=>{const M=MAPS[svg.datase
    if(b.x<-258||b.x+b.w>258||b.y<-258||b.y+b.h>258)continue;if(boxes.some(o=>hit(o,b)))continue;boxes.push(b);return {x:x+dx,y:y+dy,an}}
   return {x:x+10,y:y+4,an:'start'}});
  g+=P.map((p,i)=>`<a href="${HM}${p.k}/${PL[p.k][3]}" target="_blank" rel="noopener"><title>${esc(p.n)} su HOLOMAP</title><circle class="pin" cx="${p.xy[0].toFixed(1)}" cy="${p.xy[1].toFixed(1)}" r="${p.c?5:4}" fill="${p.c?'#ffb85c':'#d9f3ff'}"/><text x="${lab[i].x.toFixed(1)}" y="${lab[i].y.toFixed(1)}" text-anchor="${lab[i].an}">${esc(p.n)}</text></a>`).join('');
- svg.innerHTML=g});
+ svg.innerHTML=g};
+const drawMaps=()=>document.querySelectorAll('svg[data-map]').forEach(drawMap);
+
+/* interruttore Legends: globale, ricordato, spento di default */
+const setLG=on=>{document.body.classList.toggle('lg',on);$('#lgbtn').setAttribute('aria-pressed',on);try{localStorage.setItem('cronache-legends',on?'1':'0')}catch(e){}drawMaps()};
+let lg0=false;try{lg0=localStorage.getItem('cronache-legends')==='1'}catch(e){}
+setLG(lg0);
+$('#lgbtn').addEventListener('click',()=>setLG(!LG()));
 
 /* navigazione */
 const crumb=h=>{let c='<span>Frontespizio</span>';
- if(CH[h]){const x=CH[h],v=vol(x.v);c=`<span><a href="#volume-${v.id}">Vol. ${v.n} · ${esc(v.t)}</a></span><span>Parte ${x.p}</span><span>Cap. ${x.n} · ${esc(x.t)}</span>`}
+ if(CH[h]){const x=CH[h],v=vol(x.v);c=`<span><a href="#volume-${v.id}">Vol. ${v.n} · ${esc(v.t)}</a></span><span>Parte ${x.p}</span><span>${x.lg?'Legends · ':''}Cap. ${x.n} · ${esc(x.t)}</span>`}
  else if(h.startsWith('volume-')){const v=vol(h.slice(7));if(v)c=`<span>Vol. ${v.n} · ${esc(v.t)}</span>`}
  else if(h.startsWith('frammenti-')){const v=vol(h.slice(10));if(v)c=`<span><a href="#volume-${v.id}">Vol. ${v.n} · ${esc(v.t)}</a></span><span>Frammenti dell'era</span>`}
  else if(h==='frammenti')c='<span>Frammenti</span>';else if(h==='antologie')c='<span>Antologie</span>';
