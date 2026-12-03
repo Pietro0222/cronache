@@ -5,7 +5,7 @@ Bozza di sommario da approvare. Il volume si basa solo su ciò che le opere cano
 Span: dalle origini a 1032 BBY (rinascita della Repubblica).
 
 ## Parte I · Prima della Repubblica
-1. **Il primo Tempio** · l'Ordine Jedi nasce su Ahch-To con il Primo Jedi (prima del 6000 BBY circa, data incerta nelle fonti).
+1. **Il primo Tempio** · c. 25.025 BBY: il Primo Jedi trova un nesso della Forza su Ahch-To, costruisce il primo Tempio e fonda l'Ordine. *(scritto)*
 2. **Il mondo dei cristalli** · Ilum diventa il mondo sacro dei Jedi: i cristalli kyber, il Raduno.
 
 ## Parte II · La nascita della Repubblica
@@ -33,6 +33,5 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica).
 - Da definire quando si scrivono i capitoli.
 
 ## Da verificare
-- Data della fondazione dell'Ordine (prima del 6000 BBY) segnata come non citata su Wookieepedia.
 - Ordine relativo dei capitoli 5, 6, 10, 11.
 - Knights of the Old Republic – Remake e Fate of the Old Republic restano fuori finché non saranno usciti e canonici.
