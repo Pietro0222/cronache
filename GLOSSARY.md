@@ -25,8 +25,18 @@ Parte titolata di un **Capitolo**.
 _Avoid_: paragrafo
 
 **Frammento**:
-Il racconto di una storia a sé stante, che non incide sul resto della storia; i **Frammenti** di un'era stanno in fondo al suo **Volume**, non nei **Capitoli**.
+Il racconto di una storia a sé stante, senza una data precisa.
 _Avoid_: storia breve, extra, racconto antologico
+
+**Frammenti dell'era**:
+La sezione in fondo a un **Volume** con i **Frammenti** di cui si conosce l'era ma non il momento.
+
+**Frammenti**:
+La sezione separata dai **Volumi** con i **Frammenti** di cui si sa pochissimo.
+
+**Antologie**:
+La sezione in fondo alle **Cronache** con le storie di cui non si sa nulla sul quando.
+_Avoid_: raccolte, appendice
 
 ## Voce
 
