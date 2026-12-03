@@ -32,15 +32,18 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica).
 ## Legends [L] · bozza da approvare
 I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il capitolo canon n (L0.k = prologo, prima del capitolo 1). Visibili solo con l'Interruttore Legends.
 
-### Prologo Legends
-- **L0.1 I Je'daii di Tython** · dal 36.453 BBY i Tho Yor portano su Tython i sensibili alla Forza; l'equilibrio tra Ashla e Bogan; le Guerre della Forza (c. 25.793 BBY). *Contraddizione da valutare con il cap. 1 (origine dei Jedi su Ahch-To): se troppo forte, diventa solo un Blocco Legends nel cap. 1.*
-- **L0.2 L'Impero Infinito** · i Rakata e la Forgia Stellare; un impero di schiavi che crolla intorno al 25.200 BBY per la piaga e le rivolte.
-- **L0.3 Xim e gli Hutt** · Xim il Despota, l'Impero Hutt e le battaglie di Vontor (c. 25.100 BBY).
+### Prologo Legends (prima del Volume I, scritto il 3 dicembre 2026)
+- **L0.1 La guerra di Notron** · c. 200.000 BBY: Zhell e Taung su Coruscant, l'eruzione, i Dha Werda Verda, l'esilio dei Taung. *(scritto)*
+- **L0.2 Gli Architetti** · c. 100.000–30.000 BBY: i Celestiali, Centerpoint e il sistema corelliano, Killik, Gree e Kwa, la scomparsa. *(scritto)*
+- **L0.3 L'Impero Infinito** · c. 35.000–25.200 BBY: i Rakata e i Kwa, la Forgia Stellare, le navi dormienti, Adas su Korriban, la piaga. *(scritto)*
+- **L0.4 Xim il Despota** · c. 25.130–25.100 BBY: i Tionesi, Xer VIII, il Regno di Cron, le guerre con gli Hutt, Vontor. *(scritto)*
+- I Je'daii di Tython restano un Blocco Legends nel cap. 1 (contraddicono l'origine canonica dei Jedi). *(scritto)*
 
 ### Dentro il volume
+- **L3.1 La Costituzione Galattica** · la fondazione Legends (25.053 BBY, in nota; vale la data canon), i Fondatori del Nucleo, le Guerre di Unificazione.
 - **L4.1 Le prime grandi rotte** · Corellian Run e Perlemian Trade Route; il contatto con lo Spazio Hutt e il Tion.
 - **L6.1 Le guerre di Alsakan** · i conflitti tra Alsakan e Coruscant per il primato nel Nucleo (dal 17.000 BBY).
-- **L6.2 I Cataclismi Hutt** · c. 15.000 BBY: Varl devastato, gli Hutt su Nal Hutta, nasce lo Spazio Hutt. *Capitolo pilota.*
+- **L6.2 I Cataclismi Hutt** · c. 15.000 BBY: Varl devastato, gli Hutt su Nal Hutta, nasce lo Spazio Hutt. *(scritto)*
 - **L6.3 Le crociate di Pius Dea** · c. 12.000–11.000 BBY.
 - **L8.1 L'Impero Sith e la Grande Guerra Iperspaziale** · gli esuli dominano i Sith di Korriban; Naga Sadow, 5000 BBY.
 - **L9.1 La Grande Guerra Sith** · Exar Kun e Ulic Qel-Droma, 4000–3996 BBY.
