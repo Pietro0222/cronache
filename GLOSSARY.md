@@ -39,3 +39,7 @@ _Avoid_: scheda, voce, biografia
 **Indice dei nomi**:
 Elenco delle persone con i **Capitoli** in cui compaiono; rimanda al racconto, non a una pagina sulla persona.
 _Avoid_: elenco dei personaggi
+
+**Fuori dagli archivi**:
+Il blocco in fondo a ogni **Capitolo**, l'unico scritto dal nostro mondo e non dall'**Archivio**: contiene «Dove vederlo o leggerlo» e la «Fonte» con i link alle pagine di Wookieepedia, obbligatoria.
+_Avoid_: bibliografia, note
