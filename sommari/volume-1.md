@@ -33,11 +33,14 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica).
 I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il capitolo canon n (L0.k = prologo, prima del capitolo 1). Visibili solo con l'Interruttore Legends.
 
 ### Prologo Legends (prima del Volume I, scritto il 3 dicembre 2026)
-- **L0.1 La guerra di Notron** · c. 200.000 BBY: Zhell e Taung su Coruscant, l'eruzione, i Dha Werda Verda, l'esilio dei Taung. *(scritto)*
-- **L0.2 Gli Architetti** · c. 100.000–30.000 BBY: i Celestiali, Centerpoint e il sistema corelliano, Killik, Gree e Kwa, la scomparsa. *(scritto)*
-- **L0.3 L'Impero Infinito** · c. 35.000–25.200 BBY: i Rakata e i Kwa, la Forgia Stellare, le navi dormienti, Adas su Korriban, la piaga. *(scritto)*
-- **L0.4 Xim il Despota** · c. 25.130–25.100 BBY: i Tionesi, Xer VIII, il Regno di Cron, le guerre con gli Hutt, Vontor. *(scritto)*
+- **L0.1 Prima della storia** · c. 13 miliardi – 100.000 BBY: la galassia, la prima vita (Goroth Prime, Jerrilek), i Sharu, i Columi, i Gree, i Kwa. *(scritto)*
+- **L0.2 La guerra di Notron** · c. 200.000 BBY: Zhell e Taung su Coruscant, l'eruzione, i Dha Werda Verda, l'esilio dei Taung. *(scritto)*
+- **L0.3 Gli Architetti** · c. 100.000–30.000 BBY: i Celestiali, Centerpoint e il sistema corelliano, i popoli servitori, la scomparsa, le tracce. *(scritto)*
+- **L0.4 L'Impero Infinito** · c. 35.000–25.200 BBY: i Rakata e i Kwa, la Forgia Stellare, le Mappe Stellari, Adas su Korriban, la piaga, Tatooine. *(scritto)*
+- **L0.5 I primi voli** · c. 27.500–25.100 BBY: navi dormienti, tumbledrive, Herglic, i Sith su Ziost, i cannoni iperspaziali, Duro, il Tetraedro, l'Impero Azzurro. *(scritto)*
+- **L0.6 Xim il Despota** · c. 25.130–25.100 BBY: i Tionesi, Xer VIII, il Regno di Cron, le guerre con gli Hutt, Vontor. *(scritto)*
 - I Je'daii di Tython restano un Blocco Legends nel cap. 1 (contraddicono l'origine canonica dei Jedi). *(scritto)*
+- Esclusi: Abeloth e il legame Celestiali–Mortis (rischio di contraddire il canone); l'arrivo dei Taung su Mandalore, che va nella parte su Mandalore.
 
 ### Dentro il volume
 - **L3.1 La Costituzione Galattica** · la fondazione Legends (25.053 BBY, in nota; vale la data canon), i Fondatori del Nucleo, le Guerre di Unificazione.
