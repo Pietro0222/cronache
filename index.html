@@ -246,6 +246,30 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 .oob ul.watch small:before{content:" · "}
 .oob .src{font-size:12px;border:0;padding:0}
 .oob h3{display:block}
+
+/* intestazione C2 */
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(260px,32%,360px));gap:40px;align-items:start;padding-bottom:34px}
+.cl .pres{font:18px/1.6 var(--f-t);color:#dcecf5;margin:22px 0 0;max-width:60ch}
+.cidx{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;max-width:640px}
+.lab{font:500 10.5px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.cidx ol{list-style:none;margin:10px 0 0;padding:0}
+.cidx li{border-bottom:1px solid rgba(111,217,255,.12)}
+.cidx a{display:flex;gap:14px;align-items:baseline;padding:8px 0;text-decoration:none;color:var(--ink);font:500 16px/1.3 var(--f-d);letter-spacing:.03em}
+.cidx a i{font:600 13px var(--f-d);font-style:normal;color:var(--era);width:1.6em;flex:none}
+.cidx a:hover{color:var(--holo)}
+.cr .map{border-bottom:0}
+.meta2{margin:0;border:1px solid var(--line);background:rgba(3,10,18,.92)}
+.meta2 div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px}
+.meta2 div+div{border-top:1px solid var(--line)}
+.meta2 dt{font:500 10.5px/1 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.meta2 dd{margin:0;font:600 16px/1.3 var(--f-d);color:var(--ink);text-align:right}
+.meta2 dd a{color:var(--holo);text-decoration:none}
+@media (max-width:700px){.chead{grid-template-columns:minmax(0,1fr)}.cr{max-width:420px}}
+/* enfasi nel testo */
+.body b{color:#fff;font-weight:600}
+.body em{color:#eafaff;font-style:italic}
+.body .dt{color:var(--amber);font-family:var(--f-d);font-weight:600;letter-spacing:.02em}
+.pq{margin:26px 0 30px;max-width:60ch;padding:4px 0 4px 20px;border-left:2px solid var(--era);font:500 21px/1.45 var(--f-d);color:#eafaff;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -272,38 +296,42 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 <section class="view" id="v-primo-tempio" style="--era:#8D79C6">
 <article class="chap">
   <div class="chead">
-    <div>
+    <div class="cl">
       <div class="k">Volume I · Parte I · Capitolo 1</div>
       <h1>Il primo Tempio</h1>
       <div class="aur">Il primo Tempio</div>
-      <dl class="meta">
+      <p class="pres">Come nacque l'Ordine Jedi: il Primo Jedi, il nesso della Forza su Ahch-To e il Tempio costruito sull'isola sacra.</p>
+      <nav class="cidx" aria-label="In questo capitolo"><div class="lab">In questo capitolo</div><ol></ol></nav>
+    </div>
+    <div class="cr">
+      <figure class="map" aria-label="Carta del capitolo">
+        <span class="cap">Carta del capitolo</span>
+        <svg data-map="tempio" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      </figure>
+      <dl class="meta2">
         <div><dt>Data</dt><dd><a class="yr" href="TL#opera-episodio-viii-gli-ultimi-jedi-325" target="_blank" rel="noopener">c. 25.025 BBY</a></dd></div>
-        <div><dt>Luogo</dt><dd>Ahch-To, l'isola sacra</dd></div>
-        <div><dt>Svolta</dt><dd>Nascita dell'Ordine Jedi</dd></div>
+        <div><dt>Luogo</dt><dd>Ahch-To</dd></div>
         <div><dt>Lettura</dt><dd>6 minuti</dd></div>
       </dl>
     </div>
-    <figure class="map cut" aria-label="Carta del capitolo">
-      <span class="cap">Carta del capitolo</span>
-      <svg data-map="tempio" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
-    </figure>
   </div>
 
   <div class="body" data-ch="primo-tempio">
     <h2>Prima dell'Ordine</h2>
-    <p class="first">Di ciò che accadde prima della nascita dell'Ordine Jedi gli archivi conservano quasi nulla. Si sa che altri, prima dei Jedi, avevano cercato di comprendere la Forza: tra questi i Dai Bendu, che la tradizione indica come precursori dell'Ordine. Di loro restano soltanto il nome e quel legame.</p>
+    <p class="first">Di ciò che accadde prima della nascita dell'Ordine Jedi gli archivi conservano quasi nulla. Si sa che altri, prima dei Jedi, avevano cercato di comprendere la Forza: tra questi i <b>Dai Bendu</b>, che la tradizione indica come precursori dell'Ordine. Di loro restano soltanto il nome e quel legame.</p>
     <p>La storia dei Jedi comincia con una figura di cui non conosciamo il nome. Le fonti antiche la chiamano soltanto il <span class="nm" data-n="prime">Primo Jedi</span>: fu il primo a usare la Forza seguendo un codice, e il primo Gran Maestro dell'Ordine che sarebbe nato da quel gesto.</p>
 
     <h2>Il mondo dei Jedi</h2>
-    <p>Intorno al 25.025 BBY il Primo Jedi trovò su un pianeta remoto un punto in cui la Forza si concentrava con un'intensità rara: un nesso della Forza. Era <a class="pl" data-p="ahch-to">Ahch-To</a>, un mondo coperto quasi interamente dal mare e punteggiato di isole. Su una di queste, l'isola che sarebbe stata chiamata sacra, sorse il primo Tempio Jedi, e lì fu fondato l'Ordine.</p>
+    <p>Intorno al <span class="dt">25.025 BBY</span> il Primo Jedi trovò su un pianeta remoto un punto in cui la Forza si concentrava con un'intensità rara: <em>un nesso della Forza</em>. Era <a class="pl" data-p="ahch-to">Ahch-To</a>, un mondo coperto quasi interamente dal mare e punteggiato di isole. Su una di queste, l'isola che sarebbe stata chiamata sacra, sorse <b>il primo Tempio Jedi</b>, e lì fu fondato l'Ordine.</p>
     <p>Il Tempio fu costruito in alto, sopra il mare. Era luogo di luce: nelle sue pietre la Forza si raccoglieva dalla parte del lato chiaro. Non lontano, però, in una grotta marina fredda e battuta dalle onde, si apriva un punto di segno opposto, forte del lato oscuro. Fin dalla sua nascita, l'Ordine ebbe sotto gli occhi entrambe le facce della Forza.</p>
 
     <h2>Il mosaico</h2>
-    <p>Sul pavimento del Tempio fu posato un mosaico che ritraeva il Primo Jedi in meditazione, in uno stato di equilibrio. L'immagine non celebrava soltanto il fondatore: rappresentava la natura stessa della Forza come una dualità, luce e oscurità tenute insieme. Il mosaico sopravvisse ai millenni, anche quando il Tempio fu dimenticato dal resto della galassia.</p>
+    <p>Sul pavimento del Tempio fu posato un <b>mosaico</b> che ritraeva il Primo Jedi in meditazione, in uno stato di equilibrio. L'immagine non celebrava soltanto il fondatore: rappresentava la natura stessa della Forza come <em>una dualità</em>, luce e oscurità tenute insieme. Il mosaico sopravvisse ai millenni, anche quando il Tempio fu dimenticato dal resto della galassia.</p>
 
     <h2>I testi sacri</h2>
-    <p>Dagli albori dell'Ordine risalivano anche i suoi testi sacri: otto tra libri rilegati e rotoli, scritti in lingue diverse, tra cui il tionese, il coremaico e il protobesh. Vi si trovavano i principi dei Jedi, la loro storia e le indicazioni per chi intraprendeva la loro strada. Tra questi testi c'erano l'<i>Aionomica</i>, scritta in una lingua antica e poi perduta, e il <i>Rammahgon</i>, nel quale un Jedi dell'antichità, Kli il Vecchio, ricordava il Primo Jedi.</p>
-    <p>I testi furono custoditi in una biblioteca ricavata nel tronco di un grande albero uneti, che li riparava dal clima dell'isola. Restarono lì per decine di migliaia di anni.</p>
+    <p>Dagli albori dell'Ordine risalivano anche i suoi <b>testi sacri</b>: otto tra libri rilegati e rotoli, scritti in lingue diverse, tra cui il tionese, il coremaico e il protobesh. Vi si trovavano i principi dei Jedi, la loro storia e le indicazioni per chi intraprendeva la loro strada. Tra questi testi c'erano l'<i>Aionomica</i>, scritta in una lingua antica e poi perduta, e il <i>Rammahgon</i>, nel quale un Jedi dell'antichità, Kli il Vecchio, ricordava il Primo Jedi.</p>
+    <p>I testi furono custoditi in una biblioteca ricavata nel tronco di un grande <b>albero uneti</b>, che li riparava dal clima dell'isola. Restarono lì per decine di migliaia di anni.</p>
+    <blockquote class="pq">Fin dalla sua nascita, l'Ordine ebbe sotto gli occhi entrambe le facce della Forza.</blockquote>
 
     <h2>Le custodi dell'isola</h2>
     <p>Sull'isola sacra viveva una comunità di femmine della specie lanai, le <span class="nm" data-n="custodi">Custodi</span>; gli archivi non dicono da quando. Abitavano accanto al Tempio e consideravano suo dovere religioso conservarne le antiche costruzioni e accogliere i cercatori di verità che vi arrivavano. I maschi lanai vivevano quasi sempre in mare e tornavano sull'isola una volta al mese per le loro feste.</p>
@@ -327,27 +355,30 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 <section class="view" id="v-ordine-66" style="--era:#3B6FE0">
 <article class="chap">
   <div class="chead">
-    <div>
+    <div class="cl">
       <div class="k">Volume III · Parte IV · Capitolo 15</div>
       <h1>L'Ordine 66</h1>
       <div class="aur">Ordine sessantasei</div>
-      <dl class="meta">
+      <p class="pres">La notte in cui i cloni si rivoltarono contro i loro generali: i fronti dell'Orlo, l'assalto al Tempio, il segnale di richiamo e la fine dell'Ordine Jedi.</p>
+      <nav class="cidx" aria-label="In questo capitolo"><div class="lab">In questo capitolo</div><ol></ol></nav>
+    </div>
+    <div class="cr">
+      <figure class="map" aria-label="Carta del capitolo">
+        <span class="cap">Carta del capitolo</span>
+        <svg data-map="o66" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      </figure>
+      <dl class="meta2">
         <div><dt>Data</dt><dd><a class="yr" href="TL#opera-episodio-iii-la-vendetta-dei-sith-100" target="_blank" rel="noopener">19 BBY</a></dd></div>
         <div><dt>Luogo</dt><dd>Coruscant e Orlo Esterno</dd></div>
-        <div><dt>Svolta</dt><dd>Fine dell'Ordine Jedi</dd></div>
         <div><dt>Lettura</dt><dd>12 minuti</dd></div>
       </dl>
     </div>
-    <figure class="map cut" aria-label="Carta del capitolo">
-      <span class="cap">Carta del capitolo</span>
-      <svg data-map="o66" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
-    </figure>
   </div>
 
   <div class="body" data-ch="ordine-66">
     <h2 id="s1">Un ordine scritto prima della guerra</h2>
-    <p class="first">Quando la guerra contro la Confederazione dei Sistemi Indipendenti si avvicinava al suo terzo anno, il Grande Esercito della Repubblica schierava milioni di soldati clone su centinaia di fronti. Erano nati tutti negli impianti di <a class="pl" data-p="kamino">Kamino</a>, addestrati per obbedire e affiancati, in ogni reparto di rilievo, da un comandante Jedi. Fra i cloni e i loro generali si era formata una fiducia che i soldati stessi consideravano fraterna: avevano combattuto insieme a <a class="pl" data-p="christophsis">Christophsis</a>, a <a class="pl" data-p="ryloth">Ryloth</a>, a <a class="pl" data-p="umbara">Umbara</a>, e molti di loro dovevano la vita a un Jedi.</p>
-    <p>Nessuno di loro sapeva che nel proprio cervello era impiantato, fin dalla crescita in vasca, un minuscolo biochip. Il regolamento dell'esercito elencava una serie di ordini di emergenza, pensati per le crisi più gravi che la Repubblica potesse affrontare. Uno di essi, il sessantaseiesimo, stabiliva che i comandanti Jedi, se dichiarati nemici dello Stato, dovessero essere eliminati dalle truppe ai loro ordini. Per anni rimase una riga fra le altre. Il biochip garantiva che, una volta pronunciato, quell'ordine sarebbe stato eseguito senza esitazione.</p>
+    <p class="first">Quando la guerra contro la Confederazione dei Sistemi Indipendenti si avvicinava al suo terzo anno, il <b>Grande Esercito della Repubblica</b> schierava milioni di soldati clone su centinaia di fronti. Erano nati tutti negli impianti di <a class="pl" data-p="kamino">Kamino</a>, addestrati per obbedire e affiancati, in ogni reparto di rilievo, da un comandante Jedi. Fra i cloni e i loro generali si era formata una fiducia che i soldati stessi consideravano fraterna: avevano combattuto insieme a <a class="pl" data-p="christophsis">Christophsis</a>, a <a class="pl" data-p="ryloth">Ryloth</a>, a <a class="pl" data-p="umbara">Umbara</a>, e molti di loro dovevano la vita a un Jedi.</p>
+    <p>Nessuno di loro sapeva che nel proprio cervello era impiantato, fin dalla crescita in vasca, un minuscolo <b>biochip</b>. Il regolamento dell'esercito elencava una serie di ordini di emergenza, pensati per le crisi più gravi che la Repubblica potesse affrontare. Uno di essi, <b>il sessantaseiesimo</b>, stabiliva che i comandanti Jedi, se dichiarati nemici dello Stato, dovessero essere eliminati dalle truppe ai loro ordini. Per anni rimase una riga fra le altre. Il biochip garantiva che, una volta pronunciato, quell'ordine sarebbe stato eseguito senza esitazione.</p>
 
     <div class="box cut">
       <div class="k">Riquadro</div>
@@ -358,12 +389,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 
     <h2 id="s2">La notte del tradimento</h2>
     <p>Il tentativo di arrestare il Cancelliere Supremo <span class="nm" data-n="palpatine">Palpatine</span>, raccontato nel capitolo precedente, si era chiuso con la morte di <span class="nm" data-n="windu">Mace Windu</span> e dei tre maestri che lo accompagnavano, <span class="nm" data-n="fisto">Kit Fisto</span>, <span class="nm" data-n="kolar">Agen Kolar</span> e <span class="nm" data-n="tiin">Saesee Tiin</span>. Per il Cancelliere, che in segreto era il Signore dei Sith <span class="nm" data-n="sidious">Darth Sidious</span>, quel fallimento era esattamente ciò che serviva: la prova che l'Ordine Jedi aveva tentato di rovesciare il governo legittimo della Repubblica.</p>
-    <p>Quella stessa notte, dal suo ufficio su <a class="pl" data-p="coruscant">Coruscant</a>, Sidious contattò di persona alcuni comandanti clone sparsi per la galassia. Poi l'ordine fu ritrasmesso più volte sui canali di comunicazione del Grande Esercito, perché ogni soldato, su ogni fronte, lo sentisse. Le parole erano poche. Il resto lo fece il biochip.</p>
+    <p><span class="dt">Quella stessa notte</span>, dal suo ufficio su <a class="pl" data-p="coruscant">Coruscant</a>, Sidious contattò di persona alcuni comandanti clone sparsi per la galassia. Poi l'ordine fu ritrasmesso più volte sui canali di comunicazione del Grande Esercito, perché ogni soldato, su ogni fronte, lo sentisse. Le parole erano poche. Il resto lo fece il biochip.</p>
 
     <h2 id="s3">Sui fronti dell'Orlo Esterno</h2>
     <p>Su <a class="pl" data-p="utapau">Utapau</a> la battaglia contro il generale Grievous si era appena conclusa. <span class="nm" data-n="kenobi">Obi-Wan Kenobi</span> aveva ucciso il comandante separatista e cavalcava verso le proprie linee quando il comandante <span class="nm" data-n="cody">Cody</span>, l'ufficiale che aveva servito al suo fianco per tutta la guerra, ricevette la trasmissione. Bastò un istante: un cannone aprì il fuoco sul generale, che precipitò nelle acque profonde di una delle grandi voragini del pianeta. I cloni lo diedero per morto. Kenobi riuscì invece a raggiungere il caccia abbandonato di Grievous e a lasciare il pianeta.</p>
     <p>Su <a class="pl" data-p="kashyyyk">Kashyyyk</a>, dove la Repubblica difendeva i Wookiee da un'invasione separatista, il Gran Maestro <span class="nm" data-n="yoda">Yoda</span> avvertì nella Forza la morte dei Jedi uno dopo l'altro, e capì prima che i soldati alle sue spalle alzassero le armi. Abbatté il comandante <span class="nm" data-n="gree">Gree</span> e il soldato che lo accompagnava, poi fuggì con l'aiuto dei Wookiee <span class="nm" data-n="tarfful">Tarfful</span> e <span class="nm" data-n="chewbacca">Chewbacca</span> a bordo di una capsula di salvataggio.</p>
     <p>Altrove i Jedi non ebbero quell'istante. Nelle giungle di <a class="pl" data-p="felucia">Felucia</a> <span class="nm" data-n="secura">Aayla Secura</span> fu colpita alle spalle dai soldati che stava guidando. Sui ponti ghiacciati di <a class="pl" data-p="mygeeto">Mygeeto</a> <span class="nm" data-n="mundi">Ki-Adi-Mundi</span> cadde mentre conduceva l'assalto a una città cristallina. Su <a class="pl" data-p="saleucami">Saleucami</a> <span class="nm" data-n="allie">Stass Allie</span> fu abbattuta mentre pattugliava in moto speeder. Nei cieli di <a class="pl" data-p="cato-neimoidia">Cato Neimoidia</a> <span class="nm" data-n="koon">Plo Koon</span> fu abbattuto con il suo caccia dai piloti della sua stessa scorta. In poche ore, su decine di mondi, accadde lo stesso.</p>
+    <blockquote class="pq">Le parole erano poche. Il resto lo fece il biochip.</blockquote>
 
     <h2 id="s4">Chi sopravvisse alla prima ora</h2>
     <p>Su <a class="pl" data-p="kaller">Kaller</a> la maestra <span class="nm" data-n="billaba">Depa Billaba</span> stava festeggiando la vittoria con i suoi uomini quando questi le si rivoltarono contro. Riuscì a trattenerli abbastanza a lungo da permettere al suo giovane padawan, <span class="nm" data-n="dume">Caleb Dume</span>, di fuggire. Su quello stesso pianeta combatteva un'unità sperimentale di cloni difettosi, la <span class="nm" data-n="cf99">Clone Force 99</span>: per i suoi membri l'ordine non ebbe l'effetto che ebbe sugli altri, e la frattura che ne nacque li avrebbe accompagnati negli anni successivi.</p>
@@ -371,17 +403,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
     <p>Sull'incrociatore <i>Tribunal</i>, in rotta verso Coruscant con un prigioniero di grande valore, l'ex Jedi <span class="nm" data-n="tano">Ahsoka Tano</span> si trovò circondata dai cloni con cui aveva appena combattuto su Mandalore. Il loro comandante, <span class="nm" data-n="rex">Rex</span>, ebbe abbastanza tempo prima che il biochip prendesse il sopravvento per avvertirla. Lei riuscì poi a rimuoverglielo, e i due fuggirono insieme, lasciando dietro di sé l'incrociatore distrutto.</p>
 
     <h2 id="s5">L'assalto al Tempio</h2>
-    <p>Il colpo più duro fu inferto su Coruscant stessa. Il Tempio Jedi, sede dell'Ordine da migliaia di anni, ospitava ancora centinaia di Jedi: maestri, archivisti, istruttori e i più giovani allievi. Lo attaccò la 501ª Legione, insieme a squadre di commando clone, guidata da un Jedi che quella stessa notte aveva scelto il lato oscuro: <span class="nm" data-n="vader">Darth Vader</span>, fino a poche ore prima il cavaliere Anakin Skywalker.</p>
+    <p>Il colpo più duro fu inferto su Coruscant stessa. Il <b>Tempio Jedi</b>, sede dell'Ordine da migliaia di anni, ospitava ancora centinaia di Jedi: maestri, archivisti, istruttori e i più giovani allievi. Lo attaccò la <b>501ª Legione</b>, insieme a squadre di commando clone, guidata da un Jedi che quella stessa notte aveva scelto il lato oscuro: <span class="nm" data-n="vader">Darth Vader</span>, fino a poche ore prima il cavaliere Anakin Skywalker.</p>
     <p>I Jedi del Tempio si difesero corridoio per corridoio. Vader uccise <span class="nm" data-n="shaak">Shaak Ti</span> mentre era in meditazione e <span class="nm" data-n="drallig">Cin Drallig</span>, il maestro d'armi del Tempio, dopo averne ucciso i due allievi. Raggiunse i più piccoli nella Sala del Consiglio, e nessuno ne uscì vivo. Un incendio si estese all'edificio, e le colonne di fumo si videro da lontano.</p>
     <p>Pochi riuscirono a uscire. Quattro Jedi diedero la vita per proteggere un bambino della specie di Yoda, <span class="nm" data-n="grogu">Grogu</span>, finché il maestro <span class="nm" data-n="beq">Kelleran Beq</span> non lo portò via dal Tempio e poi dal pianeta. Il senatore <span class="nm" data-n="organa">Bail Organa</span>, accorso al Tempio vedendo le fiamme, fu respinto sotto la minaccia delle armi dal comandante <span class="nm" data-n="appo">Appo</span>, e da lì vide i cloni uccidere un giovane padawan che tentava di fuggire.</p>
 
     <h2 id="s6">Il segnale di richiamo</h2>
     <p>La trappola non si chiuse con l'assalto. Vader modificò il segnale con cui il Tempio richiamava a casa i Jedi in tempo di crisi: chi fosse sopravvissuto nella galassia sarebbe tornato su Coruscant, dove i cloni lo aspettavano. Yoda e Kenobi, riuniti da Bail Organa, rientrarono nel Tempio mentre la città era distratta dalla seduta straordinaria del Senato. Ricalibrarono il segnale perché avvertisse i Jedi di stare lontani da Coruscant e, dalle registrazioni di sicurezza, scoprirono chi aveva guidato l'attacco.</p>
-    <p>La stessa logica raggiunse i mondi sacri all'Ordine. Reparti della 481ª Legione furono inviati su <a class="pl" data-p="ilum">Ilum</a>, il mondo dei cristalli kyber, per prendere il controllo del tempio Jedi del pianeta ed eliminare chiunque vi avesse cercato rifugio.</p>
+    <p>La stessa logica raggiunse i mondi sacri all'Ordine. Reparti della <b>481ª Legione</b> furono inviati su <a class="pl" data-p="ilum">Ilum</a>, il mondo dei cristalli kyber, per prendere il controllo del tempio Jedi del pianeta ed eliminare chiunque vi avesse cercato rifugio.</p>
 
     <h2 id="s7">All'indomani</h2>
-    <p>Quando la notte finì, l'Ordine Jedi, che aveva servito la Repubblica per mille generazioni, non esisteva più come istituzione. Il Senato, informato che i Jedi avevano tentato un colpo di Stato, accolse la notizia della loro distruzione con un applauso. Nella stessa seduta Palpatine trasformò la Repubblica nell'Impero Galattico e si proclamò Imperatore, come racconta il capitolo che segue.</p>
-    <p>L'ordine non fu mai revocato. Per tutta la durata dell'Impero, chiunque fosse sospettato di essere un Jedi doveva essere abbattuto a vista. I sopravvissuti, Yoda e Kenobi in testa, scelsero l'esilio: il primo su <a class="pl" data-p="dagobah">Dagobah</a>, il secondo su <a class="pl" data-p="tatooine">Tatooine</a>. Altri, come Caleb Dume, Cal Kestis e Ahsoka Tano, rinunciarono al proprio nome o al proprio passato per sopravvivere. La galassia sarebbe rimasta senza i suoi custodi per quasi una generazione.</p>
+    <p>Quando la notte finì, l'Ordine Jedi, che aveva servito la Repubblica per mille generazioni, non esisteva più come istituzione. Il Senato, informato che i Jedi avevano tentato un colpo di Stato, accolse la notizia della loro distruzione con un applauso. Nella stessa seduta Palpatine trasformò la Repubblica nell'<b>Impero Galattico</b> e si proclamò Imperatore, come racconta il capitolo che segue.</p>
+    <p><b>L'ordine non fu mai revocato.</b> Per tutta la durata dell'Impero, chiunque fosse sospettato di essere un Jedi doveva essere abbattuto a vista. I sopravvissuti, Yoda e Kenobi in testa, scelsero l'esilio: il primo su <a class="pl" data-p="dagobah">Dagobah</a>, il secondo su <a class="pl" data-p="tatooine">Tatooine</a>. Altri, come Caleb Dume, Cal Kestis e Ahsoka Tano, rinunciarono al proprio nome o al proprio passato per sopravvivere. La galassia sarebbe rimasta senza i suoi custodi per quasi una generazione.</p>
 
     <div class="oob">
       <div class="k">Fuori dagli archivi</div>
@@ -400,35 +432,38 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 <section class="view" id="v-crisi-di-jedha" style="--era:#F0C05A">
 <article class="chap">
   <div class="chead">
-    <div>
+    <div class="cl">
       <div class="k">Volume II · Parte II · Capitolo 4</div>
       <h1>La crisi di Jedha</h1>
       <div class="aur">La crisi di Jedha</div>
-      <dl class="meta">
+      <p class="pres">Come la pace tra Eiram ed E'ronoh fallì sulla luna santa: le bombe, il mediatore traditore, la battaglia e la caduta del Protettore Finale.</p>
+      <nav class="cidx" aria-label="In questo capitolo"><div class="lab">In questo capitolo</div><ol></ol></nav>
+    </div>
+    <div class="cr">
+      <figure class="map" aria-label="Carta del capitolo">
+        <span class="cap">Carta del capitolo</span>
+        <svg data-map="jedha" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      </figure>
+      <dl class="meta2">
         <div><dt>Data</dt><dd><a class="yr" href="TL#opera-l-alta-repubblica-la-battaglia-di-jedha-35" target="_blank" rel="noopener">382 BBY</a></dd></div>
-        <div><dt>Luogo</dt><dd>Jedha, Città Santa</dd></div>
-        <div><dt>Svolta</dt><dd>Pace fallita, Sentiero in fuga</dd></div>
+        <div><dt>Luogo</dt><dd>Jedha</dd></div>
         <div><dt>Lettura</dt><dd>14 minuti</dd></div>
       </dl>
     </div>
-    <figure class="map cut" aria-label="Carta del capitolo">
-      <span class="cap">Carta del capitolo</span>
-      <svg data-map="jedha" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
-    </figure>
   </div>
 
   <div class="body" data-ch="crisi-di-jedha">
     <h2>La luna santa</h2>
-    <p class="first">Nel 382 BBY la luna di <a class="pl" data-p="jedha">Jedha</a> era il luogo in cui convivevano più fedi della Forza che in qualunque altro angolo della galassia. Pellegrini, monaci e predicatori di decine di culti diversi si incrociavano nelle strade della Città Santa, e da poco quella convivenza aveva trovato una forma: la Convocazione della Forza, un consiglio di rappresentanti delle varie fedi nato per favorire la cooperazione fra loro. L'Ordine Jedi vi sedeva come una voce fra le altre, rappresentato dal maestro <span class="nm" data-n="leebon">Leebon</span>.</p>
-    <p>I Jedi avevano governato la città molto tempo prima, e di quell'epoca restavano poche tracce. Nel deserto fuori dalle mura erano state erette quattro grandi statue di Jedi; nel 382 BBY ne restava in piedi una sola, il Protettore Finale, una figura di arenaria che vegliava sulla città dalle Dune della Contemplazione. Non tutti la guardavano con affetto: in una parte della popolazione era rimasto un rancore antico verso i Jedi.</p>
+    <p class="first">Nel <span class="dt">382 BBY</span> la luna di <a class="pl" data-p="jedha">Jedha</a> era il luogo in cui convivevano più fedi della Forza che in qualunque altro angolo della galassia. Pellegrini, monaci e predicatori di decine di culti diversi si incrociavano nelle strade della Città Santa, e da poco quella convivenza aveva trovato una forma: la <b>Convocazione della Forza</b>, un consiglio di rappresentanti delle varie fedi nato per favorire la cooperazione fra loro. L'Ordine Jedi vi sedeva come una voce fra le altre, rappresentato dal maestro <span class="nm" data-n="leebon">Leebon</span>.</p>
+    <p>I Jedi avevano governato la città molto tempo prima, e di quell'epoca restavano poche tracce. Nel deserto fuori dalle mura erano state erette quattro grandi statue di Jedi; nel 382 BBY ne restava in piedi una sola, il <b>Protettore Finale</b>, una figura di arenaria che vegliava sulla città dalle Dune della Contemplazione. Non tutti la guardavano con affetto: in una parte della popolazione era rimasto un rancore antico verso i Jedi.</p>
 
     <h2>Una pace da firmare</h2>
-    <p>Quell'anno Jedha fu scelta per un'occasione che doveva essere storica. I pianeti gemelli di <a class="pl" data-p="eiram">Eiram</a> ed E'ronoh, in guerra da cinque anni, avevano accettato una tregua, e i loro eredi, il principe <span class="nm" data-n="phantu">Phan-tu Zenn</span> e la principessa <span class="nm" data-n="xiri">Xiri A'lbaran</span>, si erano promessi in matrimonio per unire i due mondi, come racconta il capitolo precedente. Sulla luna santa, terreno neutrale, le due delegazioni avrebbero firmato il trattato che metteva fine alla guerra. A moderare il vertice era stato chiamato <span class="nm" data-n="morton">Morton San Tekka</span>, e la Convocazione aveva in programma una Festa dell'Equilibrio per celebrarne la conclusione.</p>
-    <p>Nessuno, fra i promotori del vertice, sapeva che un'altra presenza si era insediata nella città. Il Sentiero della Mano Aperta, il culto di <a class="pl" data-p="dalna">Dalna</a> che predicava che nessuno dovesse usare la Forza, aveva aperto a Jedha una casa di cura e chiedeva un posto nella Convocazione. Dietro i suoi gesti di carità lavorava la sua guida, la <span class="nm" data-n="madre">Madre</span>.</p>
+    <p>Quell'anno Jedha fu scelta per un'occasione che doveva essere storica. I pianeti gemelli di <a class="pl" data-p="eiram">Eiram</a> ed E'ronoh, in guerra da <span class="dt">cinque anni</span>, avevano accettato una tregua, e i loro eredi, il principe <span class="nm" data-n="phantu">Phan-tu Zenn</span> e la principessa <span class="nm" data-n="xiri">Xiri A'lbaran</span>, si erano promessi in matrimonio per unire i due mondi, come racconta il capitolo precedente. Sulla luna santa, terreno neutrale, le due delegazioni avrebbero firmato il trattato che metteva fine alla guerra. A moderare il vertice era stato chiamato <span class="nm" data-n="morton">Morton San Tekka</span>, e la Convocazione aveva in programma una Festa dell'Equilibrio per celebrarne la conclusione.</p>
+    <p>Nessuno, fra i promotori del vertice, sapeva che un'altra presenza si era insediata nella città. Il <b>Sentiero della Mano Aperta</b>, il culto di <a class="pl" data-p="dalna">Dalna</a> che predicava che nessuno dovesse usare la Forza, aveva aperto a Jedha una casa di cura e chiedeva un posto nella Convocazione. Dietro i suoi gesti di carità lavorava la sua guida, la <span class="nm" data-n="madre">Madre</span>.</p>
 
     <h2>Le bombe</h2>
     <p>Nelle settimane che precedettero il vertice, agenti della Madre cominciarono a rubare reliquie della Forza in tutta la città. Gli oggetti venivano rivenduti con profitto, ma lo scopo vero era un altro: ogni furto faceva sospettare una fede dell'altra, e le comunità della Città Santa iniziarono a guardarsi con diffidenza. Poi arrivarono le esplosioni, in luoghi e momenti diversi.</p>
-    <p>Il primo giorno del vertice una bomba nascosta dentro un droide uccise Morton San Tekka. La tensione fra le due delegazioni salì di colpo, e nei giorni seguenti altri ordigni esplosero in altri punti della città. La Convocazione, preoccupata di salvare la Festa, presentò alcune di quelle esplosioni come incidenti. Il maestro <span class="nm" data-n="sun">Creighton Sun</span> e il cavaliere <span class="nm" data-n="forte">Aida Forte</span>, aiutati da abitanti del luogo e dalla maestra <span class="nm" data-n="sho">Silandra Sho</span>, giunta in visita, indagarono sugli attentati. Silandra Sho incontrò la Madre e, davanti a lei, fu sopraffatta da una forza che non riuscì a riconoscere; dovette ritirarsi.</p>
+    <p><b>Il primo giorno del vertice una bomba nascosta dentro un droide uccise Morton San Tekka.</b> La tensione fra le due delegazioni salì di colpo, e nei giorni seguenti altri ordigni esplosero in altri punti della città. La Convocazione, preoccupata di salvare la Festa, presentò alcune di quelle esplosioni come incidenti. Il maestro <span class="nm" data-n="sun">Creighton Sun</span> e il cavaliere <span class="nm" data-n="forte">Aida Forte</span>, aiutati da abitanti del luogo e dalla maestra <span class="nm" data-n="sho">Silandra Sho</span>, giunta in visita, indagarono sugli attentati. Silandra Sho incontrò la Madre e, davanti a lei, fu sopraffatta da una forza che non riuscì a riconoscere; dovette ritirarsi.</p>
 
     <details class="nf">
       <summary><span class="k">Nel frattempo</span><b>Le reliquie scomparse</b><i>Vildar Mac, Matthea Cathley e il vigilante della Città Santa</i></summary>
@@ -440,15 +475,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 
     <h2>Il mediatore</h2>
     <p>Dopo la morte di San Tekka serviva un nuovo mediatore. Il Sentiero si offrì di fornirne uno imparziale, ma la proposta fu respinta, e la Repubblica scelse <span class="nm" data-n="graf">Tilson Graf</span>. Nessuno sospettava che Graf lavorasse in segreto con la Madre e avesse contribuito a organizzare gli attentati.</p>
-    <p>Intanto il Sentiero si spaccava al suo interno. L'<span class="nm" data-n="araldo">Araldo</span>, l'altra guida del culto, entrato in contrasto con la Madre, agì per conto proprio: in piazza tenne un discorso infuocato contro la Convocazione, la accusò di aver mentito sulle esplosioni e mescolò alle accuse la dottrina del Sentiero, che rifiutava i Jedi e chiunque usasse la Forza. Quando le guardie tentarono di arrestarlo scoppiò una rivolta. Fu allora che <span class="nm" data-n="yana">Yana Ro</span> liberò tra la folla il Livellatore, una creatura capace di far perdere a chi usava la Forza il controllo dei propri poteri. Divorò diverse persone, e nel caos l'Araldo riuscì a fuggire.</p>
+    <p>Intanto il Sentiero si spaccava al suo interno. L'<span class="nm" data-n="araldo">Araldo</span>, l'altra guida del culto, entrato in contrasto con la Madre, agì per conto proprio: in piazza tenne un discorso infuocato contro la Convocazione, la accusò di aver mentito sulle esplosioni e mescolò alle accuse la dottrina del Sentiero, che rifiutava i Jedi e chiunque usasse la Forza. Quando le guardie tentarono di arrestarlo scoppiò una rivolta. Fu allora che <span class="nm" data-n="yana">Yana Ro</span> liberò tra la folla il <b>Livellatore</b>, una creatura capace di far perdere a chi usava la Forza il controllo dei propri poteri. Divorò diverse persone, e nel caos l'Araldo riuscì a fuggire.</p>
 
     <h2>La firma</h2>
     <p>Il giorno della cerimonia la rivolta dilagò fino alla sala del trattato. Uno speeder portò sul posto un sicario in uniforme militare di Eiram, che colpì l'ambasciatore di E'ronoh con un colpo di blaster. Le guardie di E'ronoh si scagliarono sulla delegazione di Eiram, e in pochi istanti la pace costruita in mesi crollò. Creighton Sun riuscì a portare in salvo l'ambasciatrice di Eiram, ma lei parlava già di far scendere in città le proprie truppe. Tilson Graf era scomparso.</p>
-    <p>Una parte della popolazione attribuì al Sentiero la colpa del disordine. Poco dopo un colpo di mortaio fece crollare il tetto della casa del Sentiero, intrappolando sotto le macerie Vildar Mac e altri. La battaglia di Jedha era cominciata.</p>
+    <p>Una parte della popolazione attribuì al Sentiero la colpa del disordine. Poco dopo un colpo di mortaio fece crollare il tetto della casa del Sentiero, intrappolando sotto le macerie Vildar Mac e altri. <b>La battaglia di Jedha era cominciata.</b></p>
 
     <h2>La battaglia</h2>
-    <p>I Jedi seguirono le tracce di Graf fino ai Fratelli della Nona Porta, un culto del lato oscuro i cui membri si servivano di illusioni per nascondere il proprio volto. Silandra Sho ne uccise il capo. Graf cercò rifugio presso la Madre, e lei, ormai senza bisogno di lui, gli sparò.</p>
-    <p>Nelle strade, le comunicazioni interrotte avevano isolato Jedha dal resto della galassia. Creighton Sun e Aida Forte affrontarono le orde di droidi e misero fuori uso l'artiglieria di E'ronoh, con l'aiuto dei Guardiani dei Whills, che Tey Sirrek, uscito di prigione, aveva convinto a difendere la città. Quando finalmente giunsero le forze della Repubblica e altri Jedi da <a class="pl" data-p="coruscant">Coruscant</a>, fu ancora Creighton Sun a fermare i combattimenti nella piazza centrale: implorò la pace, e i soldati delle due parti abbassarono le armi.</p>
+    <p>I Jedi seguirono le tracce di Graf fino ai <b>Fratelli della Nona Porta</b>, un culto del lato oscuro i cui membri si servivano di illusioni per nascondere il proprio volto. Silandra Sho ne uccise il capo. Graf cercò rifugio presso la Madre, e lei, ormai senza bisogno di lui, gli sparò.</p>
+    <p>Nelle strade, le comunicazioni interrotte avevano isolato Jedha dal resto della galassia. Creighton Sun e Aida Forte affrontarono le orde di droidi e misero fuori uso l'artiglieria di E'ronoh, con l'aiuto dei <b>Guardiani dei Whills</b>, che Tey Sirrek, uscito di prigione, aveva convinto a difendere la città. Quando finalmente giunsero le forze della Repubblica e altri Jedi da <a class="pl" data-p="coruscant">Coruscant</a>, fu ancora Creighton Sun a fermare i combattimenti nella piazza centrale: implorò la pace, e i soldati delle due parti abbassarono le armi.</p>
+    <blockquote class="pq">L'ultima delle quattro statue dei Jedi cadde nella sabbia.</blockquote>
 
     <details class="nf">
       <summary><span class="k">Nel frattempo</span><b>Nei cieli di Jedha</b><i>Il volo di Sav Malagán</i></summary>
@@ -459,7 +495,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 
     <h2>Il Protettore caduto</h2>
     <p>Fuori dalle mura, una folla di rivoltosi si radunò attorno al Protettore Finale per abbatterlo. Il cavaliere <span class="nm" data-n="oliviah">Oliviah Zeveron</span>, che amava meditare all'ombra della statua, accorse insieme al maestro Leebon, ma non riuscirono a fermarli: l'ultima delle quattro statue dei Jedi cadde nella sabbia.</p>
-    <p>Vildar Mac e Tey Sirrek, liberatisi dalle macerie, soccorsero Oliviah Zeveron e scoprirono che il Sentiero aveva forzato una cripta nascosta dei Jedi, dove erano custoditi manufatti bogan e del lato oscuro: i suoi uomini cercavano l'Asta dell'Alba. Lì il Livellatore divorò Leebon. Nello scontro Sirrek spezzò in due l'Asta del Potere appena ricomposta e, impugnata la Mano di Siberus, respinse la creatura. Su richiamo di <span class="nm" data-n="marda">Marda Ro</span>, Yana fuggì con metà dell'Asta e con alcuni membri del culto. Vildar Mac sconfisse l'Araldo.</p>
+    <p>Vildar Mac e Tey Sirrek, liberatisi dalle macerie, soccorsero Oliviah Zeveron e scoprirono che il Sentiero aveva forzato una cripta nascosta dei Jedi, dove erano custoditi manufatti bogan e del lato oscuro: i suoi uomini cercavano l'<em>Asta dell'Alba</em>. Lì il Livellatore divorò Leebon. Nello scontro Sirrek spezzò in due l'<em>Asta del Potere</em> appena ricomposta e, impugnata la <em>Mano di Siberus</em>, respinse la creatura. Su richiamo di <span class="nm" data-n="marda">Marda Ro</span>, Yana fuggì con metà dell'Asta e con alcuni membri del culto. Vildar Mac sconfisse l'Araldo.</p>
 
     <h2>Dopo la battaglia</h2>
     <p>Il Sentiero lasciò Jedha e scaricò sull'Araldo la colpa delle rivolte e dei furti. La Madre fece una cospicua donazione alla Convocazione e tornò su Dalna. L'Araldo non rimase a lungo in prigione: un Guardiano dei Whills traditore aiutò Yana Ro a raggiungerlo, e lui uccise il proprio complice e fuggì con lei.</p>
@@ -636,7 +672,13 @@ const renderFr=(v)=>{
 /* link di luoghi e date */
 document.querySelectorAll('a.yr').forEach(a=>a.href=a.getAttribute('href').replace('TL',TL));
 document.querySelectorAll('a.pl').forEach(a=>{const p=PL[a.dataset.p];a.href=HM+a.dataset.p+(p?'/'+p[3]:'');a.target='_blank';a.rel='noopener';a.title='Apri su HOLOMAP'});
-document.querySelectorAll('[data-watch]').forEach(u=>u.innerHTML=(WATCH[u.dataset.watch]||[]).map(w=>`<li><a href="${TL}#opera-${w[0]}" target="_blank" rel="noopener">${esc(w[1])}</a><small>${esc(w[2])}</small></li>`).join(''));
+document.querySelectorAll('[data-watch]').forEach(u=>u.innerHTML=(WATCH[u.dataset.watch]||[]).map(w=>`<li><a href="${TL}#opera-${w[0]}" target="_blank" rel="noopener">${esc(w[1])}</a></li>`).join(''));
+
+/* indice del capitolo */
+document.querySelectorAll('.view .chap').forEach(c=>{const ol=c.querySelector('.cidx ol');if(!ol)return;
+ const hs=[...c.querySelectorAll('.body h2')];
+ ol.innerHTML=hs.map((h,i)=>`<li><a href="#" data-i="${i}"><i>${i+1}</i>${esc(h.textContent)}</a></li>`).join('');
+ ol.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();hs[+a.dataset.i].scrollIntoView({behavior:'smooth',block:'start'})})});
 
 /* note a margine: alla prima comparsa di ogni nome, per capitolo */
 document.querySelectorAll('.body[data-ch]').forEach(b=>{
@@ -673,7 +715,7 @@ document.querySelectorAll('svg[data-map]').forEach(svg=>{const M=MAPS[svg.datase
   for(const [dx,dy,an] of C){const bx=an==='start'?x+dx:an==='end'?x+dx-w:x+dx-w/2,b={x:bx,y:y+dy-h+3,w,h};
    if(b.x<-258||b.x+b.w>258||b.y<-258||b.y+b.h>258)continue;if(boxes.some(o=>hit(o,b)))continue;boxes.push(b);return {x:x+dx,y:y+dy,an}}
   return {x:x+10,y:y+4,an:'start'}});
- g+=P.map((p,i)=>`<a href="${HM}${p.k}/${PL[p.k][3]}" target="_blank" rel="noopener"><title>${esc(p.n)} su HOLOMAP</title><circle cx="${p.xy[0].toFixed(1)}" cy="${p.xy[1].toFixed(1)}" r="${p.c?9:7}" fill="none" stroke="${p.c?'#ffb85c':'#6fd9ff'}" stroke-opacity=".6" stroke-width="1.2"/><circle class="pin" cx="${p.xy[0].toFixed(1)}" cy="${p.xy[1].toFixed(1)}" r="${p.c?4.5:3.5}" fill="${p.c?'#ffb85c':'#d9f3ff'}"/><text x="${lab[i].x.toFixed(1)}" y="${lab[i].y.toFixed(1)}" text-anchor="${lab[i].an}">${esc(p.n)}</text></a>`).join('');
+ g+=P.map((p,i)=>`<a href="${HM}${p.k}/${PL[p.k][3]}" target="_blank" rel="noopener"><title>${esc(p.n)} su HOLOMAP</title><circle class="pin" cx="${p.xy[0].toFixed(1)}" cy="${p.xy[1].toFixed(1)}" r="${p.c?5:4}" fill="${p.c?'#ffb85c':'#d9f3ff'}"/><text x="${lab[i].x.toFixed(1)}" y="${lab[i].y.toFixed(1)}" text-anchor="${lab[i].an}">${esc(p.n)}</text></a>`).join('');
  svg.innerHTML=g});
 
 /* navigazione */
