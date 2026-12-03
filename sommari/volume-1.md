@@ -33,7 +33,7 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica). La vecchia numerazi
 22. **La rinascita** *(ampliato: Tempio dei Quattro Maestri, Tempio di Ilum, Oo'ob)*
 
 ## Legends [L] · Volume I (scritto, 4 dicembre 2026)
-I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il capitolo canon n. Visibili solo con l'Interruttore Legends. Esclusi i fatti che contraddicono il canon o che ora sono canon (scoperta di Ilum nel 22.800 BBY, ecc.); dove le date divergono, una nota dice che vale quella canonica.
+Numerazione unica: con Legends acceso i capitoli si contano tutti in ordine cronologico e quelli Legends portano la L; con Legends spento restano i numeri canon. Le sigle qui sotto (L3.1…) indicano solo la posizione dopo il capitolo canon n. Visibili solo con l'Interruttore Legends. Esclusi i fatti che contraddicono il canon o che ora sono canon (scoperta di Ilum nel 22.800 BBY, ecc.); dove le date divergono, una nota dice che vale quella canonica.
 
 ### Capitoli Legends
 - **L3.1 La Repubblica dei Fondatori** · iperguida corelliana, 25.053 BBY (vale il canon), colonie duros, Jedi di Ossus con Haune Tiar.
