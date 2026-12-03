@@ -40,7 +40,8 @@ I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il cap
 - **L0.5 I primi voli** · c. 27.500–25.100 BBY: navi dormienti, tumbledrive, Herglic, i Sith su Ziost, i cannoni iperspaziali, Duro, il Tetraedro, l'Impero Azzurro. *(scritto)*
 - **L0.6 Xim il Despota** · c. 25.130–25.100 BBY: i Tionesi, Xer VIII, il Regno di Cron, le guerre con gli Hutt, Vontor. *(scritto)*
 - I Je'daii di Tython restano un Blocco Legends nel cap. 1 (contraddicono l'origine canonica dei Jedi). *(scritto)*
-- Esclusi: Abeloth e il legame Celestiali–Mortis (rischio di contraddire il canone); l'arrivo dei Taung su Mandalore, che va nella parte su Mandalore.
+- Verificato il 3 dicembre 2026 su Wookieepedia (Pre-Republic era e pagine anno, dal 13 miliardi al 25.053 BBY).
+- Esclusi: Abeloth e il legame Celestiali–Mortis (rischio di contraddire il canone); l'arrivo dei Taung su Mandalore, che va nella parte su Mandalore; i dettagli dei Je'daii (Dawn of the Jedi); l'origine dei Pau'an e degli Utai da coloni (rischio di contraddire il canone).
 
 ### Dentro il volume
 - **L3.1 La Costituzione Galattica** · la fondazione Legends (25.053 BBY, in nota; vale la data canon), i Fondatori del Nucleo, le Guerre di Unificazione.
