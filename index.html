@@ -221,6 +221,27 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
 .pt li span.dr{color:var(--ink-dim)}
 .pt .nfl{margin-top:10px;font-size:12px;color:var(--ink-dim)}
 @media (max-width:560px){.nf summary{grid-template-columns:1fr auto}.nf summary .k{grid-row:auto;width:auto}.nf summary i{grid-column:1}.nf summary:after{grid-row:1/4;grid-column:2}}
+
+/* revisione: intestazione, carta, blocco finale */
+.chead{grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px;align-items:start}
+.meta{grid-template-columns:minmax(0,1fr)}
+.meta div{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:baseline;gap:12px}
+.meta dd{font-size:16px}
+.map{aspect-ratio:1/1}
+.map a text{fill:var(--ink);font:600 15px var(--f-d);letter-spacing:.02em;paint-order:stroke;stroke:#03070d;stroke-width:4px}
+.map a:hover .pin{r:6}
+.map .cap{z-index:1}
+@media (max-width:1250px){.chead{grid-template-columns:minmax(0,1fr)}.map{max-width:420px}}
+.oob{margin-top:40px;padding:14px 0 0;border:0;border-top:1px dashed rgba(255,184,92,.45);background:none}
+.oob .k{font-size:10px}
+.oob h3{display:inline-block;margin:12px 0 6px;font-size:11px;letter-spacing:.16em;color:var(--ink-dim)}
+.oob ul.watch{gap:4px;padding:0;border:0;margin:0}
+.oob ul.watch li{font-size:13px;color:var(--ink-dim)}
+.oob ul.watch a{font-size:13px}
+.oob ul.watch small{display:inline;font-size:12px}
+.oob ul.watch small:before{content:" · "}
+.oob .src{font-size:12px;border:0;padding:0}
+.oob h3{display:block}
 </style>
 </head>
 <body>
@@ -253,14 +274,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
       <div class="aur">Il primo Tempio</div>
       <dl class="meta">
         <div><dt>Data</dt><dd><a class="yr" href="TL#opera-episodio-viii-gli-ultimi-jedi-325" target="_blank" rel="noopener">c. 25.025 BBY</a></dd></div>
-        <div><dt>Teatro</dt><dd>Ahch-To, l'isola sacra</dd></div>
-        <div><dt>Esito</dt><dd>Nascita dell'Ordine Jedi</dd></div>
+        <div><dt>Luogo</dt><dd>Ahch-To, l'isola sacra</dd></div>
+        <div><dt>Svolta</dt><dd>Nascita dell'Ordine Jedi</dd></div>
         <div><dt>Lettura</dt><dd>6 minuti</dd></div>
       </dl>
     </div>
     <figure class="map cut" aria-label="Carta del capitolo">
       <span class="cap">Carta del capitolo</span>
-      <svg data-map="tempio" viewBox="150 260 1240 1240" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      <svg data-map="tempio" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
     </figure>
   </div>
 
@@ -308,14 +329,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
       <div class="aur">Ordine sessantasei</div>
       <dl class="meta">
         <div><dt>Data</dt><dd><a class="yr" href="TL#opera-episodio-iii-la-vendetta-dei-sith-100" target="_blank" rel="noopener">19 BBY</a></dd></div>
-        <div><dt>Teatro</dt><dd>Coruscant e Orlo Esterno</dd></div>
-        <div><dt>Esito</dt><dd>Fine dell'Ordine Jedi</dd></div>
+        <div><dt>Luogo</dt><dd>Coruscant e Orlo Esterno</dd></div>
+        <div><dt>Svolta</dt><dd>Fine dell'Ordine Jedi</dd></div>
         <div><dt>Lettura</dt><dd>12 minuti</dd></div>
       </dl>
     </div>
     <figure class="map cut" aria-label="Carta del capitolo">
       <span class="cap">Carta del capitolo</span>
-      <svg data-map="o66" viewBox="150 260 1240 1240" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      <svg data-map="o66" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
     </figure>
   </div>
 
@@ -381,14 +402,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
       <div class="aur">La crisi di Jedha</div>
       <dl class="meta">
         <div><dt>Data</dt><dd><a class="yr" href="TL#opera-l-alta-repubblica-la-battaglia-di-jedha-35" target="_blank" rel="noopener">382 BBY</a></dd></div>
-        <div><dt>Teatro</dt><dd>Jedha, Città Santa</dd></div>
-        <div><dt>Esito</dt><dd>Pace fallita, Sentiero in fuga</dd></div>
+        <div><dt>Luogo</dt><dd>Jedha, Città Santa</dd></div>
+        <div><dt>Svolta</dt><dd>Pace fallita, Sentiero in fuga</dd></div>
         <div><dt>Lettura</dt><dd>14 minuti</dd></div>
       </dl>
     </div>
     <figure class="map cut" aria-label="Carta del capitolo">
       <span class="cap">Carta del capitolo</span>
-      <svg data-map="jedha" viewBox="150 260 1240 1240" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      <svg data-map="jedha" viewBox="-262 -262 524 524" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
     </figure>
   </div>
 
@@ -611,7 +632,7 @@ const renderFr=(v)=>{
 /* link di luoghi e date */
 document.querySelectorAll('a.yr').forEach(a=>a.href=a.getAttribute('href').replace('TL',TL));
 document.querySelectorAll('a.pl').forEach(a=>{const p=PL[a.dataset.p];a.href=HM+a.dataset.p+(p?'/'+p[3]:'');a.target='_blank';a.rel='noopener';a.title='Apri su HOLOMAP'});
-document.querySelectorAll('[data-watch]').forEach(u=>u.innerHTML=(WATCH[u.dataset.watch]||[]).map(w=>`<li><a href="${TL}#opera-${w[0]}" target="_blank" rel="noopener">${esc(w[1])} →</a><small>${esc(w[2])}</small></li>`).join(''));
+document.querySelectorAll('[data-watch]').forEach(u=>u.innerHTML=(WATCH[u.dataset.watch]||[]).map(w=>`<li><a href="${TL}#opera-${w[0]}" target="_blank" rel="noopener">${esc(w[1])}</a><small>${esc(w[2])}</small></li>`).join(''));
 
 /* note a margine: alla prima comparsa di ogni nome, per capitolo */
 document.querySelectorAll('.body[data-ch]').forEach(b=>{
@@ -619,7 +640,7 @@ document.querySelectorAll('.body[data-ch]').forEach(b=>{
  b.querySelectorAll('.nm').forEach(s=>{
   const k=s.dataset.n;if(seen.has(k)||!N[k])return;seen.add(k);
   const p=s.closest('p');const n=document.createElement('aside');n.className='note';n.id='n-'+b.dataset.ch+'-'+k;
-  n.innerHTML=`<b>${esc(N[k][0])}</b>${esc(N[k][1])}`;const box=s.closest('.nfb');if(box)box.appendChild(n);else p.parentNode.insertBefore(n,p);
+  n.innerHTML=`<b>${esc(N[k][0])}</b>${esc(N[k][1])}`;const box=s.closest('.nfb');if(box)box.appendChild(n);else p.after(n);
   s.tabIndex=0;s.setAttribute('aria-describedby',n.id)});
  b.querySelectorAll('.nm').forEach(s=>{const n=document.getElementById('n-'+b.dataset.ch+'-'+s.dataset.n);if(!n)return;
   const on=v=>n.classList.toggle('hl',v);
@@ -633,14 +654,22 @@ $('#nomi').innerHTML=Object.keys(nomi).sort((a,b)=>a.localeCompare(b,'it')).map(
 const luoghi={};document.querySelectorAll('.body[data-ch] a.pl').forEach(a=>{const ch=a.closest('.body').dataset.ch;(luoghi[a.dataset.p]=luoghi[a.dataset.p]||new Set()).add(ch)});
 $('#luoghi').innerHTML=Object.keys(luoghi).sort((a,b)=>PL[a][0].localeCompare(PL[b][0],'it')).map(k=>`<div><dt>${esc(PL[k][0])}</dt><dd>${[...luoghi[k]].map(chl).join(' · ')} · <a href="${HM}${k}/${PL[k][3]}" target="_blank" rel="noopener">HOLOMAP ⌖</a></dd></div>`).join('');
 
-/* carte dei capitoli */
-document.querySelectorAll('svg[data-map]').forEach(svg=>{const M=MAPS[svg.dataset.map];if(!M)return;const cx=770,cy=900,gid='g-'+svg.dataset.map;
- let g=`<defs><radialGradient id="${gid}"><stop offset="0" stop-color="#6fd9ff" stop-opacity=".18"/><stop offset=".6" stop-color="#2b6f8c" stop-opacity=".06"/><stop offset="1" stop-color="#03070d" stop-opacity="0"/></radialGradient></defs>
-<circle cx="${cx}" cy="${cy}" r="600" fill="url(#${gid})"/><g fill="none" stroke="#6fd9ff">`+[600,470,340,210,110].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-opacity="${i?.12:.4}" stroke-width="${i?1.5:2.5}"/>`).join('')+
- `<line x1="${cx-600}" y1="${cy}" x2="${cx+600}" y2="${cy}" stroke-opacity=".08" stroke-width="1.5"/><line x1="${cx}" y1="${cy-600}" x2="${cx}" y2="${cy+600}" stroke-opacity=".08" stroke-width="1.5"/></g>`;
- const o=PL[M.c];
- g+=M.pts.filter(k=>k!==M.c).map(k=>`<line x1="${o[1]}" y1="${o[2]}" x2="${PL[k][1]}" y2="${PL[k][2]}" stroke="${M.col}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 8"/>`).join('');
- g+=M.pts.map(k=>{const p=PL[k],l=M.lab[k]||[16,8,'start'],c=k===M.c;return `<a href="${HM}${k}/${p[3]}" target="_blank" rel="noopener"><title>${esc(p[0])} su HOLOMAP</title><circle cx="${p[1]}" cy="${p[2]}" r="${c?22:16}" fill="none" stroke="${c?'#ffb85c':'#6fd9ff'}" stroke-opacity=".5" stroke-width="2"/><circle class="pin" cx="${p[1]}" cy="${p[2]}" r="${c?10:8}" fill="${c?'#ffb85c':'#6fd9ff'}"/><text x="${p[1]+l[0]}" y="${p[2]+l[1]}" text-anchor="${l[2]}">${esc(p[0])}</text></a>`}).join('');
+/* carte dei capitoli: la galassia del menu vista dall'alto */
+const GAL='<path d="M-231.8 93.8L-231.8 93.8M-93.7 -231.8L-93.7 -231.8M-248.9 -23.0L-163.1 189.5M-189.4 -163.2L22.9 -249.0M-239.1 -72.8L-121.4 218.5M-218.5 -121.5L72.9 -239.2M-224.3 -110.2L-84.7 235.2M-235.2 -84.7L110.3 -224.2M-206.6 -140.7L-50.9 244.8M-244.8 -51.0L140.7 -206.8M-186.9 -166.0L-19.1 249.2M-249.3 -19.2L166.0 -187.0M-165.6 -187.2L11.0 249.8M-249.8 11.0L187.3 -165.5M-142.8 -205.2L39.8 246.8M-246.8 39.8L205.2 -142.8M-118.8 -220.0L67.3 240.7M-240.8 67.2L220.0 -118.8M-93.7 -231.8L93.7 231.8M-231.8 93.8L231.8 -93.8M-67.3 -240.7L118.8 220.0M-220.0 118.8L240.8 -67.2M-39.8 -246.8L142.8 205.2M-205.2 142.8L246.8 -39.8M-11.0 -249.8L165.6 187.2M-187.3 165.5L249.8 -11.0M19.1 -249.2L186.9 166.0M-166.0 187.0L249.3 19.2M50.9 -244.8L206.6 140.7M-140.7 206.8L244.8 51.0M84.7 -235.2L224.3 110.2M-110.3 224.2L235.2 84.7M121.4 -218.5L239.1 72.8M-72.9 239.2L218.5 121.5M163.1 -189.5L248.9 23.0M-22.9 249.0L189.4 163.2M231.8 -93.8L231.8 -93.8M93.7 231.8L93.7 231.8" stroke="#6fd9ff" stroke-opacity=".07" fill="none"/><circle r="250" fill="none" stroke="#6fd9ff" stroke-opacity=".35"/><path d="M72.2 -206.5L68.0 -209.5L61.0 -210.5L50.5 -207.5L39.7 -206.5L37.4 -205.2L35.9 -203.2L35.3 -196.2L34.6 -195.0L29.3 -195.2L18.0 -192.5L0.7 -183.2L-6.1 -181.2L-9.8 -182.5L-12.1 -186.5L-12.0 -191.0L-8.3 -195.5L-7.7 -197.7L-9.0 -201.2L-12.6 -204.0L-17.8 -206.2L-23.7 -207.2L-36.7 -206.5L-46.2 -207.5L-50.4 -206.2L-60.7 -196.8L-68.0 -192.5L-71.0 -187.5L-73.3 -181.0L-74.5 -175.5L-74.7 -160.0L-76.1 -158.2L-80.5 -155.5L-82.7 -153.5L-85.2 -149.2L-87.0 -144.2L-88.5 -133.5L-88.7 -118.5L-91.6 -109.5L-91.2 -107.8L-89.6 -106.0L-76.4 -99.7L-73.2 -96.8L-72.6 -94.0L-72.9 -89.0L-75.1 -80.7L-76.7 -78.5L-68.3 -85.2L-57.8 -91.0L-39.0 -98.8L-24.6 -103.2L-17.4 -104.2L-10.3 -104.5L20.3 -100.0L25.3 -100.0L30.0 -100.7L35.0 -103.0L52.6 -115.2L77.0 -128.0L82.5 -129.8L94.9 -132.2L102.4 -132.2L106.8 -130.7L110.2 -129.0L113.3 -126.0L116.1 -122.0L120.9 -110.7L128.2 -87.0L130.8 -81.0L131.7 -81.2L131.5 -83.8L126.6 -101.0L126.2 -104.2L126.8 -106.5L128.3 -108.2L130.5 -109.7L132.9 -110.0L135.3 -109.2L137.5 -107.2L145.9 -93.8L151.5 -87.8L156.4 -84.7L166.6 -82.0L170.9 -79.2L173.2 -75.5L175.1 -68.0L181.4 -59.7L182.3 -55.2L179.7 -47.8L182.1 -42.0L182.5 -38.5L181.2 -34.5L176.5 -30.0L175.0 -26.2L174.6 -20.8L176.9 -13.2L176.4 -10.5L174.6 -8.8L172.2 -8.8L170.0 -10.2L167.5 -14.2L165.5 -15.2L157.0 -16.8L155.5 -15.7L157.1 -11.0L165.9 6.2L169.6 20.2L170.0 28.2L169.0 36.0L166.9 43.2L163.7 49.7L158.7 56.0L146.6 68.0L132.3 80.0L113.6 92.5L97.4 97.2L92.5 99.5L86.8 103.5L81.0 109.0L69.1 123.0L62.3 129.0L53.1 133.5L30.7 141.2L18.8 142.5L7.3 140.7L1.1 138.5L-24.3 126.0L-33.0 120.5L-36.6 117.2L-40.3 112.2L-48.5 96.5L-47.4 99.5L-47.0 104.5L-47.0 115.0L-46.0 124.0L-46.9 133.8L-46.1 137.0L-43.5 140.0L-39.8 141.5L-28.0 139.0L-21.3 139.8L-12.8 142.5L-7.9 146.5L-1.1 155.5L0.1 158.2L2.4 181.2L1.4 191.0L2.4 195.0L4.0 197.5L6.7 199.0L9.7 199.5L32.7 196.5L45.2 196.2L52.3 198.2L53.9 199.8L55.9 203.5L58.6 204.8L62.4 204.0L65.9 201.8L74.1 190.5L76.2 188.8L79.8 187.0L83.1 182.5L92.8 178.0L97.5 176.5L101.5 176.5L104.6 177.7L111.4 182.2L113.3 182.7L115.0 182.2L116.0 180.0L112.3 174.5L112.4 171.5L115.5 169.0L124.4 165.7L127.4 163.5L128.8 160.7L129.4 153.5L135.3 147.0L139.9 138.5L142.8 135.0L147.0 132.0L151.7 130.2L156.4 129.2L167.8 129.2L177.3 125.7L180.0 124.0L182.4 121.0L183.9 116.8L185.1 102.0L186.3 97.5L188.7 93.5L198.2 82.2L202.9 69.0L205.5 65.8L208.7 63.5L221.1 58.8L222.7 57.2L223.2 55.2L222.2 51.7L217.0 45.8L215.6 42.8L214.7 32.0L215.4 17.0L213.5 9.2L212.7 -0.2L202.8 -42.8L198.4 -57.8L194.6 -67.5L189.5 -77.5L166.3 -113.5L164.5 -117.2L164.5 -122.5L168.3 -128.5L168.6 -130.5L167.1 -133.0L161.0 -137.8L159.5 -142.8L160.3 -145.0L163.8 -147.2L165.2 -149.5L165.9 -153.2L165.0 -156.2L161.6 -159.5L151.7 -164.8L133.3 -179.8L113.8 -191.5L109.1 -192.7L100.4 -191.2L97.5 -191.8L95.5 -194.8L91.3 -207.5L89.3 -209.8L85.6 -210.5L78.1 -209.8L75.5 -209.0L72.2 -206.5Z" fill="#a6bff0" fill-opacity=".16" stroke="#a6bff0" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/><path d="M155.9 -16.5L162.5 -16.0L165.9 -15.2L167.9 -13.8L170.3 -9.8L172.2 -8.8L174.6 -8.8L176.4 -10.5L176.9 -13.2L174.6 -20.8L175.0 -26.2L176.5 -30.0L181.2 -34.5L182.5 -38.5L182.1 -42.0L179.7 -47.8L182.3 -55.2L181.4 -59.7L175.1 -68.0L173.2 -75.5L170.9 -79.2L166.6 -82.0L156.4 -84.7L151.5 -87.8L145.9 -93.8L137.5 -107.2L135.3 -109.2L132.9 -110.0L130.5 -109.7L128.3 -108.2L126.8 -106.5L126.2 -104.2L126.6 -101.0L131.5 -83.8L131.7 -81.2L130.8 -81.0L128.2 -87.0L120.9 -110.7L116.1 -122.0L113.3 -126.0L110.2 -129.0L106.3 -131.0L101.8 -132.2L94.9 -132.2L82.5 -129.8L77.0 -128.0L52.6 -115.2L35.0 -103.0L29.3 -100.5L20.3 -100.0L-4.3 -104.0L-15.8 -104.5L-30.4 -101.8L-49.2 -94.7L-66.8 -86.2L-72.8 -82.0L-78.2 -77.0L-83.0 -71.2L-86.6 -65.0L-89.1 -58.8L-90.6 -51.5L-91.3 -38.0L-90.0 -20.8L-87.1 -3.5L-82.4 14.5L-76.3 32.5L-68.3 52.8L-52.6 87.8L-42.7 108.2L-36.6 117.2L-28.5 123.8L1.9 138.8L13.1 142.0L22.2 142.5L31.9 141.0L51.7 134.2L60.3 130.2L68.3 124.0L81.0 109.0L87.7 102.8L97.4 97.2L111.2 93.5L115.0 91.8L137.9 75.8L159.5 55.2L164.2 49.0L167.6 41.2L169.6 32.8L169.9 24.0L168.9 16.2L166.7 8.5L163.0 -0.5L156.6 -12.0L155.6 -14.8L155.9 -16.5ZM0.2 -84.7L13.4 -94.2L18.8 -96.5L23.5 -97.5L30.4 -97.2L43.6 -94.7L48.4 -93.0L52.1 -91.0L58.3 -84.5L67.5 -77.0L74.5 -66.5L88.2 -52.0L96.0 -38.5L105.8 -23.8L112.8 -2.8L112.1 6.0L106.3 25.8L106.3 42.0L105.4 48.5L103.3 52.8L95.5 61.5L88.2 73.0L80.7 80.5L60.4 95.7L43.4 104.0L34.9 107.2L29.0 108.5L22.4 108.8L15.3 107.0L10.0 104.5L2.1 99.0L-1.3 97.2L-29.2 92.0L-35.8 88.8L-42.6 82.8L-47.2 77.2L-52.3 69.2L-63.0 46.5L-71.9 21.2L-75.0 9.5L-77.7 -4.0L-81.3 -40.2L-79.9 -47.0L-76.1 -53.0L-72.3 -56.0L-67.6 -58.0L-44.7 -62.0L-22.7 -67.5L-14.8 -72.0L0.2 -84.7Z" fill="#f29cc0" fill-opacity=".16" stroke="#f29cc0" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/><path d="M-3.4 -81.8L-14.8 -72.0L-22.7 -67.5L-44.7 -62.0L-67.6 -58.0L-72.3 -56.0L-76.1 -53.0L-79.9 -47.0L-81.3 -40.2L-77.4 -2.0L-71.9 21.2L-63.0 46.5L-52.3 69.2L-47.2 77.2L-41.9 83.5L-35.8 88.8L-29.2 92.0L-0.9 97.5L10.7 104.7L18.0 108.0L23.9 108.8L29.8 108.5L38.4 106.0L51.6 100.5L60.4 95.7L68.7 90.0L85.9 75.8L89.7 71.0L95.5 61.5L102.6 53.8L104.8 50.2L105.8 46.5L106.3 25.8L112.1 6.0L112.8 -2.8L105.8 -23.8L96.0 -38.5L88.2 -52.0L74.5 -66.5L67.5 -77.0L58.3 -84.5L51.6 -91.2L47.2 -93.5L42.1 -95.0L28.7 -97.5L22.0 -97.5L16.8 -95.7L10.6 -92.5L-3.4 -81.8ZM20.8 -95.5L25.2 -96.0L30.2 -95.0L36.4 -92.2L43.4 -88.0L59.1 -74.5L64.1 -68.2L67.4 -62.2L68.9 -56.7L69.3 -50.5L65.6 -26.5L66.1 1.5L67.6 10.0L73.4 27.7L74.0 32.8L73.6 37.2L71.9 42.0L66.4 51.0L56.4 62.2L51.8 65.8L39.1 73.0L25.6 78.2L3.8 82.8L-3.5 83.0L-14.2 81.8L-26.5 78.0L-36.2 72.0L-42.7 64.7L-49.7 51.7L-59.3 28.2L-64.8 7.8L-67.0 -11.8L-66.8 -21.0L-65.7 -29.0L-63.7 -36.5L-61.2 -42.8L-57.9 -48.2L-54.5 -51.7L-48.2 -55.0L-25.6 -61.0L-16.5 -65.0L0.6 -77.2L7.2 -83.2L15.6 -92.0L20.8 -95.5Z" fill="#8fdcf0" fill-opacity=".16" stroke="#8fdcf0" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/><path d="M19.7 -95.0L15.6 -92.0L7.2 -83.2L0.6 -77.2L-16.5 -65.0L-25.6 -61.0L-48.2 -55.0L-54.5 -51.7L-57.9 -48.2L-61.2 -42.8L-63.7 -36.5L-65.7 -29.0L-66.8 -21.0L-67.0 -11.8L-64.8 7.8L-59.3 28.2L-49.7 51.7L-42.7 64.7L-36.2 72.0L-26.5 78.0L-14.2 81.8L-3.5 83.0L3.8 82.8L25.6 78.2L39.1 73.0L51.8 65.8L56.4 62.2L66.4 51.0L71.9 42.0L73.6 37.2L74.0 32.8L73.4 27.7L67.6 10.0L66.1 1.5L65.6 -26.5L69.3 -50.5L68.9 -56.7L67.4 -62.2L64.1 -68.2L59.1 -74.5L52.2 -81.0L41.5 -89.2L34.7 -93.2L28.9 -95.5L24.0 -96.0L19.7 -95.0ZM54.2 -21.7L57.3 -10.7L58.1 0.7L56.7 12.0L53.1 23.0L47.5 32.8L40.1 41.2L31.0 48.5L20.8 53.5L9.8 56.5L-1.6 57.2L-12.9 56.0L-23.7 52.2L-33.6 46.7L-42.2 39.2L-49.2 30.2L-54.3 20.0L-57.3 9.0L-58.1 -2.5L-56.7 -13.8L-53.0 -24.5L-47.5 -34.2L-40.0 -43.0L-31.0 -50.0L-20.7 -55.0L-9.8 -58.0L1.6 -58.8L12.8 -57.5L23.5 -54.0L33.5 -48.2L42.1 -40.8L49.1 -32.0L54.2 -21.7Z" fill="#ffb88f" fill-opacity=".16" stroke="#ffb88f" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/><path d="M53.1 -24.2L47.5 -34.2L40.1 -42.8L31.1 -49.7L21.0 -55.0L10.0 -58.0L-1.4 -58.8L-12.5 -57.5L-23.4 -54.0L-33.3 -48.2L-42.0 -41.0L-49.0 -32.0L-54.2 -21.7L-57.2 -11.0L-58.1 0.5L-56.7 12.0L-53.2 22.7L-47.6 32.5L-40.1 41.2L-31.3 48.2L-21.0 53.5L-10.1 56.5L1.2 57.2L12.6 56.0L23.5 52.5L33.4 46.7L42.1 39.2L49.1 30.5L54.2 20.2L57.3 9.2L58.1 -2.0L56.7 -13.5L53.1 -24.2ZM40.6 -16.0L42.9 -7.8L43.5 0.7L42.5 9.2L39.8 17.2L35.6 24.8L30.0 31.2L23.3 36.5L15.6 40.5L7.4 42.8L-1.1 43.2L-9.6 42.2L-17.7 39.5L-25.2 35.5L-31.7 29.8L-36.9 23.0L-40.8 15.2L-43.1 7.0L-43.7 -1.5L-42.6 -10.0L-40.0 -18.0L-35.7 -25.5L-30.2 -32.0L-23.4 -37.2L-15.8 -41.0L-7.5 -43.2L1.0 -44.0L9.5 -43.0L17.5 -40.2L25.0 -36.0L31.5 -30.5L36.8 -23.8L40.6 -16.0Z" fill="#c9a6ff" fill-opacity=".16" stroke="#c9a6ff" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/><path d="M39.8 -18.0L35.6 -25.5L29.9 -32.0L23.2 -37.2L15.6 -41.0L7.3 -43.2L-1.2 -44.0L-9.7 -43.0L-17.8 -40.2L-25.2 -36.0L-31.7 -30.5L-36.9 -23.8L-40.8 -16.0L-43.1 -7.8L-43.7 0.7L-42.7 9.2L-40.0 17.5L-35.7 25.0L-30.1 31.2L-23.4 36.5L-15.8 40.5L-7.6 42.8L1.0 43.2L9.5 42.2L17.6 39.5L25.1 35.2L31.6 29.8L36.8 23.0L40.6 15.5L42.9 7.0L43.5 -1.5L42.5 -9.8L39.8 -18.0ZM24.7 -9.8L26.0 -4.7L26.4 0.5L25.7 5.5L24.1 10.5L21.5 15.0L18.1 18.8L14.0 22.0L9.4 24.2L4.4 25.5L-0.8 26.0L-5.9 25.2L-10.8 23.8L-15.2 21.0L-19.2 17.7L-22.3 13.5L-24.6 9.0L-26.0 4.0L-26.3 -1.2L-25.6 -6.5L-24.0 -11.2L-21.4 -15.7L-18.0 -19.5L-13.9 -22.7L-9.3 -25.0L-4.3 -26.5L0.9 -26.7L6.0 -26.0L10.9 -24.5L15.5 -21.7L19.3 -18.5L22.4 -14.2L24.7 -9.8Z" fill="#f6dc94" fill-opacity=".16" stroke="#f6dc94" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 -10.2L22.1 -15.0L18.9 -18.8L15.0 -22.0L10.4 -24.8L5.4 -26.2L0.3 -26.7L-4.9 -26.2L-9.9 -24.8L-14.4 -22.5L-18.5 -19.2L-21.8 -15.2L-24.3 -10.7L-25.8 -5.7L-26.3 -0.7L-25.9 4.5L-24.4 9.5L-22.0 14.0L-18.7 18.0L-14.7 21.5L-10.2 24.0L-5.3 25.5L-0.2 26.0L5.0 25.5L10.0 24.0L14.6 21.5L18.6 18.2L21.8 14.5L24.3 9.8L25.8 5.0L26.4 -0.2L25.9 -5.2L24.5 -10.2Z" fill="#eef2fb" fill-opacity=".16" stroke="#eef2fb" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/><path d="M121.2 -76.0L126.8 -43.8L132.3 -28.2L134.2 -25.2L138.6 -21.7L144.4 -19.2L165.5 -15.7L167.8 -14.2L171.3 -9.2L173.5 -8.8L175.4 -9.5L176.7 -12.7L174.5 -19.5L174.4 -25.0L175.9 -29.5L180.5 -34.0L182.0 -37.2L182.1 -41.0L179.5 -47.8L182.1 -56.2L180.2 -61.2L174.7 -68.2L173.1 -75.2L171.1 -78.5L166.7 -81.8L156.7 -84.5L151.6 -87.5L145.8 -93.5L137.1 -107.2L134.5 -109.5L131.8 -109.7L127.8 -107.5L126.4 -103.8L131.4 -85.5L131.7 -80.7L130.5 -80.5L128.7 -82.0L125.2 -89.0L122.7 -91.8L120.4 -92.0L118.8 -89.2L118.7 -84.2L121.2 -76.0Z" fill="#e0607a" fill-opacity=".16" stroke="#e0607a" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round" fill-rule="evenodd"/>';
+const GK=.364,GT=-22.1*Math.PI/180,GC=[769.9,910.29];
+const gp=(x,y)=>{const dx=x-GC[0],dy=y-GC[1];return [GK*(dx*Math.cos(GT)-dy*Math.sin(GT)),GK*(dx*Math.sin(GT)+dy*Math.cos(GT))]};
+document.querySelectorAll('svg[data-map]').forEach(svg=>{const M=MAPS[svg.dataset.map];if(!M)return;
+ const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));
+ const o=P.find(p=>p.c).xy;
+ let g=GAL+P.filter(p=>!p.c).map(p=>`<line x1="${o[0].toFixed(1)}" y1="${o[1].toFixed(1)}" x2="${p.xy[0].toFixed(1)}" y2="${p.xy[1].toFixed(1)}" stroke="#ffb85c" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 5"/>`).join('');
+ /* etichette senza sovrapposizioni: si prova la posizione migliore fra otto */
+ const fs=15,boxes=P.map(p=>({x:p.xy[0]-7,y:p.xy[1]-7,w:14,h:14})),hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+ const lab=P.map(p=>{const w=p.n.length*fs*.56,h=fs;const [x,y]=p.xy;
+  const C=[[10,4,'start'],[-10,4,'end'],[0,-12,'middle'],[0,20,'middle'],[9,-9,'start'],[-9,-9,'end'],[9,17,'start'],[-9,17,'end']];
+  for(const [dx,dy,an] of C){const bx=an==='start'?x+dx:an==='end'?x+dx-w:x+dx-w/2,b={x:bx,y:y+dy-h+3,w,h};
+   if(b.x<-258||b.x+b.w>258||b.y<-258||b.y+b.h>258)continue;if(boxes.some(o=>hit(o,b)))continue;boxes.push(b);return {x:x+dx,y:y+dy,an}}
+  return {x:x+10,y:y+4,an:'start'}});
+ g+=P.map((p,i)=>`<a href="${HM}${p.k}/${PL[p.k][3]}" target="_blank" rel="noopener"><title>${esc(p.n)} su HOLOMAP</title><circle cx="${p.xy[0].toFixed(1)}" cy="${p.xy[1].toFixed(1)}" r="${p.c?9:7}" fill="none" stroke="${p.c?'#ffb85c':'#6fd9ff'}" stroke-opacity=".6" stroke-width="1.2"/><circle class="pin" cx="${p.xy[0].toFixed(1)}" cy="${p.xy[1].toFixed(1)}" r="${p.c?4.5:3.5}" fill="${p.c?'#ffb85c':'#d9f3ff'}"/><text x="${lab[i].x.toFixed(1)}" y="${lab[i].y.toFixed(1)}" text-anchor="${lab[i].an}">${esc(p.n)}</text></a>`).join('');
  svg.innerHTML=g});
 
 /* navigazione */
