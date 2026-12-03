@@ -186,6 +186,41 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
   .pt li em{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* volumi, sezioni d'appendice */
+.toc .vol>summary small{margin-left:auto;font:400 10px/1 var(--f-m);color:var(--ink-dim);letter-spacing:.06em}
+.toc .sec{margin:8px 0 0 0}
+.toc .sec a{display:block;padding:6px 8px;font-size:12.5px;color:var(--ink-dim);text-decoration:none}
+.toc .sec a:hover,.toc .sec a[aria-current]{color:var(--holo)}
+.vc .st b{color:var(--ink)}
+/* riquadri Nel frattempo */
+.nf{margin:24px 0 28px;max-width:68ch;border:1px solid var(--line);border-left:2px dashed color-mix(in srgb,var(--era) 70%,transparent);background:rgba(4,12,20,.7)}
+.nf summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:baseline;padding:14px 18px}
+.nf summary::-webkit-details-marker{display:none}
+.nf summary .k{grid-row:1/3;font:500 10.5px/1.3 var(--f-d);letter-spacing:.2em;text-transform:uppercase;color:var(--era);width:7.5em}
+.nf summary b{font:600 15px/1.3 var(--f-d);color:var(--ink);letter-spacing:.04em}
+.nf summary i{grid-column:2;font:400 12.5px/1.4 var(--f-t);color:var(--ink-dim);font-style:normal}
+.nf summary:after{content:"+";grid-row:1/3;grid-column:3;font:400 22px/1 var(--f-d);color:var(--era)}
+.nf[open] summary:after{content:"−"}
+.nf summary:hover b{color:var(--holo)}
+.nfb{padding:2px 18px 6px;border-top:1px solid var(--line)}
+.nfb p{font-size:16px;color:#c9dde8;margin:14px 0}
+.nf .note{float:none;width:auto;margin:12px 0 4px;max-width:none}
+/* Fuori dagli archivi */
+.oob{margin-top:48px;max-width:68ch;padding:22px 24px 20px;border:1px dashed rgba(255,184,92,.45);background:rgba(20,14,4,.35)}
+.oob .k{font:500 11px/1 var(--f-d);letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+.oob h3{font:600 14px/1.2 var(--f-d);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:18px 0 10px}
+.oob ul.watch{list-style:none;display:grid;gap:8px}
+.oob ul.watch a{color:var(--amber);text-decoration:none;font:500 14px/1.4 var(--f-m)}
+.oob ul.watch a:hover{text-decoration:underline}
+.oob ul.watch small{display:block;color:var(--ink-dim);font-size:12px}
+.oob .src{font:13px/1.6 var(--f-m);color:var(--ink-dim);margin:0;max-width:none}
+.oob .src a{color:var(--ink)}
+/* sezioni vuote */
+.empty{margin-top:28px;max-width:60ch;padding:18px 22px;border:1px dashed var(--line);color:var(--ink-dim)}
+.pt li span.dr{color:var(--ink-dim)}
+.pt .nfl{margin-top:10px;font-size:12px;color:var(--ink-dim)}
+@media (max-width:560px){.nf summary{grid-template-columns:1fr auto}.nf summary .k{grid-row:auto;width:auto}.nf summary i{grid-column:1}.nf summary:after{grid-row:1/4;grid-column:2}}
 </style>
 </head>
 <body>
@@ -195,24 +230,21 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
   <a class="brand" href="#frontespizio">Cronache della Galassia</a>
   <div class="crumb" id="crumb"></div>
 </header>
-
 <div class="shell">
 <nav class="toc" id="toc" aria-label="Sommario"></nav>
 <main id="main">
-
 <section class="view" id="v-frontespizio">
   <div class="front">
-    <div class="k">Archivio storico della Nuova Repubblica</div>
+    <div class="k">Dagli archivi della galassia</div>
     <h1>Cronache della Galassia</h1>
     <div class="aur">Cronache della Galassia</div>
-    <p class="d">La storia della galassia raccolta in volumi, dalle origini della Repubblica all'ascesa del Primo Ordine. Ogni volume copre un'era, ogni parte una sua fase, ogni capitolo una svolta. Le date rimandano alla cronologia, i luoghi alla carta olografica.</p>
+    <p class="d">Tanto tempo fa, in una galassia che oggi conosciamo solo attraverso i suoi archivi, la storia si è svolta come queste pagine la raccontano. Otto volumi, uno per ogni era: ogni parte ne segue una fase, ogni capitolo una svolta. Le date rimandano alla cronologia, i luoghi alla carta olografica.</p>
   </div>
   <div class="vols" id="vols"></div>
 </section>
-
 <section class="view" id="v-volume"></section>
-
-<section class="view" id="v-ordine-66">
+<section class="view" id="v-sezione"></section>
+<section class="view" id="v-ordine-66" style="--era:#3B6FE0">
 <article class="chap">
   <div class="chead">
     <div>
@@ -228,11 +260,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
     </div>
     <figure class="map cut" aria-label="Carta del capitolo">
       <span class="cap">Carta del capitolo</span>
-      <svg id="cmap" viewBox="150 260 1240 1240" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+      <svg data-map="o66" viewBox="150 260 1240 1240" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
     </figure>
   </div>
 
-  <div class="body" id="body-ordine-66">
+  <div class="body" data-ch="ordine-66">
     <h2 id="s1">Un ordine scritto prima della guerra</h2>
     <p class="first">Quando la guerra contro la Confederazione dei Sistemi Indipendenti si avvicinava al suo terzo anno, il Grande Esercito della Repubblica schierava milioni di soldati clone su centinaia di fronti. Erano nati tutti negli impianti di <a class="pl" data-p="kamino">Kamino</a>, addestrati per obbedire e affiancati, in ogni reparto di rilievo, da un comandante Jedi. Fra i cloni e i loro generali si era formata una fiducia che i soldati stessi consideravano fraterna: avevano combattuto insieme a <a class="pl" data-p="christophsis">Christophsis</a>, a <a class="pl" data-p="ryloth">Ryloth</a>, a <a class="pl" data-p="umbara">Umbara</a>, e molti di loro dovevano la vita a un Jedi.</p>
     <p>Nessuno di loro sapeva che nel proprio cervello era impiantato, fin dalla crescita in vasca, un minuscolo biochip. Il regolamento dell'esercito elencava una serie di ordini di emergenza, pensati per le crisi più gravi che la Repubblica potesse affrontare. Uno di essi, il sessantaseiesimo, stabiliva che i comandanti Jedi, se dichiarati nemici dello Stato, dovessero essere eliminati dalle truppe ai loro ordini. Per anni rimase una riga fra le altre. Il biochip garantiva che, una volta pronunciato, quell'ordine sarebbe stato eseguito senza esitazione.</p>
@@ -271,12 +303,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
     <p>Quando la notte finì, l'Ordine Jedi, che aveva servito la Repubblica per mille generazioni, non esisteva più come istituzione. Il Senato, informato che i Jedi avevano tentato un colpo di Stato, accolse la notizia della loro distruzione con un applauso. Nella stessa seduta Palpatine trasformò la Repubblica nell'Impero Galattico e si proclamò Imperatore, come racconta il capitolo che segue.</p>
     <p>L'ordine non fu mai revocato. Per tutta la durata dell'Impero, chiunque fosse sospettato di essere un Jedi doveva essere abbattuto a vista. I sopravvissuti, Yoda e Kenobi in testa, scelsero l'esilio: il primo su <a class="pl" data-p="dagobah">Dagobah</a>, il secondo su <a class="pl" data-p="tatooine">Tatooine</a>. Altri, come Caleb Dume, Cal Kestis e Ahsoka Tano, rinunciarono al proprio nome o al proprio passato per sopravvivere. La galassia sarebbe rimasta senza i suoi custodi per quasi una generazione.</p>
 
-    <div class="end">
-      <div class="watch">
-        <div class="k">Fuori dagli archivi · dove vederlo o leggerlo</div>
-        <ul id="watch"></ul>
-      </div>
-      <div class="src"><b>Fonte</b>Testo originale basato su Wookieepedia: <a href="https://starwars.fandom.com/wiki/Order_66" target="_blank" rel="noopener">Order 66</a>, <a href="https://starwars.fandom.com/wiki/Operation:_Knightfall" target="_blank" rel="noopener">Operation: Knightfall</a> (CC BY-SA 3.0).</div>
+    <div class="oob">
+      <div class="k">Fuori dagli archivi</div>
+      <h3>Dove vederlo o leggerlo</h3>
+      <ul class="watch" data-watch="o66"></ul>
+      <h3>Fonte</h3>
+      <p class="src">Testo originale basato su Wookieepedia: <a href="https://starwars.fandom.com/wiki/Order_66" target="_blank" rel="noopener">Order 66</a>, <a href="https://starwars.fandom.com/wiki/Operation:_Knightfall" target="_blank" rel="noopener">Operation: Knightfall</a> (CC BY-SA 3.0).</p>
     </div>
     <div class="pager">
       <span>Capitolo 14<b>Il Cancelliere smascherato</b></span>
@@ -285,7 +317,99 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
   </div>
 </article>
 </section>
+<section class="view" id="v-crisi-di-jedha" style="--era:#F0C05A">
+<article class="chap">
+  <div class="chead">
+    <div>
+      <div class="k">Volume II · Parte II · Capitolo 4</div>
+      <h1>La crisi di Jedha</h1>
+      <div class="aur">La crisi di Jedha</div>
+      <dl class="meta">
+        <div><dt>Data</dt><dd><a class="yr" href="TL#opera-l-alta-repubblica-la-battaglia-di-jedha-35" target="_blank" rel="noopener">382 BBY</a></dd></div>
+        <div><dt>Teatro</dt><dd>Jedha, Città Santa</dd></div>
+        <div><dt>Esito</dt><dd>Pace fallita, Sentiero in fuga</dd></div>
+        <div><dt>Lettura</dt><dd>14 minuti</dd></div>
+      </dl>
+    </div>
+    <figure class="map cut" aria-label="Carta del capitolo">
+      <span class="cap">Carta del capitolo</span>
+      <svg data-map="jedha" viewBox="150 260 1240 1240" role="img" aria-label="Luoghi del capitolo sulla galassia"></svg>
+    </figure>
+  </div>
 
+  <div class="body" data-ch="crisi-di-jedha">
+    <h2>La luna santa</h2>
+    <p class="first">Nel 382 BBY la luna di <a class="pl" data-p="jedha">Jedha</a> era il luogo in cui convivevano più fedi della Forza che in qualunque altro angolo della galassia. Pellegrini, monaci e predicatori di decine di culti diversi si incrociavano nelle strade della Città Santa, e da poco quella convivenza aveva trovato una forma: la Convocazione della Forza, un consiglio di rappresentanti delle varie fedi nato per favorire la cooperazione fra loro. L'Ordine Jedi vi sedeva come una voce fra le altre, rappresentato dal maestro <span class="nm" data-n="leebon">Leebon</span>.</p>
+    <p>I Jedi avevano governato la città molto tempo prima, e di quell'epoca restavano poche tracce. Nel deserto fuori dalle mura erano state erette quattro grandi statue di Jedi; nel 382 BBY ne restava in piedi una sola, il Protettore Finale, una figura di arenaria che vegliava sulla città dalle Dune della Contemplazione. Non tutti la guardavano con affetto: in una parte della popolazione era rimasto un rancore antico verso i Jedi.</p>
+
+    <h2>Una pace da firmare</h2>
+    <p>Quell'anno Jedha fu scelta per un'occasione che doveva essere storica. I pianeti gemelli di <a class="pl" data-p="eiram">Eiram</a> ed E'ronoh, in guerra da cinque anni, avevano accettato una tregua, e i loro eredi, il principe <span class="nm" data-n="phantu">Phan-tu Zenn</span> e la principessa <span class="nm" data-n="xiri">Xiri A'lbaran</span>, si erano promessi in matrimonio per unire i due mondi, come racconta il capitolo precedente. Sulla luna santa, terreno neutrale, le due delegazioni avrebbero firmato il trattato che metteva fine alla guerra. A moderare il vertice era stato chiamato <span class="nm" data-n="morton">Morton San Tekka</span>, e la Convocazione aveva in programma una Festa dell'Equilibrio per celebrarne la conclusione.</p>
+    <p>Nessuno, fra i promotori del vertice, sapeva che un'altra presenza si era insediata nella città. Il Sentiero della Mano Aperta, il culto di <a class="pl" data-p="dalna">Dalna</a> che predicava che nessuno dovesse usare la Forza, aveva aperto a Jedha una casa di cura e chiedeva un posto nella Convocazione. Dietro i suoi gesti di carità lavorava la sua guida, la <span class="nm" data-n="madre">Madre</span>.</p>
+
+    <h2>Le bombe</h2>
+    <p>Nelle settimane che precedettero il vertice, agenti della Madre cominciarono a rubare reliquie della Forza in tutta la città. Gli oggetti venivano rivenduti con profitto, ma lo scopo vero era un altro: ogni furto faceva sospettare una fede dell'altra, e le comunità della Città Santa iniziarono a guardarsi con diffidenza. Poi arrivarono le esplosioni, in luoghi e momenti diversi.</p>
+    <p>Il primo giorno del vertice una bomba nascosta dentro un droide uccise Morton San Tekka. La tensione fra le due delegazioni salì di colpo, e nei giorni seguenti altri ordigni esplosero in altri punti della città. La Convocazione, preoccupata di salvare la Festa, presentò alcune di quelle esplosioni come incidenti. Il maestro <span class="nm" data-n="sun">Creighton Sun</span> e il cavaliere <span class="nm" data-n="forte">Aida Forte</span>, aiutati da abitanti del luogo e dalla maestra <span class="nm" data-n="sho">Silandra Sho</span>, giunta in visita, indagarono sugli attentati. Silandra Sho incontrò la Madre e, davanti a lei, fu sopraffatta da una forza che non riuscì a riconoscere; dovette ritirarsi.</p>
+
+    <details class="nf">
+      <summary><span class="k">Nel frattempo</span><b>Le reliquie scomparse</b><i>Vildar Mac, Matthea Cathley e il vigilante della Città Santa</i></summary>
+      <div class="nfb">
+        <p>Mentre gli altri inseguivano gli attentatori, il maestro <span class="nm" data-n="mac">Vildar Mac</span> e la padawan <span class="nm" data-n="cathley">Matthea Cathley</span> seguivano la pista dei furti di reliquie. Lungo la strada si scontrarono con <span class="nm" data-n="sirrek">Tey Sirrek</span>, un vigilante della città che agiva per conto proprio.</p>
+        <p>Fu proprio Sirrek a entrare nel Tempio del Kyber e a trovarvi una bomba che non riuscì a disinnescare. L'esplosione uccise l'archivista Zumeg e ferì Vildar Mac.</p>
+      </div>
+    </details>
+
+    <h2>Il mediatore</h2>
+    <p>Dopo la morte di San Tekka serviva un nuovo mediatore. Il Sentiero si offrì di fornirne uno imparziale, ma la proposta fu respinta, e la Repubblica scelse <span class="nm" data-n="graf">Tilson Graf</span>. Nessuno sospettava che Graf lavorasse in segreto con la Madre e avesse contribuito a organizzare gli attentati.</p>
+    <p>Intanto il Sentiero si spaccava al suo interno. L'<span class="nm" data-n="araldo">Araldo</span>, l'altra guida del culto, entrato in contrasto con la Madre, agì per conto proprio: in piazza tenne un discorso infuocato contro la Convocazione, la accusò di aver mentito sulle esplosioni e mescolò alle accuse la dottrina del Sentiero, che rifiutava i Jedi e chiunque usasse la Forza. Quando le guardie tentarono di arrestarlo scoppiò una rivolta. Fu allora che <span class="nm" data-n="yana">Yana Ro</span> liberò tra la folla il Livellatore, una creatura capace di far perdere a chi usava la Forza il controllo dei propri poteri. Divorò diverse persone, e nel caos l'Araldo riuscì a fuggire.</p>
+
+    <h2>La firma</h2>
+    <p>Il giorno della cerimonia la rivolta dilagò fino alla sala del trattato. Uno speeder portò sul posto un sicario in uniforme militare di Eiram, che colpì l'ambasciatore di E'ronoh con un colpo di blaster. Le guardie di E'ronoh si scagliarono sulla delegazione di Eiram, e in pochi istanti la pace costruita in mesi crollò. Creighton Sun riuscì a portare in salvo l'ambasciatrice di Eiram, ma lei parlava già di far scendere in città le proprie truppe. Tilson Graf era scomparso.</p>
+    <p>Una parte della popolazione attribuì al Sentiero la colpa del disordine. Poco dopo un colpo di mortaio fece crollare il tetto della casa del Sentiero, intrappolando sotto le macerie Vildar Mac e altri. La battaglia di Jedha era cominciata.</p>
+
+    <h2>La battaglia</h2>
+    <p>I Jedi seguirono le tracce di Graf fino ai Fratelli della Nona Porta, un culto del lato oscuro i cui membri si servivano di illusioni per nascondere il proprio volto. Silandra Sho ne uccise il capo. Graf cercò rifugio presso la Madre, e lei, ormai senza bisogno di lui, gli sparò.</p>
+    <p>Nelle strade, le comunicazioni interrotte avevano isolato Jedha dal resto della galassia. Creighton Sun e Aida Forte affrontarono le orde di droidi e misero fuori uso l'artiglieria di E'ronoh, con l'aiuto dei Guardiani dei Whills, che Tey Sirrek, uscito di prigione, aveva convinto a difendere la città. Quando finalmente giunsero le forze della Repubblica e altri Jedi da <a class="pl" data-p="coruscant">Coruscant</a>, fu ancora Creighton Sun a fermare i combattimenti nella piazza centrale: implorò la pace, e i soldati delle due parti abbassarono le armi.</p>
+
+    <details class="nf">
+      <summary><span class="k">Nel frattempo</span><b>Nei cieli di Jedha</b><i>Il volo di Sav Malagán</i></summary>
+      <div class="nfb">
+        <p>Mentre a terra si combatteva, sopra la città si scontravano le flotte di Eiram e di E'ronoh. Il padawan <span class="nm" data-n="malagan">Sav Malagán</span>, ai comandi di un caccia, attraversò entrambe le formazioni e mise fuori uso i motori di molte navi senza uccidere nessuno, facendole precipitare nel deserto.</p>
+      </div>
+    </details>
+
+    <h2>Il Protettore caduto</h2>
+    <p>Fuori dalle mura, una folla di rivoltosi si radunò attorno al Protettore Finale per abbatterlo. Il cavaliere <span class="nm" data-n="oliviah">Oliviah Zeveron</span>, che amava meditare all'ombra della statua, accorse insieme al maestro Leebon, ma non riuscirono a fermarli: l'ultima delle quattro statue dei Jedi cadde nella sabbia.</p>
+    <p>Vildar Mac e Tey Sirrek, liberatisi dalle macerie, soccorsero Oliviah Zeveron e scoprirono che il Sentiero aveva forzato una cripta nascosta dei Jedi, dove erano custoditi manufatti bogan e del lato oscuro: i suoi uomini cercavano l'Asta dell'Alba. Lì il Livellatore divorò Leebon. Nello scontro Sirrek spezzò in due l'Asta del Potere appena ricomposta e, impugnata la Mano di Siberus, respinse la creatura. Su richiamo di <span class="nm" data-n="marda">Marda Ro</span>, Yana fuggì con metà dell'Asta e con alcuni membri del culto. Vildar Mac sconfisse l'Araldo.</p>
+
+    <h2>Dopo la battaglia</h2>
+    <p>Il Sentiero lasciò Jedha e scaricò sull'Araldo la colpa delle rivolte e dei furti. La Madre fece una cospicua donazione alla Convocazione e tornò su Dalna. L'Araldo non rimase a lungo in prigione: un Guardiano dei Whills traditore aiutò Yana Ro a raggiungerlo, e lui uccise il proprio complice e fuggì con lei.</p>
+    <p>La Città Santa scelse di ricostruire. Su proposta di Vildar Mac, la Festa dell'Equilibrio si tenne comunque, come occasione di rinascita. Tey Sirrek entrò nella Convocazione per rappresentare chi non usava la Forza, e Vildar Mac prese il seggio che era stato di Leebon. I Jedi, i loro padawan e gli eredi di Eiram e di E'ronoh si misero sulle tracce del Sentiero. Le loro strade si sarebbero incontrate su Dalna, come raccontano i capitoli che seguono.</p>
+
+    <div class="oob">
+      <div class="k">Fuori dagli archivi</div>
+      <h3>Dove vederlo o leggerlo</h3>
+      <ul class="watch" data-watch="jedha"></ul>
+      <h3>Fonte</h3>
+      <p class="src">Testo originale basato su Wookieepedia: <a href="https://starwars.fandom.com/wiki/Battle_of_Jedha" target="_blank" rel="noopener">Battle of Jedha</a>, <a href="https://starwars.fandom.com/wiki/Final_Protector" target="_blank" rel="noopener">Final Protector</a>, <a href="https://starwars.fandom.com/wiki/Jedha_City" target="_blank" rel="noopener">Jedha City</a> (CC BY-SA 3.0).</p>
+    </div>
+    <div class="pager">
+      <span>Capitolo 3<b>La guerra infinita</b></span>
+      <span class="nx">Capitolo 5<b>Il Pianeta X</b></span>
+    </div>
+  </div>
+</article>
+</section>
+
+<section class="view idx" id="v-frammenti">
+  <h1>Frammenti</h1>
+  <p class="d">Storie di cui gli archivi sanno pochissimo: né l'era né il momento in cui accaddero si possono stabilire con sicurezza.</p>
+  <div class="empty">Nessun frammento ancora raccolto.</div>
+</section>
+<section class="view idx" id="v-antologie">
+  <h1>Antologie</h1>
+  <p class="d">Racconti senza alcuna collocazione nel tempo, raccolti in fondo alle cronache.</p>
+  <div class="empty">Nessuna antologia ancora raccolta.</div>
+</section>
 <section class="view idx" id="v-nomi">
   <h1>Indice dei nomi</h1>
   <p class="d">Ogni nome rimanda ai capitoli in cui compare. Le persone non hanno voci proprie: esistono nel racconto.</p>
@@ -296,135 +420,188 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:18px
   <p class="d">Ogni luogo rimanda ai capitoli in cui compare e alla sua posizione su HOLOMAP.</p>
   <dl id="luoghi"></dl>
 </section>
-
 </main>
 </div>
-<footer>Prototipo privato · solo il Capitolo 15 è scritto; il resto del sommario è una proposta di struttura.</footer>
-
+<footer>Prototipo privato · sommari dei Volumi I, II e III in bozza; scritti il capitolo 4 del Volume II e il capitolo 15 del Volume III.</footer>
 <script>
 {
 const TL='https://cambusadelfalcon.it/timeline/cronologia-star-wars.html';
 const HM='https://cambusadelfalcon.it/holomap/#';
+/* volumi: [numero, capitolo, slug se scritto] */
 const VOLS=[
- {id:'vecchia',n:'I',t:'La Vecchia Repubblica',a:'25000 – 1000 BBY',c:'#8D79C6'},
- {id:'alta',n:'II',t:"L'Alta Repubblica",a:'500 – 100 BBY',c:'#F0C05A'},
- {id:'caduta',n:'III',t:'La Caduta della Repubblica',a:'100 – 19 BBY',c:'#3B6FE0',open:1},
+ {id:'vecchia',n:'I',t:'La Vecchia Repubblica',a:'Dalle origini al 1032 BBY',c:'#8D79C6',parts:[
+  {n:'I',t:'Prima della Repubblica',a:'Origini',ch:[[1,'Il primo Tempio'],[2,'Il mondo dei cristalli']]},
+  {n:'II',t:'La nascita della Repubblica',a:'c. 25.000 BBY e oltre',ch:[[3,'I mondi fondatori'],[4,"L'iperspazio"],[5,"La fine dell'impero degli schiavisti"],[6,"Lo scisma dell'Ordu Aspectu"]]},
+  {n:'III',t:"L'ombra dei Sith",a:'c. 5000 BBY e oltre',ch:[[7,"I Cent'anni di Oscurità"],[8,'Il Tempio su Coruscant'],[9,'Le guerre tra Jedi e Sith']]},
+  {n:'IV',t:'Mandalore',a:'Date incerte',ch:[[10,'Le crociate mandaloriane'],[11,'La Spada Oscura'],[12,'Il sacco del Tempio']]},
+  {n:'V',t:"L'età oscura e la rinascita",a:'Fino al 1032 BBY',ch:[[13,'La caduta di Coruscant'],[14,"L'ultimo Sith"],[15,'La rinascita']]}]},
+ {id:'alta',n:'II',t:"L'Alta Repubblica",a:'c. 500 – 100 BBY',c:'#F0C05A',parts:[
+  {n:'I',t:"L'età dell'esplorazione",a:'c. 500 – 382 BBY',ch:[[1,'Una Repubblica che si allarga']]},
+  {n:'II',t:'Il Sentiero della Mano Aperta',a:'382 BBY',ch:[[2,'Il Sentiero'],[3,'La guerra infinita'],[4,'La crisi di Jedha','crisi-di-jedha'],[5,'Il Pianeta X'],[6,'La Notte del Dolore']]},
+  {n:'III',t:'Il secolo e mezzo di pace',a:'382 – 232 BBY',ch:[[7,'Gli eredi della notte'],[8,'I Grandi Lavori']]},
+  {n:'IV',t:'La tempesta',a:'232 – 230 BBY',ch:[[9,"Il Grande Disastro dell'iperspazio"],[10,'I Nihil allo scoperto'],[11,'Il faro'],[12,'I Drengir'],[13,'La Fiera della Repubblica'],[14,'Loden Greatstorm'],[15,'Il contrattacco'],[16,'La caduta di Starlight']]},
+  {n:'V',t:'La Zona di Occlusione',a:'230 – 228 BBY',ch:[[17,'Il Muro della Tempesta'],[18,'Dentro la Zona'],[19,'La battaglia di Eriadu'],[20,'La fine della Zona']]},
+  {n:'VI',t:'Il crepuscolo',a:'228 – 100 BBY',ch:[[21,'Brendok'],[22,'Gli omicidi dei Jedi'],[23,"La fine di un'età"]]}]},
+ {id:'caduta',n:'III',t:'La Caduta della Repubblica',a:'100 – 19 BBY',c:'#3B6FE0',parts:[
+  {n:'I',t:'Una Repubblica stanca',a:'c. 100 – 32 BBY',ch:[[1,'Il Senato paralizzato'],[2,'Il blocco di Naboo'],[3,'Il ritorno dei Sith']]},
+  {n:'II',t:'La crisi separatista',a:'32 – 22 BBY',ch:[[4,'Il Cancelliere Palpatine'],[5,'Dooku e la Confederazione'],[6,"L'esercito di Kamino"],[7,'Geonosis']]},
+  {n:'III',t:'Le Guerre dei Cloni',a:'22 – 19 BBY',ch:[[8,'Una guerra su mille fronti'],[9,"L'Orlo Esterno in fiamme"],[10,'Mandalore'],[11,'Gli ultimi assedi']]},
+  {n:'IV',t:'La fine della Repubblica',a:'19 BBY',ch:[[12,'La battaglia di Coruscant'],[13,'Utapau'],[14,'Il Cancelliere smascherato'],[15,"L'Ordine 66",'ordine-66'],[16,'Il Nuovo Ordine']]}]},
  {id:'impero',n:'IV',t:"Il Regno dell'Impero",a:'19 – 5 BBY',c:'#E23A4E'},
  {id:'ribellione',n:'V',t:"L'Era della Ribellione",a:'5 BBY – 4 ABY',c:'#E86F4B'},
  {id:'nuova',n:'VI',t:'La Nuova Repubblica',a:'4 – 34 ABY',c:'#58C08A'},
- {id:'ordine',n:'VII',t:"L'Ascesa del Primo Ordine",a:'34 – 35 ABY',c:'#E33161'}
+ {id:'ordine',n:'VII',t:"L'Ascesa del Primo Ordine",a:'34 – 35 ABY',c:'#E33161'},
+ {id:'jedi',n:'VIII',t:'Il Nuovo Ordine Jedi',a:'Dal 35 ABY',c:'#E7D9A6'}
 ];
-const PARTS=[
- {n:'I',t:'Una Repubblica stanca',a:'c. 100 – 32 BBY',ch:[[1,'Il Senato paralizzato'],[2,'Il blocco di Naboo'],[3,'Il ritorno dei Sith']]},
- {n:'II',t:'La crisi separatista',a:'32 – 22 BBY',ch:[[4,'Il Cancelliere Palpatine'],[5,'Dooku e la Confederazione'],[6,"L'esercito di Kamino"],[7,'Geonosis']]},
- {n:'III',t:'Le Guerre dei Cloni',a:'22 – 19 BBY',ch:[[8,'Una guerra su mille fronti'],[9,"L'Orlo Esterno in fiamme"],[10,'Mandalore'],[11,'Gli ultimi assedi']]},
- {n:'IV',t:'La fine della Repubblica',a:'19 BBY',ch:[[12,'La battaglia di Coruscant'],[13,'Utapau'],[14,'Il Cancelliere smascherato'],[15,"L'Ordine 66",'ordine-66'],[16,'Il Nuovo Ordine']]}
-];
+const INTRO={
+ vecchia:['Delle origini della galassia gli archivi conservano poco: nomi di mondi, guerre di cui resta solo l\'eco, istituzioni che nacquero e caddero nell\'arco di millenni.','Questo volume raccoglie ciò che se ne sa con certezza, dalla nascita dell\'Ordine Jedi e della Repubblica fino alla rinascita della Repubblica nel 1032 BBY, quando dopo secoli di guerra cominciò la Grande Pace.'],
+ alta:['Mezzo millennio dopo la sua rinascita, la Repubblica visse la sua età più luminosa: si spingeva verso la Frontiera, costruiva fari e avamposti, e i Jedi viaggiavano con lei come custodi della pace.','Questo volume segue quell\'età dall\'esplorazione alla sua lenta fine: la crisi del Sentiero della Mano Aperta, l\'ascesa dei Nihil, la caduta di Starlight, la Zona di Occlusione e gli ultimi decenni prima della Caduta.'],
+ caduta:['Dopo secoli di prosperità, la Repubblica Galattica entrò nel suo ultimo secolo appesantita dalla burocrazia, divisa fra mondi del Nucleo e sistemi periferici, incapace di governare i conflitti che nascevano ai suoi confini.','Questo volume segue la sua caduta in quattro parti: la lenta crisi delle istituzioni, la secessione di migliaia di sistemi, la guerra che ne seguì e la notte in cui tutto finì, con la nascita dell\'Impero.']
+};
+const CH={
+ 'ordine-66':{v:'caduta',p:'IV',n:15,t:"L'Ordine 66"},
+ 'crisi-di-jedha':{v:'alta',p:'II',n:4,t:'La crisi di Jedha'}
+};
 const PL={coruscant:['Coruscant',771.8,826.6,'cw'],kamino:['Kamino',0,0,'cw'],christophsis:['Christophsis',0,0,'cw'],ryloth:['Ryloth',0,0,'cw'],umbara:['Umbara',0,0,'cw'],
  utapau:['Utapau',890.4,1402.8,'cw'],kashyyyk:['Kashyyyk',1048,822.4,'cw'],felucia:['Felucia',1176,618,'cw'],mygeeto:['Mygeeto',740.1,538,'cw'],
  saleucami:['Saleucami',1199.7,728.8,'cw'],'cato-neimoidia':['Cato Neimoidia',894.9,903.3,'cw'],kaller:['Kaller',757,570.3,'cw'],bracca:['Bracca',1037,774,'cw'],
- ilum:['Ilum',529.4,682.4,'cw'],dagobah:['Dagobah',863.1,1384.1,'gcw'],tatooine:['Tatooine',1142.9,1219,'gcw']};
-const MAP=['coruscant','utapau','kashyyyk','felucia','mygeeto','saleucami','cato-neimoidia','kaller','bracca','ilum'];
-const NOTE={
- palpatine:['Palpatine','Cancelliere Supremo della Repubblica dal 32 BBY; in segreto il Signore dei Sith Darth Sidious.'],
- windu:['Mace Windu','Maestro del Consiglio Jedi; guidò il tentativo di arresto del Cancelliere con Kit Fisto, Agen Kolar e Saesee Tiin.'],
- kenobi:['Obi-Wan Kenobi','Maestro Jedi e generale; alla vigilia dell\'ordine guidava la caccia a Grievous.'],
- cody:['Cody','Comandante clone del 212° Battaglione d\'attacco, al fianco di Kenobi per tutta la guerra.'],
- yoda:['Yoda','Gran Maestro dell\'Ordine Jedi; sul fronte di Kashyyyk alla vigilia dell\'ordine.'],
- gree:['Gree','Comandante clone del 41° Corpo d\'élite, di stanza su Kashyyyk.'],
- secura:['Aayla Secura','Maestra Jedi e generale sul fronte di Felucia.'],
- mundi:['Ki-Adi-Mundi','Maestro del Consiglio Jedi, alla guida dell\'assedio di Mygeeto.'],
- allie:['Stass Allie','Maestra Jedi del Consiglio, sul fronte di Saleucami.'],
- koon:['Plo Koon','Maestro del Consiglio Jedi e pilota, sul fronte di Cato Neimoidia.'],
- billaba:['Depa Billaba','Maestra Jedi, già membro del Consiglio, al comando sul fronte di Kaller.'],
- dume:['Caleb Dume','Padawan di Depa Billaba; sopravvisse cambiando nome.'],
- cf99:['Clone Force 99','Squadra di cloni con mutazioni genetiche volute, detta anche «Bad Batch».'],
- tapal:['Jaro Tapal','Maestro Jedi, maestro di Cal Kestis.'],
- kestis:['Cal Kestis','Padawan di Jaro Tapal; sopravvisse nascondendosi su Bracca.'],
- tano:['Ahsoka Tano','Ex padawan di Anakin Skywalker, uscita dall\'Ordine prima della fine della guerra.'],
- rex:['Rex','Capitano e poi comandante clone della 501ª Legione, vicino ad Ahsoka Tano.'],
- vader:['Darth Vader','Nome Sith del cavaliere Jedi Anakin Skywalker, nuovo apprendista di Sidious.'],
- shaak:['Shaak Ti','Maestra Jedi del Consiglio, presente al Tempio la notte dell\'assalto.'],
- drallig:['Cin Drallig','Maestro d\'armi del Tempio Jedi.'],
- grogu:['Grogu','Giovane allievo del Tempio, della stessa specie di Yoda.'],
- beq:['Kelleran Beq','Maestro Jedi che portò in salvo Grogu dal Tempio.'],
- organa:['Bail Organa','Senatore di Alderaan, vicino ai Jedi.'],
- appo:['Appo','Comandante clone della 501ª Legione durante l\'assalto al Tempio.']
+ ilum:['Ilum',529.4,682.4,'cw'],dagobah:['Dagobah',863.1,1384.1,'gcw'],tatooine:['Tatooine',1142.9,1219,'gcw'],
+ jedha:['Jedha',554.2,852.6,'hr'],eiram:['Eiram',634.3,1358.4,'hr'],dalna:['Dalna',624.4,1366.6,'hr']};
+const MAPS={
+ o66:{c:'coruscant',col:'#3B6FE0',pts:['coruscant','utapau','kashyyyk','felucia','mygeeto','saleucami','cato-neimoidia','kaller','bracca','ilum'],
+  lab:{kaller:[-16,26,'end'],mygeeto:[14,-14,'start'],kashyyyk:[16,30,'start'],bracca:[16,-12,'start'],'cato-neimoidia':[16,28,'start'],coruscant:[-16,30,'end'],ilum:[-16,8,'end']}},
+ jedha:{c:'jedha',col:'#F0C05A',pts:['jedha','coruscant','eiram','dalna'],lab:{jedha:[-18,8,'end'],eiram:[-18,-4,'end'],dalna:[18,26,'start'],coruscant:[16,8,'start']}}
 };
-const WATCH=[
- ['episodio-iii-la-vendetta-dei-sith-100','Episodio III – La vendetta dei Sith','film · l\'ordine, Utapau, Kashyyyk, il Tempio'],
- ['the-clone-wars-99','The Clone Wars – Stagione 7','serie animata · Ahsoka e Rex sul Tribunal'],
- ['the-bad-batch-118','The Bad Batch – Stagione 1','serie animata · Kaller e la Clone Force 99'],
- ['kanan-l-ultimo-padawan-93','Kanan – L\'ultimo padawan','fumetto · Depa Billaba e Caleb Dume'],
- ['jedi-fallen-order-141','Jedi: Fallen Order','videogioco · Cal Kestis e Jaro Tapal']
-];
+const NOTE={
+ 'ordine-66':{
+  palpatine:['Palpatine','Cancelliere Supremo della Repubblica dal 32 BBY; in segreto il Signore dei Sith Darth Sidious.'],
+  windu:['Mace Windu','Maestro del Consiglio Jedi; guidò il tentativo di arresto del Cancelliere con Kit Fisto, Agen Kolar e Saesee Tiin.'],
+  kenobi:['Obi-Wan Kenobi','Maestro Jedi e generale; alla vigilia dell\'ordine guidava la caccia a Grievous.'],
+  cody:['Cody','Comandante clone del 212° Battaglione d\'attacco, al fianco di Kenobi per tutta la guerra.'],
+  yoda:['Yoda','Gran Maestro dell\'Ordine Jedi; sul fronte di Kashyyyk alla vigilia dell\'ordine.'],
+  gree:['Gree','Comandante clone del 41° Corpo d\'élite, di stanza su Kashyyyk.'],
+  secura:['Aayla Secura','Maestra Jedi e generale sul fronte di Felucia.'],
+  mundi:['Ki-Adi-Mundi','Maestro del Consiglio Jedi, alla guida dell\'assedio di Mygeeto.'],
+  allie:['Stass Allie','Maestra Jedi del Consiglio, sul fronte di Saleucami.'],
+  koon:['Plo Koon','Maestro del Consiglio Jedi e pilota, sul fronte di Cato Neimoidia.'],
+  billaba:['Depa Billaba','Maestra Jedi, già membro del Consiglio, al comando sul fronte di Kaller.'],
+  dume:['Caleb Dume','Padawan di Depa Billaba; sopravvisse cambiando nome.'],
+  cf99:['Clone Force 99','Squadra di cloni con mutazioni genetiche volute.'],
+  tapal:['Jaro Tapal','Maestro Jedi, maestro di Cal Kestis.'],
+  kestis:['Cal Kestis','Padawan di Jaro Tapal; sopravvisse nascondendosi su Bracca.'],
+  tano:['Ahsoka Tano','Ex padawan di Anakin Skywalker, uscita dall\'Ordine prima della fine della guerra.'],
+  rex:['Rex','Capitano e poi comandante clone della 501ª Legione, vicino ad Ahsoka Tano.'],
+  vader:['Darth Vader','Nome Sith del cavaliere Jedi Anakin Skywalker, nuovo apprendista di Sidious.'],
+  shaak:['Shaak Ti','Maestra Jedi del Consiglio, presente al Tempio la notte dell\'assalto.'],
+  drallig:['Cin Drallig','Maestro d\'armi del Tempio Jedi.'],
+  grogu:['Grogu','Giovane allievo del Tempio, della stessa specie di Yoda.'],
+  beq:['Kelleran Beq','Maestro Jedi che portò in salvo Grogu dal Tempio.'],
+  organa:['Bail Organa','Senatore di Alderaan, vicino ai Jedi.'],
+  appo:['Appo','Comandante clone della 501ª Legione durante l\'assalto al Tempio.']},
+ 'crisi-di-jedha':{
+  leebon:['Leebon','Maestro Jedi, rappresentante dell\'Ordine nella Convocazione della Forza.'],
+  phantu:['Phan-tu Zenn','Principe ereditario di Eiram.'],
+  xiri:["Xiri A'lbaran","Principessa ereditaria di E'ronoh."],
+  morton:['Morton San Tekka','Membro della famiglia San Tekka, scelto per moderare il vertice.'],
+  madre:['La Madre','Guida del Sentiero della Mano Aperta, il cui nome era Elecia Zeveron.'],
+  sun:['Creighton Sun','Maestro Jedi presente al vertice.'],
+  forte:['Aida Forte','Cavaliere Jedi, compagna di indagini di Creighton Sun.'],
+  sho:['Silandra Sho','Maestra Jedi in visita sulla luna.'],
+  mac:['Vildar Mac','Maestro Jedi di stanza su Jedha.'],
+  cathley:['Matthea Cathley','Padawan del maestro Leebon.'],
+  sirrek:['Tey Sirrek','Vigilante della Città Santa.'],
+  graf:['Tilson Graf','Membro della famiglia Graf, nominato mediatore dalla Repubblica.'],
+  araldo:["L'Araldo",'Seconda guida del Sentiero della Mano Aperta.'],
+  yana:['Yana Ro','Evereni del Sentiero, cugina di Marda Ro.'],
+  malagan:['Sav Malagán','Padawan dell\'Ordine Jedi.'],
+  oliviah:['Oliviah Zeveron','Cavaliere Jedi, aiutante del maestro Leebon.'],
+  marda:['Marda Ro','Evereni del Sentiero della Mano Aperta, cugina di Yana Ro.']}
+};
+const WATCH={
+ o66:[['episodio-iii-la-vendetta-dei-sith-100','Episodio III – La vendetta dei Sith','film · l\'ordine, Utapau, Kashyyyk, il Tempio'],['the-clone-wars-99','The Clone Wars – Stagione 7','serie animata · Ahsoka e Rex sul Tribunal'],['the-bad-batch-118','The Bad Batch – Stagione 1','serie animata · Kaller e la Clone Force 99'],['kanan-l-ultimo-padawan-93','Kanan – L\'ultimo padawan','fumetto · Depa Billaba e Caleb Dume'],['jedi-fallen-order-141','Jedi: Fallen Order','videogioco · Cal Kestis e Jaro Tapal']],
+ jedha:[['l-alta-repubblica-la-battaglia-di-jedha-35','L\'Alta Repubblica – La Battaglia di Jedha','romanzo · il vertice, le bombe, la battaglia'],['l-alta-repubblica-2022-l-equilibrio-della--36','L\'Alta Repubblica – L\'Equilibrio della Forza','fumetto · Vildar Mac e i furti di reliquie'],['l-alta-repubblica-2022-battaglia-per-la-fo-38','L\'Alta Repubblica – Battaglia per la Forza','fumetto · la cripta e il Livellatore'],['l-alta-repubblica-convergenza-29','L\'Alta Repubblica – Convergenza','romanzo · la guerra tra Eiram ed E\'ronoh, prima di Jedha']]
+};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vol=id=>VOLS.find(v=>v.id===id);
+const written=v=>(v.parts||[]).reduce((a,p)=>a+p.ch.filter(c=>c[2]).length,0);
+const total=v=>(v.parts||[]).reduce((a,p)=>a+p.ch.length,0);
 
 /* sommario laterale */
-$('#toc').innerHTML='<h3>Sommario</h3>'+VOLS.map(v=>`<details class="vol${v.open?'':' wip'}" style="--c:${v.c}"${v.open?' open':''}><summary><b>${v.n}</b><span>${esc(v.t)}</span></summary>`+
- (v.open?PARTS.map(p=>`<details class="part" open><summary>Parte ${p.n} · ${esc(p.t)}</summary><ol>`+p.ch.map(c=>c[2]?`<li><a href="#${c[2]}">${c[0]}. ${esc(c[1])}</a></li>`:`<li><span>${c[0]}. ${esc(c[1])}</span></li>`).join('')+'</ol></details>').join('')
+$('#toc').innerHTML='<h3>Sommario</h3>'+VOLS.map(v=>`<details class="vol${v.parts?'':' wip'}" style="--c:${v.c}"${v.parts?' open':''}><summary><b>${v.n}</b><span>${esc(v.t)}</span></summary>`+
+ (v.parts?`<div class="sec"><a href="#volume-${v.id}">Introduzione</a></div>`+v.parts.map(p=>`<details class="part"><summary>Parte ${p.n} · ${esc(p.t)}</summary><ol>`+p.ch.map(c=>c[2]?`<li><a href="#${c[2]}">${c[0]}. ${esc(c[1])}</a></li>`:`<li><span>${c[0]}. ${esc(c[1])}</span></li>`).join('')+'</ol></details>').join('')+`<div class="sec"><a href="#frammenti-${v.id}">Frammenti dell'era</a></div>`
   :'<ol><li><span>Volume da scrivere</span></li></ol>')+'</details>').join('')+
- '<div class="apx"><a href="#frontespizio">Frontespizio</a><a href="#volume-caduta">Volume III · introduzione</a><a href="#nomi">Indice dei nomi</a><a href="#luoghi">Indice dei luoghi</a></div>';
+ '<div class="apx"><a href="#frontespizio">Frontespizio</a><a href="#frammenti">Frammenti</a><a href="#antologie">Antologie</a><a href="#nomi">Indice dei nomi</a><a href="#luoghi">Indice dei luoghi</a></div>';
+document.querySelectorAll('.toc .part').forEach(d=>{if(d.querySelector('a'))d.open=true});
 
 /* frontespizio */
-$('#vols').innerHTML=VOLS.map(v=>`<a class="vc cut${v.open?'':' wip'}" style="--c:${v.c}" href="#${v.open?'volume-'+v.id:'frontespizio'}"><span class="n">${v.n}</span><h2>${esc(v.t)}</h2><span class="s">${v.a}</span><span class="st">${v.open?'1 capitolo su 16':'In preparazione'}</span></a>`).join('');
+$('#vols').innerHTML=VOLS.map(v=>`<a class="vc cut${v.parts?'':' wip'}" style="--c:${v.c}" href="#${v.parts?'volume-'+v.id:'frontespizio'}"><span class="n">${v.n}</span><h2>${esc(v.t)}</h2><span class="s">${esc(v.a)}</span><span class="st">${v.parts?`Sommario in bozza · <b>${written(v)}</b> su ${total(v)} capitoli`:'In preparazione'}</span></a>`).join('');
 
-/* pagina del volume III */
-$('#v-volume').innerHTML=`<div class="volhead"><div class="k">Volume III · 100 – 19 BBY</div><h1>La Caduta della Repubblica</h1><div class="aur">Caduta della Repubblica</div></div>
-<p class="lead">Dopo secoli di prosperità, la Repubblica Galattica entrò nel suo ultimo secolo appesantita dalla burocrazia, divisa fra mondi del Nucleo e sistemi periferici, incapace di governare i conflitti che nascevano ai suoi confini.</p>
-<p class="lead">Questo volume segue la sua caduta in quattro parti: la lenta crisi delle istituzioni, la secessione di migliaia di sistemi, la guerra che ne seguì e la notte in cui tutto finì, con la nascita dell'Impero.</p>
-<div class="parts">`+PARTS.map(p=>`<section class="pt cut"><h2><small>Parte ${p.n}</small>${esc(p.t)}</h2><div class="span">${p.a}</div><ol>`+p.ch.map(c=>`<li><i>${c[0]}</i>${c[2]?`<a href="#${c[2]}">${esc(c[1])}</a><em>12 min</em>`:`<span>${esc(c[1])}</span><em>in preparazione</em>`}</li>`).join('')+'</ol></section>').join('')+'</div>';
+/* pagina di volume */
+const renderVol=v=>{
+ $('#v-volume').style.setProperty('--era',v.c);
+ $('#v-volume').innerHTML=`<div class="volhead"><div class="k">Volume ${v.n} · ${esc(v.a)}</div><h1>${esc(v.t)}</h1><div class="aur">${esc(v.t)}</div></div>`+
+ (INTRO[v.id]||[]).map(t=>`<p class="lead">${esc(t)}</p>`).join('')+
+ '<div class="parts">'+v.parts.map(p=>`<section class="pt cut"><h2><small>Parte ${p.n}</small>${esc(p.t)}</h2><div class="span">${esc(p.a)}</div><ol>`+p.ch.map(c=>`<li><i>${c[0]}</i>${c[2]?`<a href="#${c[2]}">${esc(c[1])}</a><em>scritto</em>`:`<span class="dr">${esc(c[1])}</span><em>in preparazione</em>`}</li>`).join('')+'</ol></section>').join('')+
+ `<section class="pt cut"><h2><small>In fondo al volume</small>Frammenti dell'era</h2><div class="span">Storie dell'era senza un momento preciso</div><p class="nfl">Da definire mentre si scrivono i capitoli.</p></section></div>`};
+const renderFr=(v)=>{
+ $('#v-sezione').innerHTML=v?`<div class="volhead" style="--era:${v.c}"><div class="k">Volume ${v.n} · in fondo al volume</div><h1>Frammenti dell'era</h1></div><p class="lead">Racconti di quest'era che gli archivi non sanno collocare in un momento preciso.</p><div class="empty">Nessun frammento ancora raccolto.</div>`:'' };
 
 /* link di luoghi e date */
 document.querySelectorAll('a.yr').forEach(a=>a.href=a.getAttribute('href').replace('TL',TL));
 document.querySelectorAll('a.pl').forEach(a=>{const p=PL[a.dataset.p];a.href=HM+a.dataset.p+(p?'/'+p[3]:'');a.target='_blank';a.rel='noopener';a.title='Apri su HOLOMAP'});
-$('#watch').innerHTML=WATCH.map(w=>`<li><a href="${TL}#opera-${w[0]}" target="_blank" rel="noopener">${esc(w[1])} →</a><small>${esc(w[2])}</small></li>`).join('');
+document.querySelectorAll('[data-watch]').forEach(u=>u.innerHTML=(WATCH[u.dataset.watch]||[]).map(w=>`<li><a href="${TL}#opera-${w[0]}" target="_blank" rel="noopener">${esc(w[1])} →</a><small>${esc(w[2])}</small></li>`).join(''));
 
-/* note a margine: alla prima comparsa di ogni nome */
-const seen=new Set();
-document.querySelectorAll('#body-ordine-66 .nm').forEach(s=>{
-  const k=s.dataset.n;if(seen.has(k)||!NOTE[k])return;seen.add(k);
-  const p=s.closest('p');const n=document.createElement('aside');n.className='note';n.id='n-'+k;
-  n.innerHTML=`<b>${esc(NOTE[k][0])}</b>${esc(NOTE[k][1])}`;p.parentNode.insertBefore(n,p);
+/* note a margine: alla prima comparsa di ogni nome, per capitolo */
+document.querySelectorAll('.body[data-ch]').forEach(b=>{
+ const N=NOTE[b.dataset.ch]||{},seen=new Set();
+ b.querySelectorAll('.nm').forEach(s=>{
+  const k=s.dataset.n;if(seen.has(k)||!N[k])return;seen.add(k);
+  const p=s.closest('p');const n=document.createElement('aside');n.className='note';n.id='n-'+b.dataset.ch+'-'+k;
+  n.innerHTML=`<b>${esc(N[k][0])}</b>${esc(N[k][1])}`;const box=s.closest('.nfb');if(box)box.appendChild(n);else p.parentNode.insertBefore(n,p);
   s.tabIndex=0;s.setAttribute('aria-describedby',n.id)});
-document.querySelectorAll('#body-ordine-66 .nm').forEach(s=>{
-  const n=document.getElementById('n-'+s.dataset.n);if(!n)return;
+ b.querySelectorAll('.nm').forEach(s=>{const n=document.getElementById('n-'+b.dataset.ch+'-'+s.dataset.n);if(!n)return;
   const on=v=>n.classList.toggle('hl',v);
   s.addEventListener('mouseenter',()=>on(true));s.addEventListener('mouseleave',()=>on(false));
-  s.addEventListener('focus',()=>on(true));s.addEventListener('blur',()=>on(false))});
+  s.addEventListener('focus',()=>on(true));s.addEventListener('blur',()=>on(false))})});
 
 /* indici */
-$('#nomi').innerHTML=Object.keys(NOTE).sort((a,b)=>NOTE[a][0].localeCompare(NOTE[b][0],'it')).map(k=>`<div><dt>${esc(NOTE[k][0])}</dt><dd>Vol. III, <a href="#ordine-66">cap. 15 · L'Ordine 66</a></dd></div>`).join('');
-$('#luoghi').innerHTML=Object.keys(PL).sort((a,b)=>PL[a][0].localeCompare(PL[b][0],'it')).map(k=>`<div><dt>${esc(PL[k][0])}</dt><dd>Vol. III, <a href="#ordine-66">cap. 15</a> · <a href="${HM}${k}/${PL[k][3]}" target="_blank" rel="noopener">HOLOMAP ⌖</a></dd></div>`).join('');
+const nomi={};Object.entries(NOTE).forEach(([ch,N])=>Object.values(N).forEach(x=>{(nomi[x[0]]=nomi[x[0]]||[]).push(ch)}));
+const chl=ch=>{const c=CH[ch],v=vol(c.v);return `<a href="#${ch}">Vol. ${v.n}, cap. ${c.n} · ${esc(c.t)}</a>`};
+$('#nomi').innerHTML=Object.keys(nomi).sort((a,b)=>a.localeCompare(b,'it')).map(k=>`<div><dt>${esc(k)}</dt><dd>${nomi[k].map(chl).join(' · ')}</dd></div>`).join('');
+const luoghi={};document.querySelectorAll('.body[data-ch] a.pl').forEach(a=>{const ch=a.closest('.body').dataset.ch;(luoghi[a.dataset.p]=luoghi[a.dataset.p]||new Set()).add(ch)});
+$('#luoghi').innerHTML=Object.keys(luoghi).sort((a,b)=>PL[a][0].localeCompare(PL[b][0],'it')).map(k=>`<div><dt>${esc(PL[k][0])}</dt><dd>${[...luoghi[k]].map(chl).join(' · ')} · <a href="${HM}${k}/${PL[k][3]}" target="_blank" rel="noopener">HOLOMAP ⌖</a></dd></div>`).join('');
 
-/* carta del capitolo */
-{const cx=770,cy=900;let g=`<defs><radialGradient id="gd"><stop offset="0" stop-color="#6fd9ff" stop-opacity=".18"/><stop offset=".6" stop-color="#2b6f8c" stop-opacity=".06"/><stop offset="1" stop-color="#03070d" stop-opacity="0"/></radialGradient></defs>
-<circle cx="${cx}" cy="${cy}" r="600" fill="url(#gd)"/><g fill="none" stroke="#6fd9ff">`+[600,470,340,210,110].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-opacity="${i?.12:.4}" stroke-width="${i?1.5:2.5}"/>`).join('')+
-`<line x1="${cx-600}" y1="${cy}" x2="${cx+600}" y2="${cy}" stroke-opacity=".08" stroke-width="1.5"/><line x1="${cx}" y1="${cy-600}" x2="${cx}" y2="${cy+600}" stroke-opacity=".08" stroke-width="1.5"/></g>`;
- const [ox,oy]=[PL.coruscant[1],PL.coruscant[2]];
- g+=MAP.filter(k=>k!=='coruscant').map(k=>`<line x1="${ox}" y1="${oy}" x2="${PL[k][1]}" y2="${PL[k][2]}" stroke="#3B6FE0" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 8"/>`).join('');
- const lab={kaller:[-16,26,'end'],mygeeto:[14,-14,'start'],kashyyyk:[16,30,'start'],bracca:[16,-12,'start'],'cato-neimoidia':[16,28,'start'],coruscant:[-16,30,'end'],ilum:[-16,8,'end'],utapau:[16,8,'start'],felucia:[16,-8,'start'],saleucami:[16,10,'start']};
- g+=MAP.map(k=>{const p=PL[k],l=lab[k]||[16,8,'start'],c=k==='coruscant';return `<a href="${HM}${k}/${p[3]}" target="_blank" rel="noopener"><title>${esc(p[0])} su HOLOMAP</title><circle cx="${p[1]}" cy="${p[2]}" r="${c?22:16}" fill="none" stroke="${c?'#ffb85c':'#6fd9ff'}" stroke-opacity=".5" stroke-width="2"/><circle class="pin" cx="${p[1]}" cy="${p[2]}" r="${c?10:8}" fill="${c?'#ffb85c':'#6fd9ff'}"/><text x="${p[1]+l[0]}" y="${p[2]+l[1]}" text-anchor="${l[2]}">${esc(p[0])}</text></a>`}).join('');
- $('#cmap').innerHTML=g}
+/* carte dei capitoli */
+document.querySelectorAll('svg[data-map]').forEach(svg=>{const M=MAPS[svg.dataset.map];if(!M)return;const cx=770,cy=900,gid='g-'+svg.dataset.map;
+ let g=`<defs><radialGradient id="${gid}"><stop offset="0" stop-color="#6fd9ff" stop-opacity=".18"/><stop offset=".6" stop-color="#2b6f8c" stop-opacity=".06"/><stop offset="1" stop-color="#03070d" stop-opacity="0"/></radialGradient></defs>
+<circle cx="${cx}" cy="${cy}" r="600" fill="url(#${gid})"/><g fill="none" stroke="#6fd9ff">`+[600,470,340,210,110].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-opacity="${i?.12:.4}" stroke-width="${i?1.5:2.5}"/>`).join('')+
+ `<line x1="${cx-600}" y1="${cy}" x2="${cx+600}" y2="${cy}" stroke-opacity=".08" stroke-width="1.5"/><line x1="${cx}" y1="${cy-600}" x2="${cx}" y2="${cy+600}" stroke-opacity=".08" stroke-width="1.5"/></g>`;
+ const o=PL[M.c];
+ g+=M.pts.filter(k=>k!==M.c).map(k=>`<line x1="${o[1]}" y1="${o[2]}" x2="${PL[k][1]}" y2="${PL[k][2]}" stroke="${M.col}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 8"/>`).join('');
+ g+=M.pts.map(k=>{const p=PL[k],l=M.lab[k]||[16,8,'start'],c=k===M.c;return `<a href="${HM}${k}/${p[3]}" target="_blank" rel="noopener"><title>${esc(p[0])} su HOLOMAP</title><circle cx="${p[1]}" cy="${p[2]}" r="${c?22:16}" fill="none" stroke="${c?'#ffb85c':'#6fd9ff'}" stroke-opacity=".5" stroke-width="2"/><circle class="pin" cx="${p[1]}" cy="${p[2]}" r="${c?10:8}" fill="${c?'#ffb85c':'#6fd9ff'}"/><text x="${p[1]+l[0]}" y="${p[2]+l[1]}" text-anchor="${l[2]}">${esc(p[0])}</text></a>`}).join('');
+ svg.innerHTML=g});
 
 /* navigazione */
-const crumb=h=>{const c=$('#crumb');
-  if(h==='ordine-66')c.innerHTML='<span><a href="#volume-caduta">Vol. III · La Caduta della Repubblica</a></span><span>Parte IV</span><span>Cap. 15 · L\'Ordine 66</span>';
-  else if(h==='volume-caduta')c.innerHTML='<span>Vol. III · La Caduta della Repubblica</span>';
-  else if(h==='nomi')c.innerHTML='<span>Indice dei nomi</span>';
-  else if(h==='luoghi')c.innerHTML='<span>Indice dei luoghi</span>';
-  else c.innerHTML='<span>Frontespizio</span>'};
-const show=()=>{let h=location.hash.slice(1);
-  const id={'ordine-66':'v-ordine-66','volume-caduta':'v-volume',nomi:'v-nomi',luoghi:'v-luoghi'}[h]||'v-frontespizio';
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
-  const era=h==='ordine-66'||h==='volume-caduta'?'#3B6FE0':'#6fd9ff';document.documentElement.style.setProperty('--era',era);
-  document.querySelectorAll('.toc a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
-  crumb(h);document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
-  if(!/^s\d/.test(h))scrollTo(0,0)};
+const crumb=h=>{let c='<span>Frontespizio</span>';
+ if(CH[h]){const x=CH[h],v=vol(x.v);c=`<span><a href="#volume-${v.id}">Vol. ${v.n} · ${esc(v.t)}</a></span><span>Parte ${x.p}</span><span>Cap. ${x.n} · ${esc(x.t)}</span>`}
+ else if(h.startsWith('volume-')){const v=vol(h.slice(7));if(v)c=`<span>Vol. ${v.n} · ${esc(v.t)}</span>`}
+ else if(h.startsWith('frammenti-')){const v=vol(h.slice(10));if(v)c=`<span><a href="#volume-${v.id}">Vol. ${v.n} · ${esc(v.t)}</a></span><span>Frammenti dell'era</span>`}
+ else if(h==='frammenti')c='<span>Frammenti</span>';else if(h==='antologie')c='<span>Antologie</span>';
+ else if(h==='nomi')c='<span>Indice dei nomi</span>';else if(h==='luoghi')c='<span>Indice dei luoghi</span>';
+ $('#crumb').innerHTML=c};
+const show=()=>{const h=location.hash.slice(1);let id='v-frontespizio';
+ if(CH[h])id='v-'+h;
+ else if(h.startsWith('volume-')&&vol(h.slice(7))?.parts){renderVol(vol(h.slice(7)));id='v-volume'}
+ else if(h.startsWith('frammenti-')&&vol(h.slice(10))?.parts){renderFr(vol(h.slice(10)));id='v-sezione'}
+ else if(['frammenti','antologie','nomi','luoghi'].includes(h))id='v-'+h;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+ document.querySelectorAll('.toc a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+ crumb(h);document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 $('#menu').addEventListener('click',()=>{const o=document.body.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
 }
+
 </script>
 </body>
 </html>
