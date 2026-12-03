@@ -32,16 +32,12 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica).
 ## Legends [L] · bozza da approvare
 I Capitoli Legends si numerano L<n>.<k>: il k-esimo capitolo Legends dopo il capitolo canon n (L0.k = prologo, prima del capitolo 1). Visibili solo con l'Interruttore Legends.
 
-### Prologo Legends (prima del Volume I, scritto il 3 dicembre 2026)
-- **L0.1 Prima della storia** · c. 13 miliardi – 100.000 BBY: la galassia, la prima vita (Goroth Prime, Jerrilek), i Sharu, i Columi, i Gree, i Kwa. *(scritto)*
-- **L0.2 La guerra di Notron** · c. 200.000 BBY: Zhell e Taung su Coruscant, l'eruzione, i Dha Werda Verda, l'esilio dei Taung. *(scritto)*
-- **L0.3 Gli Architetti** · c. 100.000–30.000 BBY: i Celestiali, Centerpoint e il sistema corelliano, i popoli servitori, la scomparsa, le tracce. *(scritto)*
-- **L0.4 L'Impero Infinito** · c. 35.000–25.200 BBY: i Rakata e i Kwa, la Forgia Stellare, le Mappe Stellari, Adas su Korriban, la piaga, Tatooine. *(scritto)*
-- **L0.5 I primi voli** · c. 27.500–25.100 BBY: navi dormienti, tumbledrive, Herglic, i Sith su Ziost, i cannoni iperspaziali, Duro, il Tetraedro, l'Impero Azzurro. *(scritto)*
-- **L0.6 Xim il Despota** · c. 25.130–25.100 BBY: i Tionesi, Xer VIII, il Regno di Cron, le guerre con gli Hutt, Vontor. *(scritto)*
-- I Je'daii di Tython restano un Blocco Legends nel cap. 1 (contraddicono l'origine canonica dei Jedi). *(scritto)*
-- Verificato il 3 dicembre 2026 su Wookieepedia (Pre-Republic era e pagine anno, dal 13 miliardi al 25.053 BBY).
-- Esclusi: Abeloth e il legame Celestiali–Mortis (rischio di contraddire il canone); l'arrivo dei Taung su Mandalore, che va nella parte su Mandalore; i dettagli dei Je'daii (Dawn of the Jedi); l'origine dei Pau'an e degli Utai da coloni (rischio di contraddire il canone).
+### Prologo (volume canon, prima del Volume I) — 4 dicembre 2026
+- **1 La Forza e i mondi** (canon) · la galassia, i midi-chlorian e il Pozzo della Vita, Mortis, il kyber di Ilum, gli Exogorth, i primi popoli. *(scritto)*
+  - L1.1 Prima della storia · L1.2 La guerra di Notron · L1.3 Gli Architetti *(Legends, scritti)*
+- **2 I primi viaggiatori** (canon) · i Dathmiri da Peridea, Seatos e Arcana, Coruscant (100.000 BBY), Utapau (57.000), Batuu, i purrgil e l'iperguida, i Devaroniani, i Gossam su Felucia, Empress Teta. *(scritto)*
+  - L2.1 L'Impero Infinito · L2.2 I primi voli · L2.3 Xim il Despota *(Legends, scritti)*
+- I fatti diventati canon sono stati tolti dai capitoli Legends (Devaroniani, Gossam su Felucia). I Je'daii restano un Blocco Legends nel cap. 1 del Volume I.
 
 ### Dentro il volume
 - **L3.1 La Costituzione Galattica** · la fondazione Legends (25.053 BBY, in nota; vale la data canon), i Fondatori del Nucleo, le Guerre di Unificazione.
