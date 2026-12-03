@@ -72,10 +72,10 @@ _Avoid_: espanso, EU, apocrifo
 Il comando globale, spento di default e ricordato tra le visite, che mostra o nasconde tutto il **Legends**, carte comprese.
 _Avoid_: filtro, modalità
 
-**Blocco Legends**:
-Uno o più paragrafi interi di **Legends** dentro un **Capitolo**, distinti per colore; non si mescolano mai a frasi canon.
-_Avoid_: nota legends, inserto
+**Passo Legends**:
+Un paragrafo o un inciso di **Legends** dentro un **Capitolo** canon, scritto con la stessa voce del racconto e distinto solo dal colore; aggiunge particolari dove il canone tace e non ripete né contraddice ciò che il canone dice.
+_Avoid_: blocco Legends, nota legends, inserto, riquadro
 
 **Capitolo Legends**:
-Un **Capitolo** interamente **Legends**, per i buchi che il canone lascia vuoti; esiste solo con l'**Interruttore Legends** acceso. Con l'**Interruttore Legends** acceso, canon e Legends formano un'unica numerazione cronologica per volume, e i **Capitoli Legends** portano la L (3, L4, 5…); con l'interruttore spento restano solo i numeri canon (3, 4…). Nei rimandi interni si cita il titolo, non il numero.
+Un **Capitolo** interamente **Legends**, per i periodi in cui il canone tace del tutto; riprende il racconto da dove l'ha lasciato il capitolo precedente, senza ripeterlo; esiste solo con l'**Interruttore Legends** acceso. Con l'**Interruttore Legends** acceso, canon e Legends formano un'unica numerazione cronologica per volume, e i **Capitoli Legends** portano la L (3, L4, 5…); con l'interruttore spento restano solo i numeri canon (3, 4…). Nei rimandi interni si cita il titolo, non il numero.
 _Avoid_: capitolo extra, capitolo bonus
