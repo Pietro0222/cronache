@@ -17,8 +17,18 @@ Una fase di un **Volume**, divisa in **Capitoli**.
 _Avoid_: sezione
 
 **Capitolo**:
-Il racconto di una svolta della storia, l'unità di base delle **Cronache**.
-_Avoid_: voce, pagina, articolo
+Il racconto per esteso di una svolta della storia, l'unità di base delle **Cronache**; resta breve, e se serve spazio si aggiungono capitoli invece di riassumere.
+_Avoid_: voce, pagina, articolo, riassunto
+
+**Sottosezione**:
+Parte titolata di un **Capitolo**.
+_Avoid_: paragrafo
+
+## Voce
+
+**Archivio**:
+Il narratore anonimo delle **Cronache**, collocato in un futuro molto lontano dagli eventi; conosce tutto ciò che il canone rivela.
+_Avoid_: storico, autore, narratore
 
 ## Apparati
 
