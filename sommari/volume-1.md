@@ -35,6 +35,14 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica). La vecchia numerazi
 ## Legends [L] · Volume I (scritto, 4 dicembre 2026)
 Numerazione unica: con Legends acceso i capitoli si contano tutti in ordine cronologico e quelli Legends portano la L; con Legends spento restano i numeri canon. Le sigle qui sotto (L3.1…) indicano solo la posizione dopo il capitolo canon n. Visibili solo con l'Interruttore Legends. Esclusi i fatti che contraddicono il canon o che ora sono canon (scoperta di Ilum nel 22.800 BBY, ecc.); dove le date divergono, una nota dice che vale quella canonica.
 
+### Capitolo 23 · La Grande Pace (c. 1000 – 501 BBY)
+Accordo Galattico dei Sistemi (972), Kijimi, Yoda (896, insegna dal 796), Naboo nella Repubblica (867) e Jafan/Theed (832), Maz su Takodana (873), Ranger Antariani (620), Jabba (600), Schmireland (532), Cittadella di Lola Sayu (522), Yaddle (509). Passi Legends: Darth Gravid, N'Kata Del Gormo, Alkhara e i B'omarr.
+
+### Correzioni da Star Wars: Timelines (2023)
+- Fondazione della Repubblica: c. 25.000 – 20.000 BBY (stime discordi).
+- Fine della guerra 1032 BBY, rifondazione della Repubblica fra il 1032 e il 1000 BBY.
+- Aggiunti Rifugio di B'ankora (c. 1300) e scomparsa degli Amaxine (c. 1022).
+
 ### Capitoli Legends (solo dove il canone tace)
 - dopo il cap. 4 Le grandi rotte: **Lo Scisma e la guerra di Tion**
 - dopo il cap. 7 Il Grande Manifesto: **Le guerre di Alsakan**, **I Cataclismi Hutt**, **Le crociate di Pius Dea**, **Dai Cancellieri Jedi ai Tapani**
