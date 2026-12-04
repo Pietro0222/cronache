@@ -4,7 +4,10 @@ Sommario approvato; volume scritto per intero il 3 dicembre 2026. Il volume si b
 
 Span: dalle origini a 1032 BBY (rinascita della Repubblica). La vecchia numerazione 1–15 è sostituita da quella qui sotto; i capitoli Legends vanno rinumerati di conseguenza (I Cataclismi Hutt è ora L7.2).
 
-## Struttura canon (revisione del 4 dicembre 2026, su Wookieepedia e Star Wars: Timelines)
+## Struttura (revisione finale del 4 dicembre 2026)
+Cinque parti: I Le origini dei Jedi (c. 25.000 BBY) · II La nascita della Repubblica (c. 25.000 – 10.000) · III Guerrieri e Sith (c. 10.000 – 3950: Mandalore il Grande, Le crociate mandaloriane, L'Ascendenza, I Cent'anni di Oscurità, La guerra per Coruscant, Le Epopee dei Qel-Droma, Le guerre tra Jedi e Sith + Legends KOTOR) · IV Nuovi mondi (c. 4000 – 2000: Naboo, La Hydian Way + Legends TOR, I mondi di frontiera + Le Nuove Guerre Sith) · V Dall'età oscura alla Grande Pace (c. 1100 – 501: La Spada Oscura, Il sacco del Tempio, La caduta di Coruscant, L'ultimo Sith, La rinascita, La Grande Pace). Le crociate mandaloriane passano dopo Mandalore il Grande; l'Ascendenza prima dei Cent'anni di Oscurità. Nel Prologo il capitolo Legends «Prima della storia» si chiama ora «La prima vita».
+
+## Struttura canon precedente (revisione del 4 dicembre 2026, su Wookieepedia e Star Wars: Timelines)
 ### Parte I · Prima della Repubblica
 1. **Il primo Tempio** *(corretto: testi sacri e Rammahgon)*
 2. **Il mondo dei cristalli** *(corretto: scoperta di Ilum, segreto, Raduno, Huyang)*
