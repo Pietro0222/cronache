@@ -24,18 +24,19 @@ Span: dalle origini a 1032 BBY (rinascita della Repubblica). La vecchia numerazi
 14. **Le guerre tra Jedi e Sith** *(ampliato: Drengir, Lady Corvax, Darth Krall, Chiss)*
 ### Parte IV · Nuovi mondi
 15. **Naboo** *(nuovo)*
-16. **La Hydian Way** *(nuovo)*
+16. **La Hydian Way** *(nuovo; c. 5500 – 3705 BBY)*
+17. **I mondi di frontiera** *(nuovo, 4 dicembre: Taanab, Fire, Iktotch, Bardotta, c. 2320 – 2000 BBY; staccato dalla Hydian Way per non rompere l'ordine cronologico con i capitoli TOR)*
 ### Parte V · Mandalore
-17. **Le crociate mandaloriane** · 18. **La Spada Oscura** · 19. **Il sacco del Tempio**
+18. **Le crociate mandaloriane** · 19. **La Spada Oscura** · 20. **Il sacco del Tempio**
 ### Parte VI · L'età oscura e la rinascita
-20. **La caduta di Coruscant** *(ampliato: Momin, Auratera)*
-21. **L'ultimo Sith**
-22. **La rinascita** *(ampliato: Tempio dei Quattro Maestri, Tempio di Ilum, Oo'ob)*
+21. **La caduta di Coruscant** *(ampliato: Momin, Auratera)*
+22. **L'ultimo Sith**
+23. **La rinascita** *(ampliato: Tempio dei Quattro Maestri, Tempio di Ilum, Oo'ob)*
 
 ## Legends [L] · Volume I (scritto, 4 dicembre 2026)
 Numerazione unica: con Legends acceso i capitoli si contano tutti in ordine cronologico e quelli Legends portano la L; con Legends spento restano i numeri canon. Le sigle qui sotto (L3.1…) indicano solo la posizione dopo il capitolo canon n. Visibili solo con l'Interruttore Legends. Esclusi i fatti che contraddicono il canon o che ora sono canon (scoperta di Ilum nel 22.800 BBY, ecc.); dove le date divergono, una nota dice che vale quella canonica.
 
-### Capitolo 23 · La Grande Pace (c. 1000 – 501 BBY)
+### Capitolo 24 · La Grande Pace (c. 1000 – 501 BBY)
 Accordo Galattico dei Sistemi (972), Kijimi, Yoda (896, insegna dal 796), Naboo nella Repubblica (867) e Jafan/Theed (832), Maz su Takodana (873), Ranger Antariani (620), Jabba (600), Schmireland (532), Cittadella di Lola Sayu (522), Yaddle (509). Passi Legends: Darth Gravid, N'Kata Del Gormo, Alkhara e i B'omarr.
 
 ### Correzioni da Star Wars: Timelines (2023)
@@ -45,15 +46,18 @@ Accordo Galattico dei Sistemi (972), Kijimi, Yoda (896, insegna dal 796), Naboo 
 
 ### Capitoli Legends (solo dove il canone tace)
 - dopo il cap. 4 Le grandi rotte: **Lo Scisma e la guerra di Tion**
-- dopo il cap. 7 Il Grande Manifesto: **Le guerre di Alsakan**, **I Cataclismi Hutt**, **Le crociate di Pius Dea**, **Dai Cancellieri Jedi ai Tapani**
+- dopo il cap. 8 L'Ordu Aspectu (c. 20.000 BBY, spostato prima per ordine cronologico): **Le guerre di Alsakan**, **I Cataclismi Hutt**, **Le crociate di Pius Dea**, **Dai Cancellieri Jedi ai Tapani**
 - dopo il cap. 14 Le guerre tra Jedi e Sith (KOTOR): **La Restaurazione**, **Le Guerre Mandaloriane**, **La Guerra Civile Jedi**, **La Purga dei Jedi**
-- dopo il cap. 16 La Hydian Way (TOR, espansioni comprese, ADR 0009): **La Grande Guerra Galattica**, **La Pace Fredda**, **La guerra riaccesa**, **L'Impero Eterno**, **La terza guerra**, poi **Le Nuove Guerre Sith**
+- dopo il cap. 16 La Hydian Way (TOR, espansioni comprese, ADR 0009): **La Grande Guerra Galattica**, **La Pace Fredda**, **La guerra riaccesa**, **L'Impero Eterno**, **La terza guerra**; dopo il cap. 17 I mondi di frontiera: **Le Nuove Guerre Sith**
 
 Carte Legends: fino al cap. 7 e nei capitoli Legends coevi compare l'Impero Hutt (dalla carta pre-Repubblica dell'Atlas); dai Cataclismi Hutt in poi lo Spazio Hutt.
 
 ### Passi Legends dentro i capitoli canon (ADR 0008)
 - 1 Je'daii · 3 iperguida corelliana, Haune Tiar · 4 Perlemian, Rana Mas Trehalt · 7 Ufficio Navi e Servizi, Shawken · 9 Taung, Crociati · 10 Ajunta Pall, Corbos, Korriban · 12 Daragon e Sadow, Freedon Nadd, Exar Kun · 16 Freia Kallea · 20 Kaan e Hoth · 21 sette battaglie di Ruusan · 22 Riforma di Ruusan.
 - Assorbiti nei capitoli canon (non più capitoli a sé): La Repubblica dei Fondatori, I Signori dei Sith, La Grande Guerra Iperspaziale, La Grande Guerra Sith.
+
+### Carte Legends (The Essential Atlas)
+Nella lettura Legends le carte mostrano la galassia esplorata in otto fasi (25.000, 20.000, 15.000, 8000, 5500, 3000, 1000, 25 BBY), ricalcate dalla tavola «Galactic Explorations»; lo Spazio Sith del 5000 BBY; le conquiste mandaloriane (3976–3965); l'Impero Sith di Revan (3959–3956); lo Spazio Sith delle Nuove Guerre Sith (1004–1000). Confini stimati. Per l'Impero di TOR dopo il Trattato di Coruscant manca ancora una carta di riferimento.
 
 ## Frammenti dell'era
 - Da definire quando si scrivono i capitoli.
