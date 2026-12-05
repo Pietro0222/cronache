@@ -49,7 +49,12 @@ def rank(k):
 def bg(k): return AX.get(k,{}).get('name','').startswith('Galassia esplorata')
 def enc(g):
     gs=[x for x in (g.geoms if isinstance(g,MultiPolygon) else [g]) if x.area>30]
-    gs=[[[round(x,1),round(y,1)] for x,y in q.simplify(0.3).exterior.coords] for q in gs]
+    R=[]
+    for q in gs:
+        q=q.simplify(0.3)
+        R.append([[round(x,1),round(y,1)] for x,y in q.exterior.coords])
+        R+= [[[round(x,1),round(y,1)] for x,y in r.coords] for r in q.interiors if __import__('shapely.geometry',fromlist=['Polygon']).Polygon(r).area>30]
+    gs=R
     if not gs: return None
     return gs[0] if len(gs)==1 else gs
 NEW={}
@@ -76,6 +81,11 @@ def fix(part):
         return 'ar:['+','.join("'%s'"%k for k in clip(ks))+']'
     return re.sub(r"(?<![\w])ar:\[([^\]]*)\]",r,part)
 lines=mb.split('\n')
+# Spazio Hutt dell'Alta Repubblica in tutto il Volume II
+for i,l in enumerate(lines):
+    if re.match(r" '?(alta-[\w-]+|crisi-di-jedha)'?:\{",l) and 'hrhutt' not in l:
+        l=re.sub(r"((?<![\w])ar:\[[^\]]*)\]",lambda m:m.group(1)+(",'hrhutt']" if m.group(1)[-1]!='[' else "'hrhutt']"),l)
+        lines[i]=l
 for i,l in enumerate(lines):
     if re.match(r" '?[\w-]+'?:\{",l): lines[i]=fix(l)
 mb='\n'.join(lines)

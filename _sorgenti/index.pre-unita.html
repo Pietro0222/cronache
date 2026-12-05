@@ -3033,7 +3033,7 @@ const drawMap=svg=>{const M0=MAPS[svg.dataset.map];if(!M0)return;
  const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));
  const oc=P.find(p=>p.c);const o=oc?oc.xy:[0,0];
  const ps=pts=>pts.map(q=>gp(q[0],q[1]).map(v=>v.toFixed(1)).join(' ')).join(' L');
- let ex=(M.ar||[]).map(k=>{const A=AREAS[k];return `<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>'M'+ps(q)+'Z').join(' ')}" fill="${A.col}" fill-opacity=".16" stroke="${A.col}" stroke-opacity=".9" stroke-width="1.4" stroke-linejoin="round"/>`}).join('')
+ let ex=(M.ar||[]).map(k=>{const A=AREAS[k];return `<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>'M'+ps(q)+'Z').join(' ')}" fill-rule="evenodd" fill="${A.col}" fill-opacity=".16" stroke="${A.col}" stroke-opacity=".9" stroke-width="1.4" stroke-linejoin="round"/>`}).join('')
   +(M.rt||[]).map(k=>{const R=ROUTES[k];return R.lines.map(L=>`<path d="M${ps(L)}" fill="none" stroke="${R.col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>`).join('')}).join('');
  const DL=[[M.dots,M.dl,M.dc],[M.dots2,M.dl2,M.dc2]].filter(x=>x[0]);
  const leg=[...DL.map(x=>`<li><i style="background:${x[2]};width:7px;height:7px;border-radius:50%"></i>${esc(x[1])}</li>`),...(M.ar||[]).map(k=>`<li><i style="background:${AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>${esc(AREAS[k].name)}</li>`),...(M.rt||[]).map(k=>`<li><i style="background:${ROUTES[k].col};height:3px"></i>${esc(k)}</li>`)].join('')+((M.ar||[]).length?'<li class="lnote">Confini stimati</li>':'');
