@@ -47,3 +47,6 @@ for key,rx in TERMS.items():
 for (a,b),key in sorted(edits.items(),reverse=True):
     s=s[:a]+f'<span class="nm" data-n="{key}">'+s[a:b]+'</span>'+s[b:]
 open(P,'w').write(s); print('glossario:',len(edits))
+
+# traduzioni verificate (traduzioni.tsv)
+exec(open('/home/claude/build/trad_post.py').read())
