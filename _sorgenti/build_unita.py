@@ -482,7 +482,7 @@ def _lgar(mb,k,extra):
 for _k,_v in LGAR.items(): mb=_lgar(mb,_k,_v)
 # Luoghi citati nel testo e mancanti sulla carta (controllo generale)
 PTC={'primi-viaggiatori': ['zeffo', 'bogano', 'kashyyyk', 'dathomir', 'koboh'], 'hydian': ['bonadan', 'imynusoph', 'abregado', 'kal-shebbol'], 'tapani': ['procopia'], 'ordu-aspectu': ['garn', 'entruvia'], 'ascendenza': ['avidich', 'rentor', 'sarvchi'], 'pius-dea': ['caamas', 'uquine'], 'scisma-tion': ['ossus', 'columus'], 'via-stelle': ['castell'], 'nuove-guerre-sith': ['mizra', 'uba', 'malrev'], 'grande-guerra': ['rhen-var', 'bothawui', 'hoth'], 'impero-infinito': ['belsavis', 'manaan'], 'grande-manifesto': ['alsakan'], 'ultimo-sith': ['ambria'], 'primi-voli': ['kuat', 'alderaan', 'alsakan'], 'xim': ['chandaar', 'desevro'], 'origini': ['kashyyyk', 'moraband'], 'frontiera': ['aubadas', 'ledalau'], 'guerre-jedi-sith': ['angcord'], 'centanni-oscurita': ['tund'], 'grande-pace': ['eiram'], 'primo-tempio': ['tython'], 'cataclismi-hutt': ['nal-hutta', 'sleheyron'], 'iperspazio': ['duro', 'naos', 'lamaredd']}
-PTL={'frontiera':['hapes'],'qel-droma':['moraband', 'onderon'],'ultimo-sith':['tython'],'centanni-oscurita':['corbos', 'ziost'],'primo-tempio':['tython'],'mondi-fondatori':['ossus'],'forza-mondi':['yavin'],'hydian':['serenno']}
+PTL={'frontiera': ['hapes'], 'qel-droma': ['moraband', 'onderon'], 'ultimo-sith': ['tython'], 'centanni-oscurita': ['corbos', 'ziost'], 'primo-tempio': ['tython'], 'mondi-fondatori': ['ossus'], 'forza-mondi': ['yavin'], 'hydian': ['serenno'], 'iperspazio': ['ossus', 'tion']}
 def _pts(mb,k,add,lg):
     m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(k),mb); assert m,k
     body=m.group(2); base=re.search(r"pts:\[([^\]]*)\]",body.split('lgm:')[0])
@@ -545,6 +545,13 @@ s=s[:a]+nb+s[b:]
 a=s.index('const WATCH={'); b=s.index('\n};',a); wb=s[a:b]
 wb=re.sub(r"\n 'primi-viaggiatori':\[[^\n]*",'',wb); wb=re.sub(r"\n 'via-stelle':\[[^\n]*",'',wb)
 wb=wb.replace('const WATCH={','const WATCH={'+'\n \'primi-viaggiatori\':[["ahsoka-291","Ahsoka",""]],\n \'via-stelle\':[["star-wars-rebels-271","Star Wars Rebels – Stagione 2",""]],',1)
+_WA=json.load(open('/home/claude/build/watch_add.json'))
+for _k,_v in _WA.items():
+    _m=re.search(r"\n '%s':(\[[^\n]*\]),"%re.escape(_k),wb)
+    _cur=json.loads(_m.group(1).replace("'",'"')) if _m and "'" not in _m.group(1).replace("\\'","") else (json.loads(_m.group(1)) if _m else [])
+    _ids={x[0] for x in _cur}; _cur+= [x for x in _v if x[0] not in _ids]
+    _ln="\n '%s':%s,"%(_k,json.dumps(_cur,ensure_ascii=False))
+    wb=wb.replace(_m.group(0),_ln,1) if _m else wb.replace('const WATCH={','const WATCH={'+_ln,1)
 s=s[:a]+wb+s[b:]
 # ---------- PL ----------
 _core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'));_ids={x['id']:x for x in _core['systems']}
@@ -588,6 +595,7 @@ def _lgonly(s,k,pts=(),rt=(),addrt=()):
 s=_lgonly(s,'grande-manifesto',rt=['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'])
 s=_lgonly(s,'hydian',rt=['Spina Commerciale Corelliana','Speroni di Celanon'],addrt=['Rotta Commerciale Perlemiana'])
 s=_lgonly(s,'ultimo-sith',pts=['ambria'])
+s=s.replace(",dots2:SITHD,dl2:'Colonie sith',dc2:'#ff8a7a'}","}",1)
 for _k in ['centanni-oscurita','restaurazione','tapani','guerra-galattica','impero-eterno']:
     _m=re.search(r"(\n '?%s'?:\{)(c:[^\n]*)\},"%re.escape(_k),s); _b=re.sub(r"'coruscant',?","",_m.group(2)).replace(",]","]")
     s=s[:_m.start()]+_m.group(1)+_b+'},'+s[_m.end():]
