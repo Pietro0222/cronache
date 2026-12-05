@@ -85,6 +85,12 @@ from shapely.ops import unary_union as _uu
 _ug=_uu([_Pg(p).buffer(1.5) for k in 'rcxn' for p in _polys(_cw[k]) if len(p)>=3]).buffer(-1.5)
 _ugs=list(_ug.geoms) if hasattr(_ug,'geoms') else [_ug]
 _AK3['prerep']=_addar('prerep','Repubblica Galattica','#4f8dff',[[list(c) for c in g.exterior.coords] for g in _ugs if g.area>40])
+def _mrg(ks):
+    g=_uu([_Pg(p).buffer(1.5) for k in ks for p in _polys(_cw[k]) if len(p)>=3]).buffer(-1.5)
+    return [[list(c) for c in x.exterior.coords] for x in (g.geoms if hasattr(g,'geoms') else [g]) if x.area>40]
+_AK3['cwrep']=_addar('cwrep','Repubblica Galattica','#4f8dff',_mrg('r'))
+_AK3['cwcis']=_addar('cwcis','Confederazione dei Sistemi Indipendenti','#ff3b4e',_mrg('c'))
+_AK3['cwx']=_addar('cwx','Sistemi contesi','#b36bff',_mrg('x'))
 _AK3['prehutt']=_addar('prehutt','Spazio Hutt','#3fd46a',_polys(_cw['h']))
 _i=s.index('const AREAS={')+len('const AREAS={')
 s=s[:_i]+''.join(f'"{k}":'+_j.dumps(_AR[k],ensure_ascii=False,separators=(',',':'))+',' for g in _AK3.values() for k in g)+s[_i:]

@@ -37,16 +37,16 @@
   "a": "32 – 22 BBY",
   "ch": [
    {
-    "t": "Il Cancelliere Palpatine"
+    "slug": "caduta-tyranus"
    },
    {
-    "t": "Dooku e la Confederazione"
+    "slug": "caduta-separatisti"
    },
    {
-    "t": "L'esercito di Kamino"
+    "slug": "caduta-kamino"
    },
    {
-    "t": "Geonosis"
+    "slug": "caduta-geonosis"
    }
   ]
  },
