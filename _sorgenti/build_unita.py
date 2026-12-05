@@ -479,7 +479,7 @@ def _lgar(mb,k,extra):
     return mb[:m.start()]+m.group(1)+new+"},"+mb[m.end():]
 for _k,_v in LGAR.items(): mb=_lgar(mb,_k,_v)
 # Luoghi citati nel testo e mancanti sulla carta (controllo generale)
-PTC={'primi-viaggiatori':['zeffo', 'bogano', 'kashyyyk', 'dathomir'],'hydian':['bonadan', 'imynusoph', 'abregado', 'kal-shebbol'],'tapani':['procopia'],'ordu-aspectu':['garn', 'entruvia'],'ascendenza':['avidich', 'rentor', 'sarvchi'],'pius-dea':['caamas', 'uquine'],'scisma-tion':['ossus', 'columus'],'via-stelle':['castell'],'nuove-guerre-sith':['mizra', 'uba', 'malrev'],'grande-guerra':['rhen-var', 'bothawui', 'hoth'],'impero-infinito':['belsavis', 'manaan'],'grande-manifesto':['alsakan'],'ultimo-sith':['ambria'],'primi-voli':['kuat', 'alderaan', 'alsakan'],'xim':['chandaar', 'desevro'],'origini':['kashyyyk', 'moraband']}
+PTC={'primi-viaggiatori': ['zeffo', 'bogano', 'kashyyyk', 'dathomir', 'koboh'], 'hydian': ['bonadan', 'imynusoph', 'abregado', 'kal-shebbol'], 'tapani': ['procopia'], 'ordu-aspectu': ['garn', 'entruvia'], 'ascendenza': ['avidich', 'rentor', 'sarvchi'], 'pius-dea': ['caamas', 'uquine'], 'scisma-tion': ['ossus', 'columus'], 'via-stelle': ['castell'], 'nuove-guerre-sith': ['mizra', 'uba', 'malrev'], 'grande-guerra': ['rhen-var', 'bothawui', 'hoth'], 'impero-infinito': ['belsavis', 'manaan'], 'grande-manifesto': ['alsakan'], 'ultimo-sith': ['ambria'], 'primi-voli': ['kuat', 'alderaan', 'alsakan'], 'xim': ['chandaar', 'desevro'], 'origini': ['kashyyyk', 'moraband'], 'frontiera': ['aubadas', 'ledalau'], 'guerre-jedi-sith': ['angcord'], 'centanni-oscurita': ['tund'], 'grande-pace': ['eiram']}
 PTL={'frontiera':['hapes'],'qel-droma':['moraband', 'onderon'],'ultimo-sith':['tython'],'centanni-oscurita':['corbos', 'ziost'],'primo-tempio':['tython'],'mondi-fondatori':['ossus'],'forza-mondi':['yavin'],'hydian':['serenno']}
 def _pts(mb,k,add,lg):
     m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(k),mb); assert m,k
@@ -496,7 +496,7 @@ def _pts(mb,k,add,lg):
     return mb[:m.start()]+m.group(1)+new+'},'+mb[m.end():]
 for _k,_v in PTC.items(): mb=_pts(mb,_k,_v,0)
 for _k,_v in PTL.items(): mb=_pts(mb,_k,_v,1)
-PTR={'grande-guerra':['tython'],'nuove-guerre-sith':['moraband','coruscant'],'guerre-mandaloriane':['mandalore']}
+PTR={'grande-pace':['tatooine'],'grande-guerra':['tython'],'nuove-guerre-sith':['moraband','coruscant'],'guerre-mandaloriane':['mandalore']}
 for _k,_v in PTR.items():
     _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb); assert _m,_k
     _b=_m.group(2)
@@ -506,6 +506,7 @@ for _k,_v in PTR.items():
         return 'pts:['+s_.rstrip(',')+']'
     _b=re.sub(r"pts:\[([^\]]*)\]",_rm,_b)
     mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
+mb=_pts(mb,'grande-pace',['tatooine'],1)
 s=s[:a]+mb+s[b:]
 _LA=json.load(open('/home/claude/build/lg_areas.json'))
 _ri=s.index('const ROUTES={')+len('const ROUTES={')
