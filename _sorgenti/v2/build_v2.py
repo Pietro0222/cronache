@@ -136,6 +136,12 @@ _EXTRA={'eronoh':("E'ronoh",'eiram',3,-3),'gloam':('Gloam','aubadas',3,3),'wevo'
 for _k,(_nm,_ref,_dx,_dy) in _EXTRA.items():
     if _ref in _ids2: _ids2[_k]={'name':_nm,'x':round(_ids2[_ref]['x']+_dx,2),'y':round(_ids2[_ref]['y']+_dy,2)}
 s=s.replace("t:'Prologo',a:'Prima della Repubblica'","t:'Prologo',a:'Le origini della galassia e le prime civiltà'")
+# introduzione del prologo: una versione canon e una Legends
+_oi="prologo:['Prima della Repubblica e prima dei Jedi la galassia aveva già avuto padroni, guerre e imperi. Le fonti canoniche ne tacciono; le fonti Legends ne conservano frammenti.','Questo prologo raccoglie quei frammenti, dalla guerra che decise il destino di Coruscant alla caduta dell\\'ultimo grande impero prima della Repubblica.']"
+_ni="prologo:[{c:'Prima della Repubblica e prima dei Jedi la galassia aveva già una lunga storia: mondi in cui la Forza era più forte che altrove, popoli scomparsi, i primi viaggi fra le stelle. Di quei tempi restano pochi frammenti.',l:'Prima della Repubblica e prima dei Jedi la galassia aveva già avuto padroni, guerre e imperi. Le fonti canoniche ne conservano pochi frammenti; le fonti Legends ne raccontano molto di più.'},{c:'Questo prologo li raccoglie, dalla nascita dei mondi della Forza alle prime rotte che avrebbero unito la galassia.',l:'Questo prologo li raccoglie, dalla guerra che decise il destino di Coruscant alla caduta dell\\'ultimo grande impero prima della Repubblica.'}]"
+if _oi in s: s=s.replace(_oi,_ni,1)
+else: print('INTRO prologo non trovato')
+s=s.replace("INTRO[v.id]||[]).map(t=>`<p class=\"lead\">${esc(t)}</p>`)","INTRO[v.id]||[]).map(t=>typeof t==='string'?`<p class=\"lead\">${esc(t)}</p>`:`<p class=\"lead nolg\">${esc(t.c)}</p><p class=\"lead lgonly\">${esc(t.l)}</p>`)")
 # PL per i luoghi nuovi
 _used=set(_r.findall(r'class="pl" data-p="([a-z0-9-]+)"','\n'.join(_secs)))
 for sl,_ in _seq: _used|=set(_r.findall(r"'([a-z0-9-]+)'",_r.search(r"pts:\[([^\]]*)\]",_M[sl][0]['map']).group(1)))
