@@ -1,7 +1,7 @@
 [
  {"n":"I","t":"L'età dell'esplorazione","a":"c. 500 – 383 BBY","ch":[{"slug":"alta-frontiera"},{"slug":"alta-guerra-eterna"}]},
  {"n":"II","t":"L'anno del Sentiero","a":"382 BBY","ch":[{"slug":"alta-sentiero"},{"slug":"crisi-di-jedha"},{"slug":"alta-esploratori"},{"slug":"alta-notte-dolore"}]},
- {"n":"III","t":"Il secolo e mezzo","a":"381 – 233 BBY","ch":[{"t":"I predoni delle Vie"},{"t":"La Cancelliera dei Grandi Lavori"}]},
+ {"n":"III","t":"Il secolo e mezzo","a":"381 – 233 BBY","ch":[{"slug":"alta-predoni"},{"slug":"alta-grandi-lavori"}]},
  {"n":"IV","t":"La tempesta","a":"232 – 230 BBY","ch":[{"t":"Il Grande Disastro dell'iperspazio"},{"t":"Le Emersioni"},{"t":"Il faro di Starlight"},{"t":"La Fiera della Repubblica"},{"t":"La lotta per la Frontiera"},{"t":"La caduta di Starlight"}]},
  {"n":"V","t":"La Zona di Occlusione","a":"230 – 228 BBY","ch":[{"t":"«La galassia è mia»"},{"t":"Dentro la Zona"},{"t":"La Piaga e i Senza Nome"},{"t":"La fine dei Nihil"}]},
  {"n":"VI","t":"Il crepuscolo","a":"228 – 100 BBY","ch":[{"t":"Dopo la tempesta"},{"t":"Brendok"},{"t":"Gli omicidi dei Jedi"},{"t":"La fine di un'età"}]}
