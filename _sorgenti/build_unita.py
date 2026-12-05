@@ -439,10 +439,10 @@ def _lgm_hutt(mb,k):
 for _k in ['primo-tempio','mondo-cristalli','mondi-fondatori','iperspazio','scisma-tion','mondi-forza','schiavisti','grande-manifesto','ordu-aspectu','alsakan']:
     mb=_lgm_hutt(mb,_k)
 # Rotte con un ruolo nella storia
-_RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Koros Trunk Line':'#90caf9'}
+_RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Koros Trunk Line':'#90caf9','Rotta Corelliana':'#ef8a80','Spina Commerciale Corelliana':'#f6bd60','Celanon Spur':'#b0bec5','Tion Trade Route':'#80cbc4','Rotta Commerciale Metellos':'#a5d6a7'}
 _cr={r['name']:r for r in json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['routes']}
 for _n in _RT: assert _n in _cr,_n
-RTMAP={'iperspazio':['Rotta Commerciale Perlemiana'],'hydian':['Via Hydiana','Rotta Commerciale Rimma'],'scisma-tion':['Rotta Commerciale Perlemiana'],'cataclismi-hutt':['Ootmian Pabol','Pabol Sleheyron'],'primi-voli':['Rotta Commerciale Perlemiana','Koros Trunk Line'],'grande-guerra':['Via Hydiana']}
+RTMAP={'iperspazio':['Rotta Commerciale Perlemiana','Rotta Corelliana','Spina Commerciale Corelliana'],'hydian':['Via Hydiana','Rotta Commerciale Rimma','Rotta Corelliana','Spina Commerciale Corelliana','Celanon Spur'],'scisma-tion':['Rotta Commerciale Perlemiana','Tion Trade Route'],'cataclismi-hutt':['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana','Tion Trade Route'],'primi-voli':['Rotta Commerciale Perlemiana','Koros Trunk Line'],'via-stelle':['Koros Trunk Line'],'grande-guerra':['Via Hydiana'],'grande-manifesto':['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'],'alsakan':['Rotta Corelliana'],'pius-dea':['Ootmian Pabol'],'frontiera':['Rotta Commerciale Perlemiana'],'architetti':['Rotta Commerciale Perlemiana'],'mondi-forza':['Rotta Commerciale Perlemiana'],'guerra-civile-jedi':['Rotta Commerciale Perlemiana']}
 for _k,_v in RTMAP.items():
     _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb)
     assert _m,_k
@@ -479,7 +479,7 @@ def _lgar(mb,k,extra):
     return mb[:m.start()]+m.group(1)+new+"},"+mb[m.end():]
 for _k,_v in LGAR.items(): mb=_lgar(mb,_k,_v)
 # Luoghi citati nel testo e mancanti sulla carta (controllo generale)
-PTC={'impero-infinito':['manaan'],'grande-manifesto':['alsakan'],'ultimo-sith':['ambria'],
+PTC={'primi-viaggiatori':['zeffo','bogano','kashyyyk','dathomir'],'impero-infinito':['manaan'],'grande-manifesto':['alsakan'],'ultimo-sith':['ambria'],
  'primi-voli':['kuat','alderaan','alsakan'],'xim':['chandaar','desevro'],
  'grande-guerra':['bothawui','hoth'],'origini':['kashyyyk','moraband']}
 PTL={'qel-droma':['moraband','onderon'],'ultimo-sith':['tython'],'centanni-oscurita':['corbos','ziost'],'primo-tempio':['tython'],
@@ -556,4 +556,9 @@ rep('fill="${A.col}" fill-opacity=".16" stroke="${A.col}" stroke-opacity=".9" st
 rep('fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>`','fill="${c}" fill-opacity="${(M.ar||[]).length?0:.13}" stroke="${(M.ar||[]).length?\'#9fb0c8\':c}" stroke-opacity="${(M.ar||[]).length?.22:.55}" stroke-width="1" stroke-linejoin="round"/>`')
 rep(".lgb .lgn,.lgnote{",".lgp{color:color-mix(in srgb,var(--lg) 30%,var(--ink));border-left:2px solid color-mix(in srgb,var(--lg) 55%,transparent);padding-left:14px;margin-left:-16px}\n.lgi{color:color-mix(in srgb,var(--lg) 45%,var(--ink))}\n.lgb .lgn,.lgnote{")
 rep("const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));","const AL={moraband:'Korriban',yavin:'Yavin 4',malachor:'Malachor V','empress-teta':'Koros Major'},bd=svg.closest('.view')?.querySelector('.body');const tx=bd?[...bd.querySelectorAll('p,li,h2,h3')].filter(x=>LG()||!x.closest('.lgonly')).map(x=>x.textContent).join(' '):'';const nm=k=>AL[k]&&tx.includes(AL[k])?AL[k]:PL[k][0];const P=M.pts.map(k=>({k,n:nm(k),c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));")
+GLOSS=json.load(open('/home/claude/build/glossario.json'))
+rep("/* note a margine: alla prima comparsa di ogni nome, per capitolo */","const GLOSS="+json.dumps(GLOSS,ensure_ascii=False)+";\n/* note a margine: alla prima comparsa di ogni nome, per capitolo */")
+rep("const N=NOTE[b.dataset.ch]||{},seen=new Set();","const N=Object.assign({},GLOSS,NOTE[b.dataset.ch]||{}),seen=new Set();")
+rep("if(s.closest('.lgonly'))n.classList.add('lgonly');const box","if(s.closest('.lgonly'))n.classList.add('lgonly');if(k.startsWith('g-'))n.classList.add('gl');const box")
+rep(".lgb .lgn,.lgnote{",".note.gl b{color:var(--holo,#9fe7ff)}\n.lgb .lgn,.lgnote{")
 open(P,'w').write(s); print('ok',len(SEQ))
