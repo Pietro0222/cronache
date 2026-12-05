@@ -79,8 +79,19 @@ main{padding:40px clamp(20px,4vw,64px) 80px}
 .vc h2{font:600 16px/1.25 var(--f-d);letter-spacing:.08em;text-transform:uppercase;color:#eafaff}
 .vc .s{font-size:12px;color:var(--ink-dim)}
 .vc .st{margin-top:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
-.vc.wip{opacity:.62}.vc.wip .st{color:var(--ink-dim)}
+.vc.wip{opacity:.62}
 
+
+.tline{margin-top:22px;max-width:640px}
+.tl-bar{display:flex;gap:3px;margin-top:10px}
+.tl-s{position:relative;flex:1;display:block;text-decoration:none;padding-top:14px}
+.tl-s i{position:absolute;left:0;right:0;top:0;height:6px;background:var(--c);opacity:.28;border-radius:1px;transition:opacity .2s}
+.tl-s:hover i{opacity:.6}
+.tl-s.on i{opacity:1;box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
+.tl-s b{display:block;font:600 10px/1 var(--f-d);letter-spacing:.08em;color:var(--ink-dim);text-align:center}
+.tl-s.on b{color:var(--c)}
+.tl-m{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;background:#eafaff;box-shadow:0 0 8px #eafaff;border-radius:1px}
+.tl-cap{margin-top:8px;font:500 12px/1.4 var(--f-d);letter-spacing:.06em;color:var(--ink-dim)}
 /* pagina di volume */
 .volhead{border-left:2px solid var(--era);padding:6px 0 6px 22px}
 .volhead .k{font:500 12px/1 var(--f-d);letter-spacing:.28em;text-transform:uppercase;color:var(--era)}
@@ -613,7 +624,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   <div class="body" data-ch="primi-viaggiatori">
     <h2>Da un'altra galassia</h2>
     <p class="first">Le storie più antiche che i <span class="nm" data-n="g-jedi">Jedi</span> raccontavano non riguardavano la galassia in cui vivevano, ma una galassia lontanissima, al di là del vuoto intergalattico. Lì, sul pianeta <span class="nm" data-n="peridea">Peridea</span>, era sorto in tempi remotissimi il Regno delle Streghe dei <b>Dathmiri</b>, una civiltà di streghe che usavano la Forza in un modo tutto loro, che chiamavano <em>magia</em>. Per attraversare il vuoto fra le galassie si servivano dei purrgil, le creature capaci di viaggiare da sole nell'iperspazio.</p>
-    <p>Di quel regno, per i Jedi, restarono soltanto favole: gli allievi del Tempio se ne raccontavano le storie, e pochi le credevano vere. Ciò che accadde davvero si seppe solo molto più tardi. Una guerra devastò quella galassia lontana e la lasciò quasi priva di vita; il regno dei Dathmiri scomparve, e Peridea divenne una distesa desolata, abitata da nomadi e predoni. Attorno al pianeta restò un anello fatto delle ossa dei purrgil, che vi andavano a morire.</p>
+    <p>Di quel regno, per i Jedi, restarono soltanto favole: gli allievi del Tempio se ne raccontavano le storie, e pochi le credevano vere. Ciò che accadde davvero si seppe solo molto più tardi. Una guerra devastò quella galassia lontana e la lasciò quasi priva di vita; il regno dei Dathmiri scomparve, e Peridea divenne una distesa desolata, abitata da nomadi e predoni. I purrgil continuarono a raggiungerlo per morirvi, e con il tempo le loro ossa formarono un grande anello attorno al pianeta.</p>
 
     <h3>La via fra le galassie</h3>
     <p>In un tempo che le fonti non precisano, alcune streghe dei Dathmiri avevano attraversato il vuoto ed erano arrivate nella galassia dei Jedi, su un mondo che chiamarono <a class="pl" data-p="dathomir">Dathomir</a>. Ne cacciarono gli abitanti, i <span class="nm" data-n="fromprath">Fromprath</span><span class="lgonly lgi">, vissuti molti millenni dopo il declino dei Kwa</span>, e vi trovarono in natura l'icore, la sostanza da cui la loro magia traeva forza. Lì i loro clan si sarebbero radicati per decine di millenni, e dai loro discendenti sarebbero nate le Sorelle della Notte.</p>
@@ -5042,7 +5053,20 @@ $('#toc').innerHTML='<h3>Sommario</h3>'+VOLS.map(v=>`<details class="vol${v.part
 document.querySelectorAll('.toc .part').forEach(d=>{if(d.querySelector('a'))d.open=true});
 
 /* frontespizio */
-$('#vols').innerHTML=VOLS.map(v=>`<a class="vc cut${v.parts?'':' wip'}${v.lg?' lgonly':''}" style="--c:${v.c}" href="#${v.parts?'volume-'+v.id:'frontespizio'}"><span class="n">${v.n}</span><h2>${esc(v.t)}</h2><span class="s">${esc(v.a)}</span><span class="st">${v.lg?`Legends · <b>${v.parts[0].ch.filter(c=>c[2]).length}</b> capitoli`:v.parts?`Sommario in bozza · <b>${written(v)}</b> su ${total(v)} capitoli`:'In preparazione'}</span></a>`).join('');
+const VDESC={prologo:'La nascita della galassia, i mondi della Forza, i primi popoli e i primi viaggi fra le stelle.',vecchia:'La nascita dei Jedi e della Repubblica, le grandi rotte e i millenni di guerre contro i Sith.',alta:"L'età d'oro: la Frontiera, i Jedi pionieri, il Sentiero della Mano Aperta e la guerra contro i Nihil.",caduta:"Il secolo che porta da una Repubblica in crisi alle Guerre dei Cloni e all'Ordine 66.",impero:"L'Impero di Palpatine, la caccia ai Jedi e i primi semi della ribellione.",ribellione:"L'Alleanza Ribelle, la Morte Nera e la guerra fino alla battaglia di Endor.",nuova:"La Nuova Repubblica, i resti dell'Impero e una pace fragile.",ordine:'Il Primo Ordine, la Resistenza e la guerra che riapre il conflitto fra Jedi e Sith.',jedi:'Dopo Exegol: una galassia da ricostruire e un nuovo Ordine Jedi.'};
+const VDATE={prologo:'Dalle origini al 25.000 BBY circa',vecchia:'c. 25.000 – 501 BBY'};
+$('#vols').innerHTML=VOLS.map(v=>`<a class="vc cut${v.parts?'':' wip'}${v.lg?' lgonly':''}" style="--c:${v.c}" href="#${v.parts?'volume-'+v.id:'frontespizio'}"><span class="n">${v.n}</span><h2>${esc(v.t)}</h2><span class="s">${esc(VDESC[v.id]||'')}</span><span class="st">${esc(VDATE[v.id]||v.a)}</span></a>`).join('');
+
+
+/* linea del tempo nell'intestazione dei capitoli */
+(()=>{const VS=VOLS.filter(v=>!v.lg);
+ const pos=(v,sl)=>{const all=[];(v.parts||[]).forEach(p=>(p.ch||[]).forEach(c=>all.push(c[2]||'')));const i=all.indexOf(sl);return i<0?.5:(i+.5)/all.length};
+ document.querySelectorAll('article.chap .chead .cl').forEach(cl=>{const sec=cl.closest('section');if(!sec)return;const sl=sec.id.replace(/^v-/,'');const ch=CH[sl];if(!ch)return;
+  const cur=VS.find(v=>v.id===ch.v);if(!cur)return;const dd=sec.querySelector('.meta2 dd');const dt=dd?dd.textContent.trim():'';
+  const segs=VS.map(v=>{const on=v.id===cur.id;return `<a class="tl-s${on?' on':''}" href="#${v.parts?'volume-'+v.id:'frontespizio'}" style="--c:${v.c}" title="${esc((v.pro?'Prologo':'Volume '+v.n)+' · '+v.t+' · '+(VDATE[v.id]||v.a))}"><i></i><b>${v.pro?'P':v.n}</b>${on?`<span class="tl-m" style="left:${(pos(v,sl)*100).toFixed(1)}%"></span>`:''}</a>`}).join('');
+  const nav=document.createElement('div');nav.className='tline';nav.setAttribute('aria-label','Posizione nella storia');
+  nav.innerHTML=`<div class="lab">Nella storia</div><div class="tl-bar">${segs}</div><div class="tl-cap"><span style="color:${cur.c}">${esc(cur.t)}</span>${dt?' · '+esc(dt):''}</div>`;
+  cl.appendChild(nav)})})();
 
 /* pagina di volume */
 const renderVol=v=>{

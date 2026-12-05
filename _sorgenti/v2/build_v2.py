@@ -169,4 +169,5 @@ for sl,_ in _seq:
     if _M[sl][0].get('lgpts'): s=_lgonly(s,sl,pts=_M[sl][0]['lgpts'])
 s=_r.sub(r"([\]}'0-9])lgm:\{",r"\1,lgm:{",s)
 s=_r.sub(r"lgm:\{(pts:\[[^\]]*\]),\},\n",r"lgm:{\1}},\n",s)
+exec(open(_V2+'/tline.py').read())
 print('V2 capitoli:',len(_seq))
