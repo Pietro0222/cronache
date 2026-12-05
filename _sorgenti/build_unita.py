@@ -442,13 +442,15 @@ for _k in ['primo-tempio','mondo-cristalli','mondi-fondatori','iperspazio','scis
 _RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Koros Trunk Line':'#90caf9','Rotta Corelliana':'#ef8a80','Spina Commerciale Corelliana':'#f6bd60','Celanon Spur':'#b0bec5','Tion Trade Route':'#80cbc4','Rotta Commerciale Metellos':'#a5d6a7'}
 _cr={r['name']:r for r in json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['routes']}
 for _n in _RT: assert _n in _cr,_n
-RTMAP={'iperspazio':['Rotta Commerciale Perlemiana','Rotta Corelliana','Spina Commerciale Corelliana'],'hydian':['Via Hydiana','Rotta Commerciale Rimma','Rotta Corelliana','Spina Commerciale Corelliana','Celanon Spur'],'scisma-tion':['Rotta Commerciale Perlemiana','Tion Trade Route'],'cataclismi-hutt':['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana','Tion Trade Route'],'primi-voli':['Rotta Commerciale Perlemiana','Koros Trunk Line'],'via-stelle':['Koros Trunk Line'],'grande-guerra':['Via Hydiana'],'grande-manifesto':['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'],'alsakan':['Rotta Corelliana'],'pius-dea':['Ootmian Pabol'],'frontiera':['Rotta Commerciale Perlemiana'],'architetti':['Rotta Commerciale Perlemiana'],'mondi-forza':['Rotta Commerciale Perlemiana'],'guerra-civile-jedi':['Rotta Commerciale Perlemiana']}
+RTMAP={'iperspazio':['Rotta Commerciale Perlemiana','Rotta Corelliana','Spina Commerciale Corelliana'],'hydian':['Via Hydiana','Rotta Commerciale Rimma','Rotta Corelliana','Spina Commerciale Corelliana','Speroni di Celanon'],'scisma-tion':['Rotta Commerciale Perlemiana'],'cataclismi-hutt':['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana'],'primi-voli':['Rotta Commerciale Perlemiana','Koros Trunk Line'],'via-stelle':['Koros Trunk Line'],'grande-guerra':['Via Hydiana'],'grande-manifesto':['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'],'alsakan':['Rotta Corelliana'],'pius-dea':['Ootmian Pabol'],'frontiera':['Rotta Commerciale Perlemiana'],'architetti':['Rotta Commerciale Perlemiana'],'mondi-forza':['Rotta Commerciale Perlemiana'],'guerra-civile-jedi':['Rotta Commerciale Perlemiana']}
 for _k,_v in RTMAP.items():
     _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb)
     assert _m,_k
     _b=_m.group(2)
     _r=re.search(r"rt:\[([^\]]*)\]",_b.split('lgm:')[0])
-    if _r: _b=_b.replace(_r.group(0),'rt:['+_r.group(1)+','+','.join(repr(x) for x in _v)+']',1)
+    if _r:
+        _ex=re.findall(r"'([^']+)'",_r.group(1)); _v=[x for x in _v if x not in _ex]
+        _b=_b.replace(_r.group(0),'rt:['+_r.group(1)+(','+','.join(repr(x) for x in _v) if _v else '')+']',1)
     else: _b=_b.replace('lab:{}','lab:{},rt:['+','.join(repr(x) for x in _v)+']',1) if 'lab:{}' in _b else _b+',rt:['+','.join(repr(x) for x in _v)+']'
     mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
 _m=re.search(r"(\n '?ascendenza'?:\{)([^\n]*)\},",mb); _b=_m.group(2)
@@ -479,7 +481,7 @@ def _lgar(mb,k,extra):
     return mb[:m.start()]+m.group(1)+new+"},"+mb[m.end():]
 for _k,_v in LGAR.items(): mb=_lgar(mb,_k,_v)
 # Luoghi citati nel testo e mancanti sulla carta (controllo generale)
-PTC={'primi-viaggiatori': ['zeffo', 'bogano', 'kashyyyk', 'dathomir', 'koboh'], 'hydian': ['bonadan', 'imynusoph', 'abregado', 'kal-shebbol'], 'tapani': ['procopia'], 'ordu-aspectu': ['garn', 'entruvia'], 'ascendenza': ['avidich', 'rentor', 'sarvchi'], 'pius-dea': ['caamas', 'uquine'], 'scisma-tion': ['ossus', 'columus'], 'via-stelle': ['castell'], 'nuove-guerre-sith': ['mizra', 'uba', 'malrev'], 'grande-guerra': ['rhen-var', 'bothawui', 'hoth'], 'impero-infinito': ['belsavis', 'manaan'], 'grande-manifesto': ['alsakan'], 'ultimo-sith': ['ambria'], 'primi-voli': ['kuat', 'alderaan', 'alsakan'], 'xim': ['chandaar', 'desevro'], 'origini': ['kashyyyk', 'moraband'], 'frontiera': ['aubadas', 'ledalau'], 'guerre-jedi-sith': ['angcord'], 'centanni-oscurita': ['tund'], 'grande-pace': ['eiram']}
+PTC={'primi-viaggiatori': ['zeffo', 'bogano', 'kashyyyk', 'dathomir', 'koboh'], 'hydian': ['bonadan', 'imynusoph', 'abregado', 'kal-shebbol'], 'tapani': ['procopia'], 'ordu-aspectu': ['garn', 'entruvia'], 'ascendenza': ['avidich', 'rentor', 'sarvchi'], 'pius-dea': ['caamas', 'uquine'], 'scisma-tion': ['ossus', 'columus'], 'via-stelle': ['castell'], 'nuove-guerre-sith': ['mizra', 'uba', 'malrev'], 'grande-guerra': ['rhen-var', 'bothawui', 'hoth'], 'impero-infinito': ['belsavis', 'manaan'], 'grande-manifesto': ['alsakan'], 'ultimo-sith': ['ambria'], 'primi-voli': ['kuat', 'alderaan', 'alsakan'], 'xim': ['chandaar', 'desevro'], 'origini': ['kashyyyk', 'moraband'], 'frontiera': ['aubadas', 'ledalau'], 'guerre-jedi-sith': ['angcord'], 'centanni-oscurita': ['tund'], 'grande-pace': ['eiram'], 'primo-tempio': ['tython'], 'cataclismi-hutt': ['nal-hutta', 'sleheyron'], 'iperspazio': ['duro', 'naos', 'lamaredd']}
 PTL={'frontiera':['hapes'],'qel-droma':['moraband', 'onderon'],'ultimo-sith':['tython'],'centanni-oscurita':['corbos', 'ziost'],'primo-tempio':['tython'],'mondi-fondatori':['ossus'],'forza-mondi':['yavin'],'hydian':['serenno']}
 def _pts(mb,k,add,lg):
     m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(k),mb); assert m,k
@@ -496,7 +498,7 @@ def _pts(mb,k,add,lg):
     return mb[:m.start()]+m.group(1)+new+'},'+mb[m.end():]
 for _k,_v in PTC.items(): mb=_pts(mb,_k,_v,0)
 for _k,_v in PTL.items(): mb=_pts(mb,_k,_v,1)
-PTR={'grande-pace':['tatooine'],'grande-guerra':['tython'],'nuove-guerre-sith':['moraband','coruscant'],'guerre-mandaloriane':['mandalore']}
+PTR={'grande-pace':['tatooine'],'primi-voli':['felucia'],'cataclismi-hutt':['vontor','coruscant'],'hydian':['coruscant'],'spada-oscura':['coruscant'],'grande-guerra':['tython'],'nuove-guerre-sith':['moraband','coruscant'],'guerre-mandaloriane':['mandalore']}
 for _k,_v in PTR.items():
     _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb); assert _m,_k
     _b=_m.group(2)
@@ -510,7 +512,8 @@ mb=_pts(mb,'grande-pace',['tatooine'],1)
 s=s[:a]+mb+s[b:]
 _LA=json.load(open('/home/claude/build/lg_areas.json'))
 _ri=s.index('const ROUTES={')+len('const ROUTES={')
-s=s[:_ri]+''.join(json.dumps(_n,ensure_ascii=False)+':'+json.dumps({'col':_c,'lines':_cr[_n]['lines']},separators=(',',':'))+',' for _n,_c in _RT.items() if '"'+_n+'":' not in s[_ri:_ri+3000000])+s[_ri:]
+RTN={'Celanon Spur':'Speroni di Celanon'}
+s=s[:_ri]+''.join(json.dumps(RTN.get(_n,_n),ensure_ascii=False)+':'+json.dumps({'col':_c,'lines':_cr[_n]['lines']},separators=(',',':'))+',' for _n,_c in _RT.items() if '"'+_n+'":' not in s[_ri:_ri+3000000])+s[_ri:]
 _i=s.index('const AREAS={')+len('const AREAS={')
 for _k in _LA: s=re.sub(r'"%s":\{"name"[^{}]*?"poly":\[\[.*?\]\]\},'%_k,'',s)
 s=s[:_i]+''.join(f'"{k}":'+json.dumps(v,ensure_ascii=False,separators=(',',':'))+',' for k,v in _LA.items())+s[_i:]
@@ -563,10 +566,11 @@ rep("ul.className='leg';fig.appendChild(ul)}ul.innerHTML=leg}","ul.className='le
 rep('fill="${A.col}" fill-opacity=".16" stroke="${A.col}" stroke-opacity=".9" stroke-width="1.4" stroke-linejoin="round"/>`','fill="${A.col}" fill-opacity="${/^rep\\d/.test(k)?.06:.2}" stroke="${A.col}" stroke-opacity="${/^rep\\d/.test(k)?.7:.95}" stroke-width="${/^rep\\d/.test(k)?1.2:1.5}"${/^rep\\d/.test(k)?\' stroke-dasharray="5 4"\':\'\'} stroke-linejoin="round"/>`')
 rep('fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>`','fill="${c}" fill-opacity="${(M.ar||[]).length?0:.13}" stroke="${(M.ar||[]).length?\'#9fb0c8\':c}" stroke-opacity="${(M.ar||[]).length?.22:.55}" stroke-width="1" stroke-linejoin="round"/>`')
 rep(".lgb .lgn,.lgnote{",".lgp{color:color-mix(in srgb,var(--lg) 30%,var(--ink));border-left:2px solid color-mix(in srgb,var(--lg) 55%,transparent);padding-left:14px;margin-left:-16px}\n.lgi{color:color-mix(in srgb,var(--lg) 45%,var(--ink))}\n.lgb .lgn,.lgnote{")
-rep("const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));","const AL={coruscant:'Notron',moraband:'Korriban',yavin:'Yavin 4',malachor:'Malachor V','empress-teta':'Koros Major'},bd=svg.closest('.view')?.querySelector('.body');const tx=bd?[...bd.querySelectorAll('p,li,h2,h3')].filter(x=>LG()||!x.closest('.lgonly')).map(x=>x.textContent).join(' '):'';const nm=k=>AL[k]&&tx.includes(AL[k])?AL[k]:PL[k][0];const P=M.pts.map(k=>({k,n:nm(k),c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));")
+rep("const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));","const AL={caamas:'Caamas',abregado:'Abregado-rae',boothi:'Boothi XII',coruscant:'Notron',moraband:'Korriban',yavin:'Yavin 4',malachor:'Malachor V','empress-teta':'Koros Major'},bd=svg.closest('.view')?.querySelector('.body');const tx=bd?[...bd.querySelectorAll('p,li,h2,h3')].filter(x=>LG()||!x.closest('.lgonly')).map(x=>x.textContent).join(' '):'';const nm=k=>AL[k]&&tx.includes(AL[k])?AL[k]:PL[k][0];const P=M.pts.map(k=>({k,n:nm(k),c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));")
 GLOSS=json.load(open('/home/claude/build/glossario.json'))
 rep("/* note a margine: alla prima comparsa di ogni nome, per capitolo */","const GLOSS="+json.dumps(GLOSS,ensure_ascii=False)+";\n/* note a margine: alla prima comparsa di ogni nome, per capitolo */")
 rep("const N=NOTE[b.dataset.ch]||{},seen=new Set();","const N=Object.assign({},GLOSS,NOTE[b.dataset.ch]||{}),seen=new Set();")
 rep("if(s.closest('.lgonly'))n.classList.add('lgonly');const box","if(s.closest('.lgonly'))n.classList.add('lgonly');if(k.startsWith('g-'))n.classList.add('gl');const box")
 rep(".lgb .lgn,.lgnote{",".note.gl b{color:var(--holo,#9fe7ff)}\n.lgb .lgn,.lgnote{")
+s=s.replace('"name":"Impero Gree"','"name":"Enclave Gree"')
 open(P,'w').write(s); print('ok',len(SEQ))

@@ -13,7 +13,7 @@
  ],
  "g-jedi": [
   "Jedi",
-  "Ordine di custodi della pace che usano il lato luminoso della Forza. La sua storia comincia nel Volume I."
+  "Ordine di custodi della pace che usano il lato chiaro della Forza. La sua storia comincia nel Volume I."
  ],
  "g-sith": [
   "Sith",
@@ -102,5 +102,9 @@
  "g-vergenza": [
   "Vergenza",
   "Un luogo in cui la Forza si concentra con particolare intensità."
+ ],
+ "g-alta-repubblica": [
+  "Alta Repubblica",
+  "L'età d'oro della Repubblica e dei Jedi, che comincia intorno al 500 BBY ed è raccontata nel Volume II."
  ]
 }
