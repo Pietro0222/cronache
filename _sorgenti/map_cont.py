@@ -5,7 +5,7 @@ import re as _r
 _ORD=[(sl,lg) for sl,_,_,lg in SEQ if sl!='crisi-di-jedha']+[(sl,False) for sl,_ in _seq]+[(sl,False) for sl,_ in _seq3]
 _a=s.index('const MAPS={'); _b=s.index('\n};',_a); _mb=s[_a:_b]
 _ai=s.index('const AREAS={'); _ae=s.index('\n};',_ai) if '\n};' in s[_ai:_ai+5000000] else len(s)
-_NM={m.group(1):m.group(2).split(',')[0].strip() for m in _r.finditer(r'"?([A-Za-z0-9_-]+)"?:\{"?name"?:"([^"]*)"',s[_ai:_ae])}
+_NM={m.group(1):m.group(2).split(',')[0].strip() for m in _r.finditer(r'"?([A-Za-z0-9_-]+)"?\s*:\s*\{\s*"?name"?\s*:\s*"([^"]*)"',s[_ai:_ae])}
 _ent={}
 for m in _r.finditer(r"\n '?([a-z0-9-]+)'?:(\{c:[^\n]*\}),?(?=\n|$)",_mb): _ent[m.group(1)]=m
 def _arr(txt,key):
@@ -24,7 +24,9 @@ def _span(seq,getar):
         for k in getar(sl): first.setdefault(k,i); last[k]=i
     out={}
     for i,sl in enumerate(seq):
-        own=list(getar(sl)); names={_NM.get(k,k) for k in own}
+        own=list(getar(sl))
+        if 'mandcon' in own and 'mand' in own: own.remove('mand')
+        names={_NM.get(k,k) for k in own}
         cand=[k for k in first if first[k]<i<last[k] and k not in own and _NM.get(k,k) not in names]
         best={}
         for k in cand: best[_NM.get(k,k)]=max(best.get(_NM.get(k,k),-1),first[k])
