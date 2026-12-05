@@ -91,6 +91,12 @@ def _polys(mp):
     return [pg[0] for pg in mp['polys']] if isinstance(mp,dict) else []
 _AR={}
 def _addar(key,name,col,polys,minpts=6):
+    try:
+        from shapely.geometry import Polygon as _Pg
+        from shapely.ops import unary_union as _uu
+        _g=_uu([_Pg(p).buffer(1.5) for p in polys if len(p)>=3]).buffer(-1.5)
+        polys=[[list(c) for c in x.exterior.coords] for x in (_g.geoms if hasattr(_g,'geoms') else [_g]) if x.area>40]
+    except Exception as _ex: print('merge fallito',key,_ex)
     k=0
     for pg in sorted(polys,key=len,reverse=True):
         sp=_simp(pg)
