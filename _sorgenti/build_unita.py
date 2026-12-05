@@ -600,4 +600,5 @@ for _k in ['centanni-oscurita','restaurazione','tapani','guerra-galattica','impe
     _m=re.search(r"(\n '?%s'?:\{)(c:[^\n]*)\},"%re.escape(_k),s); _b=re.sub(r"'coruscant',?","",_m.group(2)).replace(",]","]")
     s=s[:_m.start()]+_m.group(1)+_b+'},'+s[_m.end():]
 s=s.replace('"name":"Impero Gree"','"name":"Enclave Gree"')
+s=s.replace('<h1>La Hydian Way','<h1>La Via Hydiana').replace('tracciò la Hydian Way','tracciò la Via Hydiana')
 open(P,'w').write(s); print('ok',len(SEQ))
