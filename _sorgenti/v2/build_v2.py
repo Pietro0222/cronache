@@ -131,6 +131,11 @@ for _nrt in _need_rt:
     if '"'+_nrt+'":' not in s[_ri:_ri+3000000] and _nrt in _rts:
         s=s[:_ri]+_j.dumps(_nrt,ensure_ascii=False)+':'+_j.dumps({'col':'#e8c766','lines':_rts[_nrt]['lines']},separators=(',',':'))+','+s[_ri:]
 
+# luoghi assenti in HOLOMAP, posti nel loro sistema (stesso quadrante della griglia)
+_EXTRA={'eronoh':("E'ronoh",'eiram',3,-3),'gloam':('Gloam','aubadas',3,3),'wevo':('Wevo','haileap',-3,3)}
+for _k,(_nm,_ref,_dx,_dy) in _EXTRA.items():
+    if _ref in _ids2: _ids2[_k]={'name':_nm,'x':round(_ids2[_ref]['x']+_dx,2),'y':round(_ids2[_ref]['y']+_dy,2)}
+s=s.replace("t:'Prologo',a:'Prima della Repubblica'","t:'Prologo',a:'Le origini della galassia e le prime civiltà'")
 # PL per i luoghi nuovi
 _used=set(_r.findall(r'class="pl" data-p="([a-z0-9-]+)"','\n'.join(_secs)))
 for sl,_ in _seq: _used|=set(_r.findall(r"'([a-z0-9-]+)'",_r.search(r"pts:\[([^\]]*)\]",_M[sl][0]['map']).group(1)))
