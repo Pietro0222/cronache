@@ -154,4 +154,8 @@ _js_old="map(w=>`<li><a href=\"${TL}#opera-${w[0]}\" target=\"_blank\" rel=\"noo
 _js_new="map(w=>w[0]?`<li><a href=\"${TL}#opera-${w[0]}\" target=\"_blank\" rel=\"noopener\">${esc(w[1])}</a></li>`:`<li>${esc(w[1])}${w[2]?' <span class=\"wnote\">· '+esc(w[2])+'</span>':''}</li>`)"
 if _js_old in s: s=s.replace(_js_old,_js_new)
 else: print('WATCH JS non trovato')
+for sl,_ in _seq:
+    if _M[sl][0].get('lgpts'): s=_lgonly(s,sl,pts=_M[sl][0]['lgpts'])
+s=_r.sub(r"([\]}'0-9])lgm:\{",r"\1,lgm:{",s)
+s=_r.sub(r"lgm:\{(pts:\[[^\]]*\]),\},\n",r"lgm:{\1}},\n",s)
 print('V2 capitoli:',len(_seq))
