@@ -91,3 +91,7 @@ Città Nuova (NiJedha), Tempio dei Whills, Discepoli dei Whills, Muro della Divi
 
 - I nomi meno frequenti fuori da questo elenco (circa 900 espressioni candidate trovate nel testo; ho controllato le ~230 che sono nomi propri tradotti da me).
 - I titoli delle opere nel testo e in «Dove vederlo o leggerlo»: vengono dalla tua timeline del sito.
+## Decisioni di Pietro (5/12/2026, sera)
+- **In italiano (mia resa):** Distese di Kiirium, Gilda Mineraria, Trattato di Vontor, Legioni di Lettow, Rotta Commerciale Metellos, Mondi Cassandrani, Compagnia Zero, Rotta di Lipsec, Cuore della Gravità, Labirinto di Rishi, Battaglioni di Zhell, Fenditura di Kathol, Cataclismi Hutt, Impero Tapani, Guerre di Unificazione, Cavalieri di Zakuul, Alleanza del Rift, Grande Pace, Cortina di Thull, Seconda Guglia, Draghi delle Stelle.
+- **In italiano con la forma di Pietro:** Tempio dei Kyber, Impero Azure, Città Sacra.
+- **In inglese:** Celanon Spur, Galactic City, Nite Owls, Trailing Sectors, Star Corps e tutti quelli segnati «ok» (Great Jedi Library, Neo-Crusaders, Mass Shadow Generator, Eight-Hour Invasion, Brotherhood of Darkness, Galactic Systems Accord, Outer Expansion Zone, Free Trade Zones, Ungeness Fault, Liberated Worlds, Ministry of Protection, Ministry of Progress, Cularin Compact, Dark Jedi Conflict, Convocation of the Crown).
