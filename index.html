@@ -5058,6 +5058,8 @@ const VDATE={prologo:'Dalle origini al 25.000 BBY circa',vecchia:'c. 25.000 – 
 $('#vols').innerHTML=VOLS.map(v=>`<a class="vc cut${v.parts?'':' wip'}${v.lg?' lgonly':''}" style="--c:${v.c}" href="#${v.parts?'volume-'+v.id:'frontespizio'}"><span class="n">${v.n}</span><h2>${esc(v.t)}</h2><span class="s">${esc(VDESC[v.id]||'')}</span><span class="st">${esc(VDATE[v.id]||v.a)}</span></a>`).join('');
 
 
+/* pulsanti di capitolo sopra «Fuori dagli archivi» */
+document.querySelectorAll('article.chap .body').forEach(b=>{const p=b.querySelector('.pager'),o=b.querySelector('.oob');if(p&&o)o.parentNode.insertBefore(p,o)});
 /* linea del tempo nell'intestazione dei capitoli */
 (()=>{const VS=VOLS.filter(v=>!v.lg);
  const pos=(v,sl)=>{const all=[];(v.parts||[]).forEach(p=>(p.ch||[]).forEach(c=>all.push(c[2]||'')));const i=all.indexOf(sl);return i<0?.5:(i+.5)/all.length};

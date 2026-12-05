@@ -9,6 +9,8 @@ const VDATE={prologo:'Dalle origini al 25.000 BBY circa',vecchia:'c. 25.000 – 
 s=s.replace("$('#vols').innerHTML=",_vd+"$('#vols').innerHTML=",1)
 s=s.replace(".vc.wip{opacity:.62}.vc.wip .st{color:var(--ink-dim)}",".vc.wip{opacity:.62}",1)
 _tl_js=r'''
+/* pulsanti di capitolo sopra «Fuori dagli archivi» */
+document.querySelectorAll('article.chap .body').forEach(b=>{const p=b.querySelector('.pager'),o=b.querySelector('.oob');if(p&&o)o.parentNode.insertBefore(p,o)});
 /* linea del tempo nell'intestazione dei capitoli */
 (()=>{const VS=VOLS.filter(v=>!v.lg);
  const pos=(v,sl)=>{const all=[];(v.parts||[]).forEach(p=>(p.ch||[]).forEach(c=>all.push(c[2]||'')));const i=all.indexOf(sl);return i<0?.5:(i+.5)/all.length};
