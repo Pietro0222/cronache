@@ -566,11 +566,30 @@ rep("ul.className='leg';fig.appendChild(ul)}ul.innerHTML=leg}","ul.className='le
 rep('fill="${A.col}" fill-opacity=".16" stroke="${A.col}" stroke-opacity=".9" stroke-width="1.4" stroke-linejoin="round"/>`','fill="${A.col}" fill-opacity="${/^rep\\d/.test(k)?.06:.2}" stroke="${A.col}" stroke-opacity="${/^rep\\d/.test(k)?.7:.95}" stroke-width="${/^rep\\d/.test(k)?1.2:1.5}"${/^rep\\d/.test(k)?\' stroke-dasharray="5 4"\':\'\'} stroke-linejoin="round"/>`')
 rep('fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>`','fill="${c}" fill-opacity="${(M.ar||[]).length?0:.13}" stroke="${(M.ar||[]).length?\'#9fb0c8\':c}" stroke-opacity="${(M.ar||[]).length?.22:.55}" stroke-width="1" stroke-linejoin="round"/>`')
 rep(".lgb .lgn,.lgnote{",".lgp{color:color-mix(in srgb,var(--lg) 30%,var(--ink));border-left:2px solid color-mix(in srgb,var(--lg) 55%,transparent);padding-left:14px;margin-left:-16px}\n.lgi{color:color-mix(in srgb,var(--lg) 45%,var(--ink))}\n.lgb .lgn,.lgnote{")
-rep("const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));","const AL={caamas:'Caamas',abregado:'Abregado-rae',boothi:'Boothi XII',coruscant:'Notron',moraband:'Korriban',yavin:'Yavin 4',malachor:'Malachor V','empress-teta':'Koros Major'},bd=svg.closest('.view')?.querySelector('.body');const tx=bd?[...bd.querySelectorAll('p,li,h2,h3')].filter(x=>LG()||!x.closest('.lgonly')).map(x=>x.textContent).join(' '):'';const nm=k=>AL[k]&&tx.includes(AL[k])?AL[k]:PL[k][0];const P=M.pts.map(k=>({k,n:nm(k),c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));")
+rep("const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));","const AL={caamas:'Caamas',abregado:'Abregado-rae',boothi:'Boothi XII',coruscant:'Notron',moraband:'Korriban',yavin:'Yavin 4',malachor:'Malachor V','empress-teta':'Koros Major'},bd=svg.closest('.view')?.querySelector('.body');const tx=bd?(()=>{const c=bd.cloneNode(true);if(!LG())c.querySelectorAll('.lgonly').forEach(e=>e.remove());return [...c.querySelectorAll('p,li,h2,h3')].map(x=>x.textContent).join(' ')})():'';const nm=k=>AL[k]&&tx.includes(AL[k])?AL[k]:PL[k][0];const P=M.pts.map(k=>({k,n:nm(k),c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));")
 GLOSS=json.load(open('/home/claude/build/glossario.json'))
 rep("/* note a margine: alla prima comparsa di ogni nome, per capitolo */","const GLOSS="+json.dumps(GLOSS,ensure_ascii=False)+";\n/* note a margine: alla prima comparsa di ogni nome, per capitolo */")
 rep("const N=NOTE[b.dataset.ch]||{},seen=new Set();","const N=Object.assign({},GLOSS,NOTE[b.dataset.ch]||{}),seen=new Set();")
 rep("if(s.closest('.lgonly'))n.classList.add('lgonly');const box","if(s.closest('.lgonly'))n.classList.add('lgonly');if(k.startsWith('g-'))n.classList.add('gl');const box")
 rep(".lgb .lgn,.lgnote{",".note.gl b{color:var(--holo,#9fe7ff)}\n.lgb .lgn,.lgnote{")
+
+def _lgonly(s,k,pts=(),rt=(),addrt=()):
+    m=re.search(r"(\n '?%s'?:\{)(c:[^\n]*)\},"%re.escape(k),s); assert m,k
+    body=m.group(2); base,_,lgp=body.partition('lgm:{')
+    for key,rem,add in (('pts',pts,()),('rt',rt,addrt)):
+        if not rem and not add: continue
+        bm=re.search(key+r":\[([^\]]*)\]",base); cur=re.findall(r"'([^']+)'",bm.group(1)) if bm else []
+        lm=re.search(key+r":\[([^\]]*)\]",lgp)
+        lcur=re.findall(r"'([^']+)'",lm.group(1)) if lm else cur
+        lnew=key+':['+','.join(repr(x) for x in dict.fromkeys(lcur+list(add)))+']'
+        lgp=lgp.replace(lm.group(0),lnew,1) if lm else lnew+','+lgp
+        if bm: base=base.replace(bm.group(0),key+':['+','.join(repr(x) for x in cur if x not in rem)+']',1)
+    return s[:m.start()]+m.group(1)+base+'lgm:{'+lgp+'},'+s[m.end():]
+s=_lgonly(s,'grande-manifesto',rt=['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'])
+s=_lgonly(s,'hydian',rt=['Spina Commerciale Corelliana','Speroni di Celanon'],addrt=['Rotta Commerciale Perlemiana'])
+s=_lgonly(s,'ultimo-sith',pts=['ambria'])
+for _k in ['centanni-oscurita','restaurazione','tapani','guerra-galattica','impero-eterno']:
+    _m=re.search(r"(\n '?%s'?:\{)(c:[^\n]*)\},"%re.escape(_k),s); _b=re.sub(r"'coruscant',?","",_m.group(2)).replace(",]","]")
+    s=s[:_m.start()]+_m.group(1)+_b+'},'+s[_m.end():]
 s=s.replace('"name":"Impero Gree"','"name":"Enclave Gree"')
 open(P,'w').write(s); print('ok',len(SEQ))
