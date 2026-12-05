@@ -56,16 +56,49 @@
   "a": "22 – 19 BBY",
   "ch": [
    {
-    "t": "Una guerra su mille fronti"
+    "slug": "caduta-mille-fronti"
    },
    {
-    "t": "L'Orlo Esterno in fiamme"
+    "slug": "caduta-allieva"
    },
    {
-    "t": "Mandalore"
+    "slug": "caduta-malevolence"
    },
    {
-    "t": "Gli ultimi assedi"
+    "slug": "caduta-cacciatori"
+   },
+   {
+    "slug": "caduta-duchessa"
+   },
+   {
+    "slug": "caduta-pace-mancata"
+   },
+   {
+    "slug": "caduta-streghe"
+   },
+   {
+    "slug": "caduta-umbara"
+   },
+   {
+    "slug": "caduta-ritorno-maul"
+   },
+   {
+    "slug": "caduta-onderon"
+   },
+   {
+    "slug": "caduta-collettivo"
+   },
+   {
+    "slug": "caduta-processo"
+   },
+   {
+    "slug": "caduta-segreti"
+   },
+   {
+    "slug": "caduta-conti"
+   },
+   {
+    "slug": "caduta-verso-mandalore"
    }
   ]
  },
