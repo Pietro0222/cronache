@@ -55,6 +55,11 @@
    "l-eta-della-repubblica-eroi-qui-gon-jinn-108",
    "L'Età della Repubblica – Eroi: Qui-Gon Jinn",
    "fumetto"
+  ],
+  [
+   "tales-of-the-jedi-vita-e-morte-82",
+   "Tales of the Jedi - Vita e Morte",
+   "animazione"
   ]
  ],
  "caduta-blocco-naboo": [
@@ -72,6 +77,11 @@
    "l-eta-della-repubblica-nemici-darth-maul-70",
    "L'Età della Repubblica – Nemici: Darth Maul",
    "fumetto"
+  ],
+  [
+   "",
+   "Queen's Peril",
+   "romanzo"
   ]
  ],
  "caduta-battaglia-naboo": [
@@ -84,6 +94,11 @@
    "tales-of-the-jedi-il-signore-dei-sith-85",
    "Tales of the Jedi - Il Signore dei Sith",
    "animazione"
+  ],
+  [
+   "",
+   "Mace Windu: The Glass Abyss",
+   "romanzo"
   ]
  ],
  "caduta-tyranus": [
@@ -95,6 +110,16 @@
   [
    "obi-wan-e-anakin-113",
    "Obi-Wan e Anakin",
+   "fumetto"
+  ],
+  [
+   "l-orgoglio-del-padawan-112",
+   "L'Orgoglio del Padawan",
+   "audiolibro"
+  ],
+  [
+   "",
+   "Tales From the Nightlands",
    "fumetto"
   ]
  ],
@@ -112,6 +137,11 @@
   [
    "dooku-un-jedi-perduto-117",
    "Dooku – Un Jedi Perduto",
+   "romanzo"
+  ],
+  [
+   "",
+   "Queen's Shadow",
    "romanzo"
   ]
  ],
@@ -148,6 +178,11 @@
   [
    "inquisitori-l-alba-della-lama-rossa-74",
    "Inquisitori – L'Alba della Lama Rossa",
+   "romanzo"
+  ],
+  [
+   "",
+   "Queen's Hope",
    "romanzo"
   ]
  ],
@@ -310,6 +345,11 @@
    "zero-company-95",
    "Zero Company",
    "gioco"
+  ],
+  [
+   "thrawn-l-ascendenza-insorge-il-caos-94",
+   "Thrawn: L'Ascendenza – Insorge il Caos",
+   "romanzo"
   ]
  ],
  "caduta-verso-mandalore": [
@@ -317,6 +357,87 @@
    "the-clone-wars-99",
    "The Clone Wars – Stagione 7",
    "animazione"
+  ]
+ ],
+ "caduta-guardiani": [
+  [
+   "mace-windu-missione-al-crepuscolo-103",
+   "Mace Windu – Missione al Crepuscolo",
+   "fumetto"
+  ],
+  [
+   "cavalieri-jedi-2025-vol-1-guardiani-della--107",
+   "Cavalieri Jedi (2025) Vol. 1 – Guardiani della Repubblica",
+   "fumetto"
+  ],
+  [
+   "jango-fett-sulle-tracce-della-speranza-per-110",
+   "Jango Fett – Sulle Tracce della Speranza Perduta",
+   "fumetto"
+  ],
+  [
+   "tales-of-the-underworld-una-bella-vita-101",
+   "Tales of the Underworld - Una Bella Vita",
+   "animazione"
+  ],
+  [
+   "tales-of-the-underworld-una-buona-azione-102",
+   "Tales of the Underworld - Una Buona Azione",
+   "animazione"
+  ],
+  [
+   "tales-of-the-underworld-un-grosso-favore-106",
+   "Tales of the Underworld - Un Grosso Favore",
+   "animazione"
+  ],
+  [
+   "darth-maul-black-white-red-340",
+   "Darth Maul – Black, White & Red",
+   "fumetto"
+  ],
+  [
+   "storie-dall-iperspazio-qui-gon-jinn-71",
+   "Storie dall'Iperspazio – Qui-Gon Jinn",
+   "fumetto"
+  ],
+  [
+   "",
+   "Stories of Jedi and Sith – «Resolve»",
+   "racconto"
+  ]
+ ],
+ "caduta-forza-vivente": [
+  [
+   "",
+   "The Living Force",
+   "romanzo"
+  ]
+ ],
+ "caduta-voci": [
+  [
+   "star-wars-storie-dall-iperspazio-grievous-77",
+   "Star Wars: Storie dall'Iperspazio – Grievous",
+   "fumetto"
+  ],
+  [
+   "storie-dall-iperspazio-abissi-di-terrore-115",
+   "Storie dall'Iperspazio – Abissi di Terrore",
+   "fumetto"
+  ],
+  [
+   "storie-dall-iperspazio-the-bad-batch-agent-88",
+   "Storie dall'Iperspazio – The Bad Batch: Agenti Fantasma",
+   "fumetto"
+  ],
+  [
+   "",
+   "Hyperspace Stories (Dark Horse, 2022–2025)",
+   "fumetto"
+  ],
+  [
+   "",
+   "Star Wars Adventures: The Clone Wars – Battle Tales",
+   "fumetto"
   ]
  ]
 }

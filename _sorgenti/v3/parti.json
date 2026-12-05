@@ -15,6 +15,12 @@
    },
    {
     "slug": "caduta-maestro-apprendista"
+   },
+   {
+    "slug": "caduta-guardiani"
+   },
+   {
+    "slug": "caduta-forza-vivente"
    }
   ]
  },
@@ -72,6 +78,9 @@
    },
    {
     "slug": "caduta-pace-mancata"
+   },
+   {
+    "slug": "caduta-voci"
    },
    {
     "slug": "caduta-streghe"
