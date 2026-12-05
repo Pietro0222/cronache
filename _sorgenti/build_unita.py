@@ -601,4 +601,5 @@ for _k in ['centanni-oscurita','restaurazione','tapani','guerra-galattica','impe
     s=s[:_m.start()]+_m.group(1)+_b+'},'+s[_m.end():]
 s=s.replace('"name":"Impero Gree"','"name":"Enclave Gree"')
 s=s.replace('<h1>La Hydian Way','<h1>La Via Hydiana').replace('tracciò la Hydian Way','tracciò la Via Hydiana')
+exec(open('/home/claude/build/v2/build_v2.py').read())
 open(P,'w').write(s); print('ok',len(SEQ))
