@@ -1,0 +1,95 @@
+[
+ {
+  "n": "I",
+  "t": "Una Repubblica stanca",
+  "a": "c. 100 – 33 BBY",
+  "ch": [
+   {
+    "slug": "caduta-ragazzi-tempio"
+   },
+   {
+    "slug": "caduta-jedi-perduto"
+   },
+   {
+    "slug": "caduta-senatore"
+   },
+   {
+    "slug": "caduta-maestro-apprendista"
+   }
+  ]
+ },
+ {
+  "n": "II",
+  "t": "La minaccia nell'ombra",
+  "a": "32 BBY",
+  "ch": [
+   {
+    "slug": "caduta-blocco-naboo"
+   },
+   {
+    "slug": "caduta-battaglia-naboo"
+   }
+  ]
+ },
+ {
+  "n": "III",
+  "t": "La crisi separatista",
+  "a": "32 – 22 BBY",
+  "ch": [
+   {
+    "t": "Il Cancelliere Palpatine"
+   },
+   {
+    "t": "Dooku e la Confederazione"
+   },
+   {
+    "t": "L'esercito di Kamino"
+   },
+   {
+    "t": "Geonosis"
+   }
+  ]
+ },
+ {
+  "n": "IV",
+  "t": "Le Guerre dei Cloni",
+  "a": "22 – 19 BBY",
+  "ch": [
+   {
+    "t": "Una guerra su mille fronti"
+   },
+   {
+    "t": "L'Orlo Esterno in fiamme"
+   },
+   {
+    "t": "Mandalore"
+   },
+   {
+    "t": "Gli ultimi assedi"
+   }
+  ]
+ },
+ {
+  "n": "V",
+  "t": "La fine della Repubblica",
+  "a": "19 BBY",
+  "ch": [
+   {
+    "t": "La battaglia di Coruscant"
+   },
+   {
+    "t": "Utapau"
+   },
+   {
+    "t": "Il Cancelliere smascherato"
+   },
+   {
+    "t": "L'Ordine 66",
+    "slug": "ordine-66"
+   },
+   {
+    "t": "Il Nuovo Ordine"
+   }
+  ]
+ }
+]
