@@ -469,17 +469,41 @@ def _lgar(mb,k,extra):
     if not m: print('nomap',k); return mb
     body=m.group(2)
     car=re.search(r"(?<!lgm:\{)(?<![\w])ar:\[([^\]]*)\]",body.split('lgm:')[0])
-    base=[x for x in re.findall(r"'([\w-]+)'",car.group(1)) if x not in('proto','vecchia')] if car else []
+    base=[x for x in re.findall(r"'([\w-]+)'",car.group(1)) if x not in('proto','vecchia') and not x.startswith('crep')] if car else []
     lm=re.search(r"lgm:\{([^{}]*)\}",body)
     if lm:
         la=re.search(r"ar:\[([^\]]*)\]",lm.group(1)); old=re.findall(r"'([\w-]+)'",la.group(1)) if la else []
-        arl=extra+[x for x in base+old if x not in extra and x not in('proto','vecchia')]
+        arl=extra+[x for x in base+old if x not in extra and x not in('proto','vecchia') and not x.startswith('crep')]
         inner=re.sub(r"ar:\[[^\]]*\]","",lm.group(1)).strip(',')
         new=body[:lm.start()]+"lgm:{"+(inner+',' if inner else '')+"ar:["+','.join(repr(x) for x in dict.fromkeys(arl))+"]}"+body[lm.end():]
     else:
         new=body+",lgm:{ar:["+','.join(repr(x) for x in dict.fromkeys(extra+base))+"]}"
     return mb[:m.start()]+m.group(1)+new+"},"+mb[m.end():]
+# Repubblica Galattica: stima canon (Legends spento) e confini da The Essential Atlas (Legends acceso); Spazio Hutt per epoca
+_CREP={'crep1':['iperspazio','mondi-forza','schiavisti','grande-manifesto','ordu-aspectu'],
+ 'crep2':['mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith','naboo','hydian','frontiera'],
+ 'crep3':['spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace']}
+def _car(mb,k,a):
+    m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(k),mb)
+    if not m: print('nomap',k); return mb
+    body=m.group(2); head=body.split('lgm:')[0]; tail=body[len(head):]
+    car=re.search(r"(?<![\w])ar:\[([^\]]*)\]",head)
+    head=head.replace(car.group(0),"ar:['%s'%s]"%(a,(','+car.group(1)) if car.group(1) else ''),1) if car else head.rstrip(',')+",ar:['%s']"%a+(',' if tail else '')
+    return mb[:m.start()]+m.group(1)+head+tail+'},'+mb[m.end():]
+for _a,_l in _CREP.items():
+    for _k in _l: mb=_car(mb,_k,_a)
+_REPL={'rep1':'lgr1','rep2':'lgr1','rep3':'lgr1','rep4':'lgr2','rep5':'lgr2','rep6':'lgr2','rep7':'lgr3','rep8':'lgr3'}
+_HUL={'rep4':'hutt2','rep5':'hutt2','rep6':'hutt2','rep7':'hutt3','rep8':'hutt3'}
+_HUK=[]
+for _k,_v in LGAR.items():
+    _r=[x for x in _v if x in _REPL]
+    if _r:
+        _i=_v.index(_r[0]); _v.insert(_i+1,_REPL[_r[0]])
+        if _r[0] in _HUL: _v.append(_HUL[_r[0]]); _HUK.append(_k)
 for _k,_v in LGAR.items(): mb=_lgar(mb,_k,_v)
+for _k in _HUK:
+    _m=re.search(r"(\n '?%s'?:\{[^\n]*?lgm:\{)([^\n]*)"%re.escape(_k),mb)
+    if 'hu:' not in _m.group(2).split('}')[0]: mb=mb[:_m.end(1)]+'hu:0,'+mb[_m.end(1):]
 # Luoghi citati nel testo e mancanti sulla carta (controllo generale)
 PTC={'primi-viaggiatori': ['zeffo', 'bogano', 'kashyyyk', 'dathomir', 'koboh'], 'hydian': ['bonadan', 'imynusoph', 'abregado', 'kal-shebbol'], 'tapani': ['procopia'], 'ordu-aspectu': ['garn', 'entruvia'], 'ascendenza': ['avidich', 'rentor', 'sarvchi'], 'pius-dea': ['caamas', 'uquine'], 'scisma-tion': ['ossus', 'columus'], 'via-stelle': ['castell'], 'nuove-guerre-sith': ['mizra', 'uba', 'malrev'], 'grande-guerra': ['rhen-var', 'bothawui', 'hoth'], 'impero-infinito': ['belsavis', 'manaan'], 'grande-manifesto': ['alsakan'], 'ultimo-sith': ['ambria'], 'primi-voli': ['kuat', 'alderaan', 'alsakan'], 'xim': ['chandaar', 'desevro'], 'origini': ['kashyyyk', 'moraband'], 'frontiera': ['aubadas', 'ledalau'], 'guerre-jedi-sith': ['angcord'], 'centanni-oscurita': ['tund'], 'grande-pace': ['eiram'], 'primo-tempio': ['tython'], 'cataclismi-hutt': ['nal-hutta', 'sleheyron'], 'iperspazio': ['duro', 'naos', 'lamaredd']}
 PTL={'frontiera': ['hapes'], 'qel-droma': ['moraband', 'onderon'], 'ultimo-sith': ['tython'], 'centanni-oscurita': ['corbos', 'ziost'], 'primo-tempio': ['tython'], 'mondi-fondatori': ['ossus'], 'forza-mondi': ['yavin'], 'hydian': ['serenno'], 'iperspazio': ['ossus', 'tion']}
@@ -510,7 +534,7 @@ for _k,_v in PTR.items():
     mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
 mb=_pts(mb,'grande-pace',['tatooine'],1)
 s=s[:a]+mb+s[b:]
-_LA=json.load(open('/home/claude/build/lg_areas.json'))
+_LA=json.load(open('/home/claude/build/lg_areas.json')); _LA.update(json.load(open('/home/claude/build/atlas/rep_areas.json')))
 _ri=s.index('const ROUTES={')+len('const ROUTES={')
 RTN={'Celanon Spur':'Speroni di Celanon'}
 s=s[:_ri]+''.join(json.dumps(RTN.get(_n,_n),ensure_ascii=False)+':'+json.dumps({'col':_c,'lines':_cr[_n]['lines']},separators=(',',':'))+',' for _n,_c in _RT.items() if '"'+_n+'":' not in s[_ri:_ri+3000000])+s[_ri:]
