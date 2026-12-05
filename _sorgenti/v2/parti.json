@@ -91,16 +91,16 @@
   "a": "228 – 100 BBY",
   "ch": [
    {
-    "t": "Dopo la tempesta"
+    "slug": "alta-dopo-tempesta"
    },
    {
-    "t": "Brendok"
+    "slug": "alta-brendok"
    },
    {
-    "t": "Gli omicidi dei Jedi"
+    "slug": "alta-omicidi"
    },
    {
-    "t": "La fine di un'età"
+    "slug": "alta-fine-eta"
    }
   ]
  }

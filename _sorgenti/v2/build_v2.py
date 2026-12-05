@@ -150,4 +150,8 @@ if _o.path.exists(_wf):
         _wb=_r.sub(r"\n '%s':\[[^\n]*"%_r.escape(k),'',_wb)
         _wb=_wb.replace('const WATCH={','const WATCH={'+f"\n '{k}':"+_j.dumps(v,ensure_ascii=False)+',',1)
     s=s[:_a]+_wb+s[_b:]
+_js_old="map(w=>`<li><a href=\"${TL}#opera-${w[0]}\" target=\"_blank\" rel=\"noopener\">${esc(w[1])}</a></li>`)"
+_js_new="map(w=>w[0]?`<li><a href=\"${TL}#opera-${w[0]}\" target=\"_blank\" rel=\"noopener\">${esc(w[1])}</a></li>`:`<li>${esc(w[1])}${w[2]?' <span class=\"wnote\">· '+esc(w[2])+'</span>':''}</li>`)"
+if _js_old in s: s=s.replace(_js_old,_js_new)
+else: print('WATCH JS non trovato')
 print('V2 capitoli:',len(_seq))
