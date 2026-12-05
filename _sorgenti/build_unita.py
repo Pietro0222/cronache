@@ -479,11 +479,8 @@ def _lgar(mb,k,extra):
     return mb[:m.start()]+m.group(1)+new+"},"+mb[m.end():]
 for _k,_v in LGAR.items(): mb=_lgar(mb,_k,_v)
 # Luoghi citati nel testo e mancanti sulla carta (controllo generale)
-PTC={'primi-viaggiatori':['zeffo','bogano','kashyyyk','dathomir'],'impero-infinito':['manaan'],'grande-manifesto':['alsakan'],'ultimo-sith':['ambria'],
- 'primi-voli':['kuat','alderaan','alsakan'],'xim':['chandaar','desevro'],
- 'grande-guerra':['bothawui','hoth'],'origini':['kashyyyk','moraband']}
-PTL={'qel-droma':['moraband','onderon'],'ultimo-sith':['tython'],'centanni-oscurita':['corbos','ziost'],'primo-tempio':['tython'],
- 'mondi-fondatori':['ossus'],'forza-mondi':['yavin'],'hydian':['serenno']}
+PTC={'primi-viaggiatori':['zeffo', 'bogano', 'kashyyyk', 'dathomir'],'hydian':['bonadan', 'imynusoph', 'abregado', 'kal-shebbol'],'tapani':['procopia'],'ordu-aspectu':['garn', 'entruvia'],'ascendenza':['avidich', 'rentor', 'sarvchi'],'pius-dea':['caamas', 'uquine'],'scisma-tion':['ossus', 'columus'],'via-stelle':['castell'],'nuove-guerre-sith':['mizra', 'uba', 'malrev'],'grande-guerra':['rhen-var', 'bothawui', 'hoth'],'impero-infinito':['belsavis', 'manaan'],'grande-manifesto':['alsakan'],'ultimo-sith':['ambria'],'primi-voli':['kuat', 'alderaan', 'alsakan'],'xim':['chandaar', 'desevro'],'origini':['kashyyyk', 'moraband']}
+PTL={'frontiera':['hapes'],'qel-droma':['moraband', 'onderon'],'ultimo-sith':['tython'],'centanni-oscurita':['corbos', 'ziost'],'primo-tempio':['tython'],'mondi-fondatori':['ossus'],'forza-mondi':['yavin'],'hydian':['serenno']}
 def _pts(mb,k,add,lg):
     m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(k),mb); assert m,k
     body=m.group(2); base=re.search(r"pts:\[([^\]]*)\]",body.split('lgm:')[0])
@@ -499,6 +496,16 @@ def _pts(mb,k,add,lg):
     return mb[:m.start()]+m.group(1)+new+'},'+mb[m.end():]
 for _k,_v in PTC.items(): mb=_pts(mb,_k,_v,0)
 for _k,_v in PTL.items(): mb=_pts(mb,_k,_v,1)
+PTR={'grande-guerra':['tython'],'nuove-guerre-sith':['moraband','coruscant'],'guerre-mandaloriane':['mandalore']}
+for _k,_v in PTR.items():
+    _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb); assert _m,_k
+    _b=_m.group(2)
+    def _rm(m):
+        s_=m.group(1)
+        for _x in _v: s_=re.sub(r"'%s',?"%re.escape(_x),'',s_)
+        return 'pts:['+s_.rstrip(',')+']'
+    _b=re.sub(r"pts:\[([^\]]*)\]",_rm,_b)
+    mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
 s=s[:a]+mb+s[b:]
 _LA=json.load(open('/home/claude/build/lg_areas.json'))
 _ri=s.index('const ROUTES={')+len('const ROUTES={')
@@ -541,7 +548,7 @@ _used=set(re.findall(r'class="pl" data-p="([a-z0-9-]+)"',s))
 _mb=s[s.index('const MAPS={'):s.index('\n};',s.index('const MAPS={'))]
 _used|=set(x for m in re.findall(r"pts:\[([^\]]*)\]",_mb) for x in re.findall(r"'([a-z0-9-]+)'",m))
 _keys=set(re.findall(r"'([a-z0-9-]+)':\['",s))|set(re.findall(r"[{,]([a-z0-9]+):\['",s))
-s=s.replace("const PL={","const PL={"+''.join(f"'{k}':['{_ids[k]['name']}',{_ids[k]['x']},{_ids[k]['y']},'hr']," for k in sorted(_used-_keys) if k in _ids),1)
+s=s.replace("const PL={","const PL={"+''.join(f"'{k}':[{json.dumps(_ids[k]['name'],ensure_ascii=False)},{_ids[k]['x']},{_ids[k]['y']},'hr']," for k in sorted(_used-_keys) if k in _ids),1)
 # ---------- JS + CSS ----------
 def rep(a_,b_):
     global s
@@ -555,7 +562,7 @@ rep("ul.className='leg';fig.appendChild(ul)}ul.innerHTML=leg}","ul.className='le
 rep('fill="${A.col}" fill-opacity=".16" stroke="${A.col}" stroke-opacity=".9" stroke-width="1.4" stroke-linejoin="round"/>`','fill="${A.col}" fill-opacity="${/^rep\\d/.test(k)?.06:.2}" stroke="${A.col}" stroke-opacity="${/^rep\\d/.test(k)?.7:.95}" stroke-width="${/^rep\\d/.test(k)?1.2:1.5}"${/^rep\\d/.test(k)?\' stroke-dasharray="5 4"\':\'\'} stroke-linejoin="round"/>`')
 rep('fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>`','fill="${c}" fill-opacity="${(M.ar||[]).length?0:.13}" stroke="${(M.ar||[]).length?\'#9fb0c8\':c}" stroke-opacity="${(M.ar||[]).length?.22:.55}" stroke-width="1" stroke-linejoin="round"/>`')
 rep(".lgb .lgn,.lgnote{",".lgp{color:color-mix(in srgb,var(--lg) 30%,var(--ink));border-left:2px solid color-mix(in srgb,var(--lg) 55%,transparent);padding-left:14px;margin-left:-16px}\n.lgi{color:color-mix(in srgb,var(--lg) 45%,var(--ink))}\n.lgb .lgn,.lgnote{")
-rep("const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));","const AL={moraband:'Korriban',yavin:'Yavin 4',malachor:'Malachor V','empress-teta':'Koros Major'},bd=svg.closest('.view')?.querySelector('.body');const tx=bd?[...bd.querySelectorAll('p,li,h2,h3')].filter(x=>LG()||!x.closest('.lgonly')).map(x=>x.textContent).join(' '):'';const nm=k=>AL[k]&&tx.includes(AL[k])?AL[k]:PL[k][0];const P=M.pts.map(k=>({k,n:nm(k),c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));")
+rep("const P=M.pts.map(k=>({k,n:PL[k][0],c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));","const AL={coruscant:'Notron',moraband:'Korriban',yavin:'Yavin 4',malachor:'Malachor V','empress-teta':'Koros Major'},bd=svg.closest('.view')?.querySelector('.body');const tx=bd?[...bd.querySelectorAll('p,li,h2,h3')].filter(x=>LG()||!x.closest('.lgonly')).map(x=>x.textContent).join(' '):'';const nm=k=>AL[k]&&tx.includes(AL[k])?AL[k]:PL[k][0];const P=M.pts.map(k=>({k,n:nm(k),c:k===M.c,xy:gp(PL[k][1],PL[k][2])}));")
 GLOSS=json.load(open('/home/claude/build/glossario.json'))
 rep("/* note a margine: alla prima comparsa di ogni nome, per capitolo */","const GLOSS="+json.dumps(GLOSS,ensure_ascii=False)+";\n/* note a margine: alla prima comparsa di ogni nome, per capitolo */")
 rep("const N=NOTE[b.dataset.ch]||{},seen=new Set();","const N=Object.assign({},GLOSS,NOTE[b.dataset.ch]||{}),seen=new Set();")
