@@ -557,6 +557,11 @@ s=s[:_ri]+''.join(json.dumps(RTN.get(_n,_n),ensure_ascii=False)+':'+json.dumps({
 _i=s.index('const AREAS={')+len('const AREAS={')
 for _k in _LA: s=re.sub(r'"%s":\{"name"[^{}]*?"poly":\[\[.*?\]\]\},'%_k,'',s)
 s=s[:_i]+''.join(f'"{k}":'+json.dumps(v,ensure_ascii=False,separators=(',',':'))+',' for k,v in _LA.items())+s[_i:]
+# le stesse aree definite anche nel blocco Object.assign(AREAS,...) del modello lo sovrascriverebbero: si tolgono da lì
+for _mm in list(re.finditer(r'Object\.assign\(AREAS,',s))[::-1]:
+    _o,_ln=json.JSONDecoder().raw_decode(s[_mm.end():])
+    _o={k:v for k,v in _o.items() if k not in _LA}
+    s=s[:_mm.end()]+json.dumps(_o,ensure_ascii=False,separators=(',',':'))+s[_mm.end()+_ln:]
 rep("...(M.ar||[]).map(k=>`<li><i style=\"background:${AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}\"></i>${esc(AREAS[k].name)}</li>`)","...[...new Set((M.ar||[]).map(k=>`<li><i style=\"background:${AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}\"></i>${esc(AREAS[k].name)}</li>`))]") if False else None
 # ---------- NOTE ----------
 a=s.index('const NOTE={'); b=s.index('\n};',a); nb=s[a:b]

@@ -144,6 +144,12 @@ out['sithemp']={'name':'Spazio Sith','note':"ricalcato a mano lungo la Caldera S
 # Impero di Xim: area dorata e vie di conquista verso lo Spazio Hutt (Kiirium Reaches e guerra con gli Hutt), carta delle conquiste di Xim
 Tx=_tf('xim')
 out['xim']={'name':'Impero di Xim','note':NOTE+'; comprende le vie di conquista verso lo Spazio Hutt','col':'#d9b44a','poly':enc(geom('xim_con.png',Tx,minarea=2000),r=1,minarea=20)}
+# Impero Hutt (c. 25.100 BBY): confine verde della carta di Xim; oltre il bordo della carta prosegue con lo Spazio Hutt della carta della Repubblica antica
+_hm=cv2.imread(SEG+'xim_hutt.png',0); _H=1514
+_cap=geom(np.where(np.arange(_hm.shape[0])[:,None]<_H,_hm,0).astype(np.uint8),Tx,minarea=2000)
+_pad=geom(np.where(np.arange(_hm.shape[0])[:,None]>=_H-5,_hm,0).astype(np.uint8),Tx,minarea=500)
+_he=unary_union([_cap,_pad.intersection(er_hutt)]).buffer(2,join_style=1).buffer(-2,join_style=1)
+out['huttemp']={'name':'Impero Hutt','note':NOTE+': confine dalla carta delle conquiste di Xim; la parte a sud del bordo della carta segue lo Spazio Hutt di c. 22.000 BBY','col':'#58b368','poly':enc(_he,r=1,minarea=20)}
 # Spazio Hutt dalle carte delle Guerre dei Cloni (Essential Atlas): stessa forma dall'Alta Repubblica alla fine delle Guerre dei Cloni
 sys.path.insert(0,'/home/claude/build/atlas'); from o66reg import make as _mk
 _rb=_mk(20)
