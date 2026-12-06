@@ -65,9 +65,28 @@ def enc(g):
     return gs[0] if len(gs)==1 else gs
 NEW={}
 def clip(ks):
-    out=[]; ks2=[k for k in ks]
+    # territori occupati quasi del tutto (resta meno del 30%): spariscono e passano a chi li occupa
+    ks2=[k for k in ks]; absorb={}
     for k in ks2:
-        if k not in G or bg(k) or holo(k): out.append(k); continue
+        if k not in G or bg(k) or holo(k): continue
+        hi=[h for h in ks2 if h in G and not bg(h) and h!=k and rank(h)<rank(k) and G[h].intersects(G[k])]
+        if not hi: continue
+        rest=G[k].difference(unary_union([G[h] for h in hi])).area
+        if rest<0.3*G[k].area:
+            h=max(hi,key=lambda h:G[h].intersection(G[k]).area); absorb.setdefault(h,[]).append(k)
+    out=[]
+    for k in ks2:
+        if any(k in v for v in absorb.values()): continue
+        if k in absorb:
+            nk=k+'_occ'+hashlib.md5(','.join(sorted(absorb[k])).encode()).hexdigest()[:5]
+            if nk not in NEW:
+                g=unary_union([G[k]]+[G[x] for x in absorb[k]])
+                NEW[nk]=dict(AX[k],poly=enc(g),name=AX[k]['name']+', con '+' e '.join(sorted({'lo '+AX[x]['name'].split(',')[0] for x in absorb[k]}))+' occupato')
+            out.append(nk); continue
+        out.append(k)
+    ks2=out; out=[]
+    for k in ks2:
+        if k not in G or bg(k) or holo(k) or '_occ' in k: out.append(k); continue
         hi=[h for h in ks2 if h in G and not bg(h) and h!=k and rank(h)<rank(k)]
         hi=[h for h in hi if G[h].intersects(G[k]) and G[h].intersection(G[k]).area>150]
         if not hi: out.append(k); continue
