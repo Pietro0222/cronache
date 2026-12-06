@@ -95,6 +95,8 @@ out['hutt3']={'name':'Spazio Hutt, c. 1000 BBY','note':NOTE,'col':'#3fd46a','pol
 g_sith=unary_union([g_red,g_h3.buffer(2)]).buffer(6,join_style=1).buffer(-6,join_style=1)
 def _fill(g,amax=10000,amin=1000):
     return unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>amax]) for q in (g.geoms if isinstance(g,MultiPolygon) else [g]) if q.area>=amin])
+g_env0=geom(envf.astype(np.uint8)*255,Mn,minarea=600)
+g_sith=unary_union([g_sith,g_env0.intersection(g_h3.buffer(40))]).buffer(4,join_style=1).buffer(-4,join_style=1)  # lo Spazio Hutt occupato arriva al bordo dello spazio noto
 g_rep=_fill(g_blue.buffer(4,join_style=1).buffer(-4,join_style=1)).difference(g_sith)
 g_env=geom(envf.astype(np.uint8)*255,Mn,minarea=600)
 out['nsw1']={'name':'Spazio Sith','note':NOTE,'col':'#e04848','poly':enc(g_sith,r=5,minarea=600)}
@@ -136,12 +138,12 @@ _full=Polygon(_rb(_c)).buffer(0)
 _full=_full.buffer(6,join_style=1).buffer(-6,join_style=1)
 _R=json.load(open(SEG+'reg_regions.json'))
 _exp=Polygon(_R['exp']).buffer(0)
-_can=_full.difference(_exp)
+_can=_full  # stessa forma in canon e Legends (nessuna contraddizione esplicita)
 _can=max(_can.geoms,key=lambda q:q.area) if isinstance(_can,MultiPolygon) else _can
 _can=_can.buffer(-4,join_style=1).buffer(4,join_style=1)
 _NT='confini da The Essential Atlas, Guerre dei Cloni'
 for _k in ['hr0h','hr1h','hr2h','cw1h','cw2h']:
-    out[_k]={'name':'Spazio Hutt','note':_NT+'; nel canon fuori dalla Regione d\'Espansione','col':'#3fd46a','poly':enc(_can,r=3,minarea=600)}
+    out[_k]={'name':'Spazio Hutt','note':_NT,'col':'#3fd46a','poly':enc(_can,r=3,minarea=600)}
     out[_k+'L']={'name':'Spazio Hutt','note':_NT,'col':'#3fd46a','poly':enc(_full,r=3,minarea=600)}
 # epoca imperiale e successiva: confini delle carte canon, con Sriluur (canon: dentro lo Spazio Hutt)
 from shapely.geometry import Point

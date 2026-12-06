@@ -431,3 +431,27 @@ _l=_m.group(0); _n=_l.replace("lv:2,ar:['proto'],","hu:0,lv:2,ar:['huttemp','cre
 if _n==_l: MISS.append('mondi-fondatori proto')
 s=s[:_a+_m.start()]+_n+s[_a+_m.end():]
 open(P,'w').write(s); print('MISS3',MISS)
+
+# Carta unica: nei capitoli presenti in canon e Legends le aree sono le stesse nelle due modalità (quelle col Legends acceso);
+# il Legends aggiunge solo luoghi e rotte. Nelle Nuove Guerre Sith niente Spazio mandaloriano: la carta dell'Atlas non lo mostra.
+s=open(P).read()
+_a=s.index('const MAPS={'); _e=s.index('\n};',_a); _L=s[_a:_e].split('\n')
+for _i,_l in enumerate(_L):
+    _m=re.match(r"( '?([\w-]+)'?:\{)(.*)(\},?)$",_l)
+    if not _m: continue
+    _k=_m.group(2); _b=_m.group(3)
+    if 'lgm:' not in _b: continue
+    _h,_t=_b.split('lgm:',1)
+    _ca=re.search(r"(?<![\w])ar:\[([^\]]*)\]",_h); _la=re.search(r"ar:\[([^\]]*)\]",_t.split('}')[0])
+    if _la and _k in ('nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant'):
+        _new=re.sub(r",?'mand(_\w+)?'","",_la.group(0)).replace("ar:[,","ar:["); _t=_t.replace(_la.group(0),_new,1); _la=re.search(r"ar:\[([^\]]*)\]",_t.split('}')[0])
+    if not (_ca and _la): _L[_i]=_m.group(1)+_h+'lgm:'+_t+_m.group(4); continue
+    _h=_h.replace(_ca.group(0),_la.group(0),1)
+    _hu=re.search(r"hu:\d",_t.split('}')[0])
+    if _hu:
+        _h=re.sub(r"hu:\d",_hu.group(0),_h,1) if re.search(r"hu:\d",_h) else _h.replace('lab:{}','lab:{},'+_hu.group(0),1)
+    _t=_t.replace(_la.group(0),'',1).replace('{,','{').replace(',,',',').replace(',}','}')
+    _L[_i]=_m.group(1)+_h+'lgm:'+_t+_m.group(4)
+s=s[:_a]+'\n'.join(_L)+s[_e:]
+s=s.replace(',lgm:{}','')
+open(P,'w').write(s)
