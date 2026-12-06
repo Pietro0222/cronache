@@ -484,3 +484,13 @@ if os.path.exists('/home/claude/build/atlas/manual_drop.json'):
         s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e]
         for _k in _D: _mb=re.sub(r"'%s(_\w+)?L?',?"%re.escape(_k),"",_mb)
         s=s[:_a]+_mb.replace(",]","]")+s[_e:]; open(P,'w').write(s)
+# Spazio Hutt secondo la cronologia Legends (vale per canon e Legends: il canon non dà date): l'Impero Hutt nasce dopo il 25.200 BBY
+# e smette di dirsi impero entro un secolo dalla sconfitta di Xim (25.096 BBY); poi è Spazio Hutt
+s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e]
+def _fixmap(mb,k,f):
+    m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(k),mb)
+    if not m: MISS.append('hutt '+k); return mb
+    return mb[:m.start()]+f(m.group(0))+mb[m.end():]
+_mb=_fixmap(_mb,'primo-tempio',lambda l:re.sub(r"'huttemp(_\w+)?',?","",l).replace(",]","]"))
+_mb=_fixmap(_mb,'mondi-fondatori',lambda l:re.sub(r"'huttemp(_\w+)?'","'hutt1'",l))
+s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS5',MISS)
