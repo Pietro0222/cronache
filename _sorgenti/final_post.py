@@ -336,5 +336,62 @@ rep("Poi Kylo le chiese di regnare con lui sulla galassia; Rey rifiutò.","Poi K
 nmwrap('nuova-accademia','Scyre','scyre','Scyre','Clan di Parnassos che viveva lungo la costa, fra rocce e mare.',ctx='clan degli Scyre')
 nmwrap('nuova-accademia','Keldo','keldo','Keldo','Fratello maggiore di Phasma.',ctx='fratello Keldo passarono')
 
+# --- Raxus Secundus (capitale separatista) dentro il sistema Raxus di HOLOMAP
+for _sl in ['caduta-pace-mancata','caduta-conti']:
+    _a=s.index('data-ch="%s"'%_sl); _b=s.index('<div class="oob">',_a)
+    s=s[:_a]+s[_a:_b].replace('data-p="raxus-prime">Raxus<','data-p="raxus-secundus">Raxus<')+s[_b:]
+for _sl in ['caduta-separatisti','caduta-pace-mancata','caduta-kamino-perduta']:
+    mapdrop(_sl,drop=['raxus-prime'],add=['raxus-secundus'])
+mapdrop('caduta-conti',add=['raxus-secundus'])
+# ===== ricerche del 6/12 sera
+# verghe dei Tolemiti: tutte «Verga» (in inglese Rod)
+for a,b in [("chiamate Scettro delle Stagioni, Verga dell'Alba e Scettro delle Ere","chiamate Verga delle Stagioni, Verga dell'Alba e Verga delle Ere"),
+ ("un antico oggetto, lo <b>Scettro delle Stagioni</b>","un antico oggetto, la <b>Verga delle Stagioni</b>"),
+ ("la verga gemella dello Scettro delle Stagioni, la Verga dell'Alba, che unita a esso","la verga gemella della Verga delle Stagioni, la Verga dell'Alba, che unita a essa"),
+ ("trovarono lo Scettro delle Stagioni.","trovarono la Verga delle Stagioni."),
+ ("Lo Scettro delle Stagioni, si scoprì, aveva il potere di controllarla, e Yana Ro lo nascose.","La Verga delle Stagioni, si scoprì, aveva il potere di controllarla, e Yana Ro la nascose."),
+ ("che insieme allo Scettro delle Stagioni dava","che insieme alla Verga delle Stagioni dava"),
+ ("allo Scettro delle Stagioni, eredità della sua famiglia,","alla Verga delle Stagioni, eredità della sua famiglia,"),
+ ("la terza verga dei Tolemiti, lo Scettro delle Ere, perduto da secoli. La tradizione lo diceva capace","la terza verga dei Tolemiti, la Verga delle Ere, perduta da secoli. La tradizione la diceva capace"),
+ ('"Maestra Jedi inviata a cercare lo Scettro delle Stagioni."','"Maestra Jedi inviata a cercare la Verga delle Stagioni."'),
+ ("lo Scettro delle Stagioni era legato alla Pietra","la Verga delle Stagioni era legata alla Pietra")]:
+    rep(a,b,0)
+rep("e la galassia li ricordò come i <b>Nove Luminosi</b>.","e la galassia li ricordò come i <b>Nove Luminosi</b>. Con sé portavano la Verga delle Ere, che Reath aveva recuperato su Varovia: era l'unica cosa che potesse annullare il potere della Verga di Marchion Ro.")
+rep("Reath Silas partì da solo su un caccia Vector a cercare Azlin Rell.</p>","Reath Silas partì da solo su un caccia Vector a cercare Azlin Rell.</p>\n    <p>Ghirra Starros, che appena caduto il Muro si era offerta di restituire alla Repubblica i mondi della Zona, riuscì a evitare il carcere e a riprendersi un seggio in Senato. Ma la figlia Avon si era fatta credere morta, e la madre non riuscì più a ritrovarla.</p>")
+# Raxus: link nel testo
+rep('Impadronitosi di una stazione di comunicazioni nel sistema di Raxus,','Impadronitosi di una stazione di comunicazioni nel sistema di <a class="pl" data-p="raxus-secundus">Raxus</a>,')
+# Vol IV: Ventress e Lyco
+rep("lo accompagnò attraverso mondi di frontiera alla ricerca del Sentiero Nascosto.","lo accompagnò attraverso mondi di frontiera alla ricerca del Sentiero Nascosto. Alla fine, in un canyon fuori dalle mappe, Lyco salì sulla nave che portava in salvo i Jedi; Ventress rifiutò di seguirlo e riprese da sola la sua strada.")
+rep("nelle Western Reaches","nelle Regioni Occidentali")
+nmwrap('impero-stardust','Regioni Occidentali','regocc','Regioni Occidentali','Vasta zona dell\'ovest della galassia, fra l\'Orlo Intermedio e l\'Orlo Esterno; in inglese Western Reaches.')
+# Vol V
+rep("Iden riuscì a sfuggire ai ribelli, rubò una loro nave e raggiunse <a class=\"pl\" data-p=\"hosnian\">Hosnian Prime</a>, dove fu curata in una vasca di bacta.","Iden riuscì a sfuggire ai ribelli, che festeggiavano la vittoria, rubò una loro nave e tornò fra le linee imperiali.")
+rep('Anche l\'Impero si riorganizzava. Il contrammiraglio <span class="nm" data-n="sloane">Rae Sloane</span> creò uno squadrone, l\'Elica, per intercettare le navi dei profughi alderaaniani; i piloti di caccia di stanza su Axxila seppero della fine della stazione e furono mandati in nuovi reparti. Non tutti gli ufficiali accettarono la nuova guerra: il capitano Lindon Javes, che si rifiutava di uccidere innocenti, disertò.</p>','Anche l\'Impero si riorganizzava. Vader aveva ordinato di dare la caccia ai profughi sfuggiti alla distruzione di Alderaan, e la commodoro <span class="nm" data-n="sloane">Rae Sloane</span>, al comando dello Star Destroyer <i>Vigilance</i>, mandò lo Squadrone Elica del capitano Lindon Javes a intercettarne un convoglio. Javes si rifiutava di uccidere innocenti, e quando arrivarono le forze dell\'Alleanza passò dalla loro parte: più tardi avrebbe guidato lo Squadrone Vanguard della Nuova Repubblica.</p>')
+rep('"sloane": ["Rae Sloane", "Ufficiale della flotta imperiale, ora contrammiraglio."]','"sloane": ["Rae Sloane", "Ufficiale della flotta imperiale, retrocessa a commodoro dopo un fallimento contro i ribelli."]')
+rep("Rae Sloane, ormai ammiraglio, nel palazzo","Rae Sloane, promossa ammiraglio dopo Endor, nel palazzo")
+rep("Su Rodia una donna del posto gli raccontò dei Jedi e di suo padre, e gli regalò la spada laser di uno zio.","Su Rodia una mercante d'armi, Taneetch Soonta, gli raccontò di suo zio Huulik, un Jedi ucciso nell'Ordine 66, e lo portò a visitarne la tomba; quando una belva li aggredì, gli diede la spada laser dello zio, e Luke la usò per salvarli entrambi.")
+rep("<p>Han fu caricato su una navetta diretta all'<i>Executor</i>. Lobot la mise fuori uso, e la inseguirono il Consiglio Hutt, il <i>Falcon</i>, Valance e Boba. Qi'ra fece in modo che il <i>Falcon</i> potesse atterrare sull'<i>Executor</i>, e Leia, Lando e Chewbacca raggiunsero Han; ma un'esplosione aprì lo scafo, e Han fu risucchiato nello spazio. Lo recuperò Boba Fett.","<p>Han fu portato a bordo dell'<i>Executor</i> e chiuso nel livello di detenzione. Un attacco a sorpresa della flotta hutt permise a Leia, Lando e Chewbacca di infiltrarsi sull'ammiraglia e di raggiungerlo, ma Boba li intercettò; poi un colpo di una nave hutt aprì una falla nella sala, e Han fu risucchiato nello spazio. Boba lo inseguì con lo zaino a razzo e lo riprese prima che cadesse nel mare di Jekara.")
+rep("lo mandò su <a class=\"pl\" data-p=\"tempes\">Tempes</a> a cercare una spada dalla lama gialla.</p>","lo mandò su <a class=\"pl\" data-p=\"tempes\">Tempes</a>, dove sorgeva un avamposto dei Jedi dell'Alta Repubblica. Sul piedistallo Luke trovò un'antica spada dalla lama gialla; Vader aveva trasformato il luogo in una trappola, e lo spirito del Grande Inquisitore, costretto a sorvegliarlo, lo assalì. Luke lo vinse con la spada appena trovata e fuggì prima che arrivasse Vader. Tornato alla flotta, accese per i compagni la lama gialla, segno di speranza.</p>")
+rep("Anche Luke, in quei mesi, dopo la ricerca su Tempes, mise alla prova sé stesso:","Anche Luke, in quei mesi, mise alla prova sé stesso. In uno scontro con dei droidi sentinella la spada gialla si danneggiò e il suo cristallo si incrinò, e da allora la lama si spegneva nei momenti peggiori:")
+rep("Per ricostruire, almeno in parte, la memoria di 0-0-0 rapì addirittura <span class=\"nm\" data-n=\"hera\">Hera Syndulla</span>, generale dei ribelli, e la costrinse ad aprirle un archivio.","Ricattata da 0-0-0, che si era messo a capo di una banda criminale, la Son-tuul Pride, rapì per suo conto perfino la generale ribelle <span class=\"nm\" data-n=\"hera\">Hera Syndulla</span>.")
+# riscrittura dei paragrafi-catalogo del Vol. IV
+m=re.search(r'<h2>Altre strade</h2>\s*<p>Nella galassia dell\'Impero ognuno cercava la propria strada\..*?</p>',s,re.S)
+if m:
+    s=s.replace(m.group(0),'''<h2>Vite ai margini</h2>
+    <p>Negli stessi anni, lontano dalle flotte e dai palazzi, cominciavano storie che sarebbero diventate importanti molto più tardi. Una era quella di Chelli Aphra, la futura archeologa al servizio di Vader. Sua madre, Lona, lasciò il marito, ossessionato dallo studio dei Jedi, e portò la figlia con sé su <a class="pl" data-p="arbiflux">Arbiflux</a>; anni dopo, quando la madre fu uccisa e Chelli dovette tornare dal padre, la ragazza bruciò la casa della sua infanzia.</p>
+    <p>Un'altra era quella di <span class="nm" data-n="rax">Gallius Rax</span>, un giovane cresciuto su Jakku, che in quegli anni fu assegnato ai servizi informativi della marina imperiale: era il primo passo di una carriera che, dopo Endor, lo avrebbe messo alla testa di ciò che restava dell'Impero.</p>
+    <p>Anche le macchine della guerra finita cercavano un posto. Molti droidi da battaglia separatisti, rimasti senza padroni, si riunirono nella Droid Gotra, una banda che lottava, spesso con la violenza, per i diritti dei droidi, e che anni dopo Han e Lando avrebbero trovato sulla loro strada.</p>''',1)
+else: MISS.append('altre strade')
+m=re.search(r'<h2>Altre storie di contrabbandieri</h2>\s*<p>La galassia dei contrabbandieri era piena di storie simili\..*?</p>',s,re.S)
+if m:
+    s=s.replace(m.group(0),'''<h2>La malavita</h2>
+    <p>Gli anni in cui Han imparava il mestiere erano anche gli anni d'oro della malavita. Beckett e la sua compagna Val, che Han avrebbe conosciuto su Mimban, si erano fatti un nome evadendo dal covo di una banda rivale. Dove i sindacati facevano affari, le corse di sgusci attiravano piloti e scommettitori: su <a class="pl" data-p="batuu">Batuu</a> i piloti correvano per qualificarsi al circuito degli Hutt.</p>
+    <p>Non tutti, in quel mondo, cercavano soltanto il guadagno. Su una colonia geonosiana un antiquario che da anni custodiva in segreto reliquie dei Jedi dovette scegliere se salvarle o salvare una ribelle corelliana braccata dall'Impero. E Maul, che dall'ombra guidava l'Alba Cremisi, cercò in un castello Sith abbandonato un'arma contro il suo vecchio maestro e contro Kenobi, ma vi trovò soltanto i fantasmi del suo passato.</p>''',1)
+else: MISS.append('altre storie')
+wedit('impero-spazio-selvaggio',add=[["dottoressa-aphra-2016-vol-1-aphra-186","Dottoressa Aphra (2016) Vol. 1 – Aphra","fumetto"],["aftermath-la-fine-dell-impero-268","Aftermath – La Fine dell'Impero","romanzo"],["last-shot-297","Last Shot","romanzo"]])
+
+wedit('nuova-guerra-fredda',add=[["","Star Wars: Life Day","fumetto"]])
+wedit('alta-dopo-tempesta',add=[["","Star Wars: Tales from the Galaxy's Edge","videogioco"]])
+wedit('impero-mon-cala',add=[["","Darth Vader Annual 2","fumetto"]])
 open(P,'w').write(s)
 print('MANCANTI:',MISS)
