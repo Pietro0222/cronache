@@ -538,7 +538,8 @@ s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS7',MISS)
 
 # epoca di The Old Republic: Impero Sith dai mondi noti e Repubblica ridotta; Frontiera (2320-2000 BBY): stessa forma della Repubblica della carta delle Nuove Guerre Sith, per continuità
 s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e]
-for _k in ['grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra']:
-    _mb=_fixmap(_mb,_k,lambda l:re.sub(r"'lgr2(_\w+)?'","'lgr2gg'",re.sub(r"'sithemp(_\w+)?'","'sithgg'",l)))
+_mb=_fixmap(_mb,'grande-guerra',lambda l:re.sub(r"'lgr2(_\w+)?'","'lgr2gg'",re.sub(r"'sithemp(_\w+)?'","'sithgg'",l)))
+for _k in ['pace-fredda','guerra-galattica','impero-eterno','terza-guerra']:
+    _mb=_fixmap(_mb,_k,lambda l:re.sub(r"'lgr2(_\w+)?'","'lgr2cw'",re.sub(r"'sithemp(_\w+)?'","'sithcw'",l)))
 _mb=_fixmap(_mb,'frontiera',lambda l:re.sub(r"'hutt2(_\w+)?'","'hutt3'",re.sub(r"'lgr2(_\w+)?'","'lgr3f'",l)))
 s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS8',MISS)

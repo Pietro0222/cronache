@@ -162,13 +162,16 @@ def _sect(i):
     return unary_union(ps)
 out['chiss']={'name':'Ascendenza Chiss','note':'confini dello Spazio Chiss di HOLOMAP','col':'#5fa8d3','poly':enc(_sect('chiss-space'),r=1,minarea=20)}
 out['zyg']={'name':'Impero Schiavista Zygerriano, nucleo','note':'settore Chorlian di HOLOMAP, con la capitale Zygerria, e Kadavo, i due luoghi dell\'impero citati dalle fonti; le fonti dicono che l\'impero si estendeva su molti settori ma non ne indicano i confini','col':'#e0607a','poly':enc(unary_union([_sect('chorlian'),_Pt(_S0['kadavo']).buffer(6)]).convex_hull,r=1,minarea=20)}
-# Impero Sith dopo il Trattato di Coruscant (3653 BBY): nessuna carta dei confini; unione dei settori di HOLOMAP dei mondi che le fonti danno all'Impero
-# (Spazio Sith con Korriban, Ziost e Dromund Kaas; Braccio di Tingel non è un settore di HOLOMAP; settori di Sluis, Seswenna, Ammasso di Minos; Spazio Bothan e Rodia, ceduti col trattato; Balmorra)
+# Impero Sith dell'epoca di The Old Republic: nessuna carta dei confini. Pianeti della categoria «Reconstituted Sith Empire planets» di Wookieepedia
+# (piccolo intorno di ciascuno) + settori che le fonti danno all'Impero (Spazio Sith, Sluis, Seswenna, Ammasso di Minos, Spazio Bothan, Rodia); i vicini si fondono
+_RSE=json.load(open('/home/claude/build/atlas/rse_ids.json'))
 _SG=['esstran','sluis','seswenna','minos-cluster','bothan','savareen']
-_bal=[x for x in _core['systems'] if x['id']=='balmorra'][0]['sector']
-_sg=unary_union([_sect(i) for i in _SG]+[_sect(_bal)] if any(x['id']==_bal for x in _core['coreSectors']) else [_sect(i) for i in _SG])
-_sg=unary_union([_sg,_sect('esstran')]+[_Pt(_S0[w]).buffer(7) for w in ('balmorra','taral','athiss') if w in _S0])  # mondi imperiali isolati: un piccolo intorno
-out['sithgg']={'name':'Impero Sith, mondi noti','note':'nessuna carta dei confini per questa epoca: settori di HOLOMAP dei mondi che le fonti assegnano all\'Impero dopo il Trattato di Coruscant (Spazio Sith, Sluis, Seswenna, Ammasso di Minos, Spazio Bothan, Rodia; Balmorra, Taral V e Athiss come singoli mondi)','col':'#e05050','poly':enc(_sg,r=1,minarea=20)}
+def _emp(ids):
+    g=unary_union([_sect(i) for i in _SG]+[_Pt(_S0[w]).buffer(9) for w in ids if w in _S0])
+    return g.buffer(10,join_style=1).buffer(-10,join_style=1)
+_NOTEG='nessuna carta dei confini per questa epoca: pianeti dell\'Impero Sith secondo Wookieepedia (categoria dei pianeti dell\'Impero Sith ricostituito) e settori che le fonti gli assegnano: Spazio Sith, Sluis, Seswenna, Ammasso di Minos, Spazio Bothan, Rodia'
+out['sithgg']={'name':'Impero Sith, mondi noti','note':_NOTEG,'col':'#e05050','poly':enc(_emp(_RSE),r=1,minarea=20)}
+out['sithcw']={'name':'Impero Sith, mondi noti','note':_NOTEG+'; Taris, tornata alla Repubblica dopo il Trattato, esclusa','col':'#e05050','poly':enc(_emp([w for w in _RSE if w!='taris']),r=1,minarea=20)}
 # Spazio Hutt dalle carte delle Guerre dei Cloni (Essential Atlas): stessa forma dall'Alta Repubblica alla fine delle Guerre dei Cloni
 sys.path.insert(0,'/home/claude/build/atlas'); from o66reg import make as _mk
 _rb=_mk(20)
@@ -224,7 +227,8 @@ def _E(g):
     return R[0] if len(R)==1 else R
 out['lgr2j']['poly']=_E(_G(out['lgr2j']['poly']).difference(_G(out['revan']['poly'])).difference(_G(out['hutt2']['poly'])))
 # Repubblica dopo il Trattato di Coruscant: forma del 4000 BBY senza i territori dell'Impero (anche dopo i ritocchi)
-out['lgr2gg']=dict(out['lgr2'],name='Repubblica Galattica, dopo il Trattato di Coruscant',poly=_E(_G(out['lgr2']['poly']).difference(_G(out['sithgg']['poly'])).difference(_G(out['hutt2']['poly']))))
+out['lgr2gg']=dict(out['lgr2'],name='Repubblica Galattica',poly=_E(_G(out['lgr2']['poly']).difference(_G(out['sithgg']['poly'])).difference(_G(out['hutt2']['poly']))))
+out['lgr2cw']=dict(out['lgr2'],name='Repubblica Galattica, dopo il Trattato di Coruscant',poly=_E(_G(out['lgr2']['poly']).difference(_G(out['sithcw']['poly'])).difference(_G(out['hutt2']['poly']))))
 out['lgr3f']=dict(out['lgr3p'],name='Repubblica Galattica, prima delle Nuove Guerre Sith',note='stima: stessa estensione della Repubblica e dello spazio conteso della carta delle Nuove Guerre Sith (The Essential Atlas)')
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
