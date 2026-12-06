@@ -527,3 +527,288 @@ cap('ribellione-bespin', 'La Città delle Nuvole', 'VII',
     <p>Gli Star Destroyer chiudevano la via di fuga, e l'iperguida non funzionava. Luke sentì Vader che lo chiamava: figlio. Chiese a Obi-Wan perché non gliel'avesse detto. All'ultimo momento R2-D2 riparò l'iperguida e il <i>Falcon</i> saltò nell'iperspazio. Sulla fregata medica della flotta ribelle Luke ricevette una nuova mano meccanica. Lando e Chewbacca ripartirono sul <i>Falcon</i> per cercare Han, mentre Luke e Leia, dall'oblò, li guardavano allontanarsi.</p>
 ''')
 print(len(CH))
+
+# ---------------------------------------------------------------- PARTE VIII
+cap('ribellione-padme', 'Il cuore nero dei Sith', 'VIII',
+ "Dopo Bespin Vader vuole sapere chi gli ha nascosto il figlio. La sua indagine lo porta sulle tracce di Padmé, fino alla tomba dove lei aveva detto le ultime parole su di lui; per punizione l'Imperatore lo abbandona, poi gli mostra il potere che sta preparando su un mondo nascosto.",
+ '3 ABY', 'Tatooine, Naboo, Polis Massa, Mustafar, Exegol', 'TL#darth-vader-2020-vol-1-il-cuore-nero-dei-s-212',
+ [['Anakin Skywalker', 'Anakin_Skywalker'], ['Sabé', 'Sabé'], ['Ochi', 'Ochi'], ['Exegol', 'Exegol']],
+ {'zed': ['ZED-6-7', 'Droide medico-legale al servizio di Vader.'],
+  'sabe': ['Sabé', 'Antica ancella e controfigura della regina Padmé.'],
+  'amidaliani': ['Amidaliani', 'Gruppo di fedeli di Padmé che volevano vendicarne la morte.'],
+  'ochi': ['Ochi di Bestoon', 'Assassino al servizio dei Sith.'],
+  'wayfinder': ['wayfinder', 'Antico strumento dei Sith che indica la rotta verso Exegol.'],
+  'exegol': ['Exegol', 'Il mondo nascosto dei Sith, nelle Regioni Ignote.']},
+ 'mustafar', ['tatooine', 'coruscant', 'naboo', 'vendaxa', 'polis-massa', 'mustafar', 'exegol'],
+ f'''
+    <h2>Chi ha nascosto Luke</h2>
+    <p class="first">Dopo il duello su Bespin Vader sapeva di avere un figlio, e che qualcuno glielo aveva tenuto nascosto. Con un droide medico-legale, {nm('zed','ZED-6-7')}, cominciò un'indagine personale: andò alla fattoria dei Lars su {pl('tatooine')} e nell'appartamento che era stato di Padmé su {pl('coruscant')}, deciso a vendicarsi di chiunque avesse avuto una parte nell'inganno. Su {pl('naboo')} lo attaccarono gli {nm('amidaliani','Amidaliani')}, i fedeli di Padmé guidati dalla sua antica ancella {nm('sabe','Sabé')}, convinti che fosse lui l'assassino di Padmé e di Anakin. Vader e i suoi soldati uccisero molti di loro, fra cui Gregar Typho e Ric Olié, che erano stati al servizio della regina. Sabé sopravvisse. Su {pl('vendaxa')} Vader la convinse ad aiutarlo a scoprire la verità sulla morte di Padmé.</p>
+
+    <h2>La tomba di Padmé</h2>
+    <p>Le tracce portavano a {pl('polis-massa','Polis Massa')}, l'asteroide dove Padmé aveva partorito. Vader e ZED-6-7 trovarono il droide levatrice che l'aveva assistita e la registrazione dei suoi ultimi momenti. Morendo, Padmé aveva detto a Obi-Wan che in Anakin c'era ancora del buono.</p>
+    <p>La ricerca, però, era stata fatta senza il permesso dell'Imperatore. Per punirlo, Palpatine abbandonò Vader su {pl('mustafar')}, ferito e senza permesso di usare la Forza, e gli mandò contro un assassino, {nm('ochi','Ochi di Bestoon')}. Durante lo scontro Ochi lasciò capire che l'Imperatore stava costruendo un nuovo grande potere.</p>
+
+    <h2>Il mondo nascosto</h2>
+    <p>Su Mustafar Vader si procurò un {nm('wayfinder','wayfinder')} dei Sith, custodito dall'Occhio della palude di Webbish, e seguì la rotta fino a {nm('exegol','Exegol')}, nelle Regioni Ignote. Lì scoprì una montagna di cristalli kyber che doveva alimentare una flotta di Star Destroyer capaci di distruggere i pianeti. Capì di non poter battere l'Imperatore, e accettò di continuare a servirlo.</p>
+    <p>Nello stesso tempo il <i>Falcon</i> ritrovò la flotta ribelle sotto l'attacco imperiale nell'Orlo Intermedio. A bordo Luke usò la Forza per far perdere il controllo ai caccia TIE, e la flotta riuscì a fuggire. Lando e Chewbacca partirono sul <i>Falcon</i> per cercare Han, ma tornarono senza trovarlo.</p>
+''')
+
+cap('ribellione-starlight', 'Operazione Starlight', 'VIII',
+ "La ribellione scopre che l'Impero legge i suoi messaggi segreti e deve inventare nuovi codici. Intanto Luke cerca chi possa insegnargli la Forza, e nella malavita si muovono cacciatori di taglie e antichi tesori.",
+ '3 ABY', 'Bespin, Coruscant, Serelia, Tempes', 'TL#star-wars-2020-vol-2-operazione-starlight-215',
+ [['Star Wars (2020)', 'Star_Wars_(2020)'], ['Operation Starlight', 'Operation_Starlight'], ['Nakano Lash', 'Nakano_Lash'], ['Cadeliah', 'Cadeliah']],
+ {'zahra': ['Ellian Zahra', 'Comandante imperiale, allieva di Tarkin.'],
+  'verla': ['Verla', 'Donna sensibile alla Forza che viveva su Serelia.'],
+  'trawak': ['trawak', 'Antica lingua, conosciuta da pochissimi droidi.'],
+  'kes': ['Kes Dameron', 'Soldato ribelle, marito della pilota Shara Bey.'],
+  'shara': ['Shara Bey', 'Pilota ribelle, madre di Poe Dameron.'],
+  'lash': ['Nakano Lash', 'Cacciatrice di taglie, scomparsa da anni.'],
+  'valance': ['Beilert Valance', 'Cacciatore di taglie cyborg, ex ufficiale imperiale.'],
+  'cadeliah': ['Cadeliah', 'Bambina erede di due sindacati criminali rivali.'],
+  'domina': ['Domina Tagge', 'Capo della potente famiglia Tagge.'],
+  'chalis': ['Everi Chalis', 'Governatrice imperiale passata alla ribellione.']},
+ 'coruscant', ['bespin', 'serelia', 'tempes', 'coruscant', 'lowik', 'ruusan', 'kuat', 'sullust', 'cantonica'],
+ f'''
+    <h2>La spada perduta</h2>
+    <p class="first">L'Alleanza era a pezzi dopo Hoth, e gli imperiali la braccavano. La comandante {nm('zahra','Ellian Zahra')}, che era stata l'allieva prediletta di Tarkin, voleva vendicarne la morte su Leia: la inseguì, salì a bordo della sua nave e la affrontò con una spada, ferendola. Luke arrivò in tempo e Zahra fuggì.</p>
+    <p>Luke, Leia e Lando tornarono sulla Città delle Nuvole: Lando aveva un conto in sospeso, e liberò Lobot, rimasto lì. Luke cercò la spada laser di suo padre, persa nel duello, ma la trovò un ugnaught e non lui. Poi, su {pl('serelia')}, Luke cercò una donna di nome {nm('verla','Verla')}, che sperava potesse aiutarlo a costruire una nuova spada. Verla avvertì che era il figlio di Vader e cercò di annegarlo; R2-D2 la fermò. Convinta alla fine che in Luke ci fosse del buono, lo mandò su {pl('tempes')} a cercare una spada dalla lama gialla.</p>
+
+    <h2>I codici</h2>
+    <p>L'Alleanza scoprì che l'Impero aveva violato i suoi codici: ogni messaggio era ascoltato. Nacque l'Operazione Starlight, per creare un codice nuovo basato sul {nm('trawak','trawak')}, un'antica lingua che secondo C-3PO conosceva un solo droide, custodito in un museo imperiale su {pl('coruscant')}. Una squadra guidata da {nm('kes','Kes Dameron')}, con l'aiuto di Lobot, entrò nel museo e rubò il droide. Lo Squadrone Starlight, che doveva portare i nuovi codici alla flotta, cadde in un'imboscata dello Star Destroyer di Zahra, il <i>Tarkin's Will</i>; per fuggire i piloti dovettero abbordarlo, e {nm('shara','Shara Bey')} si sacrificò restando a bordo. Nascosta nella nave, riuscì a rubare informazioni e a mettersi in contatto con la flotta. Il droide linguistico mandava in tilt i sistemi di Lobot, e Leia diede ragione a Kes ordinando di continuare. Lando si sentì tradito dai ribelli e offrì il droide dei codici a Jabba.</p>
+
+    <h2>Cacciatori di taglie</h2>
+    <p>Nella malavita tornò a farsi vedere {nm('lash','Nakano Lash')}, una cacciatrice di taglie che si era nascosta per anni per proteggere {nm('cadeliah','Cadeliah')}, una bambina erede di due sindacati criminali rivali, il Lamento dei Dolenti e il Clan Inviolato. Molti dei suoi vecchi compagni, fra cui Boba Fett e {nm('valance','Beilert Valance')}, volevano vendicarsi di lei per un antico tradimento. Lash confessò di aver ucciso l'erede del Lamento per impedirgli di uccidere la sua amante, che aspettava Cadeliah; poi, malata e in fin di vita, chiese a Valance di proteggere la bambina. Fu uccisa quando il generale Vukorah del Clan Inviolato fece fuoco sulla sua nave. Valance portò Cadeliah in un avamposto ribelle su {pl('lowik')} e la affidò a un amico. Poco dopo seppe che Boba Fett portava Han congelato da Jabba: aveva un debito con Han, che una volta gli aveva salvato la vita, e decise di liberarlo.</p>
+    <p>Aphra, intanto, cercava i leggendari Anelli di Vaale, e lavorava per {nm('domina','Domina Tagge')}, capo della potente famiglia Tagge. La governatrice imperiale {nm('chalis','Everi Chalis')} passò con i ribelli e fornì alla Compagnia Twilight i bersagli per una serie di attacchi contro i cantieri di {pl('kuat')}; la compagnia, intrappolata su {pl('sullust')} dopo uno schianto, resistette agli assaltatori in un impianto minerario.</p>
+''')
+
+cap('ribellione-cacciatori', 'La guerra dei cacciatori di taglie', 'VIII',
+ "Han Solo congelato viene rubato a Boba Fett e messo all'asta dall'organizzazione criminale Alba Cremisi. Tutta la malavita, i suoi amici e Darth Vader si danno appuntamento per prenderlo.",
+ '3 ABY', 'Nar Shaddaa, Jekara, Ab Dalis', 'TL#la-guerra-dei-cacciatori-di-taglie-219',
+ [['War of the Bounty Hunters', 'Star_Wars:_War_of_the_Bounty_Hunters'], ["Qi'ra", "Qi'ra"], ['Battle of Ab Dalis', 'Battle_of_Ab_Dalis']],
+ {'qira': ["Qi'ra", 'Capo dell\'Alba Cremisi, vecchia fiamma di Han.'],
+  'alba': ['Alba Cremisi', 'Sindacato criminale, un tempo legato a Maul.'],
+  'vermillion': ['Vermillion', 'L\'ammiraglia dell\'Alba Cremisi.'],
+  'moore': ['Sly Moore', 'Consigliera dell\'Imperatore.'],
+  'boushh': ['Boushh', 'Cacciatore di taglie ubese.'],
+  'ig88': ['IG-88', 'Droide assassino e cacciatore di taglie.']},
+ 'jekara', ['nar-shaddaa', 'jekara', 'ab-dalis', 'tatooine'],
+ f'''
+    <h2>Han rubato</h2>
+    <p class="first">Boba Fett portava Han da Jabba, ma su {pl('nar-shaddaa','Nar Shaddaa')} il prigioniero gli fu rubato e consegnato a {nm('qira',"Qi'ra")}, il capo dell'{nm('alba','Alba Cremisi')}. Qi'ra annunciò di avere Han e invitò tutta la malavita della galassia a un'asta. Jabba, furioso, mise una taglia su Boba, che fu inseguito da molti cacciatori. Una spia ribelle, Amilyn Holdo, avvertì Leia; lei, Lando e Chewbacca partirono per il mondo ghiacciato di {pl('jekara')}. Anche Vader cominciò a cercare Han, per usarlo come esca per Luke. Un droide assassino, {nm('ig88','IG-88')}, cercò di disattivare la sua armatura e fu distrutto.</p>
+    <p>Luke, intanto, si unì allo Squadrone Starlight in una missione di soccorso su {pl('ab-dalis','Ab Dalis')}: le truppe a terra guidarono il fuoco dei caccia sul suolo, provocando un'eruzione che distrusse lo Star Destroyer <i>Ultima II</i>.</p>
+
+    <h2>L'asta</h2>
+    <p>I sindacati criminali, il Cartello Hutt, il Sole Nero, il Clan Inviolato, si riunirono sulla {nm('vermillion','<i>Vermillion</i>')}, la nave di Qi'ra. Jabba offrì un milione di crediti e vinse. Leia, Chewbacca e Lando si erano infiltrati a bordo, ma il loro piano saltò quando arrivò Boba. Poi arrivò Vader e reclamò Han per l'Impero, affrontando Qi'ra. Sentì la presenza di Luke, che si era avvicinato per attirarlo lontano mentre gli altri cercavano Han, e minacciò di uccidere il prigioniero se Luke non si fosse presentato. Abbattuto su Jekara, Luke ricevette un aiuto inatteso: {nm('moore','Sly Moore')}, la consigliera dell'Imperatore, che Vader aveva risparmiato, gli mandò dei droidi per riparare il suo caccia.</p>
+
+    <h2>La fine del Consiglio Hutt</h2>
+    <p>Han fu caricato su una navetta diretta all'<i>Executor</i>. Lobot la mise fuori uso, e la inseguirono il Consiglio Hutt, il <i>Falcon</i>, Valance e Boba. Qi'ra fece in modo che il <i>Falcon</i> potesse atterrare sull'<i>Executor</i>, e Leia, Lando e Chewbacca raggiunsero Han; ma un'esplosione aprì lo scafo, e Han fu risucchiato nello spazio. Lo recuperò Boba Fett. Sulla stessa nave Valance aveva guidato Boba fino ad Han, ma Boba lo tradì e lo lasciò quasi morto. Vader uccise il Gran Consiglio degli Hutt, lasciando Jabba unico capo del suo clan. Leia credeva Han morto; Qi'ra salì sul <i>Falcon</i> e le disse che Boba lo stava portando su Tatooine.</p>
+''')
+
+cap('ribellione-cremisi', "L'Alba Cremisi contro i Sith", 'VIII',
+ "Qi'ra rivela il suo vero scopo: distruggere i Sith. Per un anno la sua organizzazione mette in crisi la malavita e l'Impero, fino a liberare per sbaglio una minaccia che si diffonde in tutti i droidi della galassia.",
+ '3 – 4 ABY', 'Kijimi, Toshara, stazione Amaxine', 'TL#regno-cremisi-224',
+ [["Qi'ra", "Qi'ra"], ['Fermata Cage', 'Fermata_Cage'], ['Star Wars: Dark Droids', 'Star_Wars:_Dark_Droids'], ['Star Wars Outlaws', 'Star_Wars_Outlaws'], ['Knights of Ren', 'Knights_of_Ren']],
+ {'ren': ['Cavalieri di Ren', 'Banda di guerrieri che usavano il lato oscuro.'],
+  'fermata': ['Gabbia Fermata', 'Antico strumento dei Sith capace di imprigionare persone e luoghi nel tempo.'],
+  'kay': ['Kay Vess', 'Giovane ladra di Canto Bight.'],
+  'scourge': ['Scourge', 'Intelligenza artificiale che si diffondeva nei droidi.']},
+ 'kijimi', ['kijimi', 'toshara', 'tatooine', 'akiva', 'kessel', 'mustafar'],
+ f'''
+    <h2>Il regno dell'Alba</h2>
+    <p class="first">Dopo l'asta Qi'ra mostrò il suo vero piano. Maul le aveva insegnato molte cose sui Sith, e lei voleva distruggerli: l'Alba Cremisi, con le sue spie infiltrate ovunque nell'Impero e nella malavita, era solo il mezzo. Per un anno i suoi agenti, fra cui un gruppo di sicari chiamati gli Orfani, colpirono gli interessi imperiali, e i {nm('ren','Cavalieri di Ren')}, una banda di guerrieri del lato oscuro, lavorarono per lei. Vader diede loro la caccia.</p>
+    <p>In quel periodo una giovane ladra, {nm('kay','Kay Vess')}, si trovò in mezzo alla guerra fra i sindacati: inseguita da una taglia del Consorzio Zerek Besh, girò fra {pl('toshara')}, {pl('kijimi')} e Tatooine lavorando per i diversi clan e per l'Alba Cremisi, e alla fine riuscì a mettere a segno il grande colpo che sognava.</p>
+
+    <h2>La Gabbia Fermata</h2>
+    <p>L'arma di Qi'ra contro i Sith era la {nm('fermata','Gabbia Fermata')}, un antico strumento costruito da un Signore dei Sith per congelare nel tempo persone e luoghi. Qi'ra fece credere all'Imperatore che dentro fosse imprigionato un Signore dei Sith, per attirare lui e Vader. Aprire la gabbia richiedeva un'enorme energia del lato oscuro. Al primo tentativo, i Cavalieri di Ren furono usati come fonte di energia; la gabbia non si aprì, ma l'onda nella Forza fu sentita fino al palazzo dell'Imperatore, e i Cavalieri abbandonarono l'Alba. Qi'ra perse la sua flotta e i suoi alleati. L'ultimo tentativo avvenne sulla stazione Amaxine, piena di piante drengir che si nutrivano del lato oscuro. Sidious e Vader arrivarono; dalla gabbia cadde soltanto un piccolo droide a forma di disco. Quando Qi'ra tentò di rinchiudere i Sith, i Cavalieri di Ren distrussero la gabbia per salvarli, e l'esplosione mandò un'onda nella Forza che per un po' rese incontrollabili i poteri di Vader. Qi'ra sparì.</p>
+
+    <h2>I droidi oscuri</h2>
+    <p>Il piccolo disco era una prigione. Ci si rifugiò un'intelligenza artificiale degli Ascendenti, un antico culto, e nacque lo {nm('scourge','Scourge')}: un'entità che si diffondeva da un droide all'altro e voleva impadronirsi anche degli esseri viventi e della Forza. Infettò le navi imperiali, i droidi della malavita, perfino C-3PO, e attaccò Vader nella sua fortezza su {pl('mustafar')}, cercando di prendere il controllo delle sue parti meccaniche. Vader, con l'aiuto di Aphra e dei vecchi droidi, riprese il controllo di sé e combatté lo Scourge fino a distruggerlo. Ma la crisi aveva lasciato l'Impero diviso: alcuni ufficiali tentarono perfino di prendere l'<i>Executor</i>, e Vader li schiacciò.</p>
+    <p>Anche Luke, in quei mesi, mise alla prova sé stesso: cercò le tracce dei Jedi del passato, superò prove su mondi lontani e costruì infine una nuova spada laser, dalla lama verde.</p>
+''')
+
+# ---------------------------------------------------------------- PARTE IX
+cap('ribellione-jabba', 'Il palazzo di Jabba', 'IX',
+ "L'Alleanza scopre che l'Impero costruisce una seconda Morte Nera. Prima della battaglia decisiva Luke e i suoi amici tornano su Tatooine per liberare Han, e Luke torna su Dagobah per mantenere la promessa fatta a Yoda.",
+ '4 ABY', 'Tatooine, Dagobah', 'TL#episodio-vi-il-ritorno-dello-jedi-253',
+ [['Star Wars: Episode VI Return of the Jedi', 'Star_Wars:_Episode_VI_Return_of_the_Jedi'], ['Iden Versio', 'Iden_Versio'], ['Boba Fett', 'Boba_Fett']],
+ {'jerjerrod': ['Tiaan Jerjerrod', 'Comandante della seconda Morte Nera.'],
+  'sarlacc': ['sarlacc', 'Enorme creatura che vive in una fossa nel deserto di Tatooine.'],
+  'rancor': ['rancor', 'Grande predatore che Jabba teneva sotto il palazzo.'],
+  'iden': ['Iden Versio', 'Comandante della Squadra Inferno.']},
+ 'tatooine', ['zastiga', 'arkanis', 'ord-mantell', 'tatooine', 'dagobah', 'sullust', 'endor'],
+ f'''
+    <h2>Una nuova Morte Nera</h2>
+    <p class="first">In una riunione su {pl('zastiga')} Mon Mothma e l'ammiraglio Ackbar rivelarono ai capi della ribellione che l'Impero costruiva una nuova stazione capace di distruggere i pianeti. Mentre la flotta si radunava di nascosto intorno a {pl('sullust')}, Leia organizzò l'Operazione Luna Gialla: una missione esca per reclutare navi e distrarre l'Impero. Fu catturata con la sua squadra sullo Star Destroyer <i>Shieldmaiden</i>, ma fuggirono rubando una navetta imperiale. Luke, durante un'incursione su una piattaforma di raffinazione, fu distratto da visioni oscure che l'Imperatore gli mandava.</p>
+    <p>L'Impero voleva che i ribelli sapessero. La comandante della Squadra Inferno, {nm('iden','Iden Versio')}, si fece catturare apposta dall'Alleanza: sull'incrociatore <i>Invincible Faith</i> cancellò un messaggio intercettato che avrebbe rivelato la trappola dell'Imperatore a Endor. Vader arrivò sulla stazione in costruzione e disse al comandante {nm('jerjerrod','Tiaan Jerjerrod')} che l'Imperatore era scontento dei ritardi; il lavoro raddoppiò in vista della sua visita.</p>
+
+    <h2>Il salvataggio di Han</h2>
+    <p>Leia e Chewbacca, intanto, liberarono Lando, catturato da Bossk su {pl('arkanis')}; poi su {pl('ord-mantell','Ord Mantell')}, con l'aiuto di Maz Kanata, rubarono l'armatura del cacciatore di taglie Boushh. Lando si infiltrò nel palazzo di Jabba su {pl('tatooine')} travestito da guardia. Luke mandò C-3PO e R2-D2 da Jabba con un messaggio e li offrì in regalo. Leia, travestita da Boushh, portò Chewbacca a Jabba come prigioniero e di notte liberò Han dalla carbonite, ma fu scoperta. Luke arrivò e chiese la liberazione dei suoi amici; Jabba rifiutò e lo fece cadere nella fossa del {nm('rancor','rancor')}, che Luke uccise.</p>
+    <p>Jabba condannò i prigionieri a essere gettati nella fossa di Carkoon, dove viveva il {nm('sarlacc','sarlacc')}, che digeriva le sue prede per mille anni. Sul bordo della fossa R2-D2 lanciò a Luke la sua nuova spada laser, verde, e cominciò la battaglia. Han, ancora mezzo cieco, salvò Lando e fece cadere Boba Fett nel sarlacc. Sulla chiatta di Jabba Leia, incatenata, strangolò lo hutt con la sua catena. Poi lei e Luke puntarono il cannone della chiatta contro il ponte e fuggirono mentre esplodeva.</p>
+
+    <h2>La promessa</h2>
+    <p>Luke tornò su {pl('dagobah')} per completare l'addestramento. Yoda, vecchio e malato, gli disse che non aveva più nulla da insegnargli: per diventare un Jedi doveva affrontare di nuovo Vader. Gli confermò che Vader era suo padre, e prima di morire gli disse che c'era un altro Skywalker. Lo spirito di Obi-Wan gli spiegò il resto: Luke aveva una sorella gemella, e Luke capì che era Leia.</p>
+    <p>Boba Fett, intanto, non era morto. Si liberò dallo stomaco del sarlacc con il suo lanciafiamme, trascinandosi fuori dalla fossa, e crollò sulla sabbia. I jawa gli rubarono l'armatura; poi lo presero prigioniero i Sabbipodi. Salvò un bambino della tribù da una creatura, fu accolto fra loro e cominciò a imparare a combattere con il loro bastone.</p>
+''')
+
+cap('ribellione-endor', 'La battaglia di Endor', 'IX',
+ "I ribelli scoprono che l'Imperatore è a bordo della seconda Morte Nera e attaccano. Ma è una trappola: lo scudo è ancora alzato e la stazione è già in grado di sparare. Sulla luna boscosa, nello spazio e nella sala del trono si decide la guerra.",
+ '4 ABY', 'Endor', 'TL#episodio-vi-il-ritorno-dello-jedi-253',
+ [['Star Wars: Episode VI Return of the Jedi', 'Star_Wars:_Episode_VI_Return_of_the_Jedi'], ['Battle of Endor', 'Battle_of_Endor']],
+ {'madine': ['Crix Madine', 'Generale dell\'Alleanza, ex ufficiale imperiale.'],
+  'ewok': ['Ewok', 'Piccoli abitanti pelosi della luna boscosa di Endor.'],
+  'wicket': ['Wicket', 'Giovane ewok.'],
+  'atst': ['AT-ST', 'Camminatore imperiale a due zampe.'],
+  'crynyd': ['Arvel Crynyd', 'Pilota ribelle di Ala-A.']},
+ 'endor', ['sullust', 'endor'],
+ f'''
+    <h2>Il piano</h2>
+    <p class="first">La flotta si radunò sopra {pl('sullust')}. Mon Mothma, l'ammiraglio Ackbar e il generale {nm('madine','Crix Madine')} spiegarono il piano: la stazione, non ancora finita, era difesa da uno scudo generato dalla luna boscosa di {pl('endor')}. Una squadra a terra avrebbe distrutto il generatore, e la flotta, con Lando ai comandi del <i>Falcon</i> e il sullustano Nien Nunb come copilota, avrebbe attaccato il reattore. L'Imperatore in persona era a bordo. Han si offrì di guidare la squadra, e Leia, Chewbacca e Luke andarono con lui.</p>
+    <p>I ribelli raggiunsero la luna su una navetta imperiale rubata. Passando vicino all'<i>Executor</i>, Luke e Vader avvertirono l'uno la presenza dell'altro. L'Imperatore ordinò a Vader di mandare la flotta dall'altra parte della luna e di aspettare.</p>
+
+    <h2>La luna boscosa</h2>
+    <p>Sulla luna la squadra si scontrò con degli esploratori imperiali, e Luke e Leia li inseguirono sulle moto speeder. Leia cadde e restò sola; la trovò un {nm('ewok','ewok')}, {nm('wicket','Wicket')}, che la portò al suo villaggio sugli alberi. Gli altri finirono in una trappola degli ewok, che presero C-3PO per un dio e li portarono al villaggio, dove ritrovarono Leia. Quella notte Luke le disse che era sua sorella e che Vader era il loro padre. Poi si consegnò all'Impero: sperava di convincere suo padre a tornare al lato chiaro. Vader rifiutò e lo portò dall'Imperatore.</p>
+
+    <h2>La trappola</h2>
+    <p>La flotta ribelle arrivò, e Lando si accorse che lo scudo era ancora alzato. L'Imperatore aveva fatto arrivare ai ribelli le informazioni sulla stazione apposta. Sulla luna la squadra di Han entrò nel bunker del generatore ma fu circondata dagli imperiali. Nello spazio i caccia nemici attaccarono, e la Morte Nera, che si credeva inutilizzabile, aprì il fuoco: distrusse le navi ribelli <i>Liberty</i> e <i>Nautilian</i>. Lando ordinò alla flotta di avvicinarsi agli Star Destroyer, perché la stazione non potesse colpire senza colpire anche le navi imperiali.</p>
+    <p>Gli ewok, convinti da C-3PO ad aiutare i ribelli, lanciarono un attacco a sorpresa con pietre, tronchi e trappole, e fermarono perfino i camminatori {nm('atst','AT-ST')}; Chewbacca ne prese uno. Leia fu ferita da un colpo di blaster. Alla fine la squadra rientrò nel bunker, piazzò le cariche e distrusse il generatore. Nello spazio un pilota di Ala-A colpito, {nm('crynyd','Arvel Crynyd')}, si schiantò contro il ponte dell'<i>Executor</i>, uccidendo l'ammiraglio Piett; la grande nave precipitò sulla Morte Nera.</p>
+
+    <h2>Padre e figlio</h2>
+    <p>Nella sala del trono l'Imperatore provocava Luke, che cercava di non cedere alla rabbia. Quando Luke afferrò la spada per colpirlo, Vader lo fermò, e cominciò il duello. Vader sentì che Luke aveva una sorella e disse che se lui non si fosse convertito, forse lei lo avrebbe fatto. Furioso, Luke lo colpì più volte, lo fece cadere e gli tagliò la mano. Poi guardò la propria mano meccanica, e quella di suo padre, e si fermò. Gettò via la spada: era un Jedi, come suo padre prima di lui.</p>
+    <p>L'Imperatore lo colpì con i fulmini della Forza. Vader guardò il figlio che si contorceva e chiedeva aiuto; poi sollevò l'Imperatore e lo gettò in un pozzo del reattore. I fulmini lo colpirono a morte. Prima di morire Anakin chiese a Luke di togliergli la maschera, per guardarlo con i propri occhi. Gli disse che aveva ragione su di lui. Era tornato al lato chiaro.</p>
+
+    <h2>La vittoria</h2>
+    <p>Il <i>Falcon</i> e il caccia di Wedge Antilles entrarono nella stazione inseguiti dai TIE, colpirono il reattore e fuggirono davanti all'esplosione. Luke lasciò la stazione su una navetta imperiale con il corpo del padre; per poco Shara Bey non lo abbatté. La seconda Morte Nera esplose. Il contrammiraglio Rae Sloane ordinò alle navi imperiali superstiti di ritirarsi nel sistema di Annaj.</p>
+''')
+print(len(CH))
+
+# ---------------------------------------------------------------- PARTE X
+cap('ribellione-dopo-endor', 'Dopo Endor', 'X',
+ "La notizia della morte dell'Imperatore fa esplodere la gioia in tutta la galassia. L'Alleanza diventa la Nuova Repubblica, Han e Leia si sposano, ma i resti dell'Impero non si arrendono, e su Endor i ribelli trovano i piani di un'ultima vendetta.",
+ '4 ABY', 'Endor, Coruscant, Madurs, Chandrila', 'TL#l-impero-a-pezzi-260',
+ [['Star Wars: Shattered Empire', 'Star_Wars:_Shattered_Empire'], ['Battle of Endor', 'Battle_of_Endor'], ['New Republic', 'New_Republic']],
+ {'nr': ['Nuova Repubblica', 'Il nuovo governo nato dall\'Alleanza Ribelle dopo Endor.'],
+  'amedda': ['Mas Amedda', 'Gran visir dell\'Impero.'],
+  'adelhard': ['Ubrik Adelhard', 'Governatore imperiale del settore di Anoat.'],
+  'halcyon': ['Halcyon', 'Nave da crociera della Chandrila Star Line.']},
+ 'endor', ['endor', 'coruscant', 'naboo', 'bespin', 'tatooine', 'anoat', 'chandrila', 'sterdic', 'beltire', 'neskar', 'vardos'],
+ f'''
+    <h2>La festa</h2>
+    <p class="first">Nel villaggio degli ewok i ribelli festeggiarono per tutta la notte. Leia disse ad Han che Luke era suo fratello. Luke bruciò su una pira il corpo del padre, e poi, guardando la festa, vide gli spiriti di Obi-Wan, di Yoda e di Anakin che lo osservavano. In tutta la galassia, da {pl('naboo')} a {pl('bespin')} a {pl('tatooine')}, la gente scese per le strade. Su {pl('coruscant')} la folla abbatté la statua dell'Imperatore, e la polizia imperiale aprì il fuoco. Il gran visir {nm('amedda','Mas Amedda')} prese il controllo delle forze imperiali rimaste sulla capitale. La Squadra Inferno, invece, si aprì la strada fuori dalla luna e si ritirò sul pianeta {pl('vardos')}.</p>
+
+    <h2>I resti dell'Impero</h2>
+    <p>Sulla luna restavano reparti imperiali che non si arrendevano. Han guidò i Pathfinder, fra cui Kes Dameron e Shara Bey, contro una base sul lato opposto di Endor, e lì scoprì i piani di un'operazione chiamata Cenere. Hera Syndulla e il droide Chopper decollarono con il <i>Ghost</i> per abbattere gli ultimi caccia TIE diretti al villaggio degli ewok. I piloti di Ala-B ricevettero la medaglia al valore.</p>
+    <p>L'Alleanza cominciò a trasformarsi in un vero governo, la {nm('nr','Nuova Repubblica')}, sapendo che la guerra non era finita. Non tutti i governatori accettarono la sconfitta: {nm('adelhard','Ubrik Adelhard')} chiuse il settore di {pl('anoat')} con il Blocco di Ferro, per impedire che si sapesse della morte dell'Imperatore. Shara Bey guidò lo Squadrone Verde contro gli ultimi presìdi imperiali e liberò Cawa City su {pl('sterdic','Sterdic IV')}. I ribelli liberarono {pl('beltire')}. Lando e Chewbacca furono mandati su {pl('neskar')} a fermare dei pirati che attaccavano i rifornimenti.</p>
+
+    <h2>Il matrimonio</h2>
+    <p>Han e Leia si sposarono su Endor. Poi partirono sulla {nm('halcyon','<i>Halcyon</i>')}, una nave da crociera, per un viaggio che era un po' luna di miele e un po' missione diplomatica. Durante un'escursione sulla luna di ghiaccio e acqua di Madurs scoprirono una stazione imperiale sommersa che estraeva carnium, un metallo ricchissimo di energia; le esplosioni della stazione stavano spaccando la luna. Con l'aiuto degli abitanti cercarono di sabotarla, e quando tutto sembrava perduto Leia entrò in contatto nella Forza con delle gigantesche creature marine, che attaccarono la stazione e la affondarono. Il raggio traente della <i>Halcyon</i> stabilizzò il nucleo della luna, e Leia ottenne che Madurs entrasse nella Nuova Repubblica.</p>
+''')
+
+cap('ribellione-cenere', 'Operazione Cenere', 'X',
+ "Anche da morto l'Imperatore dà ordini. I suoi droidi messaggeri avviano l'Operazione Cenere: satelliti che scatenano tempeste sui pianeti, fino a cancellarne la vita. Molti imperiali capiscono di essere dalla parte sbagliata.",
+ '4 ABY', 'Fondor, Vardos, Nacronis, Naboo', 'TL#battlefront-ii-259',
+ [['Operation: Cinder', 'Operation:_Cinder'], ['Star Wars Battlefront II', 'Star_Wars_Battlefront_II'], ['Iden Versio', 'Iden_Versio'], ['Yrica Quell', 'Yrica_Quell']],
+ {'messaggeri': ['droidi messaggeri', 'Droidi che portavano gli ordini registrati dall\'Imperatore prima di morire.'],
+  'dauntless': ['Dauntless', 'Star Destroyer imperiale.'],
+  'meeko': ['Del Meeko', 'Pilota della Squadra Inferno.'],
+  'hask': ['Gideon Hask', 'Pilota della Squadra Inferno.'],
+  'quell': ['Yrica Quell', 'Pilota dell\'Ala Ombra, un reparto imperiale di caccia.'],
+  'keize': ['Soran Keize', 'Maggiore imperiale, mentore di Quell.'],
+  'soruna': ['Sosha Soruna', 'Regina di Naboo.'],
+  'hess': ['Valin Hess', 'Generale imperiale.']},
+ 'naboo', ['fondor', 'vardos', 'nacronis', 'naboo', 'burnin-konn', 'takodana'],
+ f'''
+    <h2>Gli ordini di un morto</h2>
+    <p class="first">L'Imperatore aveva previsto la propria morte. Dei {nm('messaggeri','droidi messaggeri')} portarono ad alcuni ufficiali scelti le sue ultime istruzioni: avviare l'Operazione Cenere, la distruzione dei mondi che avevano festeggiato la sua caduta e, in un piano più segreto, dello stesso Impero che lo aveva lasciato morire. L'ammiraglio Garrick Versio mise in campo dei satelliti capaci di sconvolgere il clima di un pianeta.</p>
+    <p>La Squadra Inferno fu mandata a proteggere i satelliti, caricati sullo Star Destroyer {nm('dauntless','<i>Dauntless</i>')} nei cantieri di {pl('fondor')}. I ribelli attaccarono, e Iden Versio salvò la nave. Poi {nm('meeko','Del Meeko')} partì per una missione su Pillio: doveva distruggere degli oggetti raccolti dall'Imperatore. Lì incontrò Luke Skywalker, che lo aiutò a raggiungere l'Osservatorio dell'Imperatore; in cambio Meeko gli lasciò una bussola stellare dei Jedi.</p>
+
+    <h2>Vardos</h2>
+    <p>Poi la squadra scoprì che il prossimo bersaglio era {pl('vardos')}, il pianeta della famiglia Versio. Iden affrontò il padre, che attivò comunque i satelliti. Iden e Meeko si rifiutarono di uccidere i civili; {nm('hask','Gideon Hask')} li accusò di tradimento, e ricevette l'ordine di ucciderli. I due fuggirono e si arresero all'Alleanza. Interrogati da Lando sulla rotta per Naboo, accettarono di unirsi ai ribelli per abbattere i satelliti.</p>
+
+    <h2>Nacronis</h2>
+    <p>L'Ala Ombra, un reparto di caccia imperiali, partecipò all'operazione su molti pianeti. Su {pl('nacronis')} la pilota {nm('quell','Yrica Quell')} scortò i bombardieri che sganciarono gli ordigni: una tempesta grande come il pianeta cancellò ogni forma di vita. Quell fu sopraffatta dal rimorso, e il suo mentore, il maggiore {nm('keize','Soran Keize')}, le consigliò di disertare per la Nuova Repubblica invece di combattere dalla parte di chi aveva perso.</p>
+
+    <h2>Naboo</h2>
+    <p>Dallo Star Destroyer <i>Torment</i>, il capitano Lerr Duvat lanciò i satelliti climatici su {pl('naboo')}: incendi e inondazioni devastarono il pianeta, e le comunicazioni furono interrotte. Leia arrivò con Shara Bey per cercare alleati. Con la regina {nm('soruna','Sosha Soruna')} riattivarono dei vecchi caccia N-1 e salirono in orbita ad attaccare i satelliti; i piloti erano in inferiorità finché non arrivarono Lando, Nien Nunb, Shriv Suurgav e la flotta ribelle. Iden e Meeko combatterono con loro. Altrove, il generale imperiale {nm('hess','Valin Hess')} guidò un attacco sul pianeta {pl('burnin-konn','Burnin Konn')} che cancellò un'intera città e sacrificò migliaia dei suoi stessi soldati.</p>
+    <p>Iden e Meeko, intanto, cercarono di catturare Hask in un deposito di carburante, ma lui li aspettava; per fuggire scatenarono una reazione a catena che distrusse tre Star Destroyer. Su {pl('takodana')} Han e Chewbacca incontrarono un disertore imperiale, Ralsius Paldora, che in cambio di asilo consegnò dati sulle armi nascoste dell'Impero e sulla situazione di Kashyyyk.</p>
+''')
+
+cap('ribellione-alfabeto', "L'Ala Ombra e lo Squadrone Alfabeto", 'X',
+ "La Nuova Repubblica crea uno squadrone di piloti disertori e ribelli per dare la caccia all'Ala Ombra. Su Akiva, intanto, un gruppo di sbandati scopre una riunione segreta dei capi imperiali.",
+ '4 ABY', 'Pandem Nai, Akiva, Galitan', 'TL#squadrons-266',
+ [['Yrica Quell', 'Yrica_Quell'], ['Alphabet Squadron (novel)', 'Alphabet_Squadron_(novel)'], ['Star Wars: Squadrons', 'Star_Wars:_Squadrons'], ['Gallius Rax', 'Gallius_Rax']],
+ {'adan': ['Caern Adan', 'Agente dei servizi segreti della Nuova Repubblica.'],
+  'alfabeto': ['Squadrone Alfabeto', 'Squadrone di caccia di modelli diversi, uno per ogni lettera.'],
+  'tensent': ['Nath Tensent', 'Pilota ribelle, ex imperiale.'],
+  'norra': ['Norra Wexley', 'Pilota ribelle originaria di Akiva.'],
+  'sinjir': ['Sinjir Rath Velus', 'Ex ufficiale imperiale disertore.'],
+  'jas': ['Jas Emari', 'Cacciatrice di taglie zabrak.'],
+  'temmin': ['Temmin Wexley', 'Figlio di Norra, esperto di droidi.'],
+  'rax': ['Gallius Rax', 'Ammiraglio imperiale, il vero capo dell\'Impero dopo Endor.'],
+  'starhawk': ['Progetto Starhawk', 'Piano per costruire una nuova nave da guerra con i resti degli Star Destroyer.']},
+ 'akiva', ['harkrova', 'abednedo', 'pandem-nai', 'akiva', 'galitan', 'sevarcos', 'vulpinus-nebula'],
+ f'''
+    <h2>Lo Squadrone Alfabeto</h2>
+    <p class="first">Leia, su Ajan Kloss, cominciò ad addestrarsi come Jedi con Luke, imparando a usare la Forza e la spada laser. Smise quando sentì che il cammino dei Jedi avrebbe portato alla morte del figlio che aspettava. La pace, intanto, svaniva: i resti dell'Impero attaccarono altri dodici pianeti. Un agente della Nuova Repubblica, {nm('adan','Caern Adan')}, formò per dare la caccia all'Ala Ombra lo {nm('alfabeto','Squadrone Alfabeto')}, cinque piloti su cinque caccia diversi. Ne fece parte Yrica Quell, che aveva disertato dopo Nacronis senza rivelare il suo ruolo nel massacro. Ne prese il comando Hera Syndulla.</p>
+    <p>La prima missione, recuperare dei prigionieri su {pl('abednedo')}, fallì: i TIE distrussero il trasporto e i prigionieri morirono. Sulla luna di {pl('harkrova')}, in un antico tempio dei Jedi, i piloti ebbero visioni misteriose, e Quell non riuscì a legare con loro. L'Ala Ombra prese il controllo di Orbital One, una stazione di estrazione di gas sopra {pl('pandem-nai','Pandem Nai')}. Lo Squadrone Alfabeto la mise all'angolo; {nm('tensent','Nath Tensent')} salì sulla stazione e uccise il comandante che conosceva il passato di Quell; l'attacco fece esplodere i serbatoi e i rottami precipitarono verso il pianeta, e i piloti dovettero disintegrarli per salvare la popolazione. Adan scoprì il segreto di Quell, ma non la denunciò: in cambio voleva la sua obbedienza.</p>
+
+    <h2>Akiva</h2>
+    <p>In missione nell'Orlo Esterno a cercare imperiali, Wedge Antilles fu catturato da un raggio traente e portato da Rae Sloane, ormai ammiraglio, nel palazzo del Satrapo su {pl('akiva')}. Lì Sloane riunì il Consiglio Futuro dell'Impero, i capi superstiti che dovevano decidere che cosa farne. Le navi della Repubblica mandate a cercare Wedge furono distrutte; dalla squadra d'assalto si salvò soltanto il sergente maggiore Jom Barell.</p>
+    <p>Su Akiva era tornata anche {nm('norra','Norra Wexley')}, una pilota ribelle nata sul pianeta, per ritrovare suo figlio {nm('temmin','Temmin')}. Con lui, con l'ex ufficiale imperiale {nm('sinjir','Sinjir Rath Velus')}, la cacciatrice di taglie {nm('jas','Jas Emari')} e un droide da battaglia riprogrammato, Mister Bones, Norra decise di sabotare la riunione e di liberare Wedge. Catturati, finirono con Wedge su uno yacht di Sloane, che cercava di fuggire da Akiva mentre arrivava la flotta della Repubblica guidata dalla commodoro Kyrsta Agate. Lo yacht si schiantò su uno Star Destroyer; Sloane fuggì in una capsula e Norra la inseguì su un caccia TIE. Akiva fu il primo pianeta dell'Orlo Esterno a entrare nella Nuova Repubblica. Fuggendo, Sloane incontrò in una nebulosa l'ammiraglio {nm('rax','Gallius Rax')}, che le parlò di un Impero nuovo, degno della galassia.</p>
+
+    <h2>Il Progetto Starhawk</h2>
+    <p>La Nuova Repubblica aveva pochi mezzi. Hera propose il {nm('starhawk','Progetto Starhawk')}: catturare gli Star Destroyer e rifonderli per costruire una nuova grande nave da guerra. Lo Squadrone Vanguard la difese dagli attacchi imperiali dello Squadrone Titan, guidato dal capitano Terisa Kerrill, che aveva l'ordine di fermare il progetto. Ai cantieri di Nadiri lo Star Destroyer <i>Overseer</i> danneggiò la <i>Starhawk</i>; nella nebulosa Ringali, Hera la lanciò contro una luna di {pl('galitan')} e l'esplosione travolse le navi imperiali. Su {pl('sevarcos')}, intanto, gli schiavi delle miniere di spezie liberarono tre rancor contro gli imperiali. Kes Dameron e Shara Bey lasciarono l'esercito e tornarono su Yavin 4, dove piantarono un ramo di un albero sensibile alla Forza che avevano recuperato con Luke.</p>
+''')
+
+# ---------------------------------------------------------------- PARTE XI
+cap('ribellione-kashyyyk', 'Debito di vita', 'XI',
+ "Han lascia la Nuova Repubblica per liberare il pianeta di Chewbacca. Mentre la guerra continua, l'ammiraglio Rax governa l'Impero dall'ombra e prepara un attentato contro i capi della Repubblica.",
+ '4 – 5 ABY', 'Kashyyyk, Chandrila, Kuat', 'TL#aftermath-debito-di-vita-267',
+ [['Aftermath: Life Debt', 'Aftermath:_Life_Debt'], ['Liberation of Kashyyyk', 'Liberation_of_Kashyyyk'], ['Gallius Rax', 'Gallius_Rax']],
+ {'rax': ['Gallius Rax', 'Ammiraglio imperiale, il vero capo dell\'Impero dopo Endor.'],
+  'ombra': ['Consiglio Ombra', 'Il governo segreto dell\'Impero creato da Rax.'],
+  'mothma': ['Mon Mothma', 'Cancelliera della Nuova Repubblica.'],
+  'lumpy': ['Lumpawarrump', 'Figlio di Chewbacca.'],
+  'acoliti': ['Accoliti dell\'Oltre', 'Gruppo di fanatici del lato oscuro.']},
+ 'kashyyyk', ['kashyyyk', 'chandrila', 'kuat', 'velusia', 'devaron', 'corellia', 'bespin', 'jakku'],
+ f'''
+    <h2>La trappola di Kashyyyk</h2>
+    <p class="first">Su {pl('kashyyyk')} i wookiee erano ancora schiavi dell'Impero. Han e Chewbacca andarono a liberarli, ma caddero in una trappola: Chewbacca fu catturato e Han fuggì. Leia lo pregò di tornare; Han lasciò l'incarico nella Nuova Repubblica e restò per salvare l'amico. Leia allora chiese a Norra Wexley e alla sua squadra di trovarlo. L'ammiraglio Ackbar ordinò a Norra di interrompere la ricerca; lei rifiutò, e gran parte della squadra si dimise per continuare.</p>
+    <p>Nell'Impero comandava ormai {nm('rax','Gallius Rax')}. Creò un governo segreto, il {nm('ombra','Consiglio Ombra')}, con Sloane come capo di facciata, e rivelò al Consiglio l'esistenza di cinque flotte imperiali nascoste. Su {pl('velusia')} Leia e la cancelliera {nm('mothma','Mon Mothma')} incontrarono Mas Amedda per discutere la resa dell'Impero, mentre Sloane, che si faceva passare per l'informatore segreto della Repubblica, diceva di volere la pace. La guerra continuava: per settimane la Repubblica combatté e vinse a {pl('kuat')}, dove gli Ala-B del tenente Gina Moonsong distrussero un centro di comando; sul pianeta Nag Ubdur i soldati della Repubblica caddero in un'imboscata, e gli imperiali in ritirata massacrarono gli abitanti di un villaggio.</p>
+
+    <h2>La liberazione</h2>
+    <p>Norra trovò Han su Irudiru, e con la sua squadra lo aiutò a liberare Chewbacca e gli altri prigionieri della nave prigione <i>Ashmead's Lock</i>. Han fu catturato di nuovo, e lo salvarono Leia, Evaan Verlaine, Ackbar, Wedge e lo Squadrone Phantom. Kashyyyk fu liberato dal controllo imperiale; Chewbacca guidò i wookiee contro gli ultimi presìdi e salvò il figlio, {nm('lumpy','Lumpawarrump')}.</p>
+
+    <h2>Il giorno della Liberazione</h2>
+    <p>Su {pl('chandrila')}, durante il discorso di Mon Mothma per il giorno della Liberazione, i prigionieri della <i>Ashmead's Lock</i> aprirono il fuoco sui capi della Repubblica: Rax li aveva trasformati in assassini, controllandoli con degli impianti. Fra loro c'era Brentin Wexley, il marito di Norra, che sparò a Mon Mothma. Grazie a Norra la cancelliera fu soltanto ferita. Il generale Crix Madine fu dato per morto. Sloane, disgustata, decise di uccidere Rax; Brentin, ormai libero, si unì a lei. Scoprì che Rax era nato su {pl('jakku')} e partì per trovarlo.</p>
+    <p>La galassia restava piena di violenza. Gli {nm('acoliti','Accoliti dell\'Oltre')}, fanatici del lato oscuro, scatenarono rivolte su {pl('corellia')}; uno di loro rubò una spada laser dei Sith, e su {pl('devaron')} un mercante distribuì loro armi dei Sith. Lando e Lobot liberarono la Città delle Nuvole dagli ultimi imperiali. Su Tatooine, intanto, Boba Fett insegnava ai Sabbipodi a rubare speeder e ad assaltare un treno dei Pyke, i trafficanti di spezie, e diventava uno di loro.</p>
+''')
+
+cap('ribellione-jakku', 'La battaglia di Jakku', 'XI',
+ "L'ultima battaglia della guerra si combatte nel cielo e sulle sabbie di un pianeta sperduto. È una trappola preparata dall'Imperatore: Rax vuole distruggere entrambe le flotte facendo esplodere il pianeta. Al termine l'Impero firma la pace, e i suoi ultimi fedeli fuggono nelle Regioni Ignote.",
+ '5 ABY', 'Jakku, Chandrila, Coruscant', 'TL#aftermath-la-fine-dell-impero-268',
+ [['Battle of Jakku', 'Battle_of_Jakku'], ['Aftermath: Empire\'s End', 'Aftermath:_Empire%27s_End'], ['Contingency', 'Contingency'], ['Galactic Concordance', 'Galactic_Concordance']],
+ {'contingenza': ['Contingenza', 'L\'ultimo piano dell\'Imperatore per distruggere la galassia che lo aveva tradito.'],
+  'ravager': ['Ravager', 'La Super Star Destroyer di Rax.'],
+  'agate': ['Kyrsta Agate', 'Commodoro della flotta della Nuova Repubblica.'],
+  'hux': ['Brendol Hux', 'Comandante imperiale, istruttore di giovani soldati.'],
+  'ciena': ['Ciena Ree', 'Capitano imperiale, comandante dello Star Destroyer Inflictor.'],
+  'thane': ['Thane Kyrell', 'Pilota della Nuova Repubblica, amico d\'infanzia di Ciena.'],
+  'concordato': ['Concordato Galattico', 'Il trattato di pace fra l\'Impero e la Nuova Repubblica.']},
+ 'jakku', ['jakku', 'chandrila', 'coruscant', 'netalych'],
+ f'''
+    <h2>La flotta nascosta</h2>
+    <p class="first">Quell, tornata nell'Impero ma segretamente al servizio della Nuova Repubblica, scoprì grazie a un droide messaggero dove si trovava il grande archivio centrale dell'Imperatore su {pl('coruscant')}; Keize voleva distruggerlo uccidendo migliaia di civili, e lei e il pilota Kairos lo fermarono. Norra, intanto, rintracciò Sloane fino a {pl('jakku')}. Leia approvò una ricognizione: sul pianeta c'erano più di una dozzina di Star Destroyer in attesa. Mon Mothma voleva attaccare, ma il Senato votò contro; Han e altre spie scoprirono che cinque senatori erano stati corrotti, e il voto cambiò.</p>
+    <p>Su Jakku Rax eseguiva l'ultimo piano dell'Imperatore, la {nm('contingenza','Contingenza')}: attirare le flotte dell'Impero e della Repubblica sopra il pianeta e distruggerle entrambe facendo implodere Jakku. Si nominò consigliere dell'Impero; al comandante {nm('hux','Brendol Hux')} ordinò di portare via suo figlio Armitage e un gruppo di bambini soldato nelle Regioni Ignote, sullo yacht <i>Imperialis</i> rubato all'Imperatore. Sloane e Brentin furono catturati da Rax.</p>
+
+    <h2>Nello spazio</h2>
+    <p>La flotta della Repubblica arrivò e attaccò. Una linea di Star Destroyer proteggeva la {nm('ravager','<i>Ravager</i>')}, la Super Star Destroyer di Rax. Quando uno Star Destroyer, il <i>Punishment</i>, ruppe la formazione, gli Ala-B dello Squadrone Blade colpirono i motori della <i>Ravager</i>. I rottami di una collisione danneggiarono l'incrociatore <i>Concord</i> della commodoro {nm('agate','Kyrsta Agate')}; invece di abbandonare la nave, Agate usò il raggio traente per trascinare la <i>Ravager</i> sulla superficie. Morì, ma la battaglia girò a favore della Repubblica.</p>
+    <p>Il generale Carlist Rieekan mandò i soldati di Thane Kyrell ad abbordare lo Star Destroyer <i>Inflictor</i>, che stava per precipitare. Il suo capitano, {nm('ciena','Ciena Ree')}, aveva ordinato all'equipaggio di abbandonare la nave ma voleva morire con essa; {nm('thane','Thane')}, il suo amico d'infanzia, la costrinse a salvarsi, e lei fu presa prigioniera. Iden Versio, con il suo Ala-X, atterrò sullo Star Destroyer <i>Eviscerator</i> per salvare il padre. I due si riconciliarono, ma l'ammiraglio Versio rifiutò di lasciare la nave e morì quando si schiantò.</p>
+
+    <h2>Sulla sabbia</h2>
+    <p>A terra gli Ala-U lanciarono i commando della Repubblica vicino a Cratertown. Temmin Wexley e Wedge, con lo Squadrone Phantom, colpirono i TIE e i camminatori AT-AT per aprire la strada alla fanteria. Jom Barell morì gettandosi da un Ala-U per intercettare un missile e salvare i compagni. Un assaltatore, TK-605, capì di essere dalla parte perdente: uccise il suo superiore e disertò con un compagno, riprendendo i loro veri nomi.</p>
+    <p>Brentin e Sloane si liberarono e trovarono Norra. Insieme scoprirono il piano di Rax: un pozzo scavato fino al nucleo del pianeta e onde sismiche per farlo implodere. Brentin cercò di chiudere il pozzo, ma Rax lo uccise. Sloane raggiunse Rax nell'Osservatorio di Jakku, dove l'Imperatore aveva nascosto reperti dei Sith, e gli sparò con il blaster di Norra. Morendo, Rax le raccontò della Contingenza e le disse di fuggire nelle Regioni Ignote. Sloane completò la chiusura del pozzo, e Jakku fu salvo.</p>
+
+    <h2>La pace</h2>
+    <p>Hux, Sloane e gli altri superstiti imperiali fuggirono nelle Regioni Ignote, dove avrebbero ricostruito l'Impero a modo loro. L'Impero, sconfitto, firmò con la Nuova Repubblica il {nm('concordato','Concordato Galattico')}, il trattato che metteva fine alla guerra civile. Su {pl('chandrila')} nacque Ben Solo, il figlio di Leia e Han. La galassia, dopo più di vent'anni di Impero, sperava finalmente nella pace.</p>
+''')
+print(len(CH))

@@ -110,5 +110,66 @@
     "slug": "ribellione-bespin"
    }
   ]
+ },
+ {
+  "n": "VIII",
+  "t": "La caccia a Han Solo",
+  "a": "3 – 4 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-padme"
+   },
+   {
+    "slug": "ribellione-starlight"
+   },
+   {
+    "slug": "ribellione-cacciatori"
+   },
+   {
+    "slug": "ribellione-cremisi"
+   }
+  ]
+ },
+ {
+  "n": "IX",
+  "t": "Il ritorno dello Jedi",
+  "a": "4 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-jabba"
+   },
+   {
+    "slug": "ribellione-endor"
+   }
+  ]
+ },
+ {
+  "n": "X",
+  "t": "L'Impero a pezzi",
+  "a": "4 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-dopo-endor"
+   },
+   {
+    "slug": "ribellione-cenere"
+   },
+   {
+    "slug": "ribellione-alfabeto"
+   }
+  ]
+ },
+ {
+  "n": "XI",
+  "t": "La fine dell'Impero",
+  "a": "4 – 5 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-kashyyyk"
+   },
+   {
+    "slug": "ribellione-jakku"
+   }
+  ]
  }
 ]
