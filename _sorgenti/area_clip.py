@@ -84,7 +84,7 @@ def clip(ks):
             if nk not in NEW:
                 g=unary_union([G[k]]+[G[x] for x in absorb[k]])
                 G[nk]=g
-                NEW[nk]=dict(AX[k],poly=enc(g),name=AX[k]['name'] if k=='mandcon' else AX[k]['name']+', con '+' e '.join(sorted({'lo '+AX[x]['name'].split(',')[0] for x in absorb[k]}))+' occupato')
+                NEW[nk]=dict(AX[k],poly=enc(g),name=AX[k]['name'] if k in ('mandcon','revan') else AX[k]['name']+', con '+' e '.join(sorted({'lo '+AX[x]['name'].split(',')[0] for x in absorb[k]}))+' occupato')
             out.append(nk); continue
         out.append(k)
     ks2=out; out=[]

@@ -71,7 +71,7 @@ out['lgr2']={'name':'Repubblica e galassia civilizzata, c. 4000 BBY','note':NOTE
 Amw=np.load(SEG+'A_TEA_MandWars_Map.npy'); Ajc=np.load(SEG+'A_TEA_JediCivilWar.npy')
 _mp=json.load(open(SEG+'mand.json'))['mand']; _mand=Polygon(_mp if not isinstance(_mp[0][0],list) else _mp[0]).buffer(0)
 out['mandcon']={'name':'Conquiste mandaloriane','note':NOTE+'; comprende lo spazio mandaloriano di partenza','col':'#c9b458','poly':enc(unary_union([geom('mw_olive.png',Tg,toG(Amw)),_mand]).buffer(4).buffer(-4))}
-out['revan']={'name':'Impero Sith di Revan','note':NOTE,'col':'#b8c24a','poly':enc(geom('jcw_olive.png',Tg,toG(Ajc)))}
+out['revan']={'name':'Impero Sith di Revan','note':NOTE+'; escluse le scie delle frecce delle campagne','col':'#b8c24a','poly':enc(geom('jcw_olive_clean.png',Tg,toG(Ajc)))}
 # Nuove Guerre Sith, 1004-1000 BBY
 red=cv2.imread(SEG+'nsw_red.png',0)>0; hut=cv2.imread(SEG+'nsw_hutt.png',0)>0; blue=cv2.imread(SEG+'nsw_blue.png',0)>0; env=cv2.imread(SEG+'nsw_purp.png',0)>0
 from scipy import ndimage as ndi
