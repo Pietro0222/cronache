@@ -530,3 +530,8 @@ for _i,_l in enumerate(_L):
     _m=re.match(r" '?([\w-]+)'?:\{",_l)
     if _m and _m.group(1) in _Z: _L[_i]=re.sub(r"(?<![\w])ar:\[([^\]]+)\]",_addz,_l)
 s=s[:_a]+'\n'.join(_L)+s[_e:]; open(P,'w').write(s)
+# dopo la guerra civile jedi la Repubblica riconquista lo Spazio Sith (guerra civile sith, 3956 BBY): niente Spazio Sith fino al ritorno dell'Impero nel 3681 BBY
+s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e]
+for _k in ['purga-jedi','hydian']:
+    _mb=_fixmap(_mb,_k,lambda l:re.sub(r"'sithemp(_\w+)?',?","",l).replace(",]","]"))
+s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS7',MISS)
