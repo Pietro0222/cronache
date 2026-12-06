@@ -139,3 +139,10 @@ _pv,_nx=_sl[_ix-1],_sl[_ix+1]
 _t=lambda x:_M3[x][0]['title'] if x in _M3 else x
 _seg=_seg[:_pi]+f'<div class="pager">\n      <a href="#{_pv}">Capitolo <data class="cn" data-s="{_pv}"></data><b>{_t(_pv)}</b></a>\n      <a class="nx" href="#{_nx}">Capitolo <data class="cn" data-s="{_nx}"></data><b>{_t(_nx)}</b></a>\n    '+_seg[_pj:]
 s=s[:_a]+_seg+s[_b:]
+# i capitoli vicini a ordine-66 devono puntare a lui
+for _x,_old,_cls in [(_pv,_nx,'nx'),(_nx,_pv,'')]:
+    _a=s.index(f'<section class="view" id="v-{_x}"'); _b=s.index('</section>',_a); _seg=s[_a:_b]
+    _o=(f'<a class="nx" href="#{_old}">' if _cls else f'<a href="#{_old}">')+f'Capitolo <data class="cn" data-s="{_old}"></data><b>{_t(_old)}</b></a>'
+    _n=(f'<a class="nx" href="#ordine-66">' if _cls else '<a href="#ordine-66">')+"Capitolo <data class=\"cn\" data-s=\"ordine-66\"></data><b>L'Ordine 66</b></a>"
+    if _o not in _seg: print('PAGER66 MANCA',_x)
+    s=s[:_a]+_seg.replace(_o,_n,1)+s[_b:]
