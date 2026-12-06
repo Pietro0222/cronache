@@ -70,9 +70,23 @@ Age=np.load(SEG+'A_GE.npy')
 _REPN={1:'c. 25.000 BBY',2:'c. 20.000 BBY',3:'c. 15.000 BBY',4:'c. 8000 BBY',5:'c. 5500 BBY',6:'c. 3000 BBY',7:'c. 1000 BBY',8:'c. 25 BBY'}
 for i in range(1,9):
     out['rep%d'%i]={'name':'Galassia esplorata, '+_REPN[i],'note':NOTE,'col':'#b08a4a','poly':enc(geom('ge_rep%d.png'%i,Mg,toG(Age),minarea=60,eps=0.8))}
+
+# Canon: dove il canon tace si usa la forma dell'Atlas, ritagliata ai confini canon della Repubblica dell'Alta Repubblica (c. 382 BBY)
+_hc=json.load(open(SEG+'hr_canon.json'))
+def _g(p):
+    if isinstance(p[0][0],list):
+        G=Polygon(p[0]).buffer(0)
+        for r in p[1:]: G=G.symmetric_difference(Polygon(r).buffer(0))
+        return G
+    return Polygon(p).buffer(0)
+HRREP=unary_union([_g(_hc['hr0y']),_g(_hc['hr0a'])]).difference(_g(_hc['hr0h']))
+CN='forma di The Essential Atlas, ritagliata ai confini canon della Repubblica nell\'Alta Repubblica'
+out['crep1']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(er_rep.intersection(HRREP))}
+out['crep2']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(l2.intersection(HRREP))}
+out['crep3']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(geom('ge_rep7.png',Mg,toG(Age),minarea=60,eps=0.8).intersection(HRREP))}
 _old=json.load(open('/home/claude/build/lg_areas.json'))
 for k in out:
-    if k in _old: out[k]['col']=_old[k]['col']
+    if k in _old and not k.startswith('crep'): out[k]['col']=_old[k]['col']
 out['lgr3p']={'name':'Repubblica Galattica, dopo Ruusan','note':'stima: i territori della Repubblica e quelli contesi o sottratti ai Sith alla fine delle Nuove Guerre Sith, da The Essential Atlas','col':'#a77be6','poly':enc(unary_union([g_blue,g_con,g_red]).buffer(3).buffer(-3).difference(g_h3))}
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print({k:(len(v['poly']) if not isinstance(v['poly'][0][0],list) else 'multi%d'%len(v['poly'])) for k,v in out.items()})
