@@ -70,7 +70,7 @@ rep_in('primi-voli','Gli umani non erano soli. Le fonti Legends precisano che la
 after_p('primi-voli','la nave <em>Kuat Explorer</em> colonizzò','    <p>Su Koros Major i coloni scoprirono che un viaggiatore poteva essere congelato nella <b>carbonite</b> per tutta la durata di un viaggio fra le stelle. Fu la fine dell\'età delle navi generazionali. I grandi giacimenti di carbonite fecero di Koros un mondo ricchissimo e una delle roccaforti della Gilda Mineraria, appena nata.</p>')
 rep_in('primi-voli','In un piccolo tratto del Nucleo, il <span class="nm" data-n="tetraedro"><em>Tetraedro</em></span>, la colonizzazione fu tanto intensa da farne la culla della civiltà galattica.','In un piccolo tratto del Nucleo la colonizzazione fu così fitta da farne la culla della civiltà galattica: il <span class="nm" data-n="tetraedro"><em>Tetraedro</em></span>, come lo chiamò un fisico iperspaziale duros, che vedeva in Coruscant, Alderaan, Corellia e il Ginn Jump i quattro vertici di una piramide perfetta.')
 rep_in('primi-voli','Le lingue di Coruscant e dei suoi vicini','Più lontano, gli esploratori dei mondi ricchi fondavano piccoli imperi coloniali, che di solito si sfaldavano nel giro di poche generazioni: Balmorra e Commenor si dichiararono indipendenti da Humbarine, Byblos e Loronar ruppero con Corellia. Le lingue di Coruscant e dei suoi vicini')
-rep_in('primi-voli','sarebbero rimasti vicini e divisi.','sarebbero rimasti vicini e divisi; le prime rotte stabili, come la <b>Koros Trunk Line</b> fra Koros e Coruscant, sarebbero state aperte solo alla vigilia della Repubblica.')
+rep_in('primi-voli','sarebbero rimasti vicini e divisi.','sarebbero rimasti vicini e divisi; le prime rotte stabili, come la <b>Linea Principale di Koros</b> fra Koros e Coruscant, sarebbero state aperte solo alla vigilia della Repubblica.')
 rep_in('primi-voli','<a href="https://starwars.fandom.com/wiki/Sleeper_ship" target="_blank" rel="noopener">Sleeper ship</a>','<a href="https://starwars.fandom.com/wiki/Sleeper_ship" target="_blank" rel="noopener">Sleeper ship</a>, <a href="https://starwars.fandom.com/wiki/Koros_Trunk_Line" target="_blank" rel="noopener">Koros Trunk Line</a>, <a href="https://starwars.fandom.com/wiki/Tetrahedron" target="_blank" rel="noopener">Tetrahedron</a>, <a href="https://starwars.fandom.com/wiki/Carbonite/Legends" target="_blank" rel="noopener">Carbonite</a>')
 
 # Essential Atlas (2009), pagine 20-35: altri passi del Prologo
@@ -139,7 +139,7 @@ sec_edit('qel-droma',f)
 after_p('qel-droma','Fu redento solo quando',LP(f"Prima della redenzione, la loro guerra aveva toccato mezza galassia. Ulic sconfisse in duello su Kuar il capo dei Mandaloriani, Mandalore l'Indomito, e ne ottenne la fedeltà. Intorno al <span class=\"dt\">3996 BBY</span> i Sith attaccarono la Repubblica fino a Coruscant, poi assaltarono {PLK('ossus','Ossus')} per impadronirsi dei suoi manufatti Jedi. Lì furono fermati: Ulic fu catturato, e Kun, ritiratosi su {PLK('yavin','Yavin 4')}, fu sconfitto dai Jedi. Mandalore l'Indomito morì sulla luna di Dxun, e la sua maschera passò a un nuovo capo."))
 lgsrc('qel-droma',[('Great Hyperspace War','Great_Hyperspace_War/Legends'),('Gav Daragon','Gav_Daragon'),('Freedon Nadd','Freedon_Nadd'),('Great Sith War','Great_Sith_War/Legends')])
 # hydian
-after_p('hydian','unì molte rotte minori',LP(f"Prima di riuscirci aveva cercato per anni una rotta che attraversasse l'intera galassia. Aveva collegato gli Speroni di Celanon, a {PLK('serenno','Serenno')}, con la Pista Morelliana, a Telos IV, e la sua nave esploratrice, la <em>Hope</em>, era rimasta in avaria ed era precipitata sul remoto pianeta Nuvar."))
+after_p('hydian','unì molte rotte minori',LP(f"Prima di riuscirci aveva cercato per anni una rotta che attraversasse l'intera galassia. Aveva collegato la Diramazione di Celanon, a {PLK('serenno','Serenno')}, con la Pista Morelliana, a Telos IV, e la sua nave esploratrice, la <em>Hope</em>, era rimasta in avaria ed era precipitata sul remoto pianeta Nuvar."))
 lgsrc('hydian',[('Freia Kallea','Freia_Kallea/Legends')])
 # caduta-coruscant
 after_p('caduta-coruscant','roccaforte del lato oscuro',LP(f"La Confraternita era opera del Signore Oscuro {NM('kaan','Skere Kaan')}, che aveva riunito i Sith dispersi sotto una regola nuova: ogni membro era un Signore Oscuro. A guidare l'Esercito della Luce era il Jedi Lord Hoth. La Confraternita riprese Korriban e vi aprì una nuova accademia; altre scuole sorsero su Ryloth, Umbara, Nar Shaddaa, Dathomir e Iridonia. Nel <span class=\"dt\">1004 BBY</span> la guerra cominciò sul serio: respinti a Dromund Kaas e su Malrev IV, i Sith travolsero Kashyyyk, inseguirono i Jedi fino a Trandosha e ne sterminarono gli ultimi nella città di Hsskhor, poi colpirono Phaseera, Harpori, Ambria, Taanab, Bespin e Sullust, finché Lord Hoth accettò lo scontro decisivo su Ruusan."))
@@ -439,10 +439,10 @@ def _lgm_hutt(mb,k):
 for _k in ['primo-tempio','mondo-cristalli','mondi-fondatori','iperspazio','scisma-tion','mondi-forza','schiavisti','grande-manifesto','ordu-aspectu','alsakan']:
     mb=_lgm_hutt(mb,_k)
 # Rotte con un ruolo nella storia
-_RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Koros Trunk Line':'#90caf9','Rotta Corelliana':'#ef8a80','Spina Commerciale Corelliana':'#f6bd60','Celanon Spur':'#b0bec5','Tion Trade Route':'#80cbc4','Rotta Commerciale Metellos':'#a5d6a7','Rotta di Kessel':'#ffd166','Rotta Nexus':'#b39ddb'}
+_RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale di Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Linea Principale di Koros':'#90caf9','Rotta Corelliana':'#ef8a80','Spina Commerciale Corelliana':'#f6bd60','Diramazione di Celanon':'#b0bec5','Rotta Commerciale di Tion':'#80cbc4','Rotta Commerciale Metellos':'#a5d6a7','Rotta di Kessel':'#ffd166','Rotta di Nexus':'#b39ddb'}
 _cr={r['name']:r for r in json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['routes']}
 for _n in _RT: assert _n in _cr,_n
-RTMAP={'iperspazio':['Rotta Commerciale Perlemiana','Rotta Corelliana','Spina Commerciale Corelliana'],'hydian':['Via Hydiana','Rotta Commerciale Rimma','Rotta Corelliana','Spina Commerciale Corelliana','Speroni di Celanon'],'scisma-tion':['Rotta Commerciale Perlemiana'],'cataclismi-hutt':['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana'],'primi-voli':['Rotta Commerciale Perlemiana','Koros Trunk Line'],'via-stelle':['Koros Trunk Line'],'grande-guerra':['Via Hydiana'],'grande-manifesto':['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'],'alsakan':['Rotta Corelliana'],'pius-dea':['Ootmian Pabol'],'frontiera':['Rotta Commerciale Perlemiana'],'architetti':['Rotta Commerciale Perlemiana'],'mondi-forza':['Rotta Commerciale Perlemiana'],'guerra-civile-jedi':['Rotta Commerciale Perlemiana']}
+RTMAP={'iperspazio':['Rotta Commerciale Perlemiana','Rotta Corelliana','Spina Commerciale Corelliana'],'hydian':['Via Hydiana','Rotta Commerciale di Rimma','Rotta Corelliana','Spina Commerciale Corelliana','Diramazione di Celanon'],'scisma-tion':['Rotta Commerciale Perlemiana'],'cataclismi-hutt':['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana'],'primi-voli':['Rotta Commerciale Perlemiana','Linea Principale di Koros'],'via-stelle':['Linea Principale di Koros'],'grande-guerra':['Via Hydiana'],'grande-manifesto':['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'],'alsakan':['Rotta Corelliana'],'pius-dea':['Ootmian Pabol'],'frontiera':['Rotta Commerciale Perlemiana'],'architetti':['Rotta Commerciale Perlemiana'],'mondi-forza':['Rotta Commerciale Perlemiana'],'guerra-civile-jedi':['Rotta Commerciale Perlemiana']}
 for _k,_v in RTMAP.items():
     _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb)
     assert _m,_k
@@ -538,7 +538,7 @@ mb=_pts(mb,'grande-pace',['tatooine'],1)
 s=s[:a]+mb+s[b:]
 _LA=json.load(open('/home/claude/build/lg_areas.json')); _LA.update(json.load(open('/home/claude/build/atlas/rep_areas.json')))
 _ri=s.index('const ROUTES={')+len('const ROUTES={')
-RTN={'Celanon Spur':'Speroni di Celanon','Rotta Nexus':'Rotta di Nexus'}
+RTN={}
 s=s[:_ri]+''.join(json.dumps(RTN.get(_n,_n),ensure_ascii=False)+':'+json.dumps({'col':_c,'lines':_cr[_n]['lines']},separators=(',',':'))+',' for _n,_c in _RT.items() if '"'+_n+'":' not in s[_ri:_ri+3000000])+s[_ri:]
 _i=s.index('const AREAS={')+len('const AREAS={')
 for _k in _LA: s=re.sub(r'"%s":\{"name"[^{}]*?"poly":\[\[.*?\]\]\},'%_k,'',s)
@@ -586,6 +586,9 @@ _mb=s[s.index('const MAPS={'):s.index('\n};',s.index('const MAPS={'))]
 _used|=set(x for m in re.findall(r"pts:\[([^\]]*)\]",_mb) for x in re.findall(r"'([a-z0-9-]+)'",m))
 _keys=set(re.findall(r"'([a-z0-9-]+)':\['",s))|set(re.findall(r"[{,]([a-z0-9]+):\['",s))
 s=s.replace("const PL={","const PL={"+''.join(f"'{k}':[{json.dumps(_ids[k]['name'],ensure_ascii=False)},{_ids[k]['x']},{_ids[k]['y']},'hr']," for k in sorted(_used-_keys) if k in _ids),1)
+# corpi celesti che in HOLOMAP stanno dentro un sistema: stessa posizione del sistema
+_BODY={'nur':('Nur','mustafar'),'mimban':('Mimban','circarpous'),'tanalorr':('Tanalorr','koboh')}
+s=s.replace("const PL={","const PL={"+''.join(f"'{k}':[{json.dumps(n,ensure_ascii=False)},{_ids[par]['x']},{_ids[par]['y']},'hr']," for k,(n,par) in _BODY.items() if par in _ids),1)
 # ---------- JS + CSS ----------
 def rep(a_,b_):
     global s
@@ -619,7 +622,7 @@ def _lgonly(s,k,pts=(),rt=(),addrt=()):
         if bm: base=base.replace(bm.group(0),key+':['+','.join(repr(x) for x in cur if x not in rem)+']',1)
     return s[:m.start()]+m.group(1)+base+'lgm:{'+lgp+'},'+s[m.end():]
 s=_lgonly(s,'grande-manifesto',rt=['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'])
-s=_lgonly(s,'hydian',rt=['Spina Commerciale Corelliana','Speroni di Celanon'],addrt=['Rotta Commerciale Perlemiana'])
+s=_lgonly(s,'hydian',rt=['Spina Commerciale Corelliana','Diramazione di Celanon'],addrt=['Rotta Commerciale Perlemiana'])
 s=_lgonly(s,'ultimo-sith',pts=['ambria'])
 s=s.replace(",dots2:SITHD,dl2:'Colonie sith',dc2:'#ff8a7a'}","}",1)
 for _k in ['centanni-oscurita','restaurazione','tapani','guerra-galattica','impero-eterno']:

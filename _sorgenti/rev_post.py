@@ -13,7 +13,6 @@ REV=[
 ('decine di sistemi sotto il loro controllo','centinaia di sistemi sotto il loro controllo'),
 ("A quella data degli Architetti non c'era già più traccia","Poco dopo, degli Architetti non restò più traccia"),
 ('Ventimila anni dopo i Tolemiti Sophros','Ventimila anni dopo i Tolemiti, Sophros'),
-('Aveva collegato gli Celanon Spur','Aveva collegato il Celanon Spur'),
 ('Le lame laser a doppia punta','Le spade laser a doppia lama'),
 ('cancellarono ogni traccia del nemico e, respinti i Sith, costruirono un santuario loro sopra le sue fondamenta','cancellarono ogni traccia del nemico e sulle sue fondamenta costruirono un loro tempio'),
 ('quando ormai pochi padawan si recavano su Zoph,','quando ormai pochi padawan si recavano su Zoph, un altro antico mondo di cristalli,'),
