@@ -65,13 +65,13 @@ out['hutt2']={'name':'Spazio Hutt, c. 4000 BBY','note':NOTE,'col':'#3fd46a','pol
 hm=json.load(open('/home/claude/build/atlas/atlas_polys_hm.json'))
 # Repubblica e galassia civilizzata: contorno rosso della carta della Grande Guerra Sith (maschera chiusa e riempita), senza Spazio Hutt e Nucleo Profondo
 _R0=json.load(open(SEG+'reg_regions.json'))
-l2=geom('gsw_civ.png',Tg,minarea=3000).difference(h2.buffer(0.5)).difference(Polygon(_R0['deep']).buffer(0))
+l2=geom('gsw_civ_na.png',Tg,minarea=3000).difference(h2.buffer(0.5)).difference(Polygon(_R0['deep']).buffer(0))
 l2=l2.buffer(3,join_style=1).buffer(-3,join_style=1)
 out['lgr2']={'name':'Repubblica e galassia civilizzata, c. 4000 BBY','note':NOTE+': «aree ampiamente esplorate dalla Repubblica»','col':'#a77be6','poly':enc(l2)}
 Amw=np.load(SEG+'A_TEA_MandWars_Map.npy'); Ajc=np.load(SEG+'A_TEA_JediCivilWar.npy')
 _mp=json.load(open(SEG+'mand.json'))['mand']; _mand=Polygon(_mp if not isinstance(_mp[0][0],list) else _mp[0]).buffer(0)
-out['mandcon']={'name':'Conquiste mandaloriane','note':NOTE+'; comprende lo spazio mandaloriano di partenza','col':'#c9b458','poly':enc(unary_union([geom('mw_olive.png',Tg,toG(Amw)),_mand]).buffer(4).buffer(-4))}
-out['revan']={'name':'Impero Sith di Revan','note':NOTE+'; escluse le scie delle frecce delle campagne','col':'#b8c24a','poly':enc(geom('jcw_olive_clean.png',Tg,toG(Ajc)))}
+out['mandcon']={'name':'Conquiste mandaloriane','note':NOTE,'col':'#c9b458','poly':enc(geom('mw_olive_clean.png',Tg,toG(Amw)))}
+out['revan']={'name':'Impero Sith di Revan','note':NOTE+'; esclusi i tratti delle frecce delle campagne','col':'#b8c24a','poly':enc(geom('jcw_olive_clean.png',Tg,toG(Ajc)))}
 # Guerra civile jedi: la galassia civilizzata finisce dove finisce l'Impero di Revan (contorno rosso della carta della guerra)
 _jciv=geom('jcw_civ.png',Tg,toG(Ajc),minarea=800)
 _rv=geom('jcw_olive_clean.png',Tg,toG(Ajc))
