@@ -44,7 +44,7 @@ def smooth(g):
         ps.append(Polygon(ring_smooth(q.exterior.coords,D),[ring_smooth(r.coords,D) for r in q.interiors]).buffer(0))
     return unary_union(ps) if ps else g
 HOLO=re.compile(r'(hr\d|cw\d|oz\d|prerep)')
-NOSM=re.compile(r'(hr\d|cw\d|oz\d|prerep|crep)')
+NOSM=re.compile(r'(hr\d|cw\d|oz\d|prerep|crep|lgr\d|hutt\d|nsw|rep\d|mandcon|revan|tion)')
 def holo(k): return bool(HOLO.match(k))
 G={k:(geo(v['poly']) if NOSM.match(k) else smooth(geo(v['poly']))) for k,v in AX.items() if v.get('poly')}
 ORD=[r'nsw\d+',r'hutt\d|huttemp|prehutt|hrhutt|hr\dh|cw\dh|gcw\dh|nr\dh',r'revan',r'mandcon',r'sithemp',r'mand',r'oz\d*',r'cwcis\d*',r'cwx\d*',r'tion|chiss|xim|zyg|kwa|gree|proto',r'hrann',r'hrfr\d*']
@@ -74,7 +74,7 @@ def clip(ks):
         hi=[h for h in ks2 if h in G and not bg(h) and h!=k and rank(h)<rank(k) and G[h].intersects(G[k])]
         if not hi: continue
         rest=G[k].difference(unary_union([G[h] for h in hi])).area
-        if rest<0.3*G[k].area:
+        if rest<0.3*G[k].area or (k=='hutt3' and any(h.startswith('nsw') for h in hi)):
             h=max(hi,key=lambda h:G[h].intersection(G[k]).area); absorb.setdefault(h,[]).append(k)
     out=[]
     for k in ks2:

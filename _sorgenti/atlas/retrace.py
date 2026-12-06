@@ -9,6 +9,15 @@ ER={'coruscant':(497,248),'duro':(548,398),'ossus':(850,104),'devaron':(557,440)
 Mg,_=fit(GSW); Me,_=fit(ER); Mn=pickle.load(open('/home/claude/build/atlas/M_nsw.pkl','rb'))
 def toG(A):  # pixel di un'altra carta della stessa serie -> pixel della Grande Guerra Sith
     return lambda p: (A@np.array([p[0],p[1],1.0]))
+def chaikin(c,n=3):
+    c=list(c)
+    for _ in range(n):
+        o=[]
+        for i in range(len(c)-1):
+            (x0,y0),(x1,y1)=c[i],c[i+1]
+            o+=[(0.75*x0+0.25*x1,0.75*y0+0.25*y1),(0.25*x0+0.75*x1,0.25*y0+0.75*y1)]
+        c=o+[o[0]]
+    return c
 def geom(mask,M,pre=None,minarea=400,eps=1.2):
     m=cv2.imread(SEG+mask,0) if isinstance(mask,str) else mask
     cs,hier=cv2.findContours((m>0).astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
@@ -23,15 +32,6 @@ def geom(mask,M,pre=None,minarea=400,eps=1.2):
         sh=tr(c)
         if len(sh)>=3: polys.append(Polygon(sh,[h for h in holes if len(h)>=3]).buffer(0))
     return unary_union(polys)
-def chaikin(c,n=3):
-    c=list(c)
-    for _ in range(n):
-        o=[]
-        for i in range(len(c)-1):
-            (x0,y0),(x1,y1)=c[i],c[i+1]
-            o+=[(0.75*x0+0.25*x1,0.75*y0+0.25*y1),(0.25*x0+0.75*x1,0.25*y0+0.75*y1)]
-        c=o+[o[0]]
-    return c
 def tidy(g,r=3,minarea=120):
     # niente frammenti, schegge e spigoli: apertura/chiusura morfologica, poi arrotondamento
     g=g.buffer(-r,join_style=1).buffer(2*r,join_style=1).buffer(-r,join_style=1)
@@ -61,10 +61,16 @@ out['hutt1']={'name':'Spazio Hutt, c. 22.000 BBY','note':NOTE,'col':'#3fd46a','p
 h2=geom('gsw_hutt.png',Mg)
 out['hutt2']={'name':'Spazio Hutt, c. 4000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(h2)}
 hm=json.load(open('/home/claude/build/atlas/atlas_polys_hm.json'))
-l2=Polygon(hm['lgr2']).buffer(6,join_style=1).buffer(-6,join_style=1).difference(h2)
+_l=Polygon(hm['lgr2']).buffer(18,join_style=1).buffer(-18,join_style=1)
+_l=Polygon(chaikin(_l.exterior.coords,5))
+from shapely.geometry import box
+_cx=h2.centroid.x
+_l=unary_union([_l,h2.buffer(8).intersection(box(0,0,_cx,5000))]).difference(h2)
+l2=max(_l.geoms,key=lambda q:q.area) if isinstance(_l,MultiPolygon) else _l
 out['lgr2']={'name':'Repubblica Galattica, c. 4000 BBY','note':NOTE,'col':'#a77be6','poly':enc(l2)}
 Amw=np.load(SEG+'A_TEA_MandWars_Map.npy'); Ajc=np.load(SEG+'A_TEA_JediCivilWar.npy')
-out['mandcon']={'name':'Conquiste mandaloriane','note':NOTE,'col':'#c9b458','poly':enc(geom('mw_olive.png',Mg,toG(Amw)))}
+_mp=json.load(open(SEG+'mand.json'))['mand']; _mand=Polygon(_mp if not isinstance(_mp[0][0],list) else _mp[0]).buffer(0)
+out['mandcon']={'name':'Conquiste mandaloriane','note':NOTE+'; comprende lo spazio mandaloriano di partenza','col':'#c9b458','poly':enc(unary_union([geom('mw_olive.png',Mg,toG(Amw)),_mand]).buffer(4).buffer(-4))}
 out['revan']={'name':'Impero Sith di Revan','note':NOTE,'col':'#b8c24a','poly':enc(geom('jcw_olive.png',Mg,toG(Ajc)))}
 # Nuove Guerre Sith, 1004-1000 BBY
 red=cv2.imread(SEG+'nsw_red.png',0)>0; hut=cv2.imread(SEG+'nsw_hutt.png',0)>0; blue=cv2.imread(SEG+'nsw_blue.png',0)>0; env=cv2.imread(SEG+'nsw_purp.png',0)>0
