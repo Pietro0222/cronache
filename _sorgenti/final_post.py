@@ -541,5 +541,5 @@ s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e
 _mb=_fixmap(_mb,'grande-guerra',lambda l:re.sub(r"'lgr2(_\w+)?'","'lgr2gg'",re.sub(r"'sithemp(_\w+)?'","'sithgg'",l)))
 for _k in ['pace-fredda','guerra-galattica','impero-eterno','terza-guerra']:
     _mb=_fixmap(_mb,_k,lambda l:re.sub(r"'lgr2(_\w+)?'","'lgr2cw'",re.sub(r"'sithemp(_\w+)?'","'sithcw'",l)))
-_mb=_fixmap(_mb,'frontiera',lambda l:re.sub(r"'hutt2(_\w+)?'","'hutt3'",re.sub(r"'lgr2(_\w+)?'","'lgr3f'",l)))
+_mb=_fixmap(_mb,'frontiera',lambda l:re.sub(r"'lgr2(_\w+)?'","'lgr3f'",l))  # lo Spazio Hutt resta quello piccolo: si allarga dopo il crollo dei Sith
 s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS8',MISS)

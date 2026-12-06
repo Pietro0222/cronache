@@ -229,7 +229,7 @@ out['lgr2j']['poly']=_E(_G(out['lgr2j']['poly']).difference(_G(out['revan']['pol
 # Repubblica dopo il Trattato di Coruscant: forma del 4000 BBY senza i territori dell'Impero (anche dopo i ritocchi)
 out['lgr2gg']=dict(out['lgr2'],name='Repubblica Galattica',poly=_E(_G(out['lgr2']['poly']).difference(_G(out['sithgg']['poly'])).difference(_G(out['hutt2']['poly']))))
 out['lgr2cw']=dict(out['lgr2'],name='Repubblica Galattica, dopo il Trattato di Coruscant',poly=_E(_G(out['lgr2']['poly']).difference(_G(out['sithcw']['poly'])).difference(_G(out['hutt2']['poly']))))
-out['lgr3f']=dict(out['lgr3p'],name='Repubblica Galattica, prima delle Nuove Guerre Sith',note='stima: stessa estensione della Repubblica e dello spazio conteso della carta delle Nuove Guerre Sith (The Essential Atlas)')
+out['lgr3f']=dict(out['lgr3p'],poly=_E(_G(out['lgr3p']['poly']).union(_G(out['hutt3']['poly'])).difference(_G(out['hutt2']['poly'])).buffer(1).buffer(-1)),name='Repubblica Galattica, prima delle Nuove Guerre Sith',note='stima: stessa estensione della Repubblica e dello spazio conteso della carta delle Nuove Guerre Sith (The Essential Atlas)')
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print('hutt ok',round(_full.area),round(_can.area),round(_small.area))
