@@ -519,3 +519,14 @@ s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e
 for _k in ['alsakan','grande-manifesto','ordu-aspectu','cataclismi-hutt','mondi-forza','schiavisti']:
     _mb=_fixmap(_mb,_k,lambda l:re.sub(r"'tion(_\w+)?',?","",re.sub(r"'lgr1(_\w+)?'","'lgr1t'",l)).replace(",]","]"))
 s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS6',MISS)
+# Impero zygerriano: esisteva da migliaia di anni quando la Repubblica lo abbatté: compare dai Mondi fondatori fino alla sua fine
+s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _L=s[_a:_e].split('\n')
+_Z=set(_ORD[_ORD.index('mondi-fondatori'):_ORD.index('schiavisti')])
+def _addz(m):
+    ks=re.findall(r"'([\w-]+)'",m.group(1))
+    if not ks or any(k.split('_')[0]=='zyg' for k in ks): return m.group(0)
+    return "ar:["+m.group(1)+",'zyg']"
+for _i,_l in enumerate(_L):
+    _m=re.match(r" '?([\w-]+)'?:\{",_l)
+    if _m and _m.group(1) in _Z: _L[_i]=re.sub(r"(?<![\w])ar:\[([^\]]+)\]",_addz,_l)
+s=s[:_a]+'\n'.join(_L)+s[_e:]; open(P,'w').write(s)
