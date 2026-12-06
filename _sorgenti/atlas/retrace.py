@@ -86,9 +86,15 @@ contest=cv2.morphologyEx(contest.astype(np.uint8)*255,cv2.MORPH_OPEN,cv2.getStru
 g_h3=geom(hutt.astype(np.uint8)*255,Mn,minarea=800); g_red=geom(red.astype(np.uint8)*255,Mn,minarea=600)
 g_blue=geom(blue.astype(np.uint8)*255,Mn,minarea=600); g_con=geom(contest,Mn,minarea=600)
 out['hutt3']={'name':'Spazio Hutt, c. 1000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(g_h3)}
-out['nsw1']={'name':'Spazio Sith','note':NOTE,'col':'#e04848','poly':enc(g_red)}
-out['lgr3']={'name':'Repubblica Galattica, c. 1000 BBY','note':NOTE,'col':'#a77be6','poly':enc(g_blue.difference(g_red))}
-out['nswx']={'name':'Spazio conteso o non allineato','note':NOTE,'col':'#9aa3b5','poly':enc(g_con.difference(g_red).difference(g_h3))}
+# lo Spazio Hutt e' occupato dai Sith: un'unica area rossa
+g_sith=unary_union([g_red,g_h3.buffer(2)]).buffer(6,join_style=1).buffer(-6,join_style=1)
+def _fill(g,amax=10000,amin=1000):
+    return unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>amax]) for q in (g.geoms if isinstance(g,MultiPolygon) else [g]) if q.area>=amin])
+g_rep=_fill(g_blue.buffer(4,join_style=1).buffer(-4,join_style=1)).difference(g_sith)
+g_env=geom(envf.astype(np.uint8)*255,Mn,minarea=600)
+out['nsw1']={'name':'Spazio Sith','note':NOTE,'col':'#e04848','poly':enc(g_sith,r=5,minarea=600)}
+out['lgr3']={'name':'Repubblica Galattica, c. 1000 BBY','note':NOTE,'col':'#a77be6','poly':enc(g_rep,r=5,minarea=600)}
+out['nswx']={'name':'Spazio conteso o non allineato','note':NOTE+'; il resto della galassia conosciuta, fra Repubblica e Sith','col':'#9aa3b5','poly':enc(g_env,r=5,minarea=600)}
 
 # Galassia esplorata per epoca (carta «Galactic Explorations»)
 Age=np.load(SEG+'A_GE.npy')
