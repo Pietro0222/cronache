@@ -189,6 +189,15 @@ if os.path.exists(_MF):
         _base=out.get(_k) or json.load(open('/home/claude/build/atlas/manual_base.json')).get(_k)
         if not _base: print('manuale: area sconosciuta',_k); continue
         out[_k]=dict(_base,poly=_p if len(_p)>1 else _p[0],note=_base.get('note','')+'; ritoccato a mano da Pietro')
+# dopo i ritocchi: la Repubblica della guerra civile jedi non entra nell'Impero di Revan né nello Spazio Hutt
+def _G(v):
+    d=0;x=v
+    while isinstance(x,list): x=x[0];d+=1
+    return unary_union([Polygon(p).buffer(0) for p in ([v] if d==2 else v)])
+def _E(g):
+    R=[[[round(a,1),round(b,1)] for a,b in q.exterior.coords] for q in (g.geoms if isinstance(g,MultiPolygon) else [g]) if q.area>20]
+    return R[0] if len(R)==1 else R
+out['lgr2j']['poly']=_E(_G(out['lgr2j']['poly']).difference(_G(out['revan']['poly'])).difference(_G(out['hutt2']['poly'])))
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print('hutt ok',round(_full.area),round(_can.area),round(_small.area))
