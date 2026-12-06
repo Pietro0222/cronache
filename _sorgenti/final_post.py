@@ -455,3 +455,9 @@ for _i,_l in enumerate(_L):
 s=s[:_a]+'\n'.join(_L)+s[_e:]
 s=s.replace(',lgm:{}','')
 open(P,'w').write(s)
+# niente «Galassia esplorata» sulle carte: confonde
+s=open(P).read()
+_a=s.index('const MAPS={'); _e=s.index('\n};',_a)
+_mb=re.sub(r"'rep\d(_\w+)?',?","",s[_a:_e]).replace(",]","]")
+s=s[:_a]+_mb+s[_e:]
+open(P,'w').write(s)
