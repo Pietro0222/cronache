@@ -269,7 +269,7 @@ cap('ordine-batuu', 'Batuu', 'III',
   'izzy': ['Izzy Garsea', 'Giovane contrabbandiera cresciuta in parte su Batuu.'],
   'tam': ['Tam Ryvora', 'Ex meccanica del Colossus, diventata pilota del Primo Ordine.'],
   'pyre': ['Pyre', 'Comandante del Primo Ordine.']},
- 'batuu', ['minfar', 'tevel', 'garel', 'varkana', 'batuu', 'aeos', 'barabesh', 'pacara', 'dantooine'],
+ 'batuu', ['minfar', 'tevel', 'garel', 'varkana', 'batuu', 'aeos', 'barabesh', 'pacara', 'dantooine', 'ajan-kloss'],
  body=f'''
     <h2>Minfar</h2>
     <p class="first">Su {pl('garel')} C-3PO, BB-8 e R2-D2 aiutarono una ragazza a violare le comunicazioni del Primo Ordine. Finn e Poe liberarono il pianeta del bacta, {pl('tevel')}. Rey, Rose, Poe e BB-8, di ritorno da una missione di rifornimento, ricevettero una richiesta di soccorso da {pl('minfar')} e, contro gli ordini, decisero di rispondere. Il <i>Falcon</i> precipitò sul pianeta dopo uno scontro con il Primo Ordine. Gli {nm('zixon','zixon')}, un popolo pacifico, erano minacciati dagli assaltatori del comandante Spiftz, che cercavano un'arma costruita dall'Impero, il Corno dell'Eco, capace di controllarli. Con l'aiuto degli zixon e della scienziata Glenna Kip, che aveva costruito il Corno e ora voleva distruggerlo, i ribelli liberarono i guerrieri asserviti; Poe si infiltrò nell'incrociatore di Spiftz, lo distrusse insieme al Corno e fece esplodere la nave. La Resistenza vinse la battaglia sopra Minfar e si guadagnò l'alleanza degli zixon.</p>
@@ -297,7 +297,7 @@ cap('ordine-palpatine', 'Il ritorno di Palpatine', 'IV',
   'cavalieri': ['Cavalieri di Ren', 'I guerrieri del lato oscuro al servizio di Kylo Ren.'],
   'lando': ['Lando Calrissian', 'Vecchio amico di Han, eroe della ribellione.'],
   'ochi': ['Ochi di Bestoon', 'Assassino al servizio dei Sith, morto su Pasaana.']},
- 'exegol', ['mustafar', 'exegol', 'pasaana', 'kijimi'],
+ 'exegol', ['mustafar', 'exegol', 'pasaana', 'kijimi', 'ajan-kloss'],
  body=f'''
     <h2>Il giorno della vendetta</h2>
     <p class="first">Nel {dt('35 ABY')} una trasmissione raggiunse tutta la galassia. Era la voce di {nm('palpatine','Palpatine')}: il lavoro di generazioni era compiuto, il grande errore era corretto, era arrivato il giorno della vendetta, il giorno dei Sith.</p>
@@ -324,7 +324,7 @@ cap('ordine-kef-bir', 'La figlia dei Sith', 'IV',
   'pryde': ['Pryde', 'Generale del Primo Ordine, veterano dell\'Impero.'],
   'diade': ['diade nella Forza', 'Un legame fra due persone che nella Forza sono come una sola.'],
   'compagnia': ['Compagnia 77', 'Un reparto di assaltatori che si era ammutinato al Primo Ordine.']},
- 'kef-bir', ['kijimi', 'kef-bir', 'ahch-to', 'exegol'],
+ 'kef-bir', ['kijimi', 'kef-bir', 'ahch-to', 'exegol', 'ajan-kloss'],
  body=f'''
     <h2>Kijimi</h2>
     <p class="first">Per leggere il messaggio sith del pugnale bisognava entrare nella memoria proibita di C-3PO. Poe propose di andare su {pl('kijimi')} da un droidista che conosceva. Sul pianeta, pieno di assaltatori, li fermò una vecchia amica di Poe, {nm('zorii','Zorii Bliss')}, che pensò seriamente di ucciderlo; Rey lo difese, e Zorii li portò dal minuscolo {nm('babu','Babu Frik')}. Babu trovò nei registri del droide le rune; ma estrarle avrebbe cancellato del tutto la memoria di C-3PO. Il droide accettò. Con gli occhi rossi, C-3PO rivelò che il segnavia era su una luna di Endor. BB-8 trovò e riattivò D-O, il droide di Ochi. Zorii regalò a Poe la medaglia di un capitano del Primo Ordine, che permetteva di atterrare su qualunque nave.</p>
@@ -350,7 +350,7 @@ cap('ordine-exegol', 'La battaglia di Exegol', 'IV',
   'jannah': ['Jannah', 'Ex assaltatrice della Compagnia 77, unita alla Resistenza.'],
   'eterni': ['Sith Eterni', 'I seguaci dei Sith rimasti su Exegol.'],
   'cavalieri': ['Cavalieri di Ren', 'I guerrieri del lato oscuro al servizio di Kylo Ren.']},
- 'exegol', ['exegol', 'tatooine', 'endor'],
+ 'exegol', ['exegol', 'tatooine', 'ajan-kloss'],
  body=f'''
     <h2>L'ultima battaglia</h2>
     <p class="first">Su Ajan Kloss R2-D2 restituì a C-3PO la sua memoria. I dati di D-O e il segnale dell'Ala-X di Luke, con cui Rey trasmetteva la rotta, guidarono la Resistenza a Exegol. Poe e Finn guidarono l'ultimo briefing. Lando e Chewbacca partirono con il <i>Falcon</i> per i mondi del Nucleo, a chiamare in aiuto la gente; il resto della flotta partì per la battaglia.</p>
