@@ -2,6 +2,7 @@
 P='/home/claude/cronache/index.html'
 s=open(P).read()
 REV=[
+('Molto prima della nascita della Repubblica <a class="pl" data-p="mustafar">Mustafar</a> era un pianeta verde','Prima del <span class="dt">1032 BBY</span>, molto prima della nascita dell\'Impero, <a class="pl" data-p="mustafar">Mustafar</a> era un pianeta verde'),
 ('<span class="lgonly lgi"><span class="dt">7000 BBY</span></span> coloni coraggiosi','coloni coraggiosi'),
 (' Altre fonti, più tarde, ne confermano gran parte.',' Altre fonti, più tarde e non archeologiche, riportano molti degli stessi fatti.'),
 ('Sy-O, nacque più di un miliardo di anni BBY','Sy-O, nacque più di un miliardo di anni prima della battaglia di Yavin'),
