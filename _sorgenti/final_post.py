@@ -461,3 +461,17 @@ _a=s.index('const MAPS={'); _e=s.index('\n};',_a)
 _mb=re.sub(r"'rep\d(_\w+)?',?","",s[_a:_e]).replace(",]","]")
 s=s[:_a]+_mb+s[_e:]
 open(P,'w').write(s)
+
+# guerra civile jedi: Repubblica ritagliata al contorno della carta della guerra
+s=open(P).read()
+_a=s.index('const MAPS={'); _m=re.search(r"\n 'guerra-civile-jedi':\{c:[^\n]*",s[_a:])
+_l=_m.group(0); _n=re.sub(r"'lgr2(_\w+)?'","'lgr2j'",_l)
+if _n==_l: MISS.append('gcj lgr2')
+s=s[:_a+_m.start()]+_n+s[_a+_m.end():]
+open(P,'w').write(s); print('MISS4',MISS)
+# Spazio mandaloriano stimato (nessuna fonte ne dà la forma): tolto dalle carte; restano le Conquiste mandaloriane ricalcate dall'Atlas
+s=open(P).read()
+_a=s.index('const MAPS={'); _e=s.index('\n};',_a)
+_mb=re.sub(r"'mand(_\w+)?',?","",s[_a:_e]).replace(",]","]")
+s=s[:_a]+_mb+s[_e:]
+open(P,'w').write(s)
