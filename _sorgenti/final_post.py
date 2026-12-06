@@ -424,3 +424,10 @@ rep("const HU=M.hu||","const HA=(M.ar||[]).some(k=>/^(hr\\dh|cw\\dh)/.test(k));c
 rep("REG[k=='mid'&&HU?'midH':k]","REG[k=='hutt'&&HA?'huttA':k=='mid'&&HU?(HA?'midHA':'midH'):k]")
 open(P,'w').write(s)
 print('MISS2',MISS)
+# mondi fondatori: in canon la forma dell'Atlas (ritagliata ai limiti canon) e l'Impero Hutt, come col Legends acceso
+s=open(P).read()
+_a=s.index('const MAPS={'); _m=re.search(r"\n 'mondi-fondatori':\{c:[^\n]*",s[_a:])
+_l=_m.group(0); _n=_l.replace("lv:2,ar:['proto'],","hu:0,lv:2,ar:['huttemp','crep1'],",1)
+if _n==_l: MISS.append('mondi-fondatori proto')
+s=s[:_a+_m.start()]+_n+s[_a+_m.end():]
+open(P,'w').write(s); print('MISS3',MISS)
