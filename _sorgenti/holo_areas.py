@@ -29,10 +29,10 @@ def union_rings(polys):
         P = Polygon(pg[0], [h for h in pg[1:] if len(h) >= 3]).buffer(0)
         gs.append(P)
     if not gs: return []
-    U = unary_union([g.buffer(0.8, join_style=2) for g in gs]).buffer(-0.8, join_style=2)
+    U = unary_union([g.buffer(4, join_style=1) for g in gs]).buffer(-4, join_style=1)
     res = []
     for g in (U.geoms if hasattr(U, 'geoms') else [U]):
-        res.append([list(g.exterior.coords)] + [list(r.coords) for r in g.interiors])
+        res.append([list(g.exterior.coords)] + [list(r.coords) for r in g.interiors if Polygon(r).area > 300])
     return res
 
 def build(E):
