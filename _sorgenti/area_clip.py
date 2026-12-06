@@ -94,6 +94,8 @@ def clip(ks):
         hi=[h for h in hi if G[h].intersects(G[k]) and G[h].intersection(G[k]).area>150]
         if not hi: out.append(k); continue
         g=G[k].difference(unary_union([G[h] for h in hi]))
+        g=g.buffer(-2,join_style=1).buffer(2,join_style=1)
+        if not g.is_empty: g=unary_union([q for q in (g.geoms if isinstance(g,MultiPolygon) else [g]) if q.area>=100])
         if g.is_empty or g.area<30: continue
         nk=k+'_'+hashlib.md5(','.join(sorted(hi)).encode()).hexdigest()[:5]
         if nk not in NEW:

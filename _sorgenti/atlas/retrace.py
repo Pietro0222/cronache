@@ -23,7 +23,26 @@ def geom(mask,M,pre=None,minarea=400,eps=1.2):
         sh=tr(c)
         if len(sh)>=3: polys.append(Polygon(sh,[h for h in holes if len(h)>=3]).buffer(0))
     return unary_union(polys)
-def enc(g):
+def chaikin(c,n=3):
+    c=list(c)
+    for _ in range(n):
+        o=[]
+        for i in range(len(c)-1):
+            (x0,y0),(x1,y1)=c[i],c[i+1]
+            o+=[(0.75*x0+0.25*x1,0.75*y0+0.25*y1),(0.25*x0+0.75*x1,0.25*y0+0.75*y1)]
+        c=o+[o[0]]
+    return c
+def tidy(g,r=3,minarea=120):
+    # niente frammenti, schegge e spigoli: apertura/chiusura morfologica, poi arrotondamento
+    g=g.buffer(-r,join_style=1).buffer(2*r,join_style=1).buffer(-r,join_style=1)
+    ps=[]
+    for q in (g.geoms if isinstance(g,MultiPolygon) else [g]):
+        if q.area<minarea: continue
+        holes=[chaikin(h.coords) for h in q.interiors if Polygon(h).area>=minarea]
+        ps.append(Polygon(chaikin(q.exterior.coords),holes).buffer(0))
+    return unary_union(ps)
+def enc(g,r=3,minarea=120):
+    g=tidy(g,r,minarea)
     gs=[x for x in (g.geoms if isinstance(g,MultiPolygon) else [g]) if x.area>20]
     R=[]
     for q in gs:
@@ -81,9 +100,9 @@ def _g(p):
     return Polygon(p).buffer(0)
 HRREP=unary_union([_g(_hc['hr0y']),_g(_hc['hr0a'])]).difference(_g(_hc['hr0h']))
 CN='forma di The Essential Atlas, ritagliata ai confini canon della Repubblica nell\'Alta Repubblica'
-out['crep1']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(er_rep.intersection(HRREP))}
-out['crep2']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(l2.intersection(HRREP))}
-out['crep3']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(geom('ge_rep7.png',Mg,toG(Age),minarea=60,eps=0.8).intersection(HRREP))}
+out['crep1']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(er_rep.intersection(HRREP),r=7,minarea=900)}
+out['crep2']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(l2.intersection(HRREP),r=7,minarea=900)}
+out['crep3']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(geom('ge_rep7.png',Mg,toG(Age),minarea=60,eps=0.8).intersection(HRREP),r=7,minarea=900)}
 _old=json.load(open('/home/claude/build/lg_areas.json'))
 for k in out:
     if k in _old and not k.startswith('crep'): out[k]['col']=_old[k]['col']
