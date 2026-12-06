@@ -497,3 +497,19 @@ def _fixmap(mb,k,f):
     return mb[:m.start()]+f(m.group(0))+mb[m.end():]
 _mb=_fixmap(_mb,'mondi-fondatori',lambda l:re.sub(r"'huttemp(_\w+)?'","'hutt1'",l))
 s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS5',MISS)
+# Ascendenza Chiss: esiste dal 5100 BBY (unione delle Grandi Famiglie) fino all'epoca della Nuova Repubblica: compare in tutte le carte con aree politiche da «L'Ascendenza» in poi
+s=open(P).read()
+_vv=s[s.index('const VOLS='):]; _vv=_vv[:_vv.index('\n];')]
+_ORD=[]
+for _x in re.findall(r"\[[^\[\]]*?,(?:'[^']*'|\"[^\"]*\"),'([\w-]+)'",_vv):
+    if _x not in _ORD: _ORD.append(_x)
+_after=set(_ORD[_ORD.index('ascendenza'):])
+_a=s.index('const MAPS={'); _e=s.index('\n};',_a); _L=s[_a:_e].split('\n')
+def _addch(m):
+    ks=re.findall(r"'([\w-]+)'",m.group(1))
+    if not ks or any(k.split('_')[0]=='chiss' for k in ks): return m.group(0)
+    return "ar:["+m.group(1)+",'chiss']"
+for _i,_l in enumerate(_L):
+    _m=re.match(r" '?([\w-]+)'?:\{",_l)
+    if _m and _m.group(1) in _after: _L[_i]=re.sub(r"(?<![\w])ar:\[([^\]]+)\]",_addch,_l)
+s=s[:_a]+'\n'.join(_L)+s[_e:]; open(P,'w').write(s)

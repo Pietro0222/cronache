@@ -555,7 +555,9 @@ _ri=s.index('const ROUTES={')+len('const ROUTES={')
 RTN={}
 s=s[:_ri]+''.join(json.dumps(RTN.get(_n,_n),ensure_ascii=False)+':'+json.dumps({'col':_c,'lines':_cr[_n]['lines']},separators=(',',':'))+',' for _n,_c in _RT.items() if '"'+_n+'":' not in s[_ri:_ri+3000000])+s[_ri:]
 _i=s.index('const AREAS={')+len('const AREAS={')
-for _k in _LA: s=re.sub(r'"%s":\{"name"[^{}]*?"poly":\[\[.*?\]\]\},'%_k,'',s)
+_ia=s.index('const AREAS=')+len('const AREAS='); _AA,_la=json.JSONDecoder().raw_decode(s[_ia:])
+for _k in _LA: _AA.pop(_k,None)
+s=s[:_ia]+json.dumps(_AA,ensure_ascii=False,separators=(',',':'))+s[_ia+_la:]
 s=s[:_i]+''.join(f'"{k}":'+json.dumps(v,ensure_ascii=False,separators=(',',':'))+',' for k,v in _LA.items())+s[_i:]
 # le stesse aree definite anche nel blocco Object.assign(AREAS,...) del modello lo sovrascriverebbero: si tolgono da lì
 for _mm in list(re.finditer(r'Object\.assign\(AREAS,',s))[::-1]:

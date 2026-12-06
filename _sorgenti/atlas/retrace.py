@@ -150,6 +150,17 @@ _cap=geom(np.where(np.arange(_hm.shape[0])[:,None]<_H,_hm,0).astype(np.uint8),Tx
 _pad=geom(np.where(np.arange(_hm.shape[0])[:,None]>=_H-5,_hm,0).astype(np.uint8),Tx,minarea=500)
 _he=unary_union([_cap,_pad.intersection(er_hutt)]).buffer(2,join_style=1).buffer(-2,join_style=1)
 out['huttemp']={'name':'Impero Hutt','note':NOTE+': confine dalla carta delle conquiste di Xim; la parte a sud del bordo della carta segue lo Spazio Hutt di c. 22.000 BBY','col':'#58b368','poly':enc(_he,r=1,minarea=20)}
+# Ascendenza Chiss e Impero zygerriano: settori di HOLOMAP (Spazio Chiss; Chorlian, il settore di Zygerria: i confini dell'impero non sono descritti da nessuna fonte)
+_core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+def _sect(i):
+    sc=[x for x in _core['coreSectors'] if x['id']==i][0]
+    ps=[]
+    for part in sc['parts']:
+        for ring in (part if isinstance(part[0][0],list) else [part]):
+            if len(ring)>=3: ps.append(Polygon(ring).buffer(0))
+    return unary_union(ps)
+out['chiss']={'name':'Ascendenza Chiss','note':'confini dello Spazio Chiss di HOLOMAP','col':'#5fa8d3','poly':enc(_sect('chiss-space'),r=1,minarea=20)}
+out['zyg']={'name':'Impero Schiavista Zygerriano, nucleo','note':'settore Chorlian di HOLOMAP, con Zygerria: le fonti dicono che l\'impero si estendeva su molti settori ma non ne indicano i confini','col':'#e0607a','poly':enc(_sect('chorlian'),r=1,minarea=20)}
 # Spazio Hutt dalle carte delle Guerre dei Cloni (Essential Atlas): stessa forma dall'Alta Repubblica alla fine delle Guerre dei Cloni
 sys.path.insert(0,'/home/claude/build/atlas'); from o66reg import make as _mk
 _rb=_mk(20)
