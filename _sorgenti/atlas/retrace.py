@@ -161,7 +161,7 @@ def _sect(i):
             if len(ring)>=3: ps.append(Polygon(ring).buffer(0))
     return unary_union(ps)
 out['chiss']={'name':'Ascendenza Chiss','note':'confini dello Spazio Chiss di HOLOMAP','col':'#5fa8d3','poly':enc(_sect('chiss-space'),r=1,minarea=20)}
-out['zyg']={'name':'Impero Schiavista Zygerriano, nucleo','note':'settore Chorlian di HOLOMAP, con Zygerria: le fonti dicono che l\'impero si estendeva su molti settori ma non ne indicano i confini','col':'#e0607a','poly':enc(_sect('chorlian'),r=1,minarea=20)}
+out['zyg']={'name':'Impero Schiavista Zygerriano, nucleo','note':'settore Chorlian di HOLOMAP, con la capitale Zygerria, e Kadavo, i due luoghi dell\'impero citati dalle fonti; le fonti dicono che l\'impero si estendeva su molti settori ma non ne indicano i confini','col':'#e0607a','poly':enc(unary_union([_sect('chorlian'),_Pt(_S0['kadavo']).buffer(6)]).convex_hull,r=1,minarea=20)}
 # Spazio Hutt dalle carte delle Guerre dei Cloni (Essential Atlas): stessa forma dall'Alta Repubblica alla fine delle Guerre dei Cloni
 sys.path.insert(0,'/home/claude/build/atlas'); from o66reg import make as _mk
 _rb=_mk(20)
