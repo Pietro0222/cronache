@@ -68,7 +68,7 @@ def enc(g):
 NEW={}
 def clip(ks):
     # territori occupati quasi del tutto (resta meno del 30%): spariscono e passano a chi li occupa
-    ks2=[k for k in ks]; absorb={}
+    ks2=[k for k in ks if not re.fullmatch(r'mand(_\w+)?',k)]; absorb={}  # Spazio mandaloriano stimato: tolto, non ritaglia nulla
     for k in ks2:
         if k not in G or bg(k) or holo(k): continue
         hi=[h for h in ks2 if h in G and not bg(h) and h!=k and rank(h)<rank(k) and G[h].intersects(G[k])]
