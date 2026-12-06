@@ -1,0 +1,69 @@
+[
+ {
+  "n": "I",
+  "t": "Il risveglio della Forza",
+  "a": "34 ABY",
+  "ch": [
+   {
+    "slug": "ordine-bb8"
+   },
+   {
+    "slug": "ordine-hosnian"
+   },
+   {
+    "slug": "ordine-starkiller"
+   }
+  ]
+ },
+ {
+  "n": "II",
+  "t": "Gli ultimi Jedi",
+  "a": "34 ABY",
+  "ch": [
+   {
+    "slug": "ordine-evacuazione"
+   },
+   {
+    "slug": "ordine-ahch-to"
+   },
+   {
+    "slug": "ordine-supremacy"
+   },
+   {
+    "slug": "ordine-crait"
+   }
+  ]
+ },
+ {
+  "n": "III",
+  "t": "La Resistenza rinasce",
+  "a": "34 – 35 ABY",
+  "ch": [
+   {
+    "slug": "ordine-rinascita"
+   },
+   {
+    "slug": "ordine-alleati"
+   },
+   {
+    "slug": "ordine-batuu"
+   }
+  ]
+ },
+ {
+  "n": "IV",
+  "t": "L'ascesa di Skywalker",
+  "a": "35 ABY",
+  "ch": [
+   {
+    "slug": "ordine-palpatine"
+   },
+   {
+    "slug": "ordine-kef-bir"
+   },
+   {
+    "slug": "ordine-exegol"
+   }
+  ]
+ }
+]

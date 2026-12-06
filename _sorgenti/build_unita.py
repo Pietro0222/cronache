@@ -587,7 +587,7 @@ _used|=set(x for m in re.findall(r"pts:\[([^\]]*)\]",_mb) for x in re.findall(r"
 _keys=set(re.findall(r"'([a-z0-9-]+)':\['",s))|set(re.findall(r"[{,]([a-z0-9]+):\['",s))
 s=s.replace("const PL={","const PL={"+''.join(f"'{k}':[{json.dumps(_ids[k]['name'],ensure_ascii=False)},{_ids[k]['x']},{_ids[k]['y']},'hr']," for k in sorted(_used-_keys) if k in _ids),1)
 # corpi celesti che in HOLOMAP stanno dentro un sistema: stessa posizione del sistema
-_BODY={'nar-shaddaa':('Nar Shaddaa','nal-hutta'),'nur':('Nur','mustafar'),'mimban':('Mimban','circarpous'),'tanalorr':('Tanalorr','koboh'),'pasaana':('Pasaana','middian'),'kalevala':('Kalevala','mandalore')}
+_BODY={'nar-shaddaa':('Nar Shaddaa','nal-hutta'),'nur':('Nur','mustafar'),'mimban':('Mimban','circarpous'),'tanalorr':('Tanalorr','koboh'),'pasaana':('Pasaana','middian'),'kalevala':('Kalevala','mandalore'),'starkiller':('Base Starkiller','ilum'),'kef-bir':('Kef Bir','endor')}
 s=s.replace("const PL={","const PL={"+''.join(f"'{k}':[{json.dumps(n,ensure_ascii=False)},{_ids[par]['x']},{_ids[par]['y']},'hr','{par}']," for k,(n,par) in _BODY.items() if par in _ids),1)
 # ---------- JS + CSS ----------
 def rep(a_,b_):
@@ -635,5 +635,6 @@ exec(open('/home/claude/build/v3/build_v3.py').read())
 exec(open('/home/claude/build/v4/build_v4.py').read())
 exec(open('/home/claude/build/v5/build_v5.py').read())
 exec(open('/home/claude/build/v6/build_v6.py').read())
+exec(open('/home/claude/build/v7/build_v7.py').read())
 exec(open('/home/claude/build/map_cont.py').read())
 open(P,'w').write(s); print('ok',len(SEQ))
