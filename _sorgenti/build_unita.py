@@ -439,7 +439,7 @@ def _lgm_hutt(mb,k):
 for _k in ['primo-tempio','mondo-cristalli','mondi-fondatori','iperspazio','scisma-tion','mondi-forza','schiavisti','grande-manifesto','ordu-aspectu','alsakan']:
     mb=_lgm_hutt(mb,_k)
 # Rotte con un ruolo nella storia
-_RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Koros Trunk Line':'#90caf9','Rotta Corelliana':'#ef8a80','Spina Commerciale Corelliana':'#f6bd60','Celanon Spur':'#b0bec5','Tion Trade Route':'#80cbc4','Rotta Commerciale Metellos':'#a5d6a7'}
+_RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Koros Trunk Line':'#90caf9','Rotta Corelliana':'#ef8a80','Spina Commerciale Corelliana':'#f6bd60','Celanon Spur':'#b0bec5','Tion Trade Route':'#80cbc4','Rotta Commerciale Metellos':'#a5d6a7','Rotta di Kessel':'#ffd166','Rotta Nexus':'#b39ddb'}
 _cr={r['name']:r for r in json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['routes']}
 for _n in _RT: assert _n in _cr,_n
 RTMAP={'iperspazio':['Rotta Commerciale Perlemiana','Rotta Corelliana','Spina Commerciale Corelliana'],'hydian':['Via Hydiana','Rotta Commerciale Rimma','Rotta Corelliana','Spina Commerciale Corelliana','Speroni di Celanon'],'scisma-tion':['Rotta Commerciale Perlemiana'],'cataclismi-hutt':['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana'],'primi-voli':['Rotta Commerciale Perlemiana','Koros Trunk Line'],'via-stelle':['Koros Trunk Line'],'grande-guerra':['Via Hydiana'],'grande-manifesto':['Rotta Commerciale Perlemiana','Rotta Corelliana','Rotta Commerciale Metellos'],'alsakan':['Rotta Corelliana'],'pius-dea':['Ootmian Pabol'],'frontiera':['Rotta Commerciale Perlemiana'],'architetti':['Rotta Commerciale Perlemiana'],'mondi-forza':['Rotta Commerciale Perlemiana'],'guerra-civile-jedi':['Rotta Commerciale Perlemiana']}
@@ -538,7 +538,7 @@ mb=_pts(mb,'grande-pace',['tatooine'],1)
 s=s[:a]+mb+s[b:]
 _LA=json.load(open('/home/claude/build/lg_areas.json')); _LA.update(json.load(open('/home/claude/build/atlas/rep_areas.json')))
 _ri=s.index('const ROUTES={')+len('const ROUTES={')
-RTN={'Celanon Spur':'Speroni di Celanon'}
+RTN={'Celanon Spur':'Speroni di Celanon','Rotta Nexus':'Rotta di Nexus'}
 s=s[:_ri]+''.join(json.dumps(RTN.get(_n,_n),ensure_ascii=False)+':'+json.dumps({'col':_c,'lines':_cr[_n]['lines']},separators=(',',':'))+',' for _n,_c in _RT.items() if '"'+_n+'":' not in s[_ri:_ri+3000000])+s[_ri:]
 _i=s.index('const AREAS={')+len('const AREAS={')
 for _k in _LA: s=re.sub(r'"%s":\{"name"[^{}]*?"poly":\[\[.*?\]\]\},'%_k,'',s)

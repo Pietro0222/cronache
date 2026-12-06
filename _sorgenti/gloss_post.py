@@ -50,4 +50,5 @@ open(P,'w').write(s); print('glossario:',len(edits))
 
 # traduzioni verificate (traduzioni.tsv)
 exec(open('/home/claude/build/trad_post.py').read())
+exec(open('/home/claude/build/rev_post.py').read())
 exec(open('/home/claude/build/area_clip.py').read())
