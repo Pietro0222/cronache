@@ -1,0 +1,56 @@
+[
+ {
+  "n": "I",
+  "t": "La Morte Nera",
+  "a": "0 BBY",
+  "ch": [
+   {
+    "slug": "ribellione-speranza"
+   },
+   {
+    "slug": "ribellione-yavin"
+   }
+  ]
+ },
+ {
+  "n": "II",
+  "t": "Dopo Yavin",
+  "a": "0 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-superstiti"
+   },
+   {
+    "slug": "ribellione-inferno"
+   },
+   {
+    "slug": "ribellione-canaglie"
+   }
+  ]
+ },
+ {
+  "n": "III",
+  "t": "Il figlio di Skywalker",
+  "a": "0 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-cymoon"
+   },
+   {
+    "slug": "ribellione-erede"
+   },
+   {
+    "slug": "ribellione-vader-aphra"
+   },
+   {
+    "slug": "ribellione-nar-shaddaa"
+   },
+   {
+    "slug": "ribellione-vader-colpito"
+   },
+   {
+    "slug": "ribellione-shu-torun"
+   }
+  ]
+ }
+]
