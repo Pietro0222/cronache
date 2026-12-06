@@ -438,6 +438,13 @@ def _lgm_hutt(mb,k):
     return mb[:m.start()]+m.group(1)+m.group(2)+",lgm:{hu:0,ar:["+arl+"]}},"+mb[m.end():]
 for _k in ['primo-tempio','mondo-cristalli','mondi-fondatori','iperspazio','scisma-tion','mondi-forza','schiavisti','grande-manifesto','ordu-aspectu','alsakan']:
     mb=_lgm_hutt(mb,_k)
+# dopo il 24.000 BBY lo Spazio Hutt ricalcato dalla carta dell'Atlas (c. 22.000 BBY)
+for _k in ['iperspazio','scisma-tion','mondi-forza','schiavisti','grande-manifesto','ordu-aspectu','alsakan','cataclismi-hutt']:
+    _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb)
+    if _m:
+        _b=_m.group(2).replace("'huttemp'","'hutt1'")
+        if "'hutt1'" not in _b and 'lgm:{' in _b: _b=re.sub(r"(lgm:\{[^{}]*?ar:\[)",r"\1'hutt1',",_b,1)
+        mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
 # Rotte con un ruolo nella storia
 _RT={'Rotta Commerciale Perlemiana':'#f4a261','Via Hydiana':'#e9c46a','Rotta Commerciale di Rimma':'#c39bd3','Ootmian Pabol':'#9ccc65','Pabol Sleheyron':'#7fc8b8','Linea Principale di Koros':'#90caf9','Rotta Corelliana':'#ef8a80','Spina Commerciale Corelliana':'#f6bd60','Diramazione di Celanon':'#b0bec5','Rotta Commerciale di Tion':'#80cbc4','Rotta Commerciale Metellos':'#a5d6a7','Rotta di Kessel':'#ffd166','Rotta di Nexus':'#b39ddb'}
 _cr={r['name']:r for r in json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['routes']}
@@ -458,12 +465,12 @@ if 'ar:[' not in _b.split('lgm:')[0]: _b=_b.replace('lab:{}',"lab:{},ar:['chiss'
 
 mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
 # Legends: estensione della galassia esplorata e imperi (The Essential Atlas)
-_NSW=['nsw%d'%i for i in range(1,7)]
+_NSW=['nsw1','nswx']
 LGAR={'mondi-fondatori':['rep1'],'iperspazio':['rep2'],'scisma-tion':['rep2','tion'],'grande-manifesto':['rep3'],'ordu-aspectu':['rep3'],'alsakan':['rep3'],'cataclismi-hutt':['rep3'],
  'pius-dea':['rep4'],'tapani':['rep4'],'mandalore-grande':['rep4'],'centanni-oscurita':['rep5','sithemp'],'tempio-coruscant':['rep5'],'qel-droma':['rep5','sithemp'],'ascendenza':['rep5'],
  'guerre-jedi-sith':['rep6'],'restaurazione':['rep6'],'guerre-mandaloriane':['rep6','mandcon'],'guerra-civile-jedi':['rep6','revan'],'purga-jedi':['rep6'],'naboo':['rep6'],'hydian':['rep6'],
  'grande-guerra':['rep6','sithemp'],'pace-fredda':['rep6','sithemp'],'guerra-galattica':['rep6','sithemp'],'impero-eterno':['rep6','sithemp'],'terza-guerra':['rep6','sithemp'],
- 'frontiera':['rep6'],'nuove-guerre-sith':['rep7']+_NSW,'crociate-mandaloriane':['rep5'],'spada-oscura':['rep7'],'sacco-tempio':['rep7'],'caduta-coruscant':['rep7']+_NSW,'ultimo-sith':['rep7']+_NSW,'rinascita':['rep7'],'grande-pace':['rep7']}
+ 'frontiera':['rep6'],'nuove-guerre-sith':['rep7']+_NSW,'crociate-mandaloriane':['rep5'],'spada-oscura':['rep7'],'sacco-tempio':['rep7'],'caduta-coruscant':['rep7']+_NSW,'ultimo-sith':['rep7'],'rinascita':['rep7'],'grande-pace':['rep7']}
 def _lgar(mb,k,extra):
     m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(k),mb)
     if not m: print('nomap',k); return mb
@@ -536,7 +543,7 @@ for _k,_v in PTR.items():
     mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
 mb=_pts(mb,'grande-pace',['tatooine'],1)
 s=s[:a]+mb+s[b:]
-_LA=json.load(open('/home/claude/build/lg_areas.json')); _LA.update(json.load(open('/home/claude/build/atlas/rep_areas.json')))
+_LA=json.load(open('/home/claude/build/lg_areas.json')); _LA.update(json.load(open('/home/claude/build/atlas/rep_areas.json'))); _LA.update(json.load(open('/home/claude/build/atlas/retrace.json')))
 _ri=s.index('const ROUTES={')+len('const ROUTES={')
 RTN={}
 s=s[:_ri]+''.join(json.dumps(RTN.get(_n,_n),ensure_ascii=False)+':'+json.dumps({'col':_c,'lines':_cr[_n]['lines']},separators=(',',':'))+',' for _n,_c in _RT.items() if '"'+_n+'":' not in s[_ri:_ri+3000000])+s[_ri:]

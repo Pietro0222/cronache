@@ -393,5 +393,12 @@ wedit('impero-spazio-selvaggio',add=[["dottoressa-aphra-2016-vol-1-aphra-186","D
 wedit('nuova-guerra-fredda',add=[["","Star Wars: Life Day","fumetto"]])
 wedit('alta-dopo-tempesta',add=[["","Star Wars: Tales from the Galaxy's Edge","videogioco"]])
 wedit('impero-mon-cala',add=[["","Darth Vader Annual 2","fumetto"]])
+rep("lv:5,hu:1,lgm:{ar:['rep3','lgr1']}}","lv:5,hu:1,lgm:{hu:0,ar:['rep3','lgr1','hutt1']}}")
+# dopo Ruusan: la Repubblica riprende i territori contesi e quelli dei Sith
+for _sl in ['ultimo-sith','rinascita','grande-pace']:
+    _a=s.index('const MAPS={'); _m=re.search(r"\n '?%s'?:\{c:[^\n]*"%_sl,s[_a:])
+    if _m:
+        _l=_m.group(0); _n=re.sub(r"'lgr3(_\w+)?'","'lgr3p'",_l); s=s[:_a+_m.start()]+_n+s[_a+_m.end():]
+    else: MISS.append('lgr3p '+_sl)
 open(P,'w').write(s)
 print('MANCANTI:',MISS)

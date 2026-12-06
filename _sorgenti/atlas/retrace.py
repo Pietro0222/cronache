@@ -1,0 +1,78 @@
+# Ricalco dei confini Legends dalle carte di The Essential Atlas (segmentazione dei colori + registrazione su HOLOMAP)
+import cv2,numpy as np,json,pickle,sys
+from shapely.geometry import Polygon,MultiPolygon
+from shapely.ops import unary_union
+sys.path.insert(0,'/home/claude/build/atlas/seg'); from reg import fit
+SEG='/home/claude/build/atlas/seg/'
+GSW={'coruscant':(390,712),'ryloth':(958,1350),'ossus':(983,447),'nal-hutta':(985,887),'sullust':(515,1366),'corellia':(521,872),'dantooine':(391,241),'mandalore':(697,484),'iridonia':(293,462),'elrood':(517,1555)}
+ER={'coruscant':(497,248),'duro':(548,398),'ossus':(850,104),'devaron':(557,440),'allanteen':(667,458),'nouane':(602,163),'abhean':(796,140),'varl':(887,338)}
+Mg,_=fit(GSW); Me,_=fit(ER); Mn=pickle.load(open('/home/claude/build/atlas/M_nsw.pkl','rb'))
+def toG(A):  # pixel di un'altra carta della stessa serie -> pixel della Grande Guerra Sith
+    return lambda p: (A@np.array([p[0],p[1],1.0]))
+def geom(mask,M,pre=None,minarea=400,eps=1.2):
+    m=cv2.imread(SEG+mask,0) if isinstance(mask,str) else mask
+    cs,hier=cv2.findContours((m>0).astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
+    polys=[]
+    for i,c in enumerate(cs):
+        if hier[0][i][3]!=-1 or cv2.contourArea(c)<minarea: continue
+        def tr(cc):
+            cc=cv2.approxPolyDP(cc,eps,True).reshape(-1,2).astype(float)
+            if pre: cc=np.array([pre(p) for p in cc])
+            return [tuple(np.array([x,y,1.0])@M) for x,y in cc]
+        holes=[tr(cs[j]) for j in range(len(cs)) if hier[0][j][3]==i and cv2.contourArea(cs[j])>minarea]
+        sh=tr(c)
+        if len(sh)>=3: polys.append(Polygon(sh,[h for h in holes if len(h)>=3]).buffer(0))
+    return unary_union(polys)
+def enc(g):
+    gs=[x for x in (g.geoms if isinstance(g,MultiPolygon) else [g]) if x.area>20]
+    R=[]
+    for q in gs:
+        q=q.simplify(0.5)
+        R.append([[round(a,1),round(b,1)] for a,b in q.exterior.coords])
+        R+=[[[round(a,1),round(b,1)] for a,b in r.coords] for r in q.interiors if Polygon(r).area>20]
+    return R[0] if len(R)==1 else R
+NOTE='confini ricalcati da The Essential Atlas'
+out={}
+# Repubblica, Tion e Hutt intorno al 22.000 BBY
+er_rep=geom('er_rep.png',Me); er_hutt=geom('er_hutt.png',Me); er_tion=geom('er_tion.png',Me)
+out['lgr1']={'name':'Repubblica Galattica, c. 22.000 BBY','note':NOTE,'col':'#a77be6','poly':enc(er_rep)}
+out['tion']={'name':'Confederazione tionese','note':NOTE,'col':'#d9b44a','poly':enc(er_tion)}
+out['hutt1']={'name':'Spazio Hutt, c. 22.000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(er_hutt)}
+# Grande Guerra Sith, guerre mandaloriane, guerra civile jedi (stessa base cartografica)
+h2=geom('gsw_hutt.png',Mg)
+out['hutt2']={'name':'Spazio Hutt, c. 4000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(h2)}
+hm=json.load(open('/home/claude/build/atlas/atlas_polys_hm.json'))
+l2=Polygon(hm['lgr2']).buffer(6,join_style=1).buffer(-6,join_style=1).difference(h2)
+out['lgr2']={'name':'Repubblica Galattica, c. 4000 BBY','note':NOTE,'col':'#a77be6','poly':enc(l2)}
+Amw=np.load(SEG+'A_TEA_MandWars_Map.npy'); Ajc=np.load(SEG+'A_TEA_JediCivilWar.npy')
+out['mandcon']={'name':'Spazio mandaloriano, massima espansione','note':NOTE,'col':'#c9b458','poly':enc(geom('mw_olive.png',Mg,toG(Amw)))}
+out['revan']={'name':'Impero Sith di Revan','note':NOTE,'col':'#b8c24a','poly':enc(geom('jcw_olive.png',Mg,toG(Ajc)))}
+# Nuove Guerre Sith, 1004-1000 BBY
+red=cv2.imread(SEG+'nsw_red.png',0)>0; hut=cv2.imread(SEG+'nsw_hutt.png',0)>0; blue=cv2.imread(SEG+'nsw_blue.png',0)>0; env=cv2.imread(SEG+'nsw_purp.png',0)>0
+from scipy import ndimage as ndi
+lab,n=ndi.label(hut); sz=ndi.sum(hut,lab,range(1,n+1))
+# Spazio Hutt: la grande componente orientale
+cx=np.array(ndi.center_of_mass(hut,lab,range(1,n+1)))
+hidx=[i+1 for i in range(n) if sz[i]>20000 and cx[i][1]>1250]
+hutt=cv2.imread(SEG+'nsw_hutt_only.png',0)>0
+envf=ndi.binary_fill_holes(env)
+contest=envf&~blue&~red&~hutt
+contest=cv2.morphologyEx(contest.astype(np.uint8)*255,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+g_h3=geom(hutt.astype(np.uint8)*255,Mn,minarea=800); g_red=geom(red.astype(np.uint8)*255,Mn,minarea=600)
+g_blue=geom(blue.astype(np.uint8)*255,Mn,minarea=600); g_con=geom(contest,Mn,minarea=600)
+out['hutt3']={'name':'Spazio Hutt, c. 1000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(g_h3)}
+out['nsw1']={'name':'Spazio Sith','note':NOTE,'col':'#e04848','poly':enc(g_red)}
+out['lgr3']={'name':'Repubblica Galattica, c. 1000 BBY','note':NOTE,'col':'#a77be6','poly':enc(g_blue.difference(g_red))}
+out['nswx']={'name':'Spazio conteso o non allineato','note':NOTE,'col':'#9aa3b5','poly':enc(g_con.difference(g_red).difference(g_h3).difference(g_blue))}
+
+# Galassia esplorata per epoca (carta «Galactic Explorations»)
+Age=np.load(SEG+'A_GE.npy')
+_REPN={1:'c. 25.000 BBY',2:'c. 20.000 BBY',3:'c. 15.000 BBY',4:'c. 8000 BBY',5:'c. 5500 BBY',6:'c. 3000 BBY',7:'c. 1000 BBY',8:'c. 25 BBY'}
+for i in range(1,9):
+    out['rep%d'%i]={'name':'Galassia esplorata, '+_REPN[i],'note':NOTE,'col':'#b08a4a','poly':enc(geom('ge_rep%d.png'%i,Mg,toG(Age),minarea=60,eps=0.8))}
+_old=json.load(open('/home/claude/build/lg_areas.json'))
+for k in out:
+    if k in _old: out[k]['col']=_old[k]['col']
+out['lgr3p']={'name':'Repubblica Galattica, dopo Ruusan','note':'stima: i territori della Repubblica e quelli contesi o sottratti ai Sith alla fine delle Nuove Guerre Sith, da The Essential Atlas','col':'#a77be6','poly':enc(unary_union([g_blue,g_con,g_red]).buffer(3).buffer(-3).difference(g_h3))}
+json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
+print({k:(len(v['poly']) if not isinstance(v['poly'][0][0],list) else 'multi%d'%len(v['poly'])) for k,v in out.items()})

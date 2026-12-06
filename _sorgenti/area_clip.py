@@ -47,7 +47,7 @@ HOLO=re.compile(r'(hr\d|cw\d|oz\d|prerep)')
 NOSM=re.compile(r'(hr\d|cw\d|oz\d|prerep|crep)')
 def holo(k): return bool(HOLO.match(k))
 G={k:(geo(v['poly']) if NOSM.match(k) else smooth(geo(v['poly']))) for k,v in AX.items() if v.get('poly')}
-ORD=[r'nsw\d+',r'hutt\d|huttemp|prehutt|hrhutt',r'revan',r'sithemp',r'mandcon',r'mand',r'oz\d*',r'cwcis\d*',r'cwx\d*',r'tion|chiss|xim|zyg|kwa|gree|proto',r'hrann',r'hrfr\d*']
+ORD=[r'nsw\d+',r'hutt\d|huttemp|prehutt|hrhutt',r'revan',r'mandcon',r'sithemp',r'mand',r'oz\d*',r'cwcis\d*',r'cwx\d*',r'tion|chiss|xim|zyg|kwa|gree|proto',r'hrann',r'hrfr\d*']
 def rank(k):
     for i,p in enumerate(ORD):
         if re.fullmatch(p,k): return i
