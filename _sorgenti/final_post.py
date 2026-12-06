@@ -475,3 +475,12 @@ _a=s.index('const MAPS={'); _e=s.index('\n};',_a)
 _mb=re.sub(r"'mand(_\w+)?',?","",s[_a:_e]).replace(",]","]")
 s=s[:_a]+_mb+s[_e:]
 open(P,'w').write(s)
+
+# aree eliminate a mano da Pietro nell'editor: tolte da tutte le carte
+import os
+if os.path.exists('/home/claude/build/atlas/manual_drop.json'):
+    _D=json.load(open('/home/claude/build/atlas/manual_drop.json'))
+    if _D:
+        s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e]
+        for _k in _D: _mb=re.sub(r"'%s(_\w+)?L?',?"%re.escape(_k),"",_mb)
+        s=s[:_a]+_mb.replace(",]","]")+s[_e:]; open(P,'w').write(s)

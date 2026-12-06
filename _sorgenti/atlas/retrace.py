@@ -57,7 +57,15 @@ out={}
 # Repubblica, Tion e Hutt intorno al 22.000 BBY
 er_rep=geom('er_rep.png',Te); er_hutt=geom('er_hutt.png',Te); er_tion=geom('er_tion.png',Te)
 out['lgr1']={'name':'Repubblica Galattica, c. 22.000 BBY','note':NOTE,'col':'#a77be6','poly':enc(er_rep)}
+from shapely.geometry import LineString as _LS, Point as _Pt
+from shapely.ops import nearest_points as _np2
+_S0={x['id']:(x['x'],x['y']) for x in json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['systems']}
+_os=_Pt(_S0['ossus']); _a=_np2(er_rep,_os)[0]; _b=_np2(er_tion,_os)[0]
+er_rep=unary_union([er_rep,_LS([_a,_os,_b]).buffer(5,cap_style=1)]).difference(er_tion)  # la punta della Perlemiana arriva a Ossus, al confine del Tion
+_tg=unary_union([er_rep,er_tion]).buffer(10,join_style=1).buffer(-10,join_style=1).difference(er_rep).intersection(er_tion.buffer(12))
+er_tion=unary_union([er_tion,_tg]).buffer(0.5).buffer(-0.5)  # la Confederazione tocca la Repubblica a Ossus, come nella carta
 out['tion']={'name':'Confederazione tionese','note':NOTE,'col':'#d9b44a','poly':enc(er_tion)}
+out['lgr1']={'name':'Repubblica Galattica, c. 22.000 BBY','note':NOTE,'col':'#a77be6','poly':enc(er_rep)}
 out['hutt1']={'name':'Spazio Hutt, c. 22.000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(er_hutt)}
 # Grande Guerra Sith, guerre mandaloriane, guerra civile jedi (stessa base cartografica)
 h2=geom('gsw_hutt.png',Tg)
@@ -133,6 +141,9 @@ print({k:(len(v['poly']) if not isinstance(v['poly'][0][0],list) else 'multi%d'%
 # Spazio Sith (c. 5000 BBY): contorno tracciato a mano lungo l'anello della Caldera Stigia sulla carta dell'Impero Sith
 Ts=_tf('sith')
 out['sithemp']={'name':'Spazio Sith','note':"ricalcato a mano lungo la Caldera Stigia, The Essential Atlas",'col':'#e05050','poly':enc(geom('sith_space2.png',Ts,minarea=2000),r=1,minarea=20)}
+# Impero di Xim: area dorata e vie di conquista verso lo Spazio Hutt (Kiirium Reaches e guerra con gli Hutt), carta delle conquiste di Xim
+Tx=_tf('xim')
+out['xim']={'name':'Impero di Xim','note':NOTE+'; comprende le vie di conquista verso lo Spazio Hutt','col':'#d9b44a','poly':enc(geom('xim_con.png',Tx,minarea=2000),r=1,minarea=20)}
 # Spazio Hutt dalle carte delle Guerre dei Cloni (Essential Atlas): stessa forma dall'Alta Repubblica alla fine delle Guerre dei Cloni
 sys.path.insert(0,'/home/claude/build/atlas'); from o66reg import make as _mk
 _rb=_mk(20)
@@ -172,9 +183,12 @@ json.dump(_regx,open('/home/claude/build/atlas/reg_hutt.json','w'))
 import os
 _MF='/home/claude/build/atlas/manual.json'
 if os.path.exists(_MF):
+    _drop=[]
     for _k,_p in json.load(open(_MF)).items():
+        if not _p: _drop.append(_k); continue
         _base=out.get(_k) or json.load(open('/home/claude/build/atlas/manual_base.json')).get(_k)
         if not _base: print('manuale: area sconosciuta',_k); continue
         out[_k]=dict(_base,poly=_p if len(_p)>1 else _p[0],note=_base.get('note','')+'; ritoccato a mano da Pietro')
+json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print('hutt ok',round(_full.area),round(_can.area),round(_small.area))

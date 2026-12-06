@@ -46,14 +46,14 @@ svg{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
  <div id="list"></div>
  <div id="tools">
   <div class="row"><button data-m="move" class="on">Sposta punti</button><button data-m="add">Aggiungi punti</button><button data-m="del">Togli punti</button></div>
-  <div class="row"><button id="undo">Annulla</button><button id="reset">Ripristina area</button><button id="simp">Meno punti</button></div>
+  <div class="row"><button id="undo">Annulla</button><button id="reset">Ripristina area</button><button id="simp">Meno punti</button><button id="delarea">Elimina area</button></div>
   <div class="row"><input id="pq" type="search" placeholder="Cerca pianeta" style="flex:1"></div>
   <div class="row"><button id="exp" class="on">Esporta le modifiche</button></div>
  </div>
 </aside>
 <main>
  <svg id="sv"></svg>
- <div id="help"><b>Come si usa</b>: scegli un'area a sinistra. Trascina i punti arancioni per spostare il confine; con «Aggiungi punti» clicca su un lato; con «Togli punti» clicca su un punto. Rotella o due dita per lo zoom, trascina lo sfondo per spostarti. Le modifiche restano in questo browser; alla fine premi «Esporta le modifiche» e incolla il testo in chat.</div>
+ <div id="help"><b>Come si usa</b>: scegli un'area a sinistra. Trascina i punti arancioni per spostare il confine; con «Aggiungi punti» clicca su un lato; con «Togli punti» clicca su un punto (togliendo i punti di un pezzo fino all'ultimo, il pezzo sparisce; Maiusc+clic su un pezzo lo toglie intero). «Elimina area» la toglie da tutte le carte; «Ripristina area» la riporta com'era. Rotella o due dita per lo zoom, trascina lo sfondo per spostarti. Le modifiche restano in questo browser; alla fine premi «Esporta le modifiche» e incolla il testo in chat.</div>
  <div id="ctx"></div>
 </main>
 </div>
@@ -82,9 +82,9 @@ function draw(){
  if(sel){const rr=vb.w/170;cur(sel).forEach((r,ri)=>r.forEach((p,pi)=>{g+=`<circle data-r="${ri}" data-i="${pi}" class="v" cx="${p[0]}" cy="${p[1]}" r="${rr}" fill="#ffb85c" stroke="#1a1205" stroke-width="${rr/4}"/>`}))}
  sv.innerHTML=g;setVB();
 }
-function list(){const q=$('#q').value.toLowerCase();$('#list').innerHTML=Object.keys(AR).sort((a,b)=>AR[a].f-AR[b].f||AR[a].n.localeCompare(AR[b].n)).filter(k=>!q||(k+' '+AR[k].n+' '+AR[k].u.join(' ')).toLowerCase().includes(q)).map(k=>`<div class="it${k===sel?' on':''}" data-k="${k}"><i style="background:${AR[k].c}"></i><div><b>${AR[k].n}</b><small>${k} · ${AR[k].u.length} capitoli, dal primo: ${AR[k].u.slice(0,4).join(', ')}${AR[k].u.length>4?'…':''}</small></div>${ED[k]?'<span class="ed">modificata</span>':''}</div>`).join('')}
+function list(){const q=$('#q').value.toLowerCase();$('#list').innerHTML=Object.keys(AR).sort((a,b)=>AR[a].f-AR[b].f||AR[a].n.localeCompare(AR[b].n)).filter(k=>!q||(k+' '+AR[k].n+' '+AR[k].u.join(' ')).toLowerCase().includes(q)).map(k=>`<div class="it${k===sel?' on':''}" data-k="${k}"><i style="background:${AR[k].c}"></i><div><b>${AR[k].n}</b><small>${k} · ${AR[k].u.length} capitoli, dal primo: ${AR[k].u.slice(0,4).join(', ')}${AR[k].u.length>4?'…':''}</small></div>${ED[k]?(ED[k].length?'<span class="ed">modificata</span>':'<span class="ed">eliminata</span>'):''}</div>`).join('')}
 function ctx(){if(!sel){$('#ctx').innerHTML='';return}$('#ctx').innerHTML='<b>Aree della stessa carta</b>'+AR[sel].o.filter(k=>AR[k]).map(k=>`<label><input type="checkbox" data-s="${k}"${show.has(k)?' checked':''}> <i style="display:inline-block;width:10px;height:10px;background:${AR[k].c}"></i>${AR[k].n}</label>`).join('')}
-function choose(k){sel=k;show=new Set(AR[k].o.filter(x=>AR[x]));const b=cur(k).flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of b){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}const m=Math.max(x1-x0,y1-y0)*.15+20;vb={x:x0-m,y:y0-m,w:x1-x0+2*m,h:y1-y0+2*m};list();ctx();draw()}
+function choose(k){sel=k;show=new Set(AR[k].o.filter(x=>AR[x]));const b=cur(k).flat();if(!b.length){list();ctx();draw();return}let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of b){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}const m=Math.max(x1-x0,y1-y0)*.15+20;vb={x:x0-m,y:y0-m,w:x1-x0+2*m,h:y1-y0+2*m};list();ctx();draw()}
 function edit(){if(!ED[sel])ED[sel]=JSON.parse(JSON.stringify(AR[sel].p));hist.push([sel,JSON.stringify(ED[sel])]);if(hist.length>200)hist.shift()}
 $('#list').onclick=e=>{const it=e.target.closest('.it');if(it)choose(it.dataset.k)};
 $('#q').oninput=list;
@@ -92,6 +92,7 @@ $('#ctx').onchange=e=>{const k=e.target.dataset.s;if(!k)return;e.target.checked?
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
 $('#undo').onclick=()=>{const h=hist.pop();if(!h)return;ED[h[0]]=JSON.parse(h[1]);save();choose(h[0])};
 $('#reset').onclick=()=>{if(!sel)return;edit();delete ED[sel];save();list();draw()};
+$('#delarea').onclick=()=>{if(!sel)return;edit();ED[sel]=[];save();list();draw()};
 $('#simp').onclick=()=>{if(!sel)return;edit();ED[sel]=ED[sel].map(r=>{const o=dp(r,vb.w/250);return o.length>=4?o:r});save();list();draw()};
 $('#pq').onchange=()=>{const q=$('#pq').value.toLowerCase().trim();const s=SY.find(x=>x[0].toLowerCase()===q)||SY.find(x=>x[0].toLowerCase().startsWith(q));if(!s)return;vb={x:s[1]-60,y:s[2]-60,w:120,h:120};draw()};
 // trascinamento e zoom
@@ -100,8 +101,9 @@ sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);ptrs.set
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),vb:{...vb}};drag=null;pans=null;return}
  const t=e.target,[x,y]=pt(e);
  if(t.classList.contains('v')&&sel){const ri=+t.dataset.r,pi=+t.dataset.i;
-  if(mode==='del'){edit();const r=ED[sel][ri];if(r.length>4)r.splice(pi,1);save();list();draw();return}
+  if(mode==='del'){edit();const r=ED[sel][ri];if(r.length>3)r.splice(pi,1);else ED[sel].splice(ri,1);save();list();draw();return}
   edit();drag={ri,pi};return}
+ if(t.classList.contains('edge')&&sel&&mode==='del'&&e.shiftKey){edit();ED[sel].splice(+t.dataset.r,1);save();list();draw();return}
  if(t.classList.contains('edge')&&sel&&mode==='add'){const ri=+t.dataset.r;edit();const r=ED[sel][ri];let best=0,bd=1e9;for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1e-9,u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/L)),d=Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy);if(d<bd){bd=d;best=i}}r.splice(best+1,0,[+x.toFixed(1),+y.toFixed(1)]);save();list();draw();return}
  pans={x:e.clientX,y:e.clientY,vb:{...vb}}});
 sv.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);

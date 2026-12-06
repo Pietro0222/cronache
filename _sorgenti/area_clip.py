@@ -65,10 +65,12 @@ def enc(g):
     gs=R
     if not gs: return None
     return gs[0] if len(gs)==1 else gs
+import os
+DROP=set(json.load(open('/home/claude/build/atlas/manual_drop.json'))) if os.path.exists('/home/claude/build/atlas/manual_drop.json') else set()
 NEW={}
 def clip(ks):
     # territori occupati quasi del tutto (resta meno del 30%): spariscono e passano a chi li occupa
-    ks2=[k for k in ks if not re.fullmatch(r'mand(_\w+)?',k)]; absorb={}  # Spazio mandaloriano stimato: tolto, non ritaglia nulla
+    ks2=[k for k in ks if not re.fullmatch(r'mand(_\w+)?',k) and k.split('_')[0] not in DROP]; absorb={}  # Spazio mandaloriano stimato: tolto, non ritaglia nulla
     for k in ks2:
         if k not in G or bg(k) or holo(k): continue
         hi=[h for h in ks2 if h in G and not bg(h) and h!=k and rank(h)<rank(k) and G[h].intersects(G[k])]
