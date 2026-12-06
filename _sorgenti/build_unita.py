@@ -476,11 +476,11 @@ def _lgar(mb,k,extra):
     if not m: print('nomap',k); return mb
     body=m.group(2)
     car=re.search(r"(?<!lgm:\{)(?<![\w])ar:\[([^\]]*)\]",body.split('lgm:')[0])
-    base=[x for x in re.findall(r"'([\w-]+)'",car.group(1)) if x not in('proto','vecchia','cw1h') and not x.startswith('crep')] if car else []
+    base=[x for x in re.findall(r"'([\w-]+)'",car.group(1)) if x not in('proto','vecchia','cw1h','hr0h') and not x.startswith('crep')] if car else []
     lm=re.search(r"lgm:\{([^{}]*)\}",body)
     if lm:
         la=re.search(r"ar:\[([^\]]*)\]",lm.group(1)); old=re.findall(r"'([\w-]+)'",la.group(1)) if la else []
-        arl=extra+[x for x in base+old if x not in extra and x not in('proto','vecchia','cw1h') and not x.startswith('crep')]
+        arl=extra+[x for x in base+old if x not in extra and x not in('proto','vecchia','cw1h','hr0h') and not x.startswith('crep')]
         inner=re.sub(r"ar:\[[^\]]*\]","",lm.group(1)).strip(',')
         new=body[:lm.start()]+"lgm:{"+(inner+',' if inner else '')+"ar:["+','.join(repr(x) for x in dict.fromkeys(arl))+"]}"+body[lm.end():]
     else:
@@ -500,7 +500,7 @@ def _car(mb,k,a):
 for _a,_l in _CREP.items():
     for _k in _l: mb=_car(mb,_k,_a)
 # Spazio Hutt canon (HOLOMAP: stessi confini dell'Alta Repubblica) nei capitoli intorno al 1000 BBY
-for _k in _CREP['crep3']: mb=_car(mb,_k,'cw1h')
+for _k in _CREP['crep3']: mb=_car(mb,_k,'hr0h')
 _REPL={'rep1':'lgr1','rep2':'lgr1','rep3':'lgr1','rep4':'lgr2','rep5':'lgr2','rep6':'lgr2','rep7':'lgr3','rep8':'lgr3'}
 _HUL={'rep4':'hutt2','rep5':'hutt2','rep6':'hutt2','rep7':'hutt3','rep8':'hutt3'}
 _HUK=[]
