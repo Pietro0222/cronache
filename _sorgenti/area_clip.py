@@ -89,7 +89,26 @@ def clip(ks):
         out.append(k)
     ks2=out; out=[]
     for k in ks2:
-        if k not in G or bg(k) or holo(k) or '_occ' in k: out.append(k); continue
+        if k not in G or bg(k) or '_occ' in k: out.append(k); continue
+        if holo(k):
+            # aree di HOLOMAP: cedono solo allo Spazio Hutt delle carte dell'Atlas (Alta Repubblica e Guerre dei Cloni)
+            if re.fullmatch(r'cw\d[cx]',k): out.append(k); continue  # territori separatisti e contesi: anche dentro lo Spazio Hutt
+            if re.fullmatch(r'(hr|cw)\dh',k):
+                se=[h for h in ks2 if re.fullmatch(r'cw\d[cx]',h) and h in G and G[h].intersects(G[k])]
+                if not se: out.append(k); continue
+                cut=unary_union([G[h] for h in se]); nk=k+'_'+hashlib.md5(','.join(sorted(se)).encode()).hexdigest()[:5]
+                if nk not in NEW:
+                    NEW[nk]=dict(AX[k],poly=enc(G[k].difference(cut))); NEW[nk+'L']=dict(AX[k],poly=enc(G.get(k+'L',G[k]).difference(cut)))
+                out.append(nk); continue
+            hu=[h for h in ks2 if re.fullmatch(r'(hr|cw)\dh',h) and h in G and G[h].intersects(G[k])]
+            if not hu: out.append(k); continue
+            g=G[k].difference(unary_union([G[h] for h in hu]))
+            nk=k+'_'+hashlib.md5(','.join(sorted(hu)).encode()).hexdigest()[:5]
+            if nk not in NEW and not g.is_empty:
+                NEW[nk]=dict(AX[k],poly=enc(g))
+                gl=G[k].difference(unary_union([G.get(h+'L',G[h]) for h in hu]))
+                if not gl.is_empty and enc(gl): NEW[nk+'L']=dict(AX[k],poly=enc(gl))
+            out.append(nk if nk in NEW else k); continue
         hi=[h for h in ks2 if h in G and not bg(h) and h!=k and rank(h)<rank(k)]
         hi=[h for h in hi if G[h].intersects(G[k]) and G[h].intersection(G[k]).area>150]
         if not hi: out.append(k); continue

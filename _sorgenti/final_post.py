@@ -80,7 +80,7 @@ def addmap(slug,entry):
     a=s.index('const MAPS={')
     if "\n '%s':{c:"%slug in s[a:a+3000000]: return
     s=s.replace('const MAPS={','const MAPS={\n '+repr(slug)+':'+entry+',',1)
-addmap('ordine-66',"{c:'coruscant',col:'#3B6FE0',pts:['coruscant','utapau','kashyyyk','felucia','mygeeto','saleucami','cato-neimoidia','kaller','bracca','ilum'],lab:{},lv:6,ar:['cw2r','cw2n','cw2x','cw2c','cw2h']}")
+addmap('ordine-66',"{c:'coruscant',col:'#3B6FE0',pts:['coruscant','utapau','kashyyyk','felucia','mygeeto','saleucami','cato-neimoidia','kaller','bracca','ilum'],lab:{},lv:6,ar:['cw2r_cb930','cw2n','cw2x','cw2c','cw2h_dbe6c']}")
 
 # ---------------- Volume IV
 rep("Nel 3 BBY la cellula ebbe altri alleati: la principessa Leia Organa aiutò gli Spettri a rubare navi su Lothal; Kanan e Sabine","Nel 3 BBY la cellula ebbe altri alleati: Kanan e Sabine")
@@ -411,3 +411,16 @@ rep("x[0]=='hutt'?M.hu:x[1]<=lv","x[0]=='hutt'?HU:x[1]<=lv")
 rep("REG[k=='mid'&&M.hu?'midH':k]","REG[k=='mid'&&HU?'midH':k]")
 open(P,'w').write(s)
 print('MANCANTI:',MISS)
+
+# Spazio Hutt: forma delle carte delle Guerre dei Cloni (Essential Atlas) fino alla fine delle Guerre dei Cloni; con Legends acceso anche la sporgenza nella Regione d'Espansione
+s=open(P).read()
+import json as _j
+_RX=_j.load(open('/home/claude/build/atlas/reg_hutt.json'))
+_i=s.index('const REG=')+len('const REG='); _e=s.index(';',_i); _RG=_j.loads(s[_i:_e]); _RG.update(_RX)
+s=s[:_i]+_j.dumps(_RG,separators=(',',':'))+s[_e:]
+open(P,'w').write(s)
+rep("let ex=(M.ar||[]).map(k=>{const A=AREAS[k];","let ex=(M.ar||[]).map(k=>{const A=AREAS[LG()&&AREAS[k+'L']?k+'L':k];")
+rep("const HU=M.hu||","const HA=(M.ar||[]).some(k=>/^(hr\\dh|cw\\dh)/.test(k));const HU=M.hu||")
+rep("REG[k=='mid'&&HU?'midH':k]","REG[k=='hutt'&&HA?'huttA':k=='mid'&&HU?(HA?'midHA':'midH'):k]")
+open(P,'w').write(s)
+print('MISS2',MISS)

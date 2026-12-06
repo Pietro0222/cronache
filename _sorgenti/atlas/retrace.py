@@ -121,3 +121,40 @@ for k in out:
 out['lgr3p']={'name':'Repubblica Galattica, dopo Ruusan','note':'stima: i territori della Repubblica e quelli contesi o sottratti ai Sith alla fine delle Nuove Guerre Sith, da The Essential Atlas','col':'#a77be6','poly':enc(unary_union([g_blue,g_con,g_red]).buffer(3).buffer(-3).difference(g_h3))}
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print({k:(len(v['poly']) if not isinstance(v['poly'][0][0],list) else 'multi%d'%len(v['poly'])) for k,v in out.items()})
+# Spazio Hutt dalle carte delle Guerre dei Cloni (Essential Atlas): stessa forma dall'Alta Repubblica alla fine delle Guerre dei Cloni
+sys.path.insert(0,'/home/claude/build/atlas'); from o66reg import make as _mk
+_rb=_mk(20)
+_m=cv2.imread(SEG+'o66_hutt.png',0)
+_cs,_=cv2.findContours((_m>0).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+_c=max(_cs,key=cv2.contourArea); _c=cv2.approxPolyDP(_c,1.0,True).reshape(-1,2).astype(float)
+_full=Polygon(_rb(_c)).buffer(0)
+_full=_full.buffer(6,join_style=1).buffer(-6,join_style=1)
+_R=json.load(open(SEG+'reg_regions.json'))
+_exp=Polygon(_R['exp']).buffer(0)
+_can=_full.difference(_exp)
+_can=max(_can.geoms,key=lambda q:q.area) if isinstance(_can,MultiPolygon) else _can
+_can=_can.buffer(-4,join_style=1).buffer(4,join_style=1)
+_NT='confini da The Essential Atlas, Guerre dei Cloni'
+for _k in ['hr0h','hr1h','hr2h','cw1h','cw2h']:
+    out[_k]={'name':'Spazio Hutt','note':_NT+'; nel canon fuori dalla Regione d\'Espansione','col':'#3fd46a','poly':enc(_can,r=3,minarea=600)}
+    out[_k+'L']={'name':'Spazio Hutt','note':_NT,'col':'#3fd46a','poly':enc(_full,r=3,minarea=600)}
+# epoca imperiale e successiva: confini delle carte canon, con Sriluur (canon: dentro lo Spazio Hutt)
+from shapely.geometry import Point
+_S={x['id']:(x['x'],x['y']) for x in json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['systems']}
+_old=Polygon(_R['hutt']).buffer(0); _sp=Point(_S['sriluur'])
+_np=_old.boundary.interpolate(_old.boundary.project(_sp))
+_small=unary_union([_old,_sp.buffer(9),_np.buffer(9),unary_union([_sp.buffer(9),_np.buffer(9)]).convex_hull]).buffer(5,join_style=1).buffer(-5,join_style=1)
+_d=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/eras.json'))['eras']
+def _G(p): return unary_union([Polygon(r[0],r[1:]).buffer(0) for r in p['polys']])
+for _e,_ks in [('gcw',['gcw1h','gcw2h']),('nr',['nr1h','nr2h','nr3h'])]:
+    for _n,_k in enumerate(_ks):
+        _g=_G(_d[_e]['ph'][_n]['h']); _g=unary_union([_g,_sp.buffer(9),unary_union([_sp.buffer(9),_np.buffer(9)]).convex_hull]).buffer(5,join_style=1).buffer(-5,join_style=1)
+        out[_k]={'name':'Spazio Hutt','note':'confini di HOLOMAP, con Sriluur','col':'#3fd46a','poly':enc(_g,r=2,minarea=600)}
+# regioni in sottoimpressione: due versioni dello Spazio Hutt (fino alle Guerre dei Cloni / dall'Impero)
+_mid=Polygon(_R['mid']).buffer(0)
+def _ring(g): g=max(g.geoms,key=lambda q:q.area) if isinstance(g,MultiPolygon) else g; return [[round(a,1),round(b,1)] for a,b in g.exterior.coords]
+_regx={'huttA':_ring(_can),'midHA':_ring(unary_union([_mid,_can]).buffer(8,join_style=1).buffer(-8,join_style=1)),
+       'hutt':_ring(_small),'midH':_ring(unary_union([_mid,_small]).buffer(8,join_style=1).buffer(-8,join_style=1))}
+json.dump(_regx,open('/home/claude/build/atlas/reg_hutt.json','w'))
+json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
+print('hutt ok',round(_full.area),round(_can.area),round(_small.area))
