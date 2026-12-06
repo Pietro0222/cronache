@@ -491,6 +491,5 @@ def _fixmap(mb,k,f):
     m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(k),mb)
     if not m: MISS.append('hutt '+k); return mb
     return mb[:m.start()]+f(m.group(0))+mb[m.end():]
-_mb=_fixmap(_mb,'primo-tempio',lambda l:re.sub(r"'huttemp(_\w+)?',?","",l).replace(",]","]"))
 _mb=_fixmap(_mb,'mondi-fondatori',lambda l:re.sub(r"'huttemp(_\w+)?'","'hutt1'",l))
 s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS5',MISS)
