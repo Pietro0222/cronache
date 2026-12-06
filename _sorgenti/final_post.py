@@ -400,5 +400,10 @@ for _sl in ['ultimo-sith','rinascita','grande-pace']:
     if _m:
         _l=_m.group(0); _n=re.sub(r"'lgr3(_\w+)?'","'lgr3p'",_l); s=s[:_a+_m.start()]+_n+s[_a+_m.end():]
     else: MISS.append('lgr3p '+_sl)
+# guerre mandaloriane e guerra civile jedi: niente «Spazio mandaloriano» separato
+for _sl in ['guerre-mandaloriane','guerra-civile-jedi']:
+    _a=s.index('const MAPS={'); _m=re.search(r"\n '?%s'?:\{c:[^\n]*"%_sl,s[_a:])
+    if _m:
+        _l=_m.group(0); _n=re.sub(r",?'mand(_\w+)?'","",_l).replace("ar:[,","ar:["); s=s[:_a+_m.start()]+_n+s[_a+_m.end():]
 open(P,'w').write(s)
 print('MANCANTI:',MISS)

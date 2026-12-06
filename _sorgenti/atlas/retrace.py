@@ -45,7 +45,7 @@ hm=json.load(open('/home/claude/build/atlas/atlas_polys_hm.json'))
 l2=Polygon(hm['lgr2']).buffer(6,join_style=1).buffer(-6,join_style=1).difference(h2)
 out['lgr2']={'name':'Repubblica Galattica, c. 4000 BBY','note':NOTE,'col':'#a77be6','poly':enc(l2)}
 Amw=np.load(SEG+'A_TEA_MandWars_Map.npy'); Ajc=np.load(SEG+'A_TEA_JediCivilWar.npy')
-out['mandcon']={'name':'Spazio mandaloriano, massima espansione','note':NOTE,'col':'#c9b458','poly':enc(geom('mw_olive.png',Mg,toG(Amw)))}
+out['mandcon']={'name':'Conquiste mandaloriane','note':NOTE,'col':'#c9b458','poly':enc(geom('mw_olive.png',Mg,toG(Amw)))}
 out['revan']={'name':'Impero Sith di Revan','note':NOTE,'col':'#b8c24a','poly':enc(geom('jcw_olive.png',Mg,toG(Ajc)))}
 # Nuove Guerre Sith, 1004-1000 BBY
 red=cv2.imread(SEG+'nsw_red.png',0)>0; hut=cv2.imread(SEG+'nsw_hutt.png',0)>0; blue=cv2.imread(SEG+'nsw_blue.png',0)>0; env=cv2.imread(SEG+'nsw_purp.png',0)>0
@@ -56,14 +56,14 @@ cx=np.array(ndi.center_of_mass(hut,lab,range(1,n+1)))
 hidx=[i+1 for i in range(n) if sz[i]>20000 and cx[i][1]>1250]
 hutt=cv2.imread(SEG+'nsw_hutt_only.png',0)>0
 envf=ndi.binary_fill_holes(env)
-contest=envf&~blue&~red&~hutt
+contest=envf&~red&~hutt
 contest=cv2.morphologyEx(contest.astype(np.uint8)*255,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
 g_h3=geom(hutt.astype(np.uint8)*255,Mn,minarea=800); g_red=geom(red.astype(np.uint8)*255,Mn,minarea=600)
 g_blue=geom(blue.astype(np.uint8)*255,Mn,minarea=600); g_con=geom(contest,Mn,minarea=600)
 out['hutt3']={'name':'Spazio Hutt, c. 1000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(g_h3)}
 out['nsw1']={'name':'Spazio Sith','note':NOTE,'col':'#e04848','poly':enc(g_red)}
 out['lgr3']={'name':'Repubblica Galattica, c. 1000 BBY','note':NOTE,'col':'#a77be6','poly':enc(g_blue.difference(g_red))}
-out['nswx']={'name':'Spazio conteso o non allineato','note':NOTE,'col':'#9aa3b5','poly':enc(g_con.difference(g_red).difference(g_h3).difference(g_blue))}
+out['nswx']={'name':'Spazio conteso o non allineato','note':NOTE,'col':'#9aa3b5','poly':enc(g_con.difference(g_red).difference(g_h3))}
 
 # Galassia esplorata per epoca (carta «Galactic Explorations»)
 Age=np.load(SEG+'A_GE.npy')

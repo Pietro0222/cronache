@@ -49,6 +49,8 @@ def holo(k): return bool(HOLO.match(k))
 G={k:(geo(v['poly']) if NOSM.match(k) else smooth(geo(v['poly']))) for k,v in AX.items() if v.get('poly')}
 ORD=[r'nsw\d+',r'hutt\d|huttemp|prehutt|hrhutt',r'revan',r'mandcon',r'sithemp',r'mand',r'oz\d*',r'cwcis\d*',r'cwx\d*',r'tion|chiss|xim|zyg|kwa|gree|proto',r'hrann',r'hrfr\d*']
 def rank(k):
+    k=k.split('_')[0]
+    if k=='nswx': return len(ORD)+1  # il conteso cede alla Repubblica: confine comune
     for i,p in enumerate(ORD):
         if re.fullmatch(p,k): return i
     return len(ORD)  # Repubblica e il resto: priorità più bassa
@@ -81,7 +83,8 @@ def clip(ks):
             nk=k+'_occ'+hashlib.md5(','.join(sorted(absorb[k])).encode()).hexdigest()[:5]
             if nk not in NEW:
                 g=unary_union([G[k]]+[G[x] for x in absorb[k]])
-                NEW[nk]=dict(AX[k],poly=enc(g),name=AX[k]['name']+', con '+' e '.join(sorted({'lo '+AX[x]['name'].split(',')[0] for x in absorb[k]}))+' occupato')
+                G[nk]=g
+                NEW[nk]=dict(AX[k],poly=enc(g),name=AX[k]['name'] if k=='mandcon' else AX[k]['name']+', con '+' e '.join(sorted({'lo '+AX[x]['name'].split(',')[0] for x in absorb[k]}))+' occupato')
             out.append(nk); continue
         out.append(k)
     ks2=out; out=[]
