@@ -513,3 +513,9 @@ for _i,_l in enumerate(_L):
     _m=re.match(r" '?([\w-]+)'?:\{",_l)
     if _m and _m.group(1) in _after: _L[_i]=re.sub(r"(?<![\w])ar:\[([^\]]+)\]",_addch,_l)
 s=s[:_a]+'\n'.join(_L)+s[_e:]; open(P,'w').write(s)
+
+# dopo il 23.900 BBY l'Ammasso di Tion fa parte della Repubblica (The Essential Atlas)
+s=open(P).read(); _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _mb=s[_a:_e]
+for _k in ['iperspazio','alsakan','grande-manifesto','ordu-aspectu','cataclismi-hutt','mondi-forza','schiavisti']:
+    _mb=_fixmap(_mb,_k,lambda l:re.sub(r"'tion(_\w+)?',?","",re.sub(r"'lgr1(_\w+)?'","'lgr1t'",l)).replace(",]","]"))
+s=s[:_a]+_mb+s[_e:]; open(P,'w').write(s); print('MISS6',MISS)

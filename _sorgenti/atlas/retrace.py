@@ -66,6 +66,7 @@ _tg=unary_union([er_rep,er_tion]).buffer(10,join_style=1).buffer(-10,join_style=
 er_tion=unary_union([er_tion,_tg]).buffer(0.5).buffer(-0.5)  # la Confederazione tocca la Repubblica a Ossus, come nella carta
 out['tion']={'name':'Confederazione tionese','note':NOTE,'col':'#d9b44a','poly':enc(er_tion)}
 out['lgr1']={'name':'Repubblica Galattica, c. 22.000 BBY','note':NOTE,'col':'#a77be6','poly':enc(er_rep)}
+out['lgr1t']={'name':'Repubblica Galattica, c. 22.000 BBY','note':NOTE+'; comprende l\'Ammasso di Tion, entrato nella Repubblica c. 23.900 BBY','col':'#a77be6','poly':enc(unary_union([er_rep,er_tion]).buffer(1).buffer(-1))}
 out['hutt1']={'name':'Spazio Hutt, c. 22.000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(er_hutt)}
 # Grande Guerra Sith, guerre mandaloriane, guerra civile jedi (stessa base cartografica)
 h2=geom('gsw_hutt.png',Tg)
