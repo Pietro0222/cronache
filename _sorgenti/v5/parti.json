@@ -52,5 +52,63 @@
     "slug": "ribellione-shu-torun"
    }
   ]
+ },
+ {
+  "n": "IV",
+  "t": "Fuggiaschi e predoni",
+  "a": "0 – 1 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-harbinger"
+   },
+   {
+    "slug": "ribellione-rur"
+   },
+   {
+    "slug": "ribellione-accresker"
+   },
+   {
+    "slug": "ribellione-jedha"
+   }
+  ]
+ },
+ {
+  "n": "V",
+  "t": "L'Alleanza spezzata",
+  "a": "1 – 2 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-mako-ta"
+   },
+   {
+    "slug": "ribellione-vendetta-shu-torun"
+   }
+  ]
+ },
+ {
+  "n": "VI",
+  "t": "La caccia alla ribellione",
+  "a": "2 – 3 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-caccia"
+   }
+  ]
+ },
+ {
+  "n": "VII",
+  "t": "L'Impero colpisce ancora",
+  "a": "3 ABY",
+  "ch": [
+   {
+    "slug": "ribellione-hoth"
+   },
+   {
+    "slug": "ribellione-dagobah"
+   },
+   {
+    "slug": "ribellione-bespin"
+   }
+  ]
  }
 ]

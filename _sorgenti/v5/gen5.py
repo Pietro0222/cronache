@@ -287,3 +287,243 @@ cap('ribellione-shu-torun', 'La guerra di Shu-Torun', 'III',
     <p>Aphra, riportata a bordo, raccontò all'Imperatore tutti i piani segreti di Vader, tacendo però di Luke. Palpatine non si arrabbiò: il suo allievo aveva dimostrato di saper agire nell'ombra. Vader gettò Aphra da una camera di equilibrio nello spazio, ma i suoi droidi e Krrsantan la recuperarono di nascosto. L'Imperatore degradò Tagge e affidò a Vader il comando dell'<i>Executor</i> e di tutta la flotta. Vader giustiziò Tagge e ordinò all'ammiraglio {nm('ozzel','Kendal Ozzel')} di preparare la nave. Pensava a suo figlio.</p>
 ''')
 print(len(CH))
+
+# ---------------------------------------------------------------- PARTE IV
+cap('ribellione-harbinger', "L'ultimo volo della Harbinger", 'IV',
+ "Per forzare un blocco imperiale i ribelli rubano uno Star Destroyer e fanno credere all'Impero di averlo perso. Un reparto speciale di assaltatori, la Task Force 99, si mette sulle loro tracce.",
+ '0 ABY', 'Tureen VII, Skorii-Lei', 'TL#star-wars-2015-vol-4-l-ultimo-volo-della-h-184',
+ [['Star Wars (2015)', 'Star_Wars_(2015)'], ['Harbinger', 'Harbinger'], ['SCAR Squadron', 'SCAR_Squadron'], ['Luke Skywalker', 'Luke_Skywalker']],
+ {'tf99': ['Task Force 99', 'Reparto scelto di assaltatori imperiali, detto anche Squadrone SCAR.'],
+  'kreel': ['Kreel', 'Sergente imperiale, comandante della Task Force 99.'],
+  'harbinger': ['Harbinger', 'Star Destroyer imperiale rubato dai ribelli.'],
+  'pash': ['Pash Davane', 'Operaia di un cantiere imperiale, simpatizzante dei ribelli.']},
+ 'tureen', ['tureen', 'vagadarr', 'horox'],
+ f'''
+    <h2>Il blocco di Tureen</h2>
+    <p class="first">L'Alleanza voleva portare aiuti a {pl('tureen','Tureen VII')}, un pianeta stretto dal blocco imperiale. Durante la missione i ribelli si scontrarono con Vader e con un reparto nuovo, la {nm('tf99','Task Force 99')}, formata da assaltatori che avevano perso i compagni sulla Morte Nera e cercavano vendetta. Riuscirono a fuggire, ma C-3PO rimase indietro. Gli aiuti erano arrivati; il problema restava la flotta imperiale, molto più forte della loro.</p>
+
+    <h2>Rubare uno Star Destroyer</h2>
+    <p>L'idea fu di prendere all'Impero una delle sue navi. Han, Leia, Luke, Chewbacca, Sana Starros e i droidi si infiltrarono nello Star Destroyer {nm('harbinger','<i>Harbinger</i>')}, che stava per essere smantellato, e ne presero il controllo. Per far credere che fosse andato distrutto espulsero il reattore e lo fecero esplodere: l'Impero non cercò una nave che pensava perduta. Con la <i>Harbinger</i> i ribelli forzarono il blocco di Tureen VII.</p>
+    <p>La Task Force 99 non ci cascò. Guidata dal sergente {nm('kreel','Kreel')}, la squadra seguì la nave fino a Tureen e cercò di riprenderla. Luke affrontò Kreel, che combatteva con un bastone elettrico, e usò la Forza per aprire ai compagni la via della fuga. La <i>Harbinger</i> fu sacrificata, ma i ribelli si salvarono.</p>
+
+    <h2>Altre missioni</h2>
+    <p>Per recuperare informazioni vitali Leia partì per Skorii-Lei, dove fu ferita; la curò di nascosto {nm('pash','Pash Davane')}, un'operaia del posto. Su {pl('horox','Horox III')} la Task Force 99 attaccò un avamposto ribelle senza lasciare superstiti. Intanto Luke, che continuava ad allenarsi da solo, rileggeva i diari di Obi-Wan: uno raccontava di quando Yoda, decenni prima, aveva scoperto su un pianeta lontano un popolo di bambini che combatteva una guerra senza fine. Era una lezione sul prezzo della guerra, e Luke cominciò a capirla.</p>
+''')
+
+cap('ribellione-rur', "L'archeologa e l'Eterno Rur", 'IV',
+ "Sopravvissuta a Vader, Aphra torna al suo mestiere e trascina il padre e Luke in due imprese pericolose: risvegliare un'antica intelligenza malvagia e liberare un pianeta da una regina che controlla le menti.",
+ '0 ABY', 'Yavin 4, Ktath\'atn', 'TL#dottoressa-aphra-2016-vol-1-aphra-186',
+ [['Chelli Lona Aphra', 'Chelli_Lona_Aphra'], ['Korin Aphra', 'Korin_Aphra'], ['Rur', 'Rur'], ['Magna Tolvan', 'Magna_Tolvan'], ['The Screaming Citadel', 'The_Screaming_Citadel']],
+ {'korin': ['Korin Aphra', 'Archeologo, padre di Chelli Aphra.'],
+  'ordu': ['Ordu Aspectu', 'Antico gruppo dissidente dei Jedi, che cercava l\'immortalità.'],
+  'rur': ['Rur', 'Jedi dell\'Ordu Aspectu che si era trasferito in un cristallo, diventando un\'intelligenza artificiale.'],
+  'tolvan': ['Magna Tolvan', 'Ufficiale imperiale incaricata di catturare Aphra.'],
+  'abersyn': ['simbionti Abersyn', 'Creature parassite che rendono succubi i loro ospiti.']},
+ 'yavin', ['yavin', 'ktath-atn'],
+ f'''
+    <h2>Un affare di famiglia</h2>
+    <p class="first">Gettata nello spazio da Vader e salvata in segreto dai suoi droidi e da Krrsantan, Aphra tornò a fare l'archeologa per pagare i debiti. Scoprì che il suo dottorato era stato sospeso, e che a farlo sospendere era stato suo padre, {nm('korin','Korin Aphra')}, per costringerla ad aiutarlo. Korin studiava da tutta la vita l'{nm('ordu','Ordu Aspectu')}, un gruppo di Jedi che millenni prima si era staccato dall'Ordine per cercare la vita eterna.</p>
+    <p>Su {pl('yavin','Yavin 4')}, dentro il Grande Tempio di Massassi ormai abbandonato dai ribelli, padre e figlia usarono dei cristalli per scoprire dove si trovava la Cittadella di Rur. Lì trovarono l'Eterno {nm('rur','Rur')}, un Jedi dell'Ordu che si era trasferito dentro un cristallo ed era diventato un'intelligenza artificiale. Li seguiva un'ufficiale imperiale, {nm('tolvan','Magna Tolvan')}; quando attaccò, Rur ordinò ai suoi droidi di massacrare gli imperiali. Aphra riuscì a fuggire. Lasciò Tolvan su un mondo dell'Orlo e tenne per sé il vero cristallo di Rur, per venderlo all'asta.</p>
+
+    <h2>La cittadella urlante</h2>
+    <p>Per far funzionare il cristallo Aphra aveva bisogno di aiuto, e chiese a Luke di accompagnarla su {pl('ktath-atn',"Ktath'atn")}. Luke accettò malvolentieri: le aveva promesso di parlargli di antichi Jedi. Nella Cittadella urlante regnava una regina che governava con i {nm('abersyn','simbionti Abersyn')}, parassiti capaci di controllare le menti. La regina cercò di impossessarsi di loro; poco dopo arrivarono Leia, Han e Sana, e Han finì ipnotizzato. Allora Aphra infettò Luke con un simbionte, sperando che lo rendesse abbastanza forte da battere la regina. Luke usò la Forza per liberarsi del parassita e uccise la regina; con la sua morte Han tornò in sé.</p>
+
+    <h2>L'asta</h2>
+    <p>Rimessa in funzione la mente di Rur, Aphra organizzò un'asta segreta del cristallo. Ma aveva ordinato ai suoi droidi di non uccidere i compratori, e 0-0-0, offeso, avvertì Vader. Poi trasferì Rur in un corpo di droide: l'intelligenza dei Jedi impugnò delle spade laser e cominciò a uccidere i presenti. Vader arrivò, distrusse Rur e prese il cristallo per l'Imperatore. Aphra, ancora una volta, riuscì a scappare.</p>
+''')
+
+cap('ribellione-accresker', 'La prigioniera di Accresker', 'IV',
+ "Aphra si lega all'ufficiale che doveva arrestarla, finisce in una prigione imperiale piena di spore e, uscita viva da lì, si ritrova con una bomba nel collo. Intanto i ribelli combattono su mille fronti.",
+ '1 ABY', 'Accresker, Milvayne, Orlo Intermedio', 'TL#dottoressa-aphra-2016-vol-4-la-prigione-de-194',
+ [['Chelli Lona Aphra', 'Chelli_Lona_Aphra'], ['Magna Tolvan', 'Magna_Tolvan'], ['Accresker Jail', 'Accresker_Jail'], ['Cornelius Evazan', 'Cornelius_Evazan'], ['Mid Rim Offensive', 'Mid_Rim_Offensive']],
+ {'tolvan': ['Magna Tolvan', 'Ufficiale imperiale incaricata di catturare Aphra.'],
+  'hera': ['Hera Syndulla', 'Pilota twi\'lek e generale dell\'Alleanza.'],
+  'evazan': ['Cornelius Evazan', 'Chirurgo criminale, ricercato in molti sistemi.'],
+  'twilight': ['Compagnia Twilight', 'Reparto di fanteria della ribellione.'],
+  'draven': ['Davits Draven', 'Generale dei servizi segreti dell\'Alleanza.'],
+  'maz': ['Maz Kanata', 'Antichissima pirata, proprietaria di un castello su Takodana.'],
+  'hondo': ['Hondo Ohnaka', 'Pirata weequay.']},
+ 'milvayne', ['tiferep-major', 'milvayne', 'phorsa-gedd', 'ord-tiddell', 'teth', 'tibrin', 'sarka'],
+ f'''
+    <h2>Aphra e Tolvan</h2>
+    <p class="first">In quel periodo Aphra aveva sempre bisogno di soldi e di nascondigli. Per ricostruire la memoria di 0-0-0 rapì addirittura {nm('hera','Hera Syndulla')}, generale dei ribelli, e la costrinse ad aprirle un archivio. Nello stesso tempo l'ufficiale imperiale {nm('tolvan','Magna Tolvan')}, che avrebbe dovuto catturarla, divenne la sua amante. Dopo due giorni insieme Tolvan la usò per colpire la Son-tuul Pride e poi la fece rinchiudere nella prigione imperiale di Accresker.</p>
+    <p>Aphra convinse Tolvan a farla uscire. Ma sotto interrogatorio rivelò che la prigione era infestata da una colonia di spore, che proteggevano il corpo di un Jedi caduto e si servivano della Forza per invadere le menti. L'Impero abbandonò la prigione e la mandò alla deriva verso {pl('tiferep-major','Tiferep Major')}, un pianeta ribelle. Vader la fermò con un raggio traente prima dell'impatto. Per salvarsi, Aphra e Tolvan riscrissero la memoria dell'ufficiale, che raccontò a Vader di aver ucciso l'archeologa.</p>
+
+    <h2>Le bombe di Evazan</h2>
+    <p>Uno dei prigionieri di Accresker si rivelò essere {nm('evazan','Cornelius Evazan')}, il chirurgo criminale della cantina di Mos Eisley. Per gioco, che chiamava arte, impiantò ad Aphra e a 0-0-0 due bombe che sarebbero esplose se si fossero allontanati l'uno dall'altra, e fuggì con il suo socio Ponda Baba. Aphra e il droide raggiunsero su {pl('milvayne')} un cibernetico che non li liberò, e restarono con dieci ore di tempo. Combatterono insieme contro gli assaltatori finché due cacciatori di taglie al servizio di Aphra, Nokk e Winloss, disinnescarono le bombe. Durante la fuga 0-0-0 rivelò che Tolvan era passata ai ribelli, e Aphra gli restituì la memoria.</p>
+
+    <h2>Su mille fronti</h2>
+    <p>Intanto l'Alleanza lanciava la sua prima grande offensiva, nell'Orlo Intermedio. La {nm('twilight','Compagnia Twilight')}, un reparto di fanteria, combatté su {pl('phorsa-gedd','Phorsa Gedd')}, {pl('ord-tiddell','Ord Tiddell')} e altri mondi. Mon Mothma chiese a Han e Chewbacca di consegnare Grakkus, ancora prigioniero, al generale {nm('draven','Davits Draven')}; durante il viaggio Han ingannò lo hutt e si fece rivelare la sua base segreta su {pl('teth')}. Su {pl('tibrin')} Luke e Leia, sotto copertura, convinsero gli ishi tib a unirsi all'Alleanza, ma Luke fu catturato e Leia dovette travestirsi da ufficiale imperiale per liberarlo da uno Star Destroyer. Su {pl('sarka')}, in missione per procurarsi cristalli per i cannoni laser, i due offesero senza volerlo i loro ospiti e furono marchiati per qualche tempo come criminali.</p>
+    <p>Non tutti erano in guerra. Sulla nave da crociera <i>Halcyon</i> Lando Calrissian e il pirata {nm('hondo','Hondo Ohnaka')} aiutarono {nm('maz','Maz Kanata')} a rubare agli imperiali una cassetta piena di gioielli: per Maz il vero tesoro era la cassetta stessa, che anni prima le aveva regalato Chewbacca.</p>
+''')
+
+cap('ribellione-jedha', 'Le ceneri di Jedha', 'IV',
+ "L'Impero torna sulle rovine di Jedha per estrarre gli ultimi cristalli kyber. I ribelli si alleano con i partigiani di Saw Gerrera per fermarlo, e una regina fedele all'Impero offre a Leia un'alleanza segreta.",
+ '1 ABY', 'Jedha', 'TL#star-wars-2015-vol-7-le-ceneri-di-jedha-190',
+ [['Star Wars (2015)', 'Star_Wars_(2015)'], ['Benthic', 'Benthic'], ['Kanchar', 'Kanchar'], ['Trios', 'Trios']],
+ {'kanchar': ['Kanchar', 'Comandante imperiale.'],
+  'trios': ['Trios', 'Regina di Shu-Torun, insediata da Vader.'],
+  'benthic': ['Benthic Due Tubi', 'Partigiano tognath, ex compagno di Saw Gerrera.']},
+ 'jedha', ['jedha', 'shu-torun'],
+ f'''
+    <h2>Una luna in frantumi</h2>
+    <p class="first">Il colpo della Morte Nera aveva distrutto la Città Santa e sconvolto {pl('jedha')}, ma la luna conteneva ancora cristalli kyber. L'Impero tornò per estrarli, guidato dal comandante {nm('kanchar','Kanchar')} e dalla regina {nm('trios','Trios')} di Shu-Torun, il cui popolo era esperto nello scavo. I ribelli arrivarono poco dopo. Sulla luna trovarono gli ultimi partigiani di Saw Gerrera, e fra loro {nm('benthic','Benthic Due Tubi')}, un tognath che non perdonava all'Impero la distruzione della sua gente.</p>
+
+    <h2>La trivella orbitale</h2>
+    <p>Gli imperiali usavano un'enorme trivella orbitale per scavare il pianeta. Luke e Benthic si infiltrarono nella macchina e ne disattivarono gli scudi; Han e Leia la distrussero con il <i>Millennium Falcon</i>. Chewbacca riuscì intanto a procurarsi i piani del <i>Leviatano</i>, un gigantesco veicolo minerario che scorticava la crosta del pianeta, e Han lo mise fuori uso facendolo precipitare in un cratere. Distruggere attrezzature imperiali molto costose, disse Han, era la specialità sua e di Luke.</p>
+
+    <h2>L'offerta di Trios</h2>
+    <p>Prima che i ribelli lasciassero Jedha, la regina Trios fece a Leia un'offerta inattesa. Aveva visto che cosa l'Impero faceva ai mondi, compreso il suo, e le propose un'alleanza segreta. Leia accettò. Era una decisione che avrebbe avuto conseguenze terribili.</p>
+''')
+
+# ---------------------------------------------------------------- PARTE V
+cap('ribellione-mako-ta', 'Il tradimento di Mako-Ta', 'V',
+ "Leia convince i Mon Calamari a portare le loro grandi navi nella flotta ribelle. Ma il giorno della cerimonia l'Impero attacca: l'Alleanza perde i suoi capi e gran parte delle sue navi, tradita dall'alleata in cui Leia aveva creduto.",
+ '1 – 2 ABY', 'Mon Cala, Mako-Ta, Hubin', 'TL#star-wars-2015-vol-9-la-speranza-muore-196',
+ [['Star Wars (2015)', 'Star_Wars_(2015)'], ['Lee-Char', 'Lee-Char'], ['Battle of Mako-Ta', 'Battle_of_Mako-Ta'], ['Rogue Squadron', 'Rogue_Squadron']],
+ {'leechar': ['Lee-Char', 'Re dei Mon Calamari, prigioniero dell\'Impero.'],
+  'raddus': ['Raddus', 'Ammiraglio mon calamari della flotta ribelle.'],
+  'mortesq': ['Squadrone della Morte', 'Il gruppo di navi guidato dall\'Executor di Vader.'],
+  'ribelle': ['Squadrone Rogue', 'Squadrone di caccia scelto dell\'Alleanza.'],
+  'markona': ['Clan Markona', 'Comunità di sopravvissuti sul pianeta Hubin.'],
+  'thane': ['Thane', 'Capo del Clan Markona.']},
+ 'mako-ta', ['mon-cala', 'strokill-prime', 'mako-ta', 'crait', 'yavin'],
+ f'''
+    <h2>Il re prigioniero</h2>
+    <p class="first">La flotta ribelle era piccola. Le navi dei Mon Calamari, grandi incrociatori nati come navi civili, avrebbero potuto cambiare la guerra, ma il loro popolo non voleva combattere senza il suo re, {nm('leechar','Lee-Char')}, prigioniero dell'Impero. Leia chiese aiuto alla regina Trios, che le indicò dove si trovava. I ribelli entrarono in una prigione di massima sicurezza su {pl('strokill-prime','Strokill Prime')}, ma scoprirono che il re era tenuto in vita soltanto dalle macchine. Prima di morire Lee-Char registrò un messaggio per il suo popolo, chiedendogli di ribellarsi. I ribelli fuggirono con il messaggio, e i Mon Calamari portarono le loro navi nell'Alleanza.</p>
+    <p>Intanto l'Alleanza cercava un luogo dove fare base. Leia guidò una ricognizione su {pl('crait')}, un pianeta di sale nell'Orlo Esterno, dove la sua squadra si scontrò con la Task Force 99: il pianeta non era adatto.</p>
+
+    <h2>Mako-Ta</h2>
+    <p>Le navi mon calamari si radunarono ai cantieri spaziali di {pl('mako-ta','Mako-Ta')} per essere armate. Durante la cerimonia che celebrava il loro ingresso nella flotta, l'Impero colpì. Trios aveva avvertito Vader: con un dispositivo nascosto, le navi ribelli furono disattivate e non poterono saltare nell'iperspazio. Poi lo {nm('mortesq','Squadrone della Morte')}, guidato dall'<i>Executor</i>, attaccò. Il generale Dodonna morì con il suo incrociatore. Molti capi dell'Alleanza furono uccisi o dati per morti, e Leia fu promossa generale.</p>
+    <p>Per riattivare la flotta servivano i codici di controllo, e i codici erano sull'<i>Executor</i>. Leia e il generale Draven si infiltrarono nella nave ammiraglia di Vader. Leia fuggì con i codici su un caccia TIE, ma Draven e la sua squadra furono uccisi da Vader. Leia giurò che Trios avrebbe pagato per il suo tradimento.</p>
+
+    <h2>La fuga</h2>
+    <p>Dalla battaglia nacque lo {nm('ribelle','Squadrone Rogue')}, uno squadrone di caccia scelto che Luke formò con i piloti sopravvissuti. Han, Leia, Luke e i droidi fuggirono a loro volta da Mako-Ta e arrivarono su Hubin, un pianeta sperduto. Lì vivevano i sopravvissuti del {nm('markona','Clan Markona')}, guidati dal misterioso {nm('thane','Thane')}, che giurava di non avere trasmettitori né navi. Luke si interessò a sua figlia, Tula. La Task Force 99 torturò Sana Starros e scoprì dove si trovavano i ribelli. Thane si sacrificò per lasciarli fuggire, e i ribelli e il clan scapparono rubando la navetta degli assaltatori.</p>
+''')
+
+cap('ribellione-vendetta-shu-torun', 'La vendetta di Leia', 'V',
+ "Leia vuole punire la regina che ha tradito l'Alleanza e si allea con un partigiano che vuole vendicarsi di tutto l'Impero. Intanto Aphra trova un'arma capace di uccidere l'Imperatore.",
+ '2 ABY', 'Shu-Torun', 'TL#star-wars-2015-vol-11-la-flagellazione-di--200',
+ [['Star Wars (2015)', 'Star_Wars_(2015)'], ['Trios', 'Trios'], ['Farkiller', 'Farkiller'], ['Pitina Mar-Mas Voor', 'Pitina_Mar-Mas_Voor']],
+ {'trios': ['Trios', 'Regina di Shu-Torun, insediata da Vader.'],
+  'benthic': ['Benthic Due Tubi', 'Partigiano tognath, ex compagno di Saw Gerrera.'],
+  'spike': ['la Spina', 'Fortezza e centrale energetica di Shu-Torun.'],
+  'farkiller': ['Farkiller', 'Antico fucile capace di colpire a distanze enormi.'],
+  'pitina': ['Pitina Mar-Mas Voor', 'Ministro della propaganda imperiale.']},
+ 'shu-torun', ['shu-torun', 'yavin', 'tatooine'],
+ f'''
+    <h2>La Spina</h2>
+    <p class="first">Leia non dimenticò Mako-Ta. Reclutò Benthic Due Tubi e i suoi partigiani più estremisti per colpire {nm('spike','la Spina')}, la fortezza che teneva insieme {pl('shu-torun','Shu-Torun')}. Luke guidò la missione per spegnere la fortezza e paralizzare il pianeta. Ma Benthic, che ricordava che cosa l'Impero aveva fatto a Jedha, voleva altro: sovraccaricare la Spina e far esplodere l'intero pianeta.</p>
+    <p>Nello scontro Leia ferì a morte la regina Trios. Morendo, lei la avvertì che il pianeta stava per essere distrutto, e le chiese di salvarlo. Leia promise, e convinse Benthic a fermarsi: non sarebbero diventati come l'Impero. Shu-Torun fu salvo. Vader arrivò troppo tardi e uccise il comandante Kanchar, che aveva lasciato fuggire i ribelli.</p>
+
+    <h2>Un fucile per l'Imperatore</h2>
+    <p>Aphra, nel frattempo, rubò il {nm('farkiller','Farkiller')}, un antico fucile capace di colpire un bersaglio a distanze impossibili. Lo cercavano sia i ribelli sia il ministro imperiale della propaganda, {nm('pitina','Pitina Mar-Mas Voor')}, e per lo stesso motivo: uccidere l'Imperatore. Aphra scelse di salvarsi rivelando entrambi i complotti. Vader giustiziò la ministra per tradimento; ad Aphra disse che da quel momento lo avrebbe aiutato a cercare le basi ribelli.</p>
+
+    <h2>Affari e spiriti</h2>
+    <p>Anche gli altri cercavano di sopravvivere alla guerra. Lando, in difficoltà con i soldi, chiuse un affare ma rinunciò al guadagno per liberare una colonia mineraria su Fantanine. Su {pl('yavin','Yavin 4')} nacque Poe Dameron, figlio dei piloti ribelli Shara Bey e Kes Dameron. Su {pl('tatooine')} Jabba aiutò i Sabbipodi a difendere il loro vino sacro del deserto da chi voleva rubarlo per venderlo.</p>
+''')
+
+# ---------------------------------------------------------------- PARTE VI
+cap('ribellione-caccia', 'La caccia alla ribellione', 'VI',
+ "Dopo la sconfitta, l'Alleanza si disperde e cerca un nuovo rifugio. L'Impero lancia nella galassia centomila droidi sonda per trovarla, e Aphra fa di tutto per ritardare la scoperta della base di Hoth.",
+ '2 – 3 ABY', 'Sergia, Lanz Carpo, K43, Tython, Hoth', 'TL#star-wars-2015-vol-12-ribelli-e-banditi-203',
+ [['Star Wars (2015)', 'Star_Wars_(2015)'], ['Mid Rim Retreat', 'Mid_Rim_Retreat'], ['Project Swarm', 'Project_Swarm'], ['Martyrium of Frozen Tears', 'Martyrium_of_Frozen_Tears'], ['Echo Base', 'Echo_Base']],
+ {'calip': ['Warba Calip', 'Ladra che si fingeva sensibile alla Forza.'],
+  'carpo': ['Boss Carpo', 'Signore del crimine di Lanz Carpo.'],
+  'dar': ['Dar Champion', 'Ex fidanzato di Leia, al servizio di Boss Carpo.'],
+  'kakran': ['Kakran', 'Esseri di roccia del pianeta K43.'],
+  'swarm': ['Progetto Swarm', 'Il piano imperiale per trovare le basi ribelli con i droidi sonda.'],
+  'martyrium': ['Martyrium delle Lacrime Gelate', 'Antico confessionale di kyberite, carico di Forza.'],
+  'eco': ['Base Eco', 'La nuova base dell\'Alleanza su Hoth.']},
+ 'hoth', ['sergia', 'lanz-carpo', 'tython', 'nothoiin', 'hoth'],
+ f'''
+    <h2>La ritirata</h2>
+    <p class="first">Nel <span class="dt">2 ABY</span> l'offensiva dell'Alleanza nell'Orlo Intermedio crollò, e cominciò la ritirata. Per distrarre l'Impero mentre la flotta si riorganizzava, i capi ribelli si divisero in missioni separate. Luke andò su {pl('sergia')}, dove incontrò {nm('calip','Warba Calip')}, una ladra che fingeva di essere sensibile alla Forza: lo convinse a rapinare una guarnigione imperiale dicendo che lo avrebbe aiutato nell'addestramento, e poi gli rubò la spada laser. Han e Leia andarono su {pl('lanz-carpo','Lanz Carpo')} per spingere l'Impero ad attaccare il signore del crimine locale, {nm('carpo','Boss Carpo')}; ma {nm('dar','Dar Champion')}, un vecchio fidanzato di Leia che lavorava per lui, mandò all'aria il piano.</p>
+    <p>Chewbacca e C-3PO andarono su K43, un pianeta di roccia e lava, a piazzare detonatori per colpire gli Star Destroyer. Il pianeta era abitato dai {nm('kakran','Kakran')}, esseri di roccia. Vader atterrò sul pianeta per usare i due come esca contro Luke; i Kakran disattivarono i detonatori, Vader li riattivò, e alla fine K43 si spaccò in due rivelando una gigantesca nonna kakran, grande come una luna, che fracassò uno Star Destroyer. Boss Carpo, arrivato inseguendo Han e Leia, morì nello scontro.</p>
+
+    <h2>Centomila sonde</h2>
+    <p>Per trovare le basi ribelli l'Impero lanciò il {nm('swarm','Progetto Swarm')}: centomila droidi sonda Viper sparsi nella galassia. Nel <span class="dt">3 ABY</span> i ribelli avevano cominciato a costruire una nuova base, la {nm('eco','Base Eco')}, sul pianeta ghiacciato di {pl('hoth')}. Aphra scoprì dove si trovava: Magna Tolvan, ormai passata con i ribelli, portava sulla spalla un tatuaggio elettronico con i dati della base, e le due ritrovarono per un momento il loro amore. Aphra non voleva consegnare l'Alleanza a Vader. Lo attirò su {pl('tython')}, dicendo di avere notizie su una base, e lo portò nel {nm('martyrium','Martyrium delle Lacrime Gelate')}, un antico confessionale di kyberite così carico di Forza da paralizzarlo. Mentre era immobile entrò nei sistemi della sua armatura e cancellò i dati raccolti dalle sonde. Poi fuggì con 0-0-0 e BT-1. Riuscì soltanto a ritardare l'inevitabile.</p>
+
+    <h2>Gli ultimi giorni di pace</h2>
+    <p>Prima della tempesta ci furono missioni minori. Su {pl('nothoiin')} Leia e C-3PO incontrarono un gruppo di assaltatori disertori che la presero per una cacciatrice di taglie. Su Hoth Luke e Chewbacca salvarono due piloti, Kes Dameron e Shara Bey, intrappolati dal ghiaccio che crollava; nella base Leia, Chewbacca e R2-D2 catturarono un wampa infuriato. Magna Tolvan guidò una squadra ribelle a recuperare una spia infiltrata e a portarla su Hoth. Arrivò anche la Compagnia Twilight, chiamata a una conferenza strategica. Negli stessi anni un contrabbandiere dall'aspetto di coniglio, Jaxxon, aiutò Leia a far arrivare alla ribellione delle uova rarissime e, con l'aiuto di Han, Luke e Chewbacca, sfuggì al cacciatore di taglie Dengar.</p>
+''')
+
+# ---------------------------------------------------------------- PARTE VII
+cap('ribellione-hoth', 'La battaglia di Hoth', 'VII',
+ "Una sonda imperiale scopre la base ribelle sul pianeta di ghiaccio. Vader arriva con lo Squadrone della Morte, e i camminatori imperiali avanzano sulla neve mentre i ribelli cercano di mettere in salvo i trasporti.",
+ '3 ABY', 'Hoth', 'TL#episodio-v-l-impero-colpisce-ancora-208',
+ [['Star Wars: Episode V The Empire Strikes Back', 'Star_Wars:_Episode_V_The_Empire_Strikes_Back'], ['Battle of Hoth', 'Battle_of_Hoth'], ['Echo Base', 'Echo_Base']],
+ {'wampa': ['wampa', 'Grande predatore delle nevi di Hoth.'],
+  'rieekan': ['Carlist Rieekan', 'Generale alderaaniano, comandante della Base Eco.'],
+  'ozzel': ['Kendal Ozzel', 'Ammiraglio imperiale.'],
+  'piett': ['Firmus Piett', 'Capitano dell\'Executor, poi ammiraglio.'],
+  'veers': ['Maximilian Veers', 'Generale imperiale delle forze di terra.'],
+  'atat': ['AT-AT', 'Camminatore corazzato imperiale a quattro zampe.'],
+  'nevi': ['speeder da neve', 'Gli speeder T-47 adattati al freddo di Hoth.'],
+  'thane': ['Thane Kyrell', 'Pilota ribelle, un tempo ufficiale imperiale.']},
+ 'hoth', ['hoth', 'dagobah'],
+ f'''
+    <h2>Il pianeta di ghiaccio</h2>
+    <p class="first">Su {pl('hoth')} Luke, in pattuglia, fu attaccato da un {nm('wampa','wampa')} e trascinato nella sua tana. Appeso a testa in giù, usò la Forza per riprendere la spada laser, si liberò e fuggì nella tormenta. Stremato, cadde nella neve; gli apparve lo spirito di Obi-Wan, che gli disse di andare nel sistema di Dagobah per imparare dal maestro Jedi Yoda. Han lo trovò e lo salvò, e il mattino dopo una pattuglia li riportò alla base.</p>
+    <p>Intanto Han e Chewbacca avevano sparato a un droide sonda imperiale, che si era autodistrutto. Il generale {nm('rieekan','Carlist Rieekan')} capì che l'Impero sapeva dov'erano e ordinò l'evacuazione. Nell'hangar Leia spiegò il piano ai piloti: i trasporti sarebbero partiti uno alla volta, protetti dallo scudo e da un cannone ionico.</p>
+
+    <h2>L'arrivo della flotta</h2>
+    <p>Vader, convinto di aver trovato la base, guidò lo Squadrone della Morte verso Hoth. L'ammiraglio {nm('ozzel','Ozzel')} uscì dall'iperspazio troppo vicino al pianeta, e i ribelli fecero in tempo ad alzare lo scudo che impediva il bombardamento. Vader lo uccise con la Forza e promosse ammiraglio il capitano {nm('piett','Firmus Piett')}. Poi affidò l'attacco di terra al generale {nm('veers','Maximilian Veers')}. Il cannone ionico della base mise fuori combattimento uno Star Destroyer, il <i>Tyrant</i>, e il primo trasporto riuscì a fuggire.</p>
+
+    <h2>I camminatori</h2>
+    <p>Veers sbarcò oltre lo scudo e avanzò con i suoi {nm('atat','AT-AT')} verso il generatore. Le trincee ribelli non potevano fermare i camminatori. Lo Squadrone Rogue, guidato da Luke sugli {nm('nevi','speeder da neve')}, scoprì che i colpi non passavano la corazza: Luke perse il suo artigliere, Dak Ralter, e ordinò di usare gli arpioni. Wedge Antilles e Wes Janson avvolsero con il cavo le zampe di un AT-AT e lo fecero cadere; i piloti {nm('thane','Thane Kyrell')} e Yendor ne fermarono un altro colpendo le giunture delle zampe. Zev Senesca fu abbattuto. Luke, a terra dopo lo schianto del suo speeder, si fece sollevare dall'arpione fino alla pancia di un camminatore, aprì un portello con la spada laser e vi lanciò dentro una granata. Ma l'AT-AT di Veers raggiunse il generatore e lo distrusse.</p>
+
+    <h2>La caduta della Base Eco</h2>
+    <p>Il centro di comando fu colpito, e cominciò l'evacuazione finale. Un crollo nel corridoio tagliò a Leia la strada verso il suo trasporto, e Han la portò sul <i>Falcon</i>. Vader e i soldati delle nevi entrarono nella base: il Signore Oscuro aprì con la Forza la porta blindata dello scudo, uccise i soldati della Compagnia Twilight che la difendevano e ordinò di prendere vivi i capi ribelli. Il <i>Falcon</i>, con Han, Leia, Chewbacca e C-3PO, partì sotto il fuoco con l'iperguida guasta. Dei trenta trasporti ribelli, diciassette furono distrutti dal blocco imperiale. Luke ritrovò R2-D2 e, invece di raggiungere la flotta, puntò verso Dagobah.</p>
+''')
+
+cap('ribellione-dagobah', 'Dagobah e la fuga del Falcon', 'VII',
+ "Luke trova il vecchio maestro Yoda in una palude. Han, senza iperguida, sfugge agli Star Destroyer fra gli asteroidi e nella bocca di un mostro. Vader assolda i cacciatori di taglie e promette all'Imperatore il figlio di Anakin Skywalker.",
+ '3 ABY', 'Dagobah, campo di asteroidi di Hoth', 'TL#episodio-v-l-impero-colpisce-ancora-208',
+ [['Star Wars: Episode V The Empire Strikes Back', 'Star_Wars:_Episode_V_The_Empire_Strikes_Back'], ['Yoda', 'Yoda'], ['Exogorth', 'Exogorth'], ['Ciena Ree', 'Ciena_Ree']],
+ {'yoda': ['Yoda', 'Gran Maestro dei Jedi, in esilio dopo l\'Ordine 66.'],
+  'esogorth': ['esogorth', 'Enorme creatura che vive negli asteroidi, detta anche lumaca spaziale.'],
+  'mynock': ['mynock', 'Parassiti volanti che si nutrono di energia delle navi.'],
+  'ciena': ['Ciena Ree', 'Ufficiale imperiale, cresciuta su Jelucan con il ribelle Thane Kyrell.'],
+  'boba': ['Boba Fett', 'Cacciatore di taglie mandaloriano.']},
+ 'dagobah', ['dagobah', 'hoth', 'bespin'],
+ f'''
+    <h2>La palude</h2>
+    <p class="first">Su {pl('dagobah')} Luke fece atterrare il suo caccia in una palude coperta di nebbia; R2-D2 rischiò di essere divorato da un serpente. Mentre montava il campo arrivò una piccola creatura verde, curiosa e dispettosa, che frugava fra le sue cose e diceva di conoscere Yoda. Era {nm('yoda','Yoda')}. Il vecchio maestro aveva visto Luke in sogno, pieno di rabbia e di sofferenza; con lo spirito di Obi-Wan discusse se fosse troppo vecchio e impaziente per cominciare. Poi accettò.</p>
+    <p>L'addestramento fu duro: correre nella giungla con Yoda sulla schiena, saltare fra gli alberi, sollevare pietre con la mente. In una grotta oscura Luke affrontò una visione di Vader, gli tagliò la testa, e dentro il casco vide il proprio volto. Quando non riuscì a sollevare il suo caccia, sprofondato nel fango, Yoda lo sollevò davanti a lui: la grandezza, gli disse, non conta.</p>
+
+    <h2>Il campo di asteroidi</h2>
+    <p>Il <i>Falcon</i>, inseguito dagli Star Destroyer e senza iperguida, si gettò in un campo di asteroidi. Vader ordinò all'ammiraglio Piett di inseguirlo comunque, e molti caccia TIE furono distrutti dalle rocce. Han nascose la nave in quella che sembrava una caverna dentro un asteroide. Lì, mentre riparavano il <i>Falcon</i>, lui e Leia si baciarono. Ma la caverna era la bocca di un {nm('esogorth','esogorth')}, una gigantesca lumaca spaziale, e i {nm('mynock','mynock')} attaccati ai cavi della nave lo rivelarono appena in tempo: il <i>Falcon</i> fuggì mentre le fauci si chiudevano.</p>
+
+    <h2>L'ordine dell'Imperatore</h2>
+    <p>Vader fece uscire la flotta dal campo di asteroidi per ricevere un messaggio dell'Imperatore. Palpatine aveva avvertito un grande turbamento nella Forza: il figlio di Anakin Skywalker poteva distruggerli entrambi. Vader propose di portarlo dalla loro parte, e promise che lo avrebbe convertito al lato oscuro o lo avrebbe ucciso. Poi assoldò un gruppo di cacciatori di taglie per trovare il <i>Falcon</i>: Dengar, IG-88, 4-LOM, Zuckuss, Bossk e {nm('boba','Boba Fett')}.</p>
+    <p>Han tentò un'ultima mossa: diresse il <i>Falcon</i> contro uno Star Destroyer e si agganciò al retro della sua torre di comando, dove i sensori non vedevano. Gli imperiali credettero che fosse saltato nell'iperspazio. Quando la flotta scaricò i rifiuti prima del salto, il <i>Falcon</i> si staccò con loro e fece rotta verso {pl('bespin')}, dove un vecchio amico di Han, Lando Calrissian, governava una città fra le nuvole. Ma Boba Fett lo aveva seguito.</p>
+    <p>Su Dagobah Luke ebbe una visione di Leia e Han in pericolo, in una città fra le nuvole. Yoda e Obi-Wan lo pregarono di non interrompere l'addestramento; se fosse partito, avrebbe aiutato i piani di Vader. Luke promise che sarebbe tornato, e partì.</p>
+''')
+
+cap('ribellione-bespin', 'La Città delle Nuvole', 'VII',
+ "Lando consegna gli amici a Vader per salvare la sua città. Han viene congelato nella carbonite, e Luke, arrivato troppo presto, affronta il Signore Oscuro e scopre la verità su suo padre.",
+ '3 ABY', 'Bespin', 'TL#episodio-v-l-impero-colpisce-ancora-208',
+ [['Star Wars: Episode V The Empire Strikes Back', 'Star_Wars:_Episode_V_The_Empire_Strikes_Back'], ['Duel on Cloud City', 'Duel_on_Cloud_City'], ['Cloud City', 'Cloud_City']],
+ {'nuvole': ['Città delle Nuvole', 'Città mineraria sospesa nell\'atmosfera di Bespin, dove si estrae gas tibanna.'],
+  'lando': ['Lando Calrissian', 'Amministratore della Città delle Nuvole, vecchio amico di Han.'],
+  'lobot': ['Lobot', 'Assistente di Lando, con un impianto cibernetico.'],
+  'carbonite': ['carbonite', 'Metallo usato per conservare il gas; un essere vivente congelato al suo interno resta in animazione sospesa.'],
+  'ciena': ['Ciena Ree', 'Ufficiale imperiale, cresciuta su Jelucan con il ribelle Thane Kyrell.']},
+ 'bespin', ['bespin', 'dagobah', 'hoth'],
+ f'''
+    <h2>Un vecchio amico</h2>
+    <p class="first">La {nm('nuvole','Città delle Nuvole')}, sospesa nell'atmosfera di {pl('bespin')}, era una colonia mineraria che estraeva gas tibanna. La governava {nm('lando','Lando Calrissian')}, che accolse Han come un vecchio amico. Ma Vader era arrivato prima di loro. Per salvare la sua città dall'occupazione imperiale, Lando aveva accettato di consegnargli gli ospiti. Gli imperiali, intanto, mandarono una squadra guidata dal tenente {nm('ciena','Ciena Ree')} a disattivare l'iperguida del <i>Falcon</i>. C-3PO, finito nella sala sbagliata, fu fatto a pezzi dagli assaltatori; Chewbacca ne raccolse i resti.</p>
+    <p>A una cena, Han, Leia e Chewbacca si trovarono davanti Vader. Han fu torturato: Vader non voleva informazioni, voleva che Luke sentisse il dolore degli amici e venisse a salvarli. Per provare la camera di congelamento in cui intendeva imprigionare Luke, Vader fece congelare Han nella {nm('carbonite','carbonite')}. Prima che la macchina si accendesse, Leia gli disse che lo amava; Han rispose che lo sapeva. Han sopravvisse, e Vader lo consegnò a Boba Fett, che voleva portarlo da Jabba.</p>
+
+    <h2>Il cambio di campo</h2>
+    <p>Lando aveva capito che Vader non avrebbe rispettato i patti. Con un segnale a {nm('lobot','Lobot')} fece liberare Leia, Chewbacca e C-3PO dai soldati che li scortavano, e ordinò di evacuare la città. Cercarono di fermare Boba Fett, ma la sua nave era già partita con Han. R2-D2 entrò nel computer centrale della città, aprì la porta della piattaforma e scoprì che l'iperguida del <i>Falcon</i> era stata disattivata. Sotto il fuoco degli assaltatori, i fuggiaschi salirono sulla nave e partirono.</p>
+
+    <h2>Padre e figlio</h2>
+    <p>Luke era arrivato nella città e aveva trovato Vader nella camera di congelamento. Il duello cominciò lì. Luke cadde nella fossa del congelamento ma si salvò con un salto; Vader lo spinse fuori scagliandogli addosso le macchine con la Forza, finché una finestra si ruppe e Luke fu risucchiato su una piattaforma esterna. Il duello continuò sopra il condotto centrale della città. Vader gli tagliò la mano destra con la spada laser. Poi gli offrì di unirsi a lui per rovesciare l'Imperatore e governare insieme la galassia, come padre e figlio: Obi-Wan non gli aveva detto che cosa fosse accaduto a suo padre. Era lui suo padre.</p>
+    <p>Luke non volle crederci. Piuttosto che unirsi a Vader si lasciò cadere nel vuoto, fu risucchiato da un condotto e restò appeso a un'antenna sotto la città. Chiamò Obi-Wan, che non rispose; poi chiamò Leia. Sul <i>Falcon</i> Leia lo sentì nella Forza e, nonostante le proteste di Lando, fece tornare indietro la nave a prenderlo.</p>
+
+    <h2>La fuga</h2>
+    <p>Gli Star Destroyer chiudevano la via di fuga, e l'iperguida non funzionava. Luke sentì Vader che lo chiamava: figlio. Chiese a Obi-Wan perché non gliel'avesse detto. All'ultimo momento R2-D2 riparò l'iperguida e il <i>Falcon</i> saltò nell'iperspazio. Sulla fregata medica della flotta ribelle Luke ricevette una nuova mano meccanica. Lando e Chewbacca ripartirono sul <i>Falcon</i> per cercare Han, mentre Luke e Leia, dall'oblò, li guardavano allontanarsi.</p>
+''')
+print(len(CH))
