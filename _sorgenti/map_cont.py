@@ -2,7 +2,7 @@
 # in cui compare (in ordine di lettura), separatamente per la lettura canon e per quella Legends.
 # Eseguito da build_unita.py dopo build_v3.
 import re as _r
-_ORD=[(sl,lg) for sl,_,_,lg in SEQ if sl!='crisi-di-jedha']+[(sl,False) for sl,_ in _seq]+[(sl,False) for sl,_ in _seq3]
+_ORD=[(sl,lg) for sl,_,_,lg in SEQ if sl!='crisi-di-jedha']+[(sl,False) for sl,_ in _seq]+[(sl,False) for sl,_ in _seq3]+[(sl,False) for sl,_ in globals().get('_seq4',[])]
 _a=s.index('const MAPS={'); _b=s.index('\n};',_a); _mb=s[_a:_b]
 _ai=s.index('const AREAS={'); _ae=s.index('\n};',_ai) if '\n};' in s[_ai:_ai+5000000] else len(s)
 _NM={m.group(1):m.group(2).split(',')[0].strip() for m in _r.finditer(r'"?([A-Za-z0-9_-]+)"?\s*:\s*\{\s*"?name"?\s*:\s*"([^"]*)"',s[_ai:_ae])}

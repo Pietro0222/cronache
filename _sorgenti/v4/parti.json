@@ -1,0 +1,40 @@
+[
+ {
+  "n": "I",
+  "t": "L'Impero nascente",
+  "a": "18 – 15 BBY",
+  "ch": [
+   {
+    "slug": "impero-mon-cala"
+   },
+   {
+    "slug": "impero-stardust"
+   },
+   {
+    "slug": "impero-raada"
+   },
+   {
+    "slug": "impero-spazio-selvaggio"
+   }
+  ]
+ },
+ {
+  "n": "II",
+  "t": "La caccia all'olocron",
+  "a": "14 BBY",
+  "ch": [
+   {
+    "slug": "impero-thrawn"
+   },
+   {
+    "slug": "impero-ryloth"
+   },
+   {
+    "slug": "impero-castello"
+   },
+   {
+    "slug": "impero-olocron"
+   }
+  ]
+ }
+]

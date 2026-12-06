@@ -129,6 +129,7 @@ if _o.path.exists(_wf):
         _wb=_wb.replace('const WATCH={','const WATCH={'+f"\n '{k}':"+_j.dumps(v,ensure_ascii=False)+',',1)
     s=s[:_a]+_wb+s[_b:]
 s=s.replace("o66:{hu:1,c:'coruscant'","o66:{hu:1,ar:['cw2r','cw2n','cw2x','cw2c','cw2h'],c:'coruscant'",1)
+s=s.replace("Questo volume segue la sua caduta in quattro parti: la lenta crisi delle istituzioni, la secessione di migliaia di sistemi, la guerra che ne seguì e la notte in cui tutto finì, con la nascita dell\\'Impero.","Questo volume segue la sua caduta in sei parti: la lenta crisi delle istituzioni, il ritorno dei Sith a Naboo, la secessione di migliaia di sistemi, la guerra che ne seguì, la notte in cui tutto finì con la nascita dell\\'Impero, e i primi mesi di una galassia nell\\'ombra.",1)
 print('V3 capitoli:',len(_seq3))
 _a=s.index('<section class="view" id="v-ordine-66"'); _b=s.index('</section>',_a)
 _seg=s[_a:_b]
