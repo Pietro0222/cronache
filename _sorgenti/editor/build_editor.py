@@ -17,7 +17,13 @@ def norm(p):
     d=0;x=p
     while isinstance(x,list): x=x[0];d+=1
     return [p] if d==2 else p
-AR={k:{'n':A[k]['name'],'c':A[k]['col'],'p':norm(A[k]['poly']),'u':sorted(use[k]),'o':sorted(co.get(k,[]))} for k in use}
+import re as _re
+_v=s[s.index('const VOLS='):]
+_v=_v[:_v.index('\n];')]
+ORD={}
+for _sl in _re.findall(r"\[[^\[\]]*?,(?:'[^']*'|\"[^\"]*\"),'([\w-]+)'",_v): ORD.setdefault(_sl,len(ORD))
+first=lambda k:min([ORD.get(c,10**6) for c in use[k]])
+AR={k:{'n':A[k]['name'],'c':A[k]['col'],'p':norm(A[k]['poly']),'u':sorted(use[k]),'o':sorted(co.get(k,[])),'f':first(k),'u':sorted(use[k],key=lambda c:ORD.get(c,10**6))} for k in sorted(use,key=first)}
 i=s.index('const REG=')+len('const REG='); j=s.index(';',i); REG=json.loads(s[i:j])
 S=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))['systems']
 SY=[[x['name'],round(x['x'],1),round(x['y'],1)] for x in S]
