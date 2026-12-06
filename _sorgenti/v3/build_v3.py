@@ -78,31 +78,20 @@ _nb=_nb.replace('const NOTE={','const NOTE={'+''.join(f"\n '{sl}':"+_j.dumps(_M3
 s=s[:_a]+_nb+s[_b:]
 
 # AREAS: Repubblica prima della secessione (unione di Repubblica, Confederazione, settori contesi e neutrali della carta delle Guerre dei Cloni) e Spazio Hutt
-_cw=_e['cw']['ph'][0]
 _AK3={}
-from shapely.geometry import Polygon as _Pg
-from shapely.ops import unary_union as _uu
-_ug=_uu([_Pg(p).buffer(1.5) for k in 'rcxn' for p in _polys(_cw[k]) if len(p)>=3]).buffer(-1.5)
-_ugs=list(_ug.geoms) if hasattr(_ug,'geoms') else [_ug]
-_AK3['prerep']=_addar('prerep','Repubblica Galattica','#4f8dff',[[list(c) for c in g.exterior.coords] for g in _ugs if g.area>40])
-def _mrg(ks):
-    g=_uu([_Pg(p).buffer(1.5) for k in ks for p in _polys(_cw[k]) if len(p)>=3]).buffer(-1.5)
-    return [[list(c) for c in x.exterior.coords] for x in (g.geoms if hasattr(g,'geoms') else [g]) if x.area>40]
-_AK3['cwrep']=_addar('cwrep','Repubblica Galattica','#4f8dff',_mrg('r'))
-_AK3['cwcis']=_addar('cwcis','Confederazione dei Sistemi Indipendenti','#ff3b4e',_mrg('c'))
-_AK3['cwx']=_addar('cwx','Sistemi contesi','#b36bff',_mrg('x'))
-_AK3['prehutt']=_addar('prehutt','Spazio Hutt','#3fd46a',_polys(_cw['h']))
-_i=s.index('const AREAS={')+len('const AREAS={')
-s=s[:_i]+''.join(f'"{k}":'+_j.dumps(_AR[k],ensure_ascii=False,separators=(',',':'))+',' for g in _AK3.values() for k in g)+s[_i:]
+# le aree canon (Repubblica prima della secessione, Guerre dei Cloni, Spazio Hutt) vengono da holo_areas, già inserite da build_v2
 
 # MAPS
 _a=s.index('const MAPS={'); _b=s.index('\n};',_a); _mb=s[_a:_b]
 _add=''
 for sl,_ in _seq3:
     mp=_M3[sl][0]['map']
-    def _exp3(m):
+    _ph3='2' if _r.search(r'(^|[^0-9])19 BBY',_M3[sl][0].get('data','')) else '1'
+    def _exp3(m,_ph3=_ph3):
         ks=_r.findall(r"'([^']+)'",m.group(1)); out=[]
-        for x in ks: out+= _AK3.get(x,_AK.get(x,[x]))
+        if 'prerep' in ks: out+=['prerep','cw1h']
+        if 'cwrep' in ks: out+=[f'cw{_ph3}{q}' for q in 'rnxch']
+        out+=[x for x in ks if x not in ('prerep','prehutt','cwrep','cwcis','cwx')]
         return 'ar:['+','.join(repr(x) for x in out)+']'
     mp=_r.sub(r"ar:\[([^\]]*)\]",_exp3,mp)
     for x in _r.findall(r"rt:\[([^\]]*)\]",mp):

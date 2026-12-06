@@ -463,17 +463,17 @@ LGAR={'mondi-fondatori':['rep1'],'iperspazio':['rep2'],'scisma-tion':['rep2','ti
  'pius-dea':['rep4'],'tapani':['rep4'],'mandalore-grande':['rep4'],'centanni-oscurita':['rep5','sithemp'],'tempio-coruscant':['rep5'],'qel-droma':['rep5','sithemp'],'ascendenza':['rep5'],
  'guerre-jedi-sith':['rep6'],'restaurazione':['rep6'],'guerre-mandaloriane':['rep6','mandcon'],'guerra-civile-jedi':['rep6','revan'],'purga-jedi':['rep6'],'naboo':['rep6'],'hydian':['rep6'],
  'grande-guerra':['rep6','sithemp'],'pace-fredda':['rep6','sithemp'],'guerra-galattica':['rep6','sithemp'],'impero-eterno':['rep6','sithemp'],'terza-guerra':['rep6','sithemp'],
- 'frontiera':['rep7'],'nuove-guerre-sith':['rep7']+_NSW,'crociate-mandaloriane':['rep7'],'spada-oscura':['rep7'],'sacco-tempio':['rep7'],'caduta-coruscant':['rep7']+_NSW,'ultimo-sith':['rep7']+_NSW,'rinascita':['rep7'],'grande-pace':['rep8']}
+ 'frontiera':['rep6'],'nuove-guerre-sith':['rep7']+_NSW,'crociate-mandaloriane':['rep5'],'spada-oscura':['rep7'],'sacco-tempio':['rep7'],'caduta-coruscant':['rep7']+_NSW,'ultimo-sith':['rep7']+_NSW,'rinascita':['rep7'],'grande-pace':['rep7']}
 def _lgar(mb,k,extra):
     m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(k),mb)
     if not m: print('nomap',k); return mb
     body=m.group(2)
     car=re.search(r"(?<!lgm:\{)(?<![\w])ar:\[([^\]]*)\]",body.split('lgm:')[0])
-    base=[x for x in re.findall(r"'([\w-]+)'",car.group(1)) if x not in('proto','vecchia') and not x.startswith('crep')] if car else []
+    base=[x for x in re.findall(r"'([\w-]+)'",car.group(1)) if x not in('proto','vecchia','cw1h') and not x.startswith('crep')] if car else []
     lm=re.search(r"lgm:\{([^{}]*)\}",body)
     if lm:
         la=re.search(r"ar:\[([^\]]*)\]",lm.group(1)); old=re.findall(r"'([\w-]+)'",la.group(1)) if la else []
-        arl=extra+[x for x in base+old if x not in extra and x not in('proto','vecchia') and not x.startswith('crep')]
+        arl=extra+[x for x in base+old if x not in extra and x not in('proto','vecchia','cw1h') and not x.startswith('crep')]
         inner=re.sub(r"ar:\[[^\]]*\]","",lm.group(1)).strip(',')
         new=body[:lm.start()]+"lgm:{"+(inner+',' if inner else '')+"ar:["+','.join(repr(x) for x in dict.fromkeys(arl))+"]}"+body[lm.end():]
     else:
@@ -492,6 +492,8 @@ def _car(mb,k,a):
     return mb[:m.start()]+m.group(1)+head+tail+'},'+mb[m.end():]
 for _a,_l in _CREP.items():
     for _k in _l: mb=_car(mb,_k,_a)
+# Spazio Hutt canon (HOLOMAP: stessi confini dell'Alta Repubblica) nei capitoli intorno al 1000 BBY
+for _k in _CREP['crep3']: mb=_car(mb,_k,'cw1h')
 _REPL={'rep1':'lgr1','rep2':'lgr1','rep3':'lgr1','rep4':'lgr2','rep5':'lgr2','rep6':'lgr2','rep7':'lgr3','rep8':'lgr3'}
 _HUL={'rep4':'hutt2','rep5':'hutt2','rep6':'hutt2','rep7':'hutt3','rep8':'hutt3'}
 _HUK=[]

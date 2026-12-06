@@ -8,7 +8,10 @@ s=open(P).read()
 a=s.index('const AREAS=')+len('const AREAS=')
 A,end=json.JSONDecoder().raw_decode(s[a:])
 def geo(p):
-    if isinstance(p[0][0],list): return unary_union([Polygon(x).buffer(0) for x in p])
+    if isinstance(p[0][0],list):
+        g=Polygon(p[0]).buffer(0)
+        for r in p[1:]: g=g.symmetric_difference(Polygon(r).buffer(0))
+        return g
     return Polygon(p).buffer(0)
 AX=dict(A)
 for m in re.finditer(r'Object\.assign\(AREAS,',s):
@@ -40,7 +43,10 @@ def smooth(g):
         D=min(36,max(4,q.area**0.5/5))
         ps.append(Polygon(ring_smooth(q.exterior.coords,D),[ring_smooth(r.coords,D) for r in q.interiors]).buffer(0))
     return unary_union(ps) if ps else g
-G={k:smooth(geo(v['poly'])) for k,v in AX.items() if v.get('poly')}
+HOLO=re.compile(r'(hr\d|cw\d|oz\d|prerep)')
+NOSM=re.compile(r'(hr\d|cw\d|oz\d|prerep|crep)')
+def holo(k): return bool(HOLO.match(k))
+G={k:(geo(v['poly']) if NOSM.match(k) else smooth(geo(v['poly']))) for k,v in AX.items() if v.get('poly')}
 ORD=[r'nsw\d+',r'hutt\d|huttemp|prehutt|hrhutt',r'revan',r'sithemp',r'mandcon',r'mand',r'oz\d*',r'cwcis\d*',r'cwx\d*',r'tion|chiss|xim|zyg|kwa|gree|proto',r'hrann',r'hrfr\d*']
 def rank(k):
     for i,p in enumerate(ORD):
@@ -61,7 +67,7 @@ NEW={}
 def clip(ks):
     out=[]; ks2=[k for k in ks]
     for k in ks2:
-        if k not in G or bg(k): out.append(k); continue
+        if k not in G or bg(k) or holo(k): out.append(k); continue
         hi=[h for h in ks2 if h in G and not bg(h) and h!=k and rank(h)<rank(k)]
         hi=[h for h in hi if G[h].intersects(G[k]) and G[h].intersection(G[k]).area>150]
         if not hi: out.append(k); continue
@@ -81,17 +87,12 @@ def fix(part):
         return 'ar:['+','.join("'%s'"%k for k in clip(ks))+']'
     return re.sub(r"(?<![\w])ar:\[([^\]]*)\]",r,part)
 lines=mb.split('\n')
-# Spazio Hutt dell'Alta Repubblica in tutto il Volume II
-for i,l in enumerate(lines):
-    if re.match(r" '?(alta-[\w-]+|crisi-di-jedha)'?:\{",l) and 'hrhutt' not in l:
-        l=re.sub(r"((?<![\w])ar:\[[^\]]*)\]",lambda m:m.group(1)+(",'hrhutt']" if m.group(1)[-1]!='[' else "'hrhutt']"),l)
-        lines[i]=l
 for i,l in enumerate(lines):
     if re.match(r" '?[\w-]+'?:\{",l): lines[i]=fix(l)
 mb='\n'.join(lines)
 s=s[:mi]+mb+s[me:]
 for k in A:
-    if k in G and enc(G[k]): A[k]['poly']=enc(G[k])
+    if k in G and not NOSM.match(k) and enc(G[k]): A[k]['poly']=enc(G[k])
 A.update(NEW)
 a=s.index('const AREAS=')+len('const AREAS=')
 _,end=json.JSONDecoder().raw_decode(s[a:])
@@ -101,7 +102,7 @@ out=[];pos=0
 for m in list(re.finditer(r'Object\.assign\(AREAS,',s)):
     st=m.end(); o,ln=json.JSONDecoder().raw_decode(s[st:])
     for k in o:
-        if k in G and enc(G[k]): o[k]['poly']=enc(G[k])
+        if k in G and not NOSM.match(k) and enc(G[k]): o[k]['poly']=enc(G[k])
     out.append(s[pos:st]+json.dumps(o,ensure_ascii=False,separators=(',',':'))); pos=st+ln
 s=''.join(out)+s[pos:]
 open(P,'w').write(s)

@@ -103,14 +103,9 @@ def _addar(key,name,col,polys,minpts=6):
         if len(sp)<minpts: continue
         _AR[f'{key}{"" if k==0 else k}']={'name':name,'note':'confini stimati','col':col,'poly':sp}; k+=1
     return [f'{key}{"" if i==0 else i}' for i in range(k)]
-_ph0=_hr['rep']['ph'][0]
-_AK={}
-_AK['hrrep']=_addar('hrrep','Repubblica Galattica',_hr['hrCol'],_polys(_ph0['y']))
-_AK['hrfr']=_addar('hrfr','Frontiera Galattica',_hr['frCol'],_polys(_ph0['f']),8)
-_AK['hrann']=_addar('hrann','Annessi alla Repubblica',_hr['cols']['a'],_polys(_ph0['a']))
-_AK['hrhutt']=_addar('hrhutt','Spazio Hutt',_hr['cols']['h'],_polys(_ph0['h']))
-for _i,_bk in enumerate(_hr['oz']['blocks']):
-    _AK[f'oz{_bk["k"]}']=_addar(f'oz{_bk["k"]}','Zona di Occlusione, '+_bk['year'],_bk['color'],[pg[0] for pg in _bk['polys']])
+import sys as _sys; _sys.path.insert(0,'/home/claude/build')
+import holo_areas as _ha
+_AR.update(_ha.build(_e))
 _i=s.index('const AREAS={')+len('const AREAS={')
 s=s[:_i]+''.join(f'"{k}":'+_j.dumps(v,ensure_ascii=False,separators=(',',':'))+',' for k,v in _AR.items())+s[_i:]
 
@@ -122,8 +117,14 @@ _add=''
 for sl,_ in _seq:
     mp=_M[sl][0]['map']
     def _exp(m):
-        ks=_r.findall(r"'([^']+)'",m.group(1)); out=[]
-        for x in ks: out+= _AK.get(x,[x])
+        ks=_r.findall(r"'([^']+)'",m.group(1))
+        P=2 if 'oz3' in ks else 1 if 'oz2' in ks else 0
+        out=[f'hr{P}y',f'hr{P}h']
+        if 'hrann' in ks: out+=[f'hr{P}a',f'hr{P}p',f'hr{P}c']
+        if 'hrfr' in ks: out.append(f'hr{P}f')
+        out+=[x for x in ks if x.startswith('oz')]
+        out+=[x for x in ks if x not in ('hrrep','hrfr','hrann','hrhutt') and not x.startswith('oz')]
+        out=[x for x in out if x in _AR or not _r.match(r'hr\d',x)]
         return 'ar:['+','.join(repr(x) for x in out)+']'
     mp=_r.sub(r"ar:\[([^\]]*)\]",_exp,mp)
     for x in _r.findall(r"rt:\[([^\]]*)\]",mp):
