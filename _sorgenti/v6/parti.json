@@ -1,0 +1,92 @@
+[
+ {
+  "n": "I",
+  "t": "La pace di Chandrila",
+  "a": "5 – 7 ABY",
+  "ch": [
+   {
+    "slug": "nuova-concordato"
+   },
+   {
+    "slug": "nuova-fenril"
+   },
+   {
+    "slug": "nuova-phylanx"
+   }
+  ]
+ },
+ {
+  "n": "II",
+  "t": "Il Mandaloriano",
+  "a": "9 ABY",
+  "ch": [
+   {
+    "slug": "nuova-trovatello"
+   },
+   {
+    "slug": "nuova-nevarro"
+   },
+   {
+    "slug": "nuova-ricerca-jedi"
+   },
+   {
+    "slug": "nuova-salvataggio"
+   }
+  ]
+ },
+ {
+  "n": "III",
+  "t": "Tatooine e Mandalore",
+  "a": "9 ABY",
+  "ch": [
+   {
+    "slug": "nuova-daimyo"
+   },
+   {
+    "slug": "nuova-mandalore"
+   },
+   {
+    "slug": "nuova-hutt"
+   }
+  ]
+ },
+ {
+  "n": "IV",
+  "t": "Oltre i confini",
+  "a": "c. 9 ABY",
+  "ch": [
+   {
+    "slug": "nuova-thrawn"
+   },
+   {
+    "slug": "nuova-at-attin"
+   }
+  ]
+ },
+ {
+  "n": "V",
+  "t": "Una nuova generazione",
+  "a": "9 – 19 ABY",
+  "ch": [
+   {
+    "slug": "nuova-accademia"
+   },
+   {
+    "slug": "nuova-kijimi"
+   }
+  ]
+ },
+ {
+  "n": "VI",
+  "t": "L'ombra che ritorna",
+  "a": "21 – 27 ABY",
+  "ch": [
+   {
+    "slug": "nuova-ombra-sith"
+   },
+   {
+    "slug": "nuova-primo-ordine"
+   }
+  ]
+ }
+]
