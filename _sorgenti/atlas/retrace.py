@@ -41,6 +41,7 @@ def tidy(g,r=3,minarea=120):
         holes=[chaikin(h.coords) for h in q.interiors if Polygon(h).area>=minarea]
         ps.append(Polygon(chaikin(q.exterior.coords),holes).buffer(0))
     return unary_union(ps)
+def big(g): return max(g.geoms,key=lambda q:q.area) if isinstance(g,MultiPolygon) else g
 def enc(g,r=3,minarea=120):
     g=tidy(g,r,minarea)
     gs=[x for x in (g.geoms if isinstance(g,MultiPolygon) else [g]) if x.area>20]
@@ -67,6 +68,10 @@ from shapely.geometry import box
 _cx=h2.centroid.x
 _l=unary_union([_l,h2.buffer(8).intersection(box(0,0,_cx,5000))]).difference(h2)
 l2=max(_l.geoms,key=lambda q:q.area) if isinstance(_l,MultiPolygon) else _l
+l2=Polygon(l2.exterior)  # niente buchi dentro la Repubblica
+l2=unary_union([l2,h2]).buffer(12,join_style=1).buffer(-12,join_style=1).difference(h2.buffer(0.5))
+l2=max(l2.geoms,key=lambda q:q.area) if isinstance(l2,MultiPolygon) else l2
+l2=Polygon(l2.exterior)
 out['lgr2']={'name':'Repubblica Galattica, c. 4000 BBY','note':NOTE,'col':'#a77be6','poly':enc(l2)}
 Amw=np.load(SEG+'A_TEA_MandWars_Map.npy'); Ajc=np.load(SEG+'A_TEA_JediCivilWar.npy')
 _mp=json.load(open(SEG+'mand.json'))['mand']; _mand=Polygon(_mp if not isinstance(_mp[0][0],list) else _mp[0]).buffer(0)
@@ -113,8 +118,8 @@ def _g(p):
 HRREP=unary_union([_g(_hc['hr0y']),_g(_hc['hr0a'])]).difference(_g(_hc['hr0h']))
 CN='forma di The Essential Atlas, ritagliata ai confini canon della Repubblica nell\'Alta Repubblica'
 out['crep1']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(er_rep.intersection(HRREP),r=7,minarea=900)}
-out['crep2']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(l2.intersection(HRREP),r=7,minarea=900)}
-out['crep3']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(geom('ge_rep7.png',Mg,toG(Age),minarea=60,eps=0.8).intersection(HRREP),r=7,minarea=900)}
+out['crep2']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(l2.intersection(unary_union([HRREP,h2.buffer(45)])).difference(h2),r=7,minarea=900)}
+out['crep3']={'name':'Repubblica Galattica','note':CN,'col':'#4f8dff','poly':enc(big(geom('ge_rep7.png',Mg,toG(Age),minarea=60,eps=0.8).intersection(unary_union([HRREP,g_h3.buffer(45)])).difference(g_h3).buffer(-3).buffer(3)),r=7,minarea=900)}
 _old=json.load(open('/home/claude/build/lg_areas.json'))
 for k in out:
     if k in _old and not k.startswith('crep'): out[k]['col']=_old[k]['col']

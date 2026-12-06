@@ -500,7 +500,14 @@ def _car(mb,k,a):
 for _a,_l in _CREP.items():
     for _k in _l: mb=_car(mb,_k,_a)
 # Spazio Hutt canon (HOLOMAP: stessi confini dell'Alta Repubblica) nei capitoli intorno al 1000 BBY
-for _k in _CREP['crep3']: mb=_car(mb,_k,'hr0h')
+# Spazio Hutt anche in canon, con la forma dell'Essential Atlas per epoca (il canon non la contraddice)
+for _a,_h in [('crep1','hutt1'),('crep2','hutt2'),('crep3','hutt3')]:
+    for _k in _CREP[_a]:
+        mb=_car(mb,_k,_h)
+        _m=re.search(r"(\n '?%s'?:\{)([^\n]*)\},"%re.escape(_k),mb); _hd=_m.group(2).split('lgm:')[0]
+        if 'hu:' in _hd: _b=_m.group(2).replace(re.search(r'hu:\d',_hd).group(0),'hu:0',1)
+        else: _b=_m.group(2).replace('lab:{}','lab:{},hu:0',1) if 'lab:{}' in _hd else _m.group(2)+',hu:0'
+        mb=mb[:_m.start()]+_m.group(1)+_b+'},'+mb[_m.end():]
 _REPL={'rep1':'lgr1','rep2':'lgr1','rep3':'lgr1','rep4':'lgr2','rep5':'lgr2','rep6':'lgr2','rep7':'lgr3','rep8':'lgr3'}
 _HUL={'rep4':'hutt2','rep5':'hutt2','rep6':'hutt2','rep7':'hutt3','rep8':'hutt3'}
 _HUK=[]
