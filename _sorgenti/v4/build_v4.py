@@ -60,7 +60,8 @@ for _PP in PARTI4:
         elif c.get('slug'): it.append(f"[{_k},{c['t']!r},'{c['slug']}']")
         else: it.append(f"[{_k},{c['t']!r}]")
     _parts.append("\n  {n:'%s',t:%r,a:%r,ch:[%s]}"%(_PP['n'],_PP['t'],_PP['a'],','.join(it)))
-s=s[:_a]+"\n {id:'impero',n:'IV',t:"+repr("Il Regno dell'Impero")+",a:'18 – 1 BBY',c:'%s',parts:["%_ERA4+','.join(_parts)+"]},"+s[_b:]
+s=s.replace("{id:'ribellione',n:'V',t:\"L'Era della Ribellione\",a:'5 BBY – 4 ABY'","{id:'ribellione',n:'V',t:\"L'Era della Ribellione\",a:'0 – 4 ABY'")
+s=s[:_a]+"\n {id:'impero',n:'IV',t:"+repr("Il Regno dell'Impero")+",a:'19 – 1 BBY',c:'%s',parts:["%_ERA4+','.join(_parts)+"]},"+s[_b:]
 
 # CH
 _a=s.index('const CH={'); _b=s.index('\n};',_a); _cb=s[_a:_b]
@@ -130,5 +131,5 @@ if _o.path.exists(_wf):
 s=s.replace("o66:{hu:1,c:'coruscant'","o66:{hu:1,ar:['cw2r','cw2n','cw2x','cw2c','cw2h'],c:'coruscant'",1)
 # INTRO del volume
 if " impero:[" not in s[s.index('const INTRO={'):s.index('const INTRO={')+200000]:
-    s=s.replace('const INTRO={',"const INTRO={\n impero:"+_j.dumps(["Con un discorso e un applauso la Repubblica divenne Impero. Le guerre erano finite, ma la pace promessa dall'Imperatore aveva il volto dei suoi governatori, dei suoi Inquisitori e dei suoi cantieri segreti.","Questo volume segue i diciotto anni del regno di Palpatine: i Jedi in fuga, i cloni messi da parte, le prime cellule di resistenza e la costruzione dell'arma che avrebbe dovuto rendere eterno il suo potere."],ensure_ascii=False)+",",1)
+    s=s.replace('const INTRO={',"const INTRO={\n impero:"+_j.dumps(["Con un discorso e un applauso la Repubblica divenne Impero. Le guerre erano finite, ma la pace promessa dall'Imperatore aveva il volto dei suoi governatori, dei suoi Inquisitori e dei suoi cantieri segreti.","Questo volume segue i primi diciotto anni del regno di Palpatine, fino alla vigilia della battaglia di Yavin: i Jedi in fuga, i cloni messi da parte, le prime cellule di resistenza che diventano un'Alleanza e la costruzione dell'arma che avrebbe dovuto rendere eterno il suo potere."],ensure_ascii=False)+",",1)
 print('V4 capitoli:',len(_seq4))

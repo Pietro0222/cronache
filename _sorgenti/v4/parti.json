@@ -2,16 +2,28 @@
  {
   "n": "I",
   "t": "L'Impero nascente",
-  "a": "18 – 15 BBY",
+  "a": "19 – 15 BBY",
   "ch": [
    {
+    "slug": "impero-maschera"
+   },
+   {
     "slug": "impero-mon-cala"
+   },
+   {
+    "slug": "impero-mercenari"
+   },
+   {
+    "slug": "impero-tantiss"
    },
    {
     "slug": "impero-stardust"
    },
    {
     "slug": "impero-raada"
+   },
+   {
+    "slug": "impero-sottomondo"
    },
    {
     "slug": "impero-spazio-selvaggio"
@@ -34,6 +46,102 @@
    },
    {
     "slug": "impero-olocron"
+   }
+  ]
+ },
+ {
+  "n": "III",
+  "t": "Canaglie e fuggiaschi",
+  "a": "13 – 10 BBY",
+  "ch": [
+   {
+    "slug": "impero-corellia"
+   },
+   {
+    "slug": "impero-fortezza"
+   },
+   {
+    "slug": "impero-gorse"
+   },
+   {
+    "slug": "impero-kessel"
+   }
+  ]
+ },
+ {
+  "n": "IV",
+  "t": "Gli anni dell'attesa",
+  "a": "9 – 6 BBY",
+  "ch": [
+   {
+    "slug": "impero-kenobi"
+   },
+   {
+    "slug": "impero-koboh"
+   },
+   {
+    "slug": "impero-anni-lunghi"
+   }
+  ]
+ },
+ {
+  "n": "V",
+  "t": "Le prime scintille",
+  "a": "5 – 4 BBY",
+  "ch": [
+   {
+    "slug": "impero-ferrix"
+   },
+   {
+    "slug": "impero-spettri"
+   }
+  ]
+ },
+ {
+  "n": "VI",
+  "t": "La ribellione cresce",
+  "a": "4 – 3 BBY",
+  "ch": [
+   {
+    "slug": "impero-malachor"
+   },
+   {
+    "slug": "impero-nozze"
+   },
+   {
+    "slug": "impero-alderaan"
+   }
+  ]
+ },
+ {
+  "n": "VII",
+  "t": "Nasce l'Alleanza",
+  "a": "2 BBY",
+  "ch": [
+   {
+    "slug": "impero-ghorman"
+   },
+   {
+    "slug": "impero-atollon"
+   }
+  ]
+ },
+ {
+  "n": "VIII",
+  "t": "Verso Yavin",
+  "a": "1 BBY",
+  "ch": [
+   {
+    "slug": "impero-liberazione"
+   },
+   {
+    "slug": "impero-luthen"
+   },
+   {
+    "slug": "impero-jedha"
+   },
+   {
+    "slug": "impero-scarif"
    }
   ]
  }
