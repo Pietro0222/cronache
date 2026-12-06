@@ -435,6 +435,8 @@ open(P,'w').write(s); print('MISS3',MISS)
 # Carta unica: nei capitoli presenti in canon e Legends le aree sono le stesse nelle due modalità (quelle col Legends acceso);
 # il Legends aggiunge solo luoghi e rotte. Nelle Nuove Guerre Sith niente Spazio mandaloriano: la carta dell'Atlas non lo mostra.
 s=open(P).read()
+_vv=s[s.index('const VOLS='):]; _vv=_vv[:_vv.index('\n];')]
+_LONLY=set(re.findall(r"\['L',(?:'[^']*'|\"[^\"]*\"),'([\w-]+)'",_vv))  # capitoli solo Legends
 _a=s.index('const MAPS={'); _e=s.index('\n};',_a); _L=s[_a:_e].split('\n')
 for _i,_l in enumerate(_L):
     _m=re.match(r"( '?([\w-]+)'?:\{)(.*)(\},?)$",_l)
@@ -445,6 +447,8 @@ for _i,_l in enumerate(_L):
     _ca=re.search(r"(?<![\w])ar:\[([^\]]*)\]",_h); _la=re.search(r"ar:\[([^\]]*)\]",_t.split('}')[0])
     if _la and _k in ('nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant'):
         _new=re.sub(r",?'mand(_\w+)?'","",_la.group(0)).replace("ar:[,","ar:["); _t=_t.replace(_la.group(0),_new,1); _la=re.search(r"ar:\[([^\]]*)\]",_t.split('}')[0])
+    if _la and not _ca and _k not in _LONLY and _la.group(1).strip():
+        _h=_h.rstrip(',')+','+_la.group(0)+','; _ca=re.search(r"(?<![\w])ar:\[([^\]]*)\]",_h)
     if not (_ca and _la): _L[_i]=_m.group(1)+_h+'lgm:'+_t+_m.group(4); continue
     _h=_h.replace(_ca.group(0),_la.group(0),1)
     _hu=re.search(r"hu:\d",_t.split('}')[0])
