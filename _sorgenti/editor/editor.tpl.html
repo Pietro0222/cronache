@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cronache della Galassia — editor delle carte</title>
+<style>
+:root{--bg:#070b12;--pan:#0e1522;--line:#22304a;--tx:#dbe6f5;--mut:#8796ad;--acc:#ffb85c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+#app{display:grid;grid-template-columns:300px 1fr;height:100%}
+aside{background:var(--pan);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+aside header{padding:12px 14px;border-bottom:1px solid var(--line)}
+aside h1{font-size:15px;margin:0 0 8px}
+input[type=search]{width:100%;padding:7px 9px;border-radius:6px;border:1px solid var(--line);background:#0a1019;color:var(--tx)}
+#list{overflow:auto;flex:1;padding:6px 0}
+.it{padding:7px 14px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;border-left:3px solid transparent}
+.it:hover{background:#132036}
+.it.on{background:#17263f;border-left-color:var(--acc)}
+.it i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:3px}
+.it b{font-weight:600}
+.it small{display:block;color:var(--mut);font-size:12px}
+.it .ed{color:var(--acc);font-size:11px;margin-left:auto}
+#tools{padding:10px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#15223a;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit}
+button:hover{border-color:#3b5580}
+button.on{background:var(--acc);color:#1a1205;border-color:var(--acc)}
+main{position:relative;min-width:0}
+svg{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#help{position:absolute;left:12px;top:10px;background:rgba(14,21,34,.88);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mut);max-width:420px}
+#help b{color:var(--tx)}
+#ctx{position:absolute;right:12px;top:10px;background:rgba(14,21,34,.88);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;max-width:300px;max-height:45%;overflow:auto}
+#ctx label{display:flex;gap:6px;align-items:center;margin:2px 0}
+#out{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:9}
+#out .box{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px;width:min(720px,92vw)}
+#out textarea{width:100%;height:300px;background:#0a1019;color:var(--tx);border:1px solid var(--line);border-radius:6px;font:12px ui-monospace,monospace}
+.lbl{font-size:3px;fill:#cfe3ff;paint-order:stroke;stroke:#070b12;stroke-width:.6px;pointer-events:none}
+@media (max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:42% 58%}aside{border-right:0;border-bottom:1px solid var(--line)}#help{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+ <header><h1>Editor delle carte</h1><input id="q" type="search" placeholder="Cerca area o capitolo"></header>
+ <div id="list"></div>
+ <div id="tools">
+  <div class="row"><button data-m="move" class="on">Sposta punti</button><button data-m="add">Aggiungi punti</button><button data-m="del">Togli punti</button></div>
+  <div class="row"><button id="undo">Annulla</button><button id="reset">Ripristina area</button><button id="simp">Meno punti</button></div>
+  <div class="row"><input id="pq" type="search" placeholder="Cerca pianeta" style="flex:1"></div>
+  <div class="row"><button id="exp" class="on">Esporta le modifiche</button></div>
+ </div>
+</aside>
+<main>
+ <svg id="sv"></svg>
+ <div id="help"><b>Come si usa</b>: scegli un'area a sinistra. Trascina i punti arancioni per spostare il confine; con «Aggiungi punti» clicca su un lato; con «Togli punti» clicca su un punto. Rotella o due dita per lo zoom, trascina lo sfondo per spostarti. Le modifiche restano in questo browser; alla fine premi «Esporta le modifiche» e incolla il testo in chat.</div>
+ <div id="ctx"></div>
+</main>
+</div>
+<div id="out"><div class="box"><p style="margin-top:0">Copia questo testo e incollalo in chat: lo applico alle carte del sito.</p><textarea id="ta" readonly></textarea><div class="row" style="margin-top:8px"><button id="copy" class="on">Copia</button><button id="close">Chiudi</button></div></div></div>
+<script>
+/*DATA*/
+const $=s=>document.querySelector(s),sv=$('#sv'),NS='http://www.w3.org/2000/svg';
+let ED={};try{ED=JSON.parse(localStorage.getItem('cronache-editor')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('cronache-editor',JSON.stringify(ED))}catch(e){}};
+const cur=k=>ED[k]||AR[k].p;
+let sel=null,mode='move',show=new Set(),hist=[];
+// vista
+let vb={x:700,y:450,w:800,h:800};
+const setVB=()=>sv.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+function pt(e){const r=sv.getBoundingClientRect(),s=Math.max(vb.w/r.width,vb.h/r.height),ox=vb.x+(vb.w-r.width*s)/2,oy=vb.y+(vb.h-r.height*s)/2;return [ox+(e.clientX-r.left)*s,oy+(e.clientY-r.top)*s,s]}
+// semplificazione (Douglas-Peucker)
+function dp(P,eps){if(P.length<5)return P;const d=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1e-9,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
+ const f=(a,b,o)=>{let m=0,i=-1;for(let k=a+1;k<b;k++){const v=d(P[k],P[a],P[b]);if(v>m){m=v;i=k}}if(m>eps){f(a,i,o);o.push(P[i]);f(i,b,o)}};const o=[P[0]];f(0,P.length-1,o);o.push(P[P.length-1]);return o}
+function draw(){
+ let g='';
+ for(const k of ['outer','mid','exp','inn','col','core','deep'])g+=`<path d="M${REG[k].map(p=>p.join(' ')).join('L')}Z" fill="none" stroke="#2a3954" stroke-width="${vb.w/700}"/>`;
+ for(const k of show){if(k===sel||!AR[k])continue;for(const r of cur(k))g+=`<path d="M${r.map(p=>p.join(' ')).join('L')}Z" fill="${AR[k].c}" fill-opacity=".15" stroke="${AR[k].c}" stroke-opacity=".7" stroke-width="${vb.w/500}"/>`}
+ if(sel){const c=AR[sel].c;cur(sel).forEach((r,ri)=>{g+=`<path data-r="${ri}" class="edge" d="M${r.map(p=>p.join(' ')).join('L')}Z" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="${vb.w/300}"/>`})}
+ const lw=vb.w;
+ if(lw<900){const step=lw<250?1:lw<500?3:8;let n=0;for(const [nm,x,y] of SY){if(x<vb.x||x>vb.x+vb.w||y<vb.y||y>vb.y+vb.h)continue;if(n++%step)continue;g+=`<circle cx="${x}" cy="${y}" r="${lw/450}" fill="#9fb7d6"/>`;if(lw<500)g+=`<text class="lbl" x="${x+lw/300}" y="${y+lw/500}" style="font-size:${lw/110}px;stroke-width:${lw/700}px">${nm.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`}}
+ if(sel){const rr=vb.w/170;cur(sel).forEach((r,ri)=>r.forEach((p,pi)=>{g+=`<circle data-r="${ri}" data-i="${pi}" class="v" cx="${p[0]}" cy="${p[1]}" r="${rr}" fill="#ffb85c" stroke="#1a1205" stroke-width="${rr/4}"/>`}))}
+ sv.innerHTML=g;setVB();
+}
+function list(){const q=$('#q').value.toLowerCase();$('#list').innerHTML=Object.keys(AR).sort((a,b)=>AR[a].n.localeCompare(AR[b].n)).filter(k=>!q||(k+' '+AR[k].n+' '+AR[k].u.join(' ')).toLowerCase().includes(q)).map(k=>`<div class="it${k===sel?' on':''}" data-k="${k}"><i style="background:${AR[k].c}"></i><div><b>${AR[k].n}</b><small>${k} · ${AR[k].u.length} capitoli: ${AR[k].u.slice(0,4).join(', ')}${AR[k].u.length>4?'…':''}</small></div>${ED[k]?'<span class="ed">modificata</span>':''}</div>`).join('')}
+function ctx(){if(!sel){$('#ctx').innerHTML='';return}$('#ctx').innerHTML='<b>Aree della stessa carta</b>'+AR[sel].o.filter(k=>AR[k]).map(k=>`<label><input type="checkbox" data-s="${k}"${show.has(k)?' checked':''}> <i style="display:inline-block;width:10px;height:10px;background:${AR[k].c}"></i>${AR[k].n}</label>`).join('')}
+function choose(k){sel=k;show=new Set(AR[k].o.filter(x=>AR[x]));const b=cur(k).flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of b){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}const m=Math.max(x1-x0,y1-y0)*.15+20;vb={x:x0-m,y:y0-m,w:x1-x0+2*m,h:y1-y0+2*m};list();ctx();draw()}
+function edit(){if(!ED[sel])ED[sel]=JSON.parse(JSON.stringify(AR[sel].p));hist.push([sel,JSON.stringify(ED[sel])]);if(hist.length>200)hist.shift()}
+$('#list').onclick=e=>{const it=e.target.closest('.it');if(it)choose(it.dataset.k)};
+$('#q').oninput=list;
+$('#ctx').onchange=e=>{const k=e.target.dataset.s;if(!k)return;e.target.checked?show.add(k):show.delete(k);draw()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
+$('#undo').onclick=()=>{const h=hist.pop();if(!h)return;ED[h[0]]=JSON.parse(h[1]);save();choose(h[0])};
+$('#reset').onclick=()=>{if(!sel)return;edit();delete ED[sel];save();list();draw()};
+$('#simp').onclick=()=>{if(!sel)return;edit();ED[sel]=ED[sel].map(r=>{const o=dp(r,vb.w/250);return o.length>=4?o:r});save();list();draw()};
+$('#pq').onchange=()=>{const q=$('#pq').value.toLowerCase().trim();const s=SY.find(x=>x[0].toLowerCase()===q)||SY.find(x=>x[0].toLowerCase().startsWith(q));if(!s)return;vb={x:s[1]-60,y:s[2]-60,w:120,h:120};draw()};
+// trascinamento e zoom
+let drag=null,pans=null;const ptrs=new Map();let pinch=null;
+sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),vb:{...vb}};drag=null;pans=null;return}
+ const t=e.target,[x,y]=pt(e);
+ if(t.classList.contains('v')&&sel){const ri=+t.dataset.r,pi=+t.dataset.i;
+  if(mode==='del'){edit();const r=ED[sel][ri];if(r.length>4)r.splice(pi,1);save();list();draw();return}
+  edit();drag={ri,pi};return}
+ if(t.classList.contains('edge')&&sel&&mode==='add'){const ri=+t.dataset.r;edit();const r=ED[sel][ri];let best=0,bd=1e9;for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1e-9,u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/L)),d=Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy);if(d<bd){bd=d;best=i}}r.splice(best+1,0,[+x.toFixed(1),+y.toFixed(1)]);save();list();draw();return}
+ pans={x:e.clientX,y:e.clientY,vb:{...vb}}});
+sv.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),f=pinch.d/d,cx=pinch.vb.x+pinch.vb.w/2,cy=pinch.vb.y+pinch.vb.h/2;vb={x:cx-pinch.vb.w*f/2,y:cy-pinch.vb.h*f/2,w:pinch.vb.w*f,h:pinch.vb.h*f};draw();return}
+ if(drag){const [x,y]=pt(e);ED[sel][drag.ri][drag.pi]=[+x.toFixed(1),+y.toFixed(1)];draw();return}
+ if(pans){const r=sv.getBoundingClientRect(),s=Math.max(vb.w/r.width,vb.h/r.height);vb.x=pans.vb.x-(e.clientX-pans.x)*s;vb.y=pans.vb.y-(e.clientY-pans.y)*s;setVB()}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(drag){save();list()}drag=null;if(pans){pans=null;draw()}};
+sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+sv.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=pt(e),f=Math.exp(e.deltaY*.0015);vb={x:x-(x-vb.x)*f,y:y-(y-vb.y)*f,w:vb.w*f,h:vb.h*f};draw()},{passive:false});
+$('#exp').onclick=()=>{const o={};for(const k in ED)o[k]=ED[k];$('#ta').value=Object.keys(o).length?'MODIFICHE CARTE '+JSON.stringify(o):'Nessuna modifica.';$('#out').style.display='flex'};
+$('#close').onclick=()=>$('#out').style.display='none';
+$('#copy').onclick=async()=>{const t=$('#ta');t.select();try{await navigator.clipboard.writeText(t.value);$('#copy').textContent='Copiato'}catch(e){document.execCommand&&document.execCommand('copy');$('#copy').textContent='Copiato'}};
+{const b=REG.outer;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of b){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}vb={x:x0-20,y:y0-20,w:x1-x0+40,h:y1-y0+40}}
+list();draw();
+</script>
+</body>
+</html>

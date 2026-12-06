@@ -168,5 +168,13 @@ def _ring(g): g=max(g.geoms,key=lambda q:q.area) if isinstance(g,MultiPolygon) e
 _regx={'huttA':_ring(_can),'midHA':_ring(unary_union([_mid,_can]).buffer(8,join_style=1).buffer(-8,join_style=1)),
        'hutt':_ring(_small),'midH':_ring(unary_union([_mid,_small]).buffer(8,join_style=1).buffer(-8,join_style=1))}
 json.dump(_regx,open('/home/claude/build/atlas/reg_hutt.json','w'))
+# ritocchi a mano di Pietro (editor delle carte): sostituiscono il contorno dell'area e lo dichiarano nella nota
+import os
+_MF='/home/claude/build/atlas/manual.json'
+if os.path.exists(_MF):
+    for _k,_p in json.load(open(_MF)).items():
+        _base=out.get(_k) or json.load(open('/home/claude/build/atlas/manual_base.json')).get(_k)
+        if not _base: print('manuale: area sconosciuta',_k); continue
+        out[_k]=dict(_base,poly=_p if len(_p)>1 else _p[0],note=_base.get('note','')+'; ritoccato a mano da Pietro')
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print('hutt ok',round(_full.area),round(_can.area),round(_small.area))
