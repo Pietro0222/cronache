@@ -88,5 +88,47 @@
     "slug": "nuova-primo-ordine"
    }
   ]
+ },
+ {
+  "n": "VII",
+  "t": "La caduta di Ben Solo",
+  "a": "28 ABY",
+  "ch": [
+   {
+    "slug": "nuova-legami"
+   },
+   {
+    "slug": "nuova-kylo-ren"
+   }
+  ]
+ },
+ {
+  "n": "VIII",
+  "t": "La guerra fredda",
+  "a": "29 – 33 ABY",
+  "ch": [
+   {
+    "slug": "nuova-guerra-fredda"
+   },
+   {
+    "slug": "nuova-resistenza"
+   }
+  ]
+ },
+ {
+  "n": "IX",
+  "t": "La Resistenza",
+  "a": "34 ABY",
+  "ch": [
+   {
+    "slug": "nuova-squadrone-nero"
+   },
+   {
+    "slug": "nuova-colossus"
+   },
+   {
+    "slug": "nuova-vigilia"
+   }
+  ]
  }
 ]

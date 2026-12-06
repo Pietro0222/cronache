@@ -508,3 +508,221 @@ cap('nuova-primo-ordine', 'L\'ombra nelle Regioni Ignote', 'VI',
     <h2>Gli ultimi anni di pace</h2>
     <p>All'accademia di Luke, intorno al {dt('24 ABY')}, Ben Solo faceva sempre più fatica a mostrarsi per quello che era. L'amico Tai gli diceva di non avere paura del giudizio degli altri, perché lo avrebbero accettato com'era. Intorno al {dt('26 ABY')}, sul mondo minerario di Hays Minor, due sorelle, {nm('tico','Paige e Rose Tico')}, si esercitavano sul simulatore di volo della nonna; Rose fece schiantare il caccia virtuale che pilotavano. Intorno al {dt('27 ABY')} C-3PO ricevette un aggiornamento: ormai conosceva quasi sette milioni di forme di comunicazione.</p>
 ''')
+
+# ---------------------------------------------------------------- PARTE VII
+cap('nuova-legami', 'La figlia di Darth Vader', 'VII',
+ "Il Senato è paralizzato dallo scontro fra due partiti, e Leia indaga su un cartello criminale che nasconde qualcosa di più grande. Poi un segreto di famiglia, rivelato davanti a tutto il Senato, distrugge la sua carriera e la spinge a fondare una nuova ribellione.",
+ '28 ABY', 'Hosnian Prime, Bastatha, Ryloth, Sibensko', 'TL#legami-di-sangue-294',
+ [['Bloodline (novel)', 'Bloodline_(novel)'], ['Ransolm Casterfo', 'Ransolm_Casterfo'], ['Carise Sindian', 'Carise_Sindian'], ['Amaxine warriors', 'Amaxine_warriors'], ['Resistance', 'Resistance']],
+ {'hosnian': ['Hosnian Prime', 'Il pianeta su cui sedeva allora il Senato della Nuova Repubblica.'],
+  'populisti': ['Populisti', 'Il partito che voleva lasciare ai singoli mondi la massima autonomia.'],
+  'centristi': ['Centristi', 'Il partito che voleva un governo centrale e un esercito forti.'],
+  'casterfo': ['Ransolm Casterfo', 'Senatore centrista di Riosa, collezionista di cimeli imperiali.'],
+  'di': ['Rinnrivin Di', 'Signore del crimine nikto, a capo di un cartello.'],
+  'greer': ['Greer Sonnel', 'Pilota di Pamarthe, a capo dello staff di Leia.'],
+  'seastriker': ['Joph Seastriker', 'Giovane pilota della Nuova Repubblica.'],
+  'carise': ['Carise Sindian', 'Senatrice centrista, di nascosto agente del Primo Ordine.'],
+  'birren': ['Birren', 'Mondo governato da una delle antiche Case Nobili, imparentata con gli Organa.'],
+  'primo': ['Primo Senatore', 'La carica che il Senato voleva creare per dare alla Repubblica una guida forte.'],
+  'amaxine': ['guerrieri Amaxine', 'Un gruppo paramilitare che prendeva il nome da un antico popolo di guerrieri.'],
+  'garr': ['Tai-Lin Garr', 'Senatore populista, eroe della ribellione.'],
+  'ackbar': ['Ackbar', 'Ammiraglio mon calamari, eroe di Endor.']},
+ 'hosnian', ['hosnian', 'bastatha', 'ryloth', 'sibensko', 'birren'],
+ f'''
+    <h2>Un Senato diviso</h2>
+    <p class="first">Nel {dt('28 ABY')} il Senato della Nuova Repubblica, che allora si riuniva su {nm('hosnian','Hosnian Prime')}, era paralizzato. Da una parte stavano i {nm('populisti','Populisti')}, che volevano lasciare ai singoli mondi la massima autonomia e temevano qualunque potere centrale. Dall'altra i {nm('centristi','Centristi')}, che volevano un governo forte e un esercito, e fra i quali non mancava chi guardava all'Impero con nostalgia. Leia Organa, senatrice e populista, era stanca di vedere ogni proposta bloccata dalla lotta fra i partiti.</p>
+    <p>Durante una cerimonia in onore di Bail Organa e degli altri eroi della Repubblica, un ambasciatore twi'lek chiese aiuto al Senato: il cartello del nikto {nm('di','Rinnrivin Di')} si stava allargando nel suo sistema. Leia accettò di indagare insieme a un giovane senatore centrista di Riosa, {nm('casterfo','Ransolm Casterfo')}, che collezionava cimeli dell'Impero e che lei, all'inizio, detestava. Con loro partirono la capo dello staff di Leia, {nm('greer','Greer Sonnel')}, e il pilota {nm('seastriker','Joph Seastriker')}.</p>
+
+    <h2>Il cartello di Rinnrivin Di</h2>
+    <p>Su {pl('bastatha')} scoprirono che il cartello era più potente e ricco di quanto sembrasse. Di, che incontrarono più tardi su Harloff Minor, rese omaggio a Leia regalandole un olocubo con le immagini di lei che strangolava Jabba l'Hutt. Su {pl('ryloth')} Leia trovò la prova che il cartello riceveva finanziamenti segreti, e che quel denaro ne spiegava la crescita improvvisa. Lavorando insieme, Leia e Casterfo cominciarono a fidarsi l'uno dell'altra.</p>
+    <p>Intanto morì Lord Mellowyn, governatore di {nm('birren','Birren')} e lontano parente di Bail Organa. Il titolo toccava a Leia, che non lo voleva e lo offrì alla senatrice {nm('carise','Carise Sindian')}, una centrista che teneva molto ai titoli nobiliari. Il Senato, intanto, discuteva una proposta dei Centristi: creare la carica di {nm('primo','Primo Senatore')}, un capo con veri poteri esecutivi. Per non lasciarla ai Centristi, i Populisti candidarono Leia.</p>
+    <p>Poco dopo un attentato distrusse l'edificio delle conferenze del Senato. Leia era stata avvertita da un biglietto scritto su un tovagliolo e riuscì a far evacuare la sala, salvando molti politici; l'episodio, ricordato come l'attentato del tovagliolo, avvelenò ancora di più i rapporti fra i partiti. Dietro c'erano la senatrice Sindian e i {nm('amaxine','guerrieri Amaxine')}, che lavoravano per il Primo Ordine: lo scopo era tenere la Repubblica occupata mentre l'Ordine si preparava a presentarsi alla galassia.</p>
+
+    <h2>Il segreto</h2>
+    <p>Su Birren, nella casa di Mellowyn, Carise Sindian trovò un cofanetto di legno con un carillon. Dentro c'era una registrazione segreta di Bail Organa per la figlia: Leia era nata da Padmé Amidala e da Darth Vader. Leia lo sapeva dalla vigilia della battaglia di Endor, ma non l'aveva detto a nessuno, nemmeno a suo figlio. Sindian rivelò la registrazione a Casterfo, che, sentendosi ingannato, si oppose alla candidatura di Leia e rese pubblico il segreto davanti a tutto il Senato.</p>
+    <p>Lo scandalo fu enorme. Leia perse l'appoggio di entrambi i partiti, ritirò la candidatura e lasciò il Senato. Ben Solo, che studiava con Luke lontano da casa, seppe la verità sul nonno dalle notizie, e ne fu sconvolto; Leia avrebbe rimpianto per sempre di non avergliela detta lei.</p>
+
+    <h2>Sibensko</h2>
+    <p>Leia continuò l'indagine da sola, senza più cariche. Con C-3PO, Greer e Joph si infiltrò nella città sottomarina di Di su {pl('sibensko')}, e sotto la città trovò una base militare degli Amaxine. Fu scoperta e attaccata; la salvò Han, arrivato all'ultimo momento, mentre una serie di detonatori termici innescati da una nave abbattuta distruggeva la base. Al posto di Leia i Populisti avevano candidato il senatore {nm('garr','Tai-Lin Garr')}, un eroe della ribellione; poco dopo fu ucciso durante un comizio da Arliz Hadrassian, il capo degli Amaxine. Sindian fece ricadere la colpa su Casterfo, che fu arrestato.</p>
+    <p>Con l'aiuto di Casterfo, Leia dimostrò che gli Amaxine facevano arrivare miliardi di crediti ai pianeti centristi, sospettati di traffici d'armi. Poi rivelò alle Case Nobili di Birren che Sindian aveva tradito il suo giuramento, e lei perse il governo del pianeta. Ma i Centristi non volevano sentir parlare di un nemico nascosto nelle Regioni Ignote, e la Repubblica non aveva un esercito per affrontarlo.</p>
+    <p>Allora Leia fece da sola. In un hangar vuoto riunì vecchi eroi della guerra civile, come l'ammiraglio {nm('ackbar','Ackbar')}, e giovani piloti come Joph Seastriker, e tenne la prima riunione di quella che sarebbe diventata la Resistenza: un piccolo esercito privato, nato per difendere la pace della galassia che la Repubblica non sapeva più proteggere.</p>
+''')
+
+cap('nuova-kylo-ren', 'L\'ascesa di Kylo Ren', 'VII',
+ "Una notte Luke accende la spada sopra il nipote addormentato, e in un istante tutto quello che ha costruito crolla. Il tempio brucia, Ben fugge, e fra i Cavalieri di Ren nasce un nuovo signore del lato oscuro.",
+ '28 ABY', 'Elphrona, Varnak, Mimban', 'TL#l-ascesa-di-kylo-ren-300',
+ [['The Rise of Kylo Ren', 'The_Rise_of_Kylo_Ren'], ['Destruction of Luke Skywalker\'s Jedi Temple', 'Destruction_of_Luke_Skywalker%27s_Jedi_Temple'], ['Kylo Ren', 'Kylo_Ren'], ['Knights of Ren', 'Knights_of_Ren']],
+ {'ben': ['Ben Solo', 'Il figlio di Leia Organa e di Han Solo, allievo di Luke.'],
+  'snoke': ['Snoke', 'Una voce nella Forza che parlava a Ben da quando era bambino.'],
+  'ren': ['Cavalieri di Ren', 'Una banda di guerrieri legati al lato oscuro della Forza.'],
+  'hennix': ['Hennix', 'Allievo di Luke, amico di Ben.'],
+  'voe': ['Voe', 'Allieva di Luke, rivale di Ben.'],
+  'tai': ['Tai', 'Allievo di Luke, amico di Ben.'],
+  'buzzard': ['Night Buzzard', 'La nave dei Cavalieri di Ren.'],
+  'karr': ['Karr Nuq Sin', 'Ragazzo del pianeta Merokia, sensibile alla Forza.']},
+ 'elphrona', ['ossus', 'elphrona', 'varnak', 'mimban'],
+ f'''
+    <h2>La notte del tempio</h2>
+    <p class="first">Luke avvertiva da tempo un'oscurità crescente nel nipote. Nel {dt('28 ABY')}, una notte, entrò nella sua capanna mentre {nm('ben','Ben Solo')} dormiva e guardò nella sua mente. Quello che vide lo spaventò, e in un attimo di debolezza, di cui si sarebbe pentito per sempre, accese la spada laser sopra il ragazzo. Ben si svegliò e vide lo zio con la lama accesa. Il loro rapporto finì lì.</p>
+    <p>Ben chiamò con la Forza un fulmine, che incendiò il tempio. Chi era dentro morì. Tre allievi, {nm('hennix','Hennix')}, {nm('tai','Tai')} e {nm('voe','Voe')}, erano fuori e si salvarono. Non credettero al racconto di Ben, secondo cui Luke aveva cercato di ucciderlo nel sonno, e lo affrontarono; Hennix fu ferito gravemente. Ben fuggì e trovò rifugio in una stazione spaziale degli Amaxine. Lì la voce di {nm('snoke','Snoke')}, che lo seguiva da quando era bambino, diventò il suo maestro.</p>
+
+    <h2>I Cavalieri di Ren</h2>
+    <p>Ben tornò su {pl('elphrona')}, all'avamposto jedi dove aveva visto per l'ultima volta i {nm('ren','Cavalieri di Ren')}. Trovò la maschera del loro capo, Ren, e la usò per parlargli: i Cavalieri erano sul pianeta {pl('varnak')}. In quel momento arrivarono Voe, Tai e Hennix. Nello scontro Ben spinse Voe giù da una rupe; lei usò la Forza per attutire la caduta, ma Hennix, credendola morta, scagliò la spada contro Ben. Ben la deviò, e Hennix fu ucciso dalla sua stessa lama. Ben rinchiuse Tai e Voe nell'avamposto facendo crollare su di loro colonne e statue.</p>
+    <p>Su Varnak trovò i Cavalieri. Per entrare fra loro bisognava togliere la vita a qualcuno, una «buona morte», come la chiamava Ren. Ben non fu accolto subito, ma, per la sua forza nel lato oscuro e per la raccomandazione di Snoke, gli fu permesso di viaggiare con loro. Sul {pl('mimban','Satellite Minerario di Mimban')} i Cavalieri cercavano una reliquia; Ben la trovò entrando con la Forza nella mente di un prigioniero. Tai e Voe, liberatisi, arrivarono ad affrontarlo ancora. Ben uccise Tai spezzandogli il collo con la Forza.</p>
+    <p>Ren, convinto che Ben non avesse niente di speciale, lo sfidò. Pieno di rabbia, Ben lo abbatté e prese il comando dei Cavalieri. Disse a Voe che non sarebbe mai diventata una Jedi, perché non c'era più nessuno che potesse addestrarla, e la uccise a sangue freddo con la lama rossa di Ren.</p>
+
+    <h2>Kylo Ren</h2>
+    <p>A bordo della {nm('buzzard','<i>Night Buzzard</i>')}, la nave dei Cavalieri, Ben rivendicò l'eredità oscura che lo perseguitava. Fece sanguinare il cristallo kyber della sua spada e ne modificò l'impugnatura, finché la lama non divenne come lui: fredda, scura, instabile. Accese la nuova lama rossa e si diede un nuovo nome: Kylo Ren, apprendista di Snoke, che si faceva chiamare Leader Supremo e guidava in segreto il Primo Ordine.</p>
+    <p>Negli anni seguenti, nel sistema di Rarlech, Snoke completò il suo addestramento. Kylo si era fatto un elmo, e Snoke ne fu scontento: secondo lui Kylo ci si nascondeva dietro, o fingeva di essere Darth Vader. Lo mandò anche su Dagobah, dove Kylo dovette sconfiggere le visioni del proprio passato; uccise un'immagine che somigliava a Luke e, nella sua rabbia, distrusse la grotta.</p>
+    <p>Luke, sconvolto dalla distruzione del tempio e dalla perdita del nipote, sparì. Si diceva che fosse andato in esilio, e nessuno sapeva dove. Leia, rimasta sola con la Resistenza, intorno al {dt('28 ABY')} reclutò fra gli altri il generale Larma D'Acy; l'incrociatore <i>Raddus</i> e la nave <i>Anodyne</i> si unirono alla sua flotta. Nello stesso anno, sul pianeta Merokia, un ragazzo di tredici anni, {nm('karr','Karr Nuq Sin')}, scoprì che toccando certi oggetti aveva visioni: era sensibile alla Forza.</p>
+''')
+
+# ---------------------------------------------------------------- PARTE VIII
+cap('nuova-guerra-fredda', 'La guerra fredda', 'VIII',
+ "Il Primo Ordine esce allo scoperto e si prende i cantieri di Corellia, mentre la Repubblica finge di non vedere. Nella galassia senza Jedi, cacciatori di reliquie, ragazzi sensibili alla Forza e una rigattiera di Jakku vivono le loro piccole storie all'ombra della guerra che si avvicina.",
+ '29 – 33 ABY', 'Corellia, Jakku, Batuu, Merokia, Takodana', 'TL#l-eta-della-resistenza-nemici-generale-hux-307',
+ [['First Order', 'First_Order'], ['Brendol Hux', 'Brendol_Hux'], ['Force Collector', 'Force_Collector'], ['Mika Grey', 'Mika_Grey'], ['C-3PO', 'C-3PO']],
+ {'primo': ['Primo Ordine', 'L\'organizzazione militare nata dai superstiti dell\'Impero nelle Regioni Ignote.'],
+  'armitage': ['Armitage Hux', 'Figlio di Brendol Hux, generale del Primo Ordine.'],
+  'brendol': ['Brendol Hux', 'Generale del Primo Ordine, responsabile dell\'addestramento.'],
+  'phasma': ['Phasma', 'Capitano del Primo Ordine, comandante degli assaltatori.'],
+  'bazine': ['Bazine Netal', 'Mercenaria e spia, maestra dei travestimenti.'],
+  'mika': ['Mika Grey', 'Archeologa e cacciatrice di tesori sensibile alla Forza.'],
+  'rey': ['Rey', 'Rigattiera di Jakku, abbandonata dai genitori da bambina.'],
+  'karr': ['Karr Nuq Sin', 'Ragazzo del pianeta Merokia, sensibile alla Forza.'],
+  'maz': ['Maz Kanata', 'Antichissima piratessa, padrona di un castello su Takodana.'],
+  'finn': ['FN-2187', 'Assaltatore del Primo Ordine, rapito da bambino.'],
+  'corsaro': ['Corsaro Cremisi', 'Il capitano pirata Sidon Ithano.'],
+  'kix': ['Kix', 'Medico clone della Repubblica, rimasto in sonno criogenico dalle Guerre dei Cloni.'],
+  'zillo': ['zillo', 'Gigantesca bestia dalla pelle quasi indistruttibile.'], 'starkiller': ['base Starkiller', 'Un pianeta delle Regioni Ignote trasformato dal Primo Ordine in base e in arma.'], 'bb8': ['BB-8', 'Piccolo droide astromeccanico sferico.']},
+ 'corellia', ['corellia', 'jakku', 'batuu', 'merokia', 'takodana', 'vargos', 'iktotch'],
+ f'''
+    <h2>Il Primo Ordine esce allo scoperto</h2>
+    <p class="first">Nel {dt('29 ABY')} il {nm('primo','Primo Ordine')} si presentò alla galassia. La Repubblica lo trattò come un problema minore: un gruppo di nostalgici ai margini dello spazio conosciuto, troppo debole per preoccupare. In realtà l'Ordine cresceva in fretta. Saccheggiava le risorse di interi mondi, scavandoli a cielo aperto, e intorno al 29 ABY si impadronì dei celebri cantieri navali di {pl('corellia')}, dove cominciò a costruire la sua flotta. La sua propaganda raccontava di liberare i popoli; quando annunciò di aver liberato un campo di lavoro sulla luna di {pl('iktotch')}, quel campo era in realtà suo.</p>
+    <p>Dentro l'Ordine la lotta per il potere era feroce. Nel {dt('30 ABY')} morì il generale {nm('brendol','Brendol Hux')}; la causa ufficiale rimase «sconosciuta». Solo anni dopo si sarebbe saputo che lo aveva avvelenato {nm('phasma','Phasma')}, con il veleno di un coleottero di Parnassos. Il figlio di Brendol, {nm('armitage','Armitage Hux')}, ne prese il posto.</p>
+    <p>Intanto, intorno al 29 ABY, Han e Leia si separarono. Han tornò a girare la galassia come contrabbandiere, con Chewbacca, cercando il <i>Millennium Falcon</i>, che gli era stato rubato. Intorno al 31 ABY Han e Chewbacca finirono su {pl('batuu')} per un giorno della Vita, attirati dalla banda Kanjiklub che voleva riscuotere un vecchio debito di Han; si salvarono alleandosi con la padrona della cantina, Oga Garra, che comandava la malavita del pianeta.</p>
+
+    <h2>Cercatori</h2>
+    <p>In una galassia senza Jedi, gli oggetti della Forza attiravano molti cercatori. Nel 29 ABY la mercenaria {nm('bazine','Bazine Netal')} accettò da un cliente anonimo di recuperare una valigetta dalla cripta dell'ex assaltatore imperiale Jor Tribulus. Intorno al {dt('31 ABY')} l'archeologa {nm('mika','Mika Grey')} cominciò a cercare reliquie dei Sith, sperando di tenerle lontane da chi le avrebbe usate per dominare gli altri; intorno al 33 ABY, sul mondo di {pl('vargos','Vargos Nove')}, incontrò per la prima volta i Predoni del Primo Ordine, una squadra scelta che cercava proprio quelle reliquie per Kylo Ren.</p>
+    <p>Nel {dt('32 ABY')} {nm('karr','Karr Nuq Sin')}, che aveva ormai diciassette anni, fuggì da {pl('merokia')} con l'amica Maize Raynshi a bordo di uno yacht rubato al Primo Ordine, deciso a scoprire la verità sui Jedi. Su {pl('jakku')}, a Niima, trovò il <i>Millennium Falcon</i> abbandonato, e toccando un vecchio drone d'addestramento ebbe una visione. Su {pl('takodana')}, nel castello di {nm('maz','Maz Kanata')}, toccò la medaglia di Yavin di Luke e un braccio che era appartenuto a C-3PO, e vide il passato di Luke e Anakin Skywalker.</p>
+    <p>Nel 33 ABY il pirata {nm('corsaro','Corsaro Cremisi')}, seguendo il segnale di una vecchia nave separatista, trovò in una capsula criogenica un soldato clone della Repubblica, {nm('kix','Kix')}, rimasto addormentato dai tempi delle Guerre dei Cloni; Kix entrò nel suo equipaggio.</p>
+
+    <h2>Jakku</h2>
+    <p>Su Jakku viveva {nm('rey','Rey')}, la bambina abbandonata anni prima, ormai cresciuta. Recuperava pezzi dai relitti delle navi della battaglia di Jakku e li vendeva al rigattiere Unkar Plutt per qualche razione. Viveva nella carcassa di un AT-AT, a cui aveva aggiunto un generatore, e intorno al 31 ABY si era costruita una slitta con il pezzo di una capsula di salvataggio. Imparò da sola a pilotare con un simulatore di volo recuperato; quando Plutt fu rapito da una banda di predoni in cerca di una mappa, fu lei a salvarlo, fingendosi una creatura del deserto con dei vecchi comunicatori.</p>
+
+    <h2>Assaltatori e generali</h2>
+    <p>Nel 33 ABY l'assaltatore {nm('finn','FN-2187')} fu messo a pulire i pavimenti della {nm('starkiller','base Starkiller')}, e dovette affrontare un'infestazione sul ponte nove. Quando scoprì che i lavori avevano sconvolto la vita di alcune creature alate del posto, le portò di nascosto in salvo su una luna di rifiuti. Il droide {nm('bb8','BB-8')}, che più tardi sarebbe diventato il compagno di Poe Dameron, intanto liberava droidi maltrattati.</p>
+    <p>Lo stesso anno Kylo Ren e Armitage Hux precipitarono su un mondo dell'Orlo, sabotati da un sottoposto. Mentre Kylo era svenuto, Hux conquistò la fiducia dell'unica abitante, Bylsma, un'anziana di Alderaan, raccontandole storie della caduta dell'Impero; con la scusa di chiedere aiuto per il figlio della principessa Leia chiamò il Primo Ordine, e poi indicò il pianeta come bersaglio di prova per l'arma della base Starkiller. Nello Spazio Selvaggio Kylo trattò con i Benathy, che razziavano i mondi vicini; il loro re, Kristoff, lo insultò, e un guerriero del Primo Ordine lo uccise con le sue guardie. Nella battaglia comparve il dio dei Benathy, una bestia {nm('zillo','zillo')}, che inghiottì Kylo; lui ne uscì tagliandogli la gola dall'interno, e i Benathy si piegarono al Primo Ordine.</p>
+''')
+
+cap('nuova-resistenza', 'I ribelli rinascono', 'VIII',
+ "La Repubblica non vuole vedere il pericolo, e i suoi migliori piloti cominciano a passare alla Resistenza di Leia. Fra loro c'è Poe Dameron, che porta con sé tutto il suo squadrone.",
+ '33 ABY', 'D\'Qar, Taul, Takodana', 'TL#l-eta-della-resistenza-eroi-poe-dameron-303',
+ [['Resistance', 'Resistance'], ['Poe Dameron', 'Poe_Dameron'], ['Amilyn Holdo', 'Amilyn_Holdo'], ['Star Wars Special: C-3PO', 'Star_Wars_Special:_C-3PO']],
+ {'resistenza': ['Resistenza', 'L\'organizzazione militare privata fondata da Leia Organa contro il Primo Ordine.'],
+  'poe': ['Poe Dameron', 'Pilota della Nuova Repubblica, figlio di Shara Bey e di Kes Dameron.'],
+  'holdo': ['Amilyn Holdo', 'Vice ammiraglio, vecchia amica di Leia.'],
+  'nunb': ['Nien Nunb', 'Pilota sullustano, veterano di Endor.'],
+  'dqar': ['D\'Qar', 'Il pianeta della base principale della Resistenza.'],
+  'snap': ['Snap Wexley', 'Pilota e ricognitore della Resistenza, figlio di Norra Wexley.'],
+  'omr1': ['O-MR1', 'Droide protocollare del Primo Ordine.'],
+  'ackbar': ['Ackbar', 'Ammiraglio mon calamari, eroe di Endor.'],
+  'prana': ['re Prana', 'Collezionista di creature.'], 'jsquad': ['Squadriglia J', 'Un gruppo di allievi piloti della Resistenza.']},
+ 'd-qar', ['d-qar'],
+ f'''
+    <h2>Il pilota ribelle</h2>
+    <p class="first">Nel {dt('33 ABY')} i rapporti dei servizi segreti mostravano chiaramente che il Primo Ordine si preparava alla guerra, e che la Repubblica non faceva nulla. La vice ammiraglio {nm('holdo','Amilyn Holdo')}, amica di Leia, e il pilota {nm('nunb','Nien Nunb')} si infiltrarono in una stazione della Repubblica per trovare le prove di quell'inerzia. Fuggirono su una nave rubata, inseguiti dallo Squadrone Rapier della Repubblica, guidato da un giovane pilota, {nm('poe','Poe Dameron')}, e lo seminarono in un campo di asteroidi.</p>
+    <p>Poco dopo Poe e il suo squadrone risposero a una chiamata di soccorso di un mercantile e furono attaccati da caccia TIE del Primo Ordine. Disobbedendo agli ordini, Poe andò da solo in un sistema remoto a cercare il mercantile, e vi scoprì una flotta del Primo Ordine in crescita. La Repubblica non volle muoversi. Allora Poe passò alla {nm('resistenza','Resistenza')}: Leia stessa lo reclutò con tutto lo Squadrone Rapier, che si trasferì sull'incrociatore <i>Echo of Hope</i>. Nella sua prima azione, l'operazione Saber Strike, Poe catturò lo yacht <i>Hevurion Grace</i> per raccogliere informazioni sul suo proprietario, il senatore Erudo Ro-Kiintor, sospettato di collaborare con il Primo Ordine.</p>
+
+    <h2>D'Qar</h2>
+    <p>La base principale della Resistenza era su {nm('dqar','D\'Qar')}. Lì Leia, controvoglia, cominciò a dettare le sue memorie alla droide protocollare PZ-4CO, che aveva impiegato quarantaquattro giorni a convincerla. La Resistenza reclutava anche ragazzi: il pilota {nm('snap','Snap Wexley')} portò alla base l'orfano Mattis Banz, che a quattordici anni voleva diventare pilota e fu assegnato alla {nm('jsquad','Squadriglia J')} degli allievi.</p>
+    <p>Il Primo Ordine catturò l'ammiraglio {nm('ackbar','Ackbar')}. Per trovarlo C-3PO viaggiava su una nave della Resistenza che precipitò sul pianeta Taul; sopravvissero solo alcuni droidi, fra cui un droide del Primo Ordine catturato, {nm('omr1','O-MR1')}, che sapeva dove fosse Ackbar. Lungo il cammino verso un segnale di soccorso i droidi morirono uno dopo l'altro; O-MR1 si sacrificò per far arrivare C-3PO al segnale e si sciolse sotto la pioggia acida, lasciando solo un braccio rosso. C-3PO lo montò al posto del suo, in suo onore. Grazie all'informazione, Ackbar fu salvato prima che il Primo Ordine potesse giustiziarlo.</p>
+    <p>Han Solo, intanto, aveva accettato da un collezionista di creature, {nm('prana','re Prana')}, il trasporto di alcuni pericolosi rathtar, a bordo del suo grosso cargo, l'<i>Eravana</i>.</p>
+''')
+
+# ---------------------------------------------------------------- PARTE IX
+cap('nuova-squadrone-nero', 'Lo Squadrone Nero', 'IX',
+ "Leia affida a Poe Dameron una squadriglia scelta con una missione: trovare l'esploratore Lor San Tekka, che forse sa dove si nasconde Luke. Sulle loro tracce c'è un vecchio nemico, Terex, che ha ritrovato il suo posto nel Primo Ordine.",
+ '34 ABY', 'Ovanis, Megalox, Kaddak, Spalex, Cato Neimoidia', 'TL#poe-dameron-vol-1-squadriglia-nera-304',
+ [['Poe Dameron (comic series)', 'Poe_Dameron_(comic_series)'], ['Black Squadron', 'Black_Squadron'], ['Terex', 'Terex'], ['Oddy Muva', 'Oddy_Muva'], ['Lor San Tekka', 'Lor_San_Tekka']],
+ {'nero': ['Squadrone Nero', 'La squadriglia scelta di Poe Dameron.'],
+  'tekka': ['Lor San Tekka', 'Esploratore devoto alla Forza, vecchio amico di Leia e di Luke.'],
+  'oddy': ['Oddy Muva', 'Tecnico dello Squadrone Nero.'],
+  'terex': ['Terex', 'Ex assaltatore imperiale, capo della Banda Ranc, ora agente del Primo Ordine.'],
+  'grakkus': ['Grakkus', 'Hutt collezionista di reliquie jedi, chiuso in prigione.'],
+  'bb8': ['BB-8', 'Il droide astromeccanico di Poe.'],
+  'malarus': ['Malarus', 'Comandante del Primo Ordine.'],
+  'suralinda': ['Suralinda Javos', 'Ex giornalista, amica di Poe.'],
+  'lulo': ['L\'ulo L\'ampar', 'Pilota duros, vecchio amico di Shara Bey e di Kes Dameron.'],
+  'tico': ['Paige e Rose Tico', 'Sorelle di Hays Minor, entrate nella Resistenza.']},
+ 'kaddak', ['ovanis', 'megalox-beta', 'kaddak', 'abednedo', 'spalex', 'jaelen', 'cato-neimoidia', 'd-qar'],
+ f'''
+    <h2>La missione</h2>
+    <p class="first">Nel {dt('34 ABY')} Leia incaricò Poe di formare lo {nm('nero','Squadrone Nero')} per trovare {nm('tekka','Lor San Tekka')}, l'esploratore che forse sapeva dove fosse finito Luke. Poe scelse quattro piloti, Snap Wexley, L'ulo L'ampar, Jessika Pava e Karé Kun, e un tecnico, {nm('oddy','Oddy Muva')}. Non sapeva che Oddy era costretto a fare la spia: {nm('terex','Terex')}, l'ex assaltatore diventato capo della Banda Ranc, era ora un agente del Primo Ordine e teneva come schiava la moglie di Oddy, Sowa Chuan.</p>
+    <p>Grazie a un segnalatore che Oddy aveva nascosto sulla sua nave, Terex seguì Poe dovunque. Sul pianeta {pl('ovanis')} la comunità religiosa della Crèche rivelò a Poe che San Tekka era andato a trovare {nm('grakkus','Grakkus')} l'Hutt nella prigione di {pl('megalox-beta','Megalox')}. Lo squadrone entrò nella prigione, si fece strada fra i detenuti e liberò l'hutt in cambio di informazioni. Tornato su D'Qar, Poe capì con Leia che fra loro c'era un traditore.</p>
+
+    <h2>Kaddak</h2>
+    <p>Terex tese una trappola. Fingendo di lasciare il Primo Ordine per riprendersi la sua vecchia banda su {pl('kaddak')}, fece arrivare alla Resistenza, tramite un droide spia catturato, la notizia che il droide aveva informazioni sul Leader Supremo Snoke. Poe, {nm('bb8','BB-8')}, Oddy e C-3PO andarono a prenderlo e caddero nell'agguato; scaricarono nel droide la personalità del vecchio droide da combattimento di Snap, Mr. Bones, che fece strage dei Ranc. Oddy, che intanto aveva ritrovato la moglie a bordo della <i>Carrion Spike</i>, prese il controllo della nave e la fece sparare contro ogni nave senza segnale della Resistenza; poi fuggì con Sowa e gli altri prigionieri. L'ulo morì proteggendo una delle capsule.</p>
+    <p>Un incrociatore del Primo Ordine distrusse le navi dei Ranc e la <i>Carrion Spike</i>, e Terex fu fatto prigioniero dal suo stesso comando. Poe convinse il comandante {nm('malarus','Malarus')} a lasciarlo andare, mentre lo Squadrone Nero, in orbita, minacciava di trasmettere lo scontro alla Repubblica. Phasma punì Terex facendogli impiantare un congegno cibernetico che lo costringeva a obbedire. Su D'Qar la Resistenza celebrò un funerale per L'ulo con una bara vuota; Poe lo paragonò a un Jedi, la cui memoria resta anche quando il corpo scompare.</p>
+
+    <h2>Spalex</h2>
+    <p>Per far cambiare idea alla Repubblica servivano prove. Leia chiamò {nm('suralinda','Suralinda Javos')}, una ex giornalista, che propose di filmare i crimini del Primo Ordine. Sul pianeta {pl('spalex')} Suralinda, Karé e Jessika videro gli assaltatori sterminare un villaggio per prendersi dei cristalli; aprirono il fuoco e furono catturate. Oddy, intanto, era stato preso da Terex insieme alla moglie su {pl('abednedo')}; Poe e Snap, attirati da false informazioni, finirono prigionieri sull'incrociatore di Malarus. Terex, vincendo per un momento il suo impianto, fece fuggire Oddy, e Oddy liberò Poe e Snap. Sopra Spalex rubò un caccia TIE e lo lanciò contro l'incrociatore, morendo per distruggerlo: aveva tradito la causa per amore, ma morì da pilota. I droni di Suralinda colpirono i soldati a terra, e lo squadrone tornò a casa.</p>
+
+    <h2>La corsa per San Tekka</h2>
+    <p>Poe scoprì che il Primo Ordine spediva esplosivi su {pl('jaelen')} nascosti fra le merci civili. Lor San Tekka fu arrestato su {pl('cato-neimoidia','Cato Neimoidia')} mentre cercava di rubare un manufatto dal palazzo del barone Paw Maccon. Grazie alle informazioni di Grakkus, C-3PO lo seppe; Leia creò un diversivo fingendo di voler depositare nel caveau una collezione di abiti di Naboo, e Poe, nascosto fra gli abiti, liberò San Tekka. Terex lo catturò di nuovo e, superando il suo impianto, offrì al Primo Ordine il prigioniero in cambio della libertà; poi lo abbandonò in una tuta spaziale nella Grande Nebulosa di Forveen, lasciando che Primo Ordine e Resistenza se lo contendessero. Lo trovò lo Squadrone Nero. Leia lo mise subito al lavoro: con la sua esperienza di esploratore, poteva aiutare a ritrovare Luke.</p>
+    <p>Prima che la guerra ricominciasse, Snap e Karé si sposarono, e Leia celebrò le nozze. Le sorelle {nm('tico','Paige e Rose Tico')} lasciarono Hays Minor, che il Primo Ordine stava devastando con bombardieri modificati in cerca di minerali, e raggiunsero la Resistenza, dove furono assegnate al bombardiere <i>Cobalt Hammer</i>. Poco dopo seppero che il loro pianeta era stato distrutto, con tutti quelli che conoscevano. Furono tentate da una missione suicida di vendetta; Leia le aiutò a rinunciarvi.</p>
+''')
+
+cap('nuova-colossus', 'Le spie della Resistenza', 'IX',
+ "Su una stazione di rifornimento in mezzo all'oceano, un giovane pilota della Repubblica fa la spia per Poe. Su Parnassos un'altra agente scopre il passato di Phasma. Leia raccoglie prove su prove, ma il Senato continua a non ascoltare.",
+ '34 ABY', 'Castilon, Parnassos, D\'Qar', 'TL#resistance-312',
+ [['Star Wars Resistance', 'Star_Wars_Resistance'], ['Kazuda Xiono', 'Kazuda_Xiono'], ['Colossus', 'Colossus'], ['Vi Moradi', 'Vi_Moradi'], ['Phasma (novel)', 'Phasma_(novel)']],
+ {'kaz': ['Kazuda Xiono', 'Pilota della Repubblica, figlio di un senatore, diventato spia della Resistenza.'],
+  'colossus': ['Colossus', 'Una grande stazione di rifornimento sull\'oceano del pianeta Castilon.'],
+  'assi': ['Assi', 'I piloti scelti che difendevano il Colossus.'],
+  'doza': ['Doza', 'Capitano del Colossus, ex imperiale.'],
+  'torra': ['Torra Doza', 'La figlia del capitano, pilota degli Assi.'],
+  'pyre': ['Pyre', 'Comandante del Primo Ordine.'],
+  'synara': ['Synara San', 'Pirata infiltrata sul Colossus.'],
+  'vi': ['Vi Moradi', 'Spia della Resistenza, nome in codice Starlight.'],
+  'cardinal': ['Cardinal', 'Capitano del Primo Ordine, rivale di Phasma.'],
+  'jsquad': ['Squadriglia J', 'Un gruppo di allievi piloti della Resistenza.']},
+ 'castilon', ['castilon', 'tehar', 'parnassos', 'd-qar', 'atterra', 'refnu'],
+ f'''
+    <h2>Il Colossus</h2>
+    <p class="first">Nel {dt('34 ABY')} un pilota della Repubblica, {nm('kaz','Kazuda Xiono')}, portò a Poe le prove che il Primo Ordine preparava un attacco alla Repubblica. Poe lo reclutò come spia e lo mandò, con BB-8, sul {nm('colossus','Colossus')}, una grande stazione di rifornimento sull'oceano di {pl('castilon')}, con il compito di scoprire chi vi collaborasse con il Primo Ordine. Kaz si fece assumere come meccanico da una squadra di corse, il Team Fireball, guidata da Jarek Yeager, un veterano della ribellione.</p>
+    <p>La stazione era protetta dagli {nm('assi','Assi')}, piloti scelti al servizio del capitano {nm('doza','Doza')}, un ex imperiale, e di sua figlia {nm('torra','Torra')}. Gli attacchi dei pirati di Kragan Gorr, aiutati da una loro infiltrata, {nm('synara','Synara San')}, si facevano sempre più audaci; dietro c'era anche Phasma, che voleva rendere la stazione bisognosa di protezione. In una ricognizione nelle Regioni Ignote Kaz e Poe trovarono la Stazione Theta Black, una base abbandonata dove il Primo Ordine estraeva un minerale per i blaster; Phasma la distrusse con tutte le prove, e Kaz si salvò per poco.</p>
+    <p>Quando gli Assi non bastarono più, Doza accettò di incontrare il comandante {nm('pyre','Pyre')} e chiese la protezione del Primo Ordine per salvare la figlia. Il Primo Ordine organizzò con i pirati il rapimento di Torra per poi «salvarla», e Doza dovette accettare i soldati dell'Ordine sulla stazione. Fu l'inizio dell'occupazione. Kaz rubò un'asta dati da un assaltatore, travestendosi con la sua armatura: conteneva la mappa di un sistema con le navi del Primo Ordine in assetto di guerra. Il Colossus sarebbe stato un perfetto porto di rifornimento per la loro flotta.</p>
+
+    <h2>Starlight</h2>
+    <p>Leia aveva altre spie. {nm('vi','Vi Moradi')}, nome in codice Starlight, doveva scoprire chi comandava davvero il Primo Ordine. Su Parnassos incontrò Siv, che aveva conosciuto Phasma e le raccontò il suo passato; promise di tornare a prendere lei e la sua bambina. In un sistema vicino Vi fu catturata dal capitano {nm('cardinal','Cardinal')}, che diffidava di Phasma e la interrogò di nascosto. In cambio della libertà Vi gli raccontò tutta la storia di Phasma, compresa la verità sulla morte di Brendol Hux, il mentore di Cardinal.</p>
+    <p>Cardinal stordì Vi e andò da Armitage Hux per denunciare Phasma. Hux gli rivelò di essere stato lui a ordinarle di uccidere il padre, e lo minacciò. Cardinal affrontò Phasma e fu gravemente ferito; Vi lo salvò, sperando di convincerlo a disertare, e i due fuggirono insieme.</p>
+
+    <h2>Le prove non bastano</h2>
+    <p>La Resistenza cercava anche alleati. Il bombardiere <i>Cobalt Hammer</i> salvò dai caccia del Primo Ordine una piccola nave di profughi di {pl('atterra')}, che chiesero aiuto per il loro movimento di ribellione, Bravo Rising; con altri equipaggi distrusse la base dei pirati del settore Cassander. Su D'Qar un droide della {nm('jsquad','Squadriglia J')} scoprì che il pilota Jo Jerjerrod, capo degli allievi, parlava con i genitori, che erano del Primo Ordine; Jo, fedele alla Resistenza, gli fece cancellare la memoria. Leia temeva che la parola dei suoi agenti non sarebbe mai bastata a convincere il Senato della Repubblica ad agire.</p>
+''')
+
+cap('nuova-vigilia', 'La vigilia', 'IX',
+ "Lor San Tekka trova la mappa per raggiungere Luke, e Leia manda Poe a prenderla. Il Primo Ordine, che ha ormai finito la sua arma, si prepara a colpire. Su un asteroide minerario un giovane assaltatore si rifiuta per la prima volta di sparare.",
+ '34 ABY', 'Vodran, Pillio, Atterra, Pressy\'s Tumble', 'TL#phasma-314',
+ [['Battlefront II: Resurrection', 'Star_Wars_Battlefront_II'], ['Del Meeko', 'Del_Meeko'], ['Strike at Pressy\'s Tumble', 'Strike_at_Pressy%27s_Tumble'], ['J-Squadron', 'J-Squadron']],
+ {'jsquad': ['Squadriglia J', 'Un gruppo di allievi piloti della Resistenza.'],
+  'meeko': ['Del Meeko', 'Ex pilota della Squadra Inferno, marito di Iden Versio.'],
+  'hask': ['Gideon Hask', 'Ex pilota della Squadra Inferno, ora agente del Primo Ordine.'],
+  'iden': ['Iden Versio', 'Ex comandante della Squadra Inferno, passata alla ribellione dopo Endor.'],
+  'finn': ['FN-2187', 'Assaltatore del Primo Ordine, rapito da bambino.'],
+  'tekka': ['Lor San Tekka', 'Esploratore devoto alla Forza, vecchio amico di Leia e di Luke.']},
+ 'pressylla', ['vodran', 'atterra', 'refnu', 'pressylla', 'd-qar', 'jakku'],
+ f'''
+    <h2>Rifornimenti per Atterra</h2>
+    <p class="first">Nel {dt('34 ABY')} la Resistenza cominciò ad aiutare apertamente i ribelli di {pl('atterra')}. Leia approvò cinque lanci di rifornimenti con i bombardieri; le sorelle Tico e altri membri della Resistenza allestirono una base provvisoria sul pianeta {pl('refnu')}, e il primo lancio riuscì. In ricognizione nel sistema di Atterra, Rose e Paige videro il Primo Ordine gettare nel mare acido i corpi dei prigionieri, dopo averli lasciati soffocare nello spazio.</p>
+    <p>Per punire gli errori della {nm('jsquad','Squadriglia J')}, l'ammiraglio Ackbar mandò gli allievi a cercare rifornimenti su {pl('vodran')}. Lì Mattis Banz e Lorica Demaris furono catturati dal Primo Ordine; Jo Jerjerrod e il droide AG-90 finsero di passare dalla parte dei loro carcerieri. Jo, rimasto fedele alla Resistenza, non diede al comandante Wanten nessuna informazione vera e lavorò con il droide per liberare i compagni.</p>
+
+    <h2>Il progetto Resurrection</h2>
+    <p>{nm('meeko','Del Meeko')}, che con la moglie {nm('iden','Iden Versio')} aveva lasciato l'Impero dopo Endor, indagava su un progetto segreto del Primo Ordine. Fu catturato sul pianeta Pillio dalle forze di sicurezza al servizio dell'Ordine. Kylo Ren lo torturò entrando nella sua mente per sapere dove fosse Lor San Tekka. Poi Meeko si trovò davanti un vecchio compagno della Squadra Inferno, {nm('hask','Gideon Hask')}, ora agente del Primo Ordine; lo implorò di lasciare in pace Iden, e Hask lo giustiziò.</p>
+
+    <h2>La mappa</h2>
+    <p>{nm('tekka','Lor San Tekka')} fece sapere a Leia di aver trovato una mappa che portava a Luke. Leia mandò Poe a prenderla. Poe passò dal Colossus a recuperare BB-8, e prima di partire per Jakku accompagnò Kaz nel sistema di Dassal, dove trovarono i resti di planetoidi svuotati e un sole spento; un droide sonda del Primo Ordine li scoprì, e fuggirono a stento.</p>
+    <h2>Pressy's Tumble</h2>
+    <p>Intanto, sull'asteroide minerario di {pl('pressylla','Pressy\'s Tumble')}, Phasma mandò la squadra di {nm('finn','FN-2187')} a uccidere degli agenti della Repubblica che, diceva, sabotavano le miniere. I soldati trovarono invece minatori affamati e feriti, in sciopero. Phasma ordinò di ucciderli tutti. FN-2187 non riuscì a premere il grilletto.</p>
+''')
