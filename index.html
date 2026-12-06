@@ -12794,8 +12794,8 @@ const drawMap=svg=>{const M0=MAPS[svg.dataset.map];if(!M0)return;
  const DL=[[M.dots,M.dl,M.dc],[M.dots2,M.dl2,M.dc2]].filter(x=>x[0]);
  const leg=[...DL.map(x=>`<li><i style="background:${x[2]};width:7px;height:7px;border-radius:50%"></i>${esc(x[1])}</li>`),...[...new Set((M.ar||[]).map(k=>`<li><i style="background:${AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>${esc(AREAS[k].name)}</li>`))],...(M.rt||[]).map(k=>`<li><i style="background:${ROUTES[k].col};height:3px"></i>${esc(k)}</li>`)].join('')+((M.ar||[]).length?'<li class="lnote">Confini stimati</li>':'');
  const fig=svg.closest('.map');let ul=fig.querySelector('.leg');if(leg){if(!ul){ul=document.createElement('ul');ul.className='leg';fig.appendChild(ul)}ul.innerHTML=leg}else if(ul)ul.remove();
- const lv=M.lv??7;
- let g=GALB+REGC.filter(x=>x[0]=='hutt'?M.hu:x[1]<=lv).map(([k,,c])=>`<path d="M${ps(REG[k=='mid'&&M.hu?'midH':k])}Z" fill="${c}" fill-opacity="${(M.ar||[]).length?0:.13}" stroke="${(M.ar||[]).length?'#9fb0c8':c}" stroke-opacity="${(M.ar||[]).length?.22:.55}" stroke-width="1" stroke-linejoin="round"/>`).join('')+ex;
+ const lv=M.lv??7;const HU=M.hu||(!LG()&&(M.ar||[]).some(k=>/^(hr\dh|cw\dh|gcw\dh|nr\dh)/.test(k)));
+ let g=GALB+REGC.filter(x=>x[0]=='hutt'?HU:x[1]<=lv).map(([k,,c])=>`<path d="M${ps(REG[k=='mid'&&HU?'midH':k])}Z" fill="${c}" fill-opacity="${(M.ar||[]).length?0:.13}" stroke="${(M.ar||[]).length?'#9fb0c8':c}" stroke-opacity="${(M.ar||[]).length?.22:.55}" stroke-width="1" stroke-linejoin="round"/>`).join('')+ex;
  g+=DL.map(x=>x[0].map(q=>{const [a,c]=gp(q[0],q[1]);return `<circle cx="${a.toFixed(1)}" cy="${c.toFixed(1)}" r="3" fill="${x[2]}" opacity=".9"><title>${esc(q[2])}</title></circle>`}).join('')).join('');
  /* etichette senza sovrapposizioni: si prova la posizione migliore fra otto */
  const fs=13,boxes=P.map(p=>({x:p.xy[0]-7,y:p.xy[1]-7,w:14,h:14})),hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;

@@ -405,5 +405,9 @@ for _sl in ['guerre-mandaloriane','guerra-civile-jedi']:
     _a=s.index('const MAPS={'); _m=re.search(r"\n '?%s'?:\{c:[^\n]*"%_sl,s[_a:])
     if _m:
         _l=_m.group(0); _n=re.sub(r",?'mand(_\w+)?'","",_l).replace("ar:[,","ar:["); s=s[:_a+_m.start()]+_n+s[_a+_m.end():]
+# sottoimpressione: in canon, se la carta ha uno Spazio Hutt, la regione Hutt di HOLOMAP compare e l'Orlo Intermedio le gira attorno
+rep(" const lv=M.lv??7;"," const lv=M.lv??7;const HU=M.hu||(!LG()&&(M.ar||[]).some(k=>/^(hr\\dh|cw\\dh|gcw\\dh|nr\\dh)/.test(k)));")
+rep("x[0]=='hutt'?M.hu:x[1]<=lv","x[0]=='hutt'?HU:x[1]<=lv")
+rep("REG[k=='mid'&&M.hu?'midH':k]","REG[k=='mid'&&HU?'midH':k]")
 open(P,'w').write(s)
 print('MANCANTI:',MISS)
