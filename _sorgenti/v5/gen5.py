@@ -711,7 +711,7 @@ cap('ribellione-cenere', 'Operazione Cenere', 'X',
   'dauntless': ['Dauntless', 'Star Destroyer imperiale.'],
   'meeko': ['Del Meeko', 'Pilota della Squadra Inferno.'],
   'hask': ['Gideon Hask', 'Pilota della Squadra Inferno.'],
-  'quell': ['Yrica Quell', 'Pilota dell\'Ala Ombra, un reparto imperiale di caccia.'],
+  'quell': ['Yrica Quell', 'Pilota dello Shadow Wing, un reparto imperiale di caccia.'],
   'keize': ['Soran Keize', 'Maggiore imperiale, mentore di Quell.'],
   'soruna': ['Sosha Soruna', 'Regina di Naboo.'],
   'hess': ['Valin Hess', 'Generale imperiale.']},
@@ -725,19 +725,19 @@ cap('ribellione-cenere', 'Operazione Cenere', 'X',
     <p>Poi la squadra scoprì che il prossimo bersaglio era {pl('vardos')}, il pianeta della famiglia Versio. Iden affrontò il padre, che attivò comunque i satelliti. Iden e Meeko si rifiutarono di uccidere i civili; {nm('hask','Gideon Hask')} li accusò di tradimento, e ricevette l'ordine di ucciderli. I due fuggirono e si arresero all'Alleanza. Interrogati da Lando sulla rotta per Naboo, accettarono di unirsi ai ribelli per abbattere i satelliti.</p>
 
     <h2>Nacronis</h2>
-    <p>L'Ala Ombra, un reparto di caccia imperiali, partecipò all'operazione su molti pianeti. Su {pl('nacronis')} la pilota {nm('quell','Yrica Quell')} scortò i bombardieri che sganciarono gli ordigni: una tempesta grande come il pianeta cancellò ogni forma di vita. Quell fu sopraffatta dal rimorso, e il suo mentore, il maggiore {nm('keize','Soran Keize')}, le consigliò di disertare per la Nuova Repubblica invece di combattere dalla parte di chi aveva perso.</p>
+    <p>Lo Shadow Wing, un reparto di caccia imperiali, partecipò all'operazione su molti pianeti. Su {pl('nacronis')} la pilota {nm('quell','Yrica Quell')} scortò i bombardieri che sganciarono gli ordigni: una tempesta grande come il pianeta cancellò ogni forma di vita. Quell fu sopraffatta dal rimorso, e il suo mentore, il maggiore {nm('keize','Soran Keize')}, le consigliò di disertare per la Nuova Repubblica invece di combattere dalla parte di chi aveva perso.</p>
 
     <h2>Naboo</h2>
     <p>Dallo Star Destroyer <i>Torment</i>, il capitano Lerr Duvat lanciò i satelliti climatici su {pl('naboo')}: incendi e inondazioni devastarono il pianeta, e le comunicazioni furono interrotte. Leia arrivò con Shara Bey per cercare alleati. Con la regina {nm('soruna','Sosha Soruna')} riattivarono dei vecchi caccia N-1 e salirono in orbita ad attaccare i satelliti; i piloti erano in inferiorità finché non arrivarono Lando, Nien Nunb, Shriv Suurgav e la flotta ribelle. Iden e Meeko combatterono con loro. Altrove, il generale imperiale {nm('hess','Valin Hess')} guidò un attacco sul pianeta {pl('burnin-konn','Burnin Konn')} che cancellò un'intera città e sacrificò migliaia dei suoi stessi soldati.</p>
     <p>Iden e Meeko, intanto, cercarono di catturare Hask in un deposito di carburante, ma lui li aspettava; per fuggire scatenarono una reazione a catena che distrusse tre Star Destroyer. Su {pl('takodana')} Han e Chewbacca incontrarono un disertore imperiale, Ralsius Paldora, che in cambio di asilo consegnò dati sulle armi nascoste dell'Impero e sulla situazione di Kashyyyk.</p>
 ''')
 
-cap('ribellione-alfabeto', "L'Ala Ombra e lo Squadrone Alfabeto", 'X',
- "La Nuova Repubblica crea uno squadrone di piloti disertori e ribelli per dare la caccia all'Ala Ombra. Su Akiva, intanto, un gruppo di sbandati scopre una riunione segreta dei capi imperiali.",
+cap('ribellione-alfabeto', 'Lo Shadow Wing e l\'Alphabet Squadron', 'X',
+ "La Nuova Repubblica crea uno squadrone di piloti disertori e ribelli per dare la caccia allo Shadow Wing. Su Akiva, intanto, un gruppo di sbandati scopre una riunione segreta dei capi imperiali.",
  '4 ABY', 'Pandem Nai, Akiva, Galitan', 'TL#squadrons-266',
  [['Yrica Quell', 'Yrica_Quell'], ['Alphabet Squadron (novel)', 'Alphabet_Squadron_(novel)'], ['Star Wars: Squadrons', 'Star_Wars:_Squadrons'], ['Gallius Rax', 'Gallius_Rax']],
  {'adan': ['Caern Adan', 'Agente dei servizi segreti della Nuova Repubblica.'],
-  'alfabeto': ['Squadrone Alfabeto', 'Squadrone di caccia di modelli diversi, uno per ogni lettera.'],
+  'alfabeto': ['Alphabet Squadron', 'Squadrone di caccia di modelli diversi, uno per ogni lettera.'],
   'tensent': ['Nath Tensent', 'Pilota ribelle, ex imperiale.'],
   'norra': ['Norra Wexley', 'Pilota ribelle originaria di Akiva.'],
   'sinjir': ['Sinjir Rath Velus', 'Ex ufficiale imperiale disertore.'],
@@ -747,9 +747,9 @@ cap('ribellione-alfabeto', "L'Ala Ombra e lo Squadrone Alfabeto", 'X',
   'starhawk': ['Progetto Starhawk', 'Piano per costruire una nuova nave da guerra con i resti degli Star Destroyer.']},
  'akiva', ['harkrova', 'abednedo', 'pandem-nai', 'akiva', 'galitan', 'sevarcos', 'vulpinus-nebula'],
  f'''
-    <h2>Lo Squadrone Alfabeto</h2>
-    <p class="first">Leia, su Ajan Kloss, cominciò ad addestrarsi come Jedi con Luke, imparando a usare la Forza e la spada laser. Smise quando sentì che il cammino dei Jedi avrebbe portato alla morte del figlio che aspettava. La pace, intanto, svaniva: i resti dell'Impero attaccarono altri dodici pianeti. Un agente della Nuova Repubblica, {nm('adan','Caern Adan')}, formò per dare la caccia all'Ala Ombra lo {nm('alfabeto','Squadrone Alfabeto')}, cinque piloti su cinque caccia diversi. Ne fece parte Yrica Quell, che aveva disertato dopo Nacronis senza rivelare il suo ruolo nel massacro. Ne prese il comando Hera Syndulla.</p>
-    <p>La prima missione, recuperare dei prigionieri su {pl('abednedo')}, fallì: i TIE distrussero il trasporto e i prigionieri morirono. Sulla luna di {pl('harkrova')}, in un antico tempio dei Jedi, i piloti ebbero visioni misteriose, e Quell non riuscì a legare con loro. L'Ala Ombra prese il controllo di Orbital One, una stazione di estrazione di gas sopra {pl('pandem-nai','Pandem Nai')}. Lo Squadrone Alfabeto la mise all'angolo; {nm('tensent','Nath Tensent')} salì sulla stazione e uccise il comandante che conosceva il passato di Quell; l'attacco fece esplodere i serbatoi e i rottami precipitarono verso il pianeta, e i piloti dovettero disintegrarli per salvare la popolazione. Adan scoprì il segreto di Quell, ma non la denunciò: in cambio voleva la sua obbedienza.</p>
+    <h2>L'Alphabet Squadron</h2>
+    <p class="first">Leia, su Ajan Kloss, cominciò ad addestrarsi come Jedi con Luke, imparando a usare la Forza e la spada laser. Smise quando sentì che il cammino dei Jedi avrebbe portato alla morte del figlio che aspettava. La pace, intanto, svaniva: i resti dell'Impero attaccarono altri dodici pianeti. Un agente della Nuova Repubblica, {nm('adan','Caern Adan')}, formò per dare la caccia allo Shadow Wing l' {nm('alfabeto','Alphabet Squadron')}, cinque piloti su cinque caccia diversi. Ne fece parte Yrica Quell, che aveva disertato dopo Nacronis senza rivelare il suo ruolo nel massacro. Ne prese il comando Hera Syndulla.</p>
+    <p>La prima missione, recuperare dei prigionieri su {pl('abednedo')}, fallì: i TIE distrussero il trasporto e i prigionieri morirono. Sulla luna di {pl('harkrova')}, in un antico tempio dei Jedi, i piloti ebbero visioni misteriose, e Quell non riuscì a legare con loro. Lo Shadow Wing prese il controllo di Orbital One, una stazione di estrazione di gas sopra {pl('pandem-nai','Pandem Nai')}. L'Alphabet Squadron la mise all'angolo; {nm('tensent','Nath Tensent')} salì sulla stazione e uccise il comandante che conosceva il passato di Quell; l'attacco fece esplodere i serbatoi e i rottami precipitarono verso il pianeta, e i piloti dovettero disintegrarli per salvare la popolazione. Adan scoprì il segreto di Quell, ma non la denunciò: in cambio voleva la sua obbedienza.</p>
 
     <h2>Akiva</h2>
     <p>In missione nell'Orlo Esterno a cercare imperiali, Wedge Antilles fu catturato da un raggio traente e portato da Rae Sloane, ormai ammiraglio, nel palazzo del Satrapo su {pl('akiva')}. Lì Sloane riunì il Consiglio Futuro dell'Impero, i capi superstiti che dovevano decidere che cosa farne. Le navi della Repubblica mandate a cercare Wedge furono distrutte; dalla squadra d'assalto si salvò soltanto il sergente maggiore Jom Barell.</p>
