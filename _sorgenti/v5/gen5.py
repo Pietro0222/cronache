@@ -780,7 +780,7 @@ cap('ribellione-kashyyyk', 'Debito di vita', 'XI',
  {'rax': ['Gallius Rax', 'Ammiraglio imperiale, il vero capo dell\'Impero dopo Endor.'],
   'ombra': ['Consiglio Ombra', 'Il governo segreto dell\'Impero creato da Rax.'],
   'mothma': ['Mon Mothma', 'Cancelliera della Nuova Repubblica.'],
-  'lumpy': ['Lumpawarrump', 'Figlio di Chewbacca.'],
+  'lumpy': ['Lumpawaroo', 'Figlio di Chewbacca.'],
   'acoliti': ['Accoliti dell\'Oltre', 'Gruppo di fanatici del lato oscuro.']},
  'kashyyyk', ['kashyyyk', 'irudiru', 'chandrila', 'kuat', 'velusia', 'devaron', 'corellia', 'bespin', 'jakku'],
  f'''
@@ -789,7 +789,7 @@ cap('ribellione-kashyyyk', 'Debito di vita', 'XI',
     <p>Nell'Impero comandava ormai {nm('rax','Gallius Rax')}. Creò un governo segreto, il {nm('ombra','Consiglio Ombra')}, con Sloane come capo di facciata, e rivelò al Consiglio l'esistenza di cinque flotte imperiali nascoste. Su {pl('velusia')} Leia e la cancelliera {nm('mothma','Mon Mothma')} incontrarono Mas Amedda per discutere la resa dell'Impero, mentre Sloane, che si faceva passare per l'informatore segreto della Repubblica, diceva di volere la pace. La guerra continuava: per settimane la Repubblica combatté e vinse a {pl('kuat')}, dove gli Ala-B del tenente Gina Moonsong distrussero un centro di comando; sul pianeta Nag Ubdur i soldati della Repubblica caddero in un'imboscata, e gli imperiali in ritirata massacrarono gli abitanti di un villaggio.</p>
 
     <h2>La liberazione</h2>
-    <p>Norra trovò Han su {pl('irudiru','Irudiru')}, e con la sua squadra lo aiutò a liberare Chewbacca e gli altri prigionieri della nave prigione <i>Ashmead's Lock</i>. Han fu catturato di nuovo, e lo salvarono Leia, Evaan Verlaine, Ackbar, Wedge e lo Squadrone Phantom. Kashyyyk fu liberato dal controllo imperiale; Chewbacca guidò i wookiee contro gli ultimi presìdi e salvò il figlio, {nm('lumpy','Lumpawarrump')}.</p>
+    <p>Norra trovò Han su {pl('irudiru','Irudiru')}, e con la sua squadra lo aiutò a liberare Chewbacca e gli altri prigionieri della nave prigione <i>Ashmead's Lock</i>. Han fu catturato di nuovo, e lo salvarono Leia, Evaan Verlaine, Ackbar, Wedge e lo Squadrone Phantom. Kashyyyk fu liberato dal controllo imperiale; Chewbacca guidò i wookiee contro gli ultimi presìdi e salvò il figlio, {nm('lumpy','Lumpawaroo')}.</p>
 
     <h2>Il giorno della Liberazione</h2>
     <p>Su {pl('chandrila')}, durante il discorso di Mon Mothma per il giorno della Liberazione, i prigionieri della <i>Ashmead's Lock</i> aprirono il fuoco sui capi della Repubblica: Rax li aveva trasformati in assassini, controllandoli con degli impianti. Fra loro c'era Brentin Wexley, il marito di Norra, che sparò a Mon Mothma. Grazie a Norra la cancelliera fu soltanto ferita. Il generale Crix Madine fu dato per morto. Sloane, disgustata, decise di uccidere Rax; Brentin, ormai libero, si unì a lei. Scoprì che Rax era nato su {pl('jakku')} e partì per trovarlo.</p>
