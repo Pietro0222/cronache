@@ -72,9 +72,10 @@ out['hutt1']={'name':'Spazio Hutt, c. 22.000 BBY','note':NOTE,'col':'#3fd46a','p
 h2=geom('gsw_hutt.png',Tg)
 out['hutt2']={'name':'Spazio Hutt, c. 4000 BBY','note':NOTE,'col':'#3fd46a','poly':enc(h2)}
 hm=json.load(open('/home/claude/build/atlas/atlas_polys_hm.json'))
-# Repubblica e galassia civilizzata: contorno rosso della carta della Grande Guerra Sith (maschera chiusa e riempita), senza Spazio Hutt e Nucleo Profondo
+# Repubblica e galassia civilizzata: contorno rosso della carta della Grande Guerra Sith (maschera chiusa e riempita), senza Spazio Hutt
 _R0=json.load(open(SEG+'reg_regions.json'))
-l2=geom('gsw_civ_na.png',Tg,minarea=3000).difference(h2.buffer(0.5)).difference(Polygon(_R0['deep']).buffer(0))
+l2=geom('gsw_civ_na.png',Tg,minarea=3000).difference(h2.buffer(0.5))  # con la parte del Nucleo Profondo che la carta include
+l2=unary_union([l2,er_rep.intersection(Polygon(_R0['deep']).buffer(0))]).buffer(2,join_style=1).buffer(-2,join_style=1)  # i mondi del Nucleo Profondo già della Repubblica nel 22.000 BBY restano suoi
 l2=l2.buffer(3,join_style=1).buffer(-3,join_style=1)
 out['lgr2']={'name':'Repubblica e galassia civilizzata, c. 4000 BBY','note':NOTE+': «aree ampiamente esplorate dalla Repubblica»','col':'#a77be6','poly':enc(l2)}
 Amw=np.load(SEG+'A_TEA_MandWars_Map.npy'); Ajc=np.load(SEG+'A_TEA_JediCivilWar.npy')
@@ -217,6 +218,20 @@ if os.path.exists(_MF):
         _base=out.get(_k) or json.load(open('/home/claude/build/atlas/manual_base.json')).get(_k)
         if not _base: print('manuale: area sconosciuta',_k); continue
         out[_k]=dict(_base,poly=_p if len(_p)>1 else _p[0],note=_base.get('note','')+'; ritoccato a mano da Pietro')
+# mondi che Wookieepedia assegna all'impero (categorie dei pianeti) ma che stanno fuori dal ricalco: piccolo intorno di ciascuno, fuso con l'area
+def _GP(v):
+    d=0;t=v
+    while isinstance(t,list): t=t[0];d+=1
+    return unary_union([Polygon(p).buffer(0) for p in ([v] if d==2 else v)])
+def _EP(g):
+    R=[[[round(a,1),round(b,1)] for a,b in q.exterior.coords] for q in (g.geoms if isinstance(g,MultiPolygon) else [g]) if q.area>20]
+    return R[0] if len(R)==1 else R
+def _addw(k,names,why):
+    pts=[_Pt(_S0[n]).buffer(9) for n in names if n in _S0]
+    g=unary_union([_GP(out[k]['poly'])]+pts).buffer(6,join_style=1).buffer(-6,join_style=1)
+    out[k]['poly']=_EP(g); out[k]['note']=out[k].get('note','')+'; '+why
+_addw('revan',['axxila','botajef','dantooine','iridonia','ord-cestus','ruuria','taris','vinsoth'],"aggiunti i mondi che Wookieepedia dà all'Impero di Revan fuori dall'area dell'Atlas")
+_addw('huttemp',['bimmisaari','boonta','kintan','klatooine','sriluur','vodran'],"aggiunti i mondi che Wookieepedia dà all'Impero Hutt fuori dall'area ricalcata")
 # dopo i ritocchi: la Repubblica della guerra civile jedi non entra nell'Impero di Revan né nello Spazio Hutt
 def _G(v):
     d=0;x=v
@@ -229,7 +244,14 @@ out['lgr2j']['poly']=_E(_G(out['lgr2j']['poly']).difference(_G(out['revan']['pol
 # Repubblica dopo il Trattato di Coruscant: forma del 4000 BBY senza i territori dell'Impero (anche dopo i ritocchi)
 out['lgr2gg']=dict(out['lgr2'],name='Repubblica Galattica',poly=_E(_G(out['lgr2']['poly']).difference(_G(out['sithgg']['poly'])).difference(_G(out['hutt2']['poly']))))
 out['lgr2cw']=dict(out['lgr2'],name='Repubblica Galattica, dopo il Trattato di Coruscant',poly=_E(_G(out['lgr2']['poly']).difference(_G(out['sithcw']['poly'])).difference(_G(out['hutt2']['poly']))))
-out['lgr3f']=dict(out['lgr3p'],poly=_E(_G(out['lgr3p']['poly']).union(_G(out['hutt3']['poly'])).difference(_G(out['hutt2']['poly'])).buffer(1).buffer(-1)),name='Repubblica Galattica, prima delle Nuove Guerre Sith',note='stima: stessa estensione della Repubblica e dello spazio conteso della carta delle Nuove Guerre Sith (The Essential Atlas)')
+from shapely.geometry import box as _bx2
+_h2g=_G(out['hutt2']['poly']); _cx2=_h2g.centroid.x
+_b2=_h2g.bounds
+_l3f=_G(out['lgr3p']['poly']).union(_G(out['hutt3']['poly']).difference(_h2g).intersection(_bx2(0,_b2[1],_cx2,_b2[3]))).difference(_h2g)  # la Repubblica prende solo la fascia a ovest lasciata libera dallo Spazio Hutt più piccolo
+_b2=_h2g.bounds
+_l3f=_l3f.difference(_bx2(_cx2,_b2[1],5000,_b2[3]))  # niente Repubblica a est dello Spazio Hutt
+_l3f=max(_l3f.geoms,key=lambda q:q.area) if isinstance(_l3f,MultiPolygon) and False else _l3f
+out['lgr3f']=dict(out['lgr3p'],poly=_E(_l3f.buffer(1).buffer(-1)),name='Repubblica Galattica, prima delle Nuove Guerre Sith',note='stima: stessa estensione della Repubblica e dello spazio conteso della carta delle Nuove Guerre Sith (The Essential Atlas)')
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print('hutt ok',round(_full.area),round(_can.area),round(_small.area))
