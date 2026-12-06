@@ -56,6 +56,12 @@ def build(E):
             if q in ph:
                 e = enc_rings(union_rings(rings_of(ph[q])))
                 if e: A[f'cw{i+1}{q}'] = {'name': cw['names'][q], 'note': 'confini di HOLOMAP', 'col': cw['cols'][q], 'poly': e}
+    gw = E['gcw']
+    for i, ph in enumerate(gw['ph']):
+        for q in 'eh':
+            if q in ph:
+                e = enc_rings(union_rings(rings_of(ph[q])))
+                if e: A[f'gcw{i+1}{q}'] = {'name': gw['names'][q], 'note': 'confini di HOLOMAP', 'col': gw['cols'][q], 'poly': e}
     # Repubblica prima della secessione: unione di Repubblica, Confederazione, contesi e neutrali (fase 1)
     ph = cw['ph'][0]
     e = enc_rings(union_rings([p for q in 'rcxn' for p in rings_of(ph[q])]))

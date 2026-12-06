@@ -91,7 +91,8 @@ for sl,_ in _seq3:
         ks=_r.findall(r"'([^']+)'",m.group(1)); out=[]
         if 'prerep' in ks: out+=['prerep','cw1h']
         if 'cwrep' in ks: out+=[f'cw{_ph3}{q}' for q in 'rnxch']
-        out+=[x for x in ks if x not in ('prerep','prehutt','cwrep','cwcis','cwx')]
+        if 'gcw' in ks: out+=['gcw1e','gcw1h']
+        out+=[x for x in ks if x not in ('prerep','prehutt','cwrep','cwcis','cwx','gcw')]
         return 'ar:['+','.join(repr(x) for x in out)+']'
     mp=_r.sub(r"ar:\[([^\]]*)\]",_exp3,mp)
     for x in _r.findall(r"rt:\[([^\]]*)\]",mp):
@@ -127,6 +128,13 @@ if _o.path.exists(_wf):
         _wb=_r.sub(r"\n '%s':\[[^\n]*"%_r.escape(k),'',_wb)
         _wb=_wb.replace('const WATCH={','const WATCH={'+f"\n '{k}':"+_j.dumps(v,ensure_ascii=False)+',',1)
     s=s[:_a]+_wb+s[_b:]
+s=s.replace("o66:{hu:1,c:'coruscant'","o66:{hu:1,ar:['cw2r','cw2n','cw2x','cw2c','cw2h'],c:'coruscant'",1)
 print('V3 capitoli:',len(_seq3))
 _a=s.index('<section class="view" id="v-ordine-66"'); _b=s.index('</section>',_a)
-s=s[:_a]+s[_a:_b].replace('<span>Capitolo 14<b>','<span>Capitolo 17<b>').replace('Capitolo 16<b>Il Nuovo','Capitolo 19<b>Il Nuovo')+s[_b:]
+_seg=s[_a:_b]
+_pi=_seg.index('<div class="pager">'); _pj=_seg.index('</div>',_pi)
+_sl=[c.get('slug') for _PP in PARTI3 for c in _PP['ch']]; _ix=_sl.index('ordine-66')
+_pv,_nx=_sl[_ix-1],_sl[_ix+1]
+_t=lambda x:_M3[x][0]['title'] if x in _M3 else x
+_seg=_seg[:_pi]+f'<div class="pager">\n      <a href="#{_pv}">Capitolo <data class="cn" data-s="{_pv}"></data><b>{_t(_pv)}</b></a>\n      <a class="nx" href="#{_nx}">Capitolo <data class="cn" data-s="{_nx}"></data><b>{_t(_nx)}</b></a>\n    '+_seg[_pj:]
+s=s[:_a]+_seg+s[_b:]

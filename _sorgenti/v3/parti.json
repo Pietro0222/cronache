@@ -117,20 +117,51 @@
   "a": "19 BBY",
   "ch": [
    {
-    "t": "La battaglia di Coruscant"
+    "t": "La battaglia di Coruscant",
+    "slug": "caduta-coruscant-battaglia"
    },
    {
-    "t": "Utapau"
+    "t": "L'assedio di Mandalore",
+    "slug": "caduta-assedio-mandalore"
    },
    {
-    "t": "Il Cancelliere smascherato"
+    "t": "La tentazione di Anakin",
+    "slug": "caduta-tentazione"
+   },
+   {
+    "t": "Utapau",
+    "slug": "caduta-utapau"
+   },
+   {
+    "t": "Il Cancelliere smascherato",
+    "slug": "caduta-cancelliere"
    },
    {
     "t": "L'Ordine 66",
     "slug": "ordine-66"
    },
    {
-    "t": "Il Nuovo Ordine"
+    "t": "Il Nuovo Ordine",
+    "slug": "caduta-nuovo-ordine"
+   }
+  ]
+ },
+ {
+  "n": "VI",
+  "t": "Una galassia nell'ombra",
+  "a": "19 BBY",
+  "ch": [
+   {
+    "t": "I cloni difettosi",
+    "slug": "caduta-cloni-difettosi"
+   },
+   {
+    "t": "Il Signore Oscuro",
+    "slug": "caduta-signore-oscuro"
+   },
+   {
+    "t": "I sopravvissuti",
+    "slug": "caduta-sopravvissuti"
    }
   ]
  }
