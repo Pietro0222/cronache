@@ -108,7 +108,8 @@ AR={'mondi-fondatori':['rge1','tion25','hutt1','zyg'],
  'pius-dea':['rge4p','hutt12w'],
  'tapani':['rge5','hutt12t'],
  'mandalore-grande':['rge5h','hutt2'],'crociate-mandaloriane':['rge5w','hutt2w'],
- 'ascendenza':['rge6w','hutt2w','chiss'],'centanni-oscurita':['rge6w','sithemp','hutt2w','chiss'],'tempio-coruscant':['rge6','sithemp','hutt2','chiss'],'qel-droma':['rge6','sithemp','hutt2','chiss']}
+ 'ascendenza':['rge6w','hutt2w','chiss'],'centanni-oscurita':['rge6w','sithemp','hutt2w','chiss']}
+AR.update({'tempio-coruscant':['r16tempiocoruscant', 'sithemp', 'hutt2', 'chiss'],'qel-droma':['r16qeldroma', 'sithemp', 'hutt2', 'chiss'],'guerre-jedi-sith':['r16guerrejedisith', 'hutt2', 'sithemp', 'chiss'],'restaurazione':['r16restaurazione', 'hutt2', 'sithemp', 'chiss'],'guerre-mandaloriane':['r16guerremandaloriane', 'mandcon', 'hutt2', 'chiss'],'guerra-civile-jedi':['r16guerracivilejedi', 'revan', 'hutt2', 'chiss'],'purga-jedi':['r16purgajedi', 'hutt2', 'chiss'],'naboo':['r16naboo', 'hutt2', 'sithemp', 'chiss'],'hydian':['r16hydian', 'hutt2', 'chiss'],'grande-guerra':['r16grandeguerra', 'sithgg', 'hutt2', 'chiss'],'pace-fredda':['r16pacefredda', 'sithcw', 'hutt2', 'chiss'],'guerra-galattica':['r16guerragalattica', 'sithcw', 'hutt2', 'chiss'],'impero-eterno':['r16imperoeterno', 'sithcw', 'hutt2', 'chiss'],'terza-guerra':['r16terzaguerra', 'sithcw', 'hutt2', 'chiss']})
 PTS={'iperspazio':['thisspias'],'grande-manifesto':['ord-mantell','thisspias'],'cataclismi-hutt':['rodia','giju'],'pius-dea':['ord-mantell','ossus']}
 a=s.index('const MAPS={'); e=s.index('\n};',a); mb=s[a:e]
 for k,ar in AR.items():

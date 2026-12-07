@@ -333,6 +333,19 @@ def run(out,manual):
                 g[b]=P(g[a].difference(g['hutt2w'])); out[b]=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY' if b=='rge5w' else 'Repubblica Galattica, c. 5000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(b)
         for k,n in [('rge5','Repubblica Galattica, c. 7000 BBY'),('rge6','Repubblica Galattica, c. 5000 BBY')]:
             out[k]=dict(out['rge4'],name=n,note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(k)
+    # da L16 a L31 la Repubblica ha sempre il contorno esterno dell'Ascendenza; in ogni carta ne restano fuori solo le aree degli altri (Sith, Mandaloriani, Revan, Hutt, Chiss)
+    CH31={'tempio-coruscant':['sithemp','hutt2','chiss'],'qel-droma':['sithemp','hutt2','chiss'],'guerre-jedi-sith':['hutt2','sithemp','chiss'],'restaurazione':['hutt2','sithemp','chiss'],
+     'guerre-mandaloriane':['mandcon','hutt2','chiss'],'guerra-civile-jedi':['revan','hutt2','chiss'],'purga-jedi':['hutt2','chiss'],'naboo':['hutt2','sithemp','chiss'],'hydian':['hutt2','chiss'],
+     'grande-guerra':['sithgg','hutt2','chiss'],'pace-fredda':['sithcw','hutt2','chiss'],'guerra-galattica':['sithcw','hutt2','chiss'],'impero-eterno':['sithcw','hutt2','chiss'],'terza-guerra':['sithcw','hutt2','chiss']}
+    if all(k in g for k in ['rge6','hutt2','hutt2w']):
+        RMAX=P(unary_union([g['rge6'],P(g['hutt2w'].difference(g['hutt2']))]).buffer(1,join_style=1).buffer(-1,join_style=1))
+        for ch,oth in CH31.items():
+            r=RMAX
+            for o in oth:
+                gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
+                if gg is not None: r=P(r.difference(gg))
+            k='r16'+ch.replace('-',''); g[k]=P(unary_union([q for q in parts(r) if q.area>30]))
+            out[k]=dict(out['rge4'],name='Repubblica Galattica',note=out['rep5']['note']+": contorno della Repubblica dell'Ascendenza, senza i territori degli altri"); keys.add(k)
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
