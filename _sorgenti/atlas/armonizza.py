@@ -110,9 +110,9 @@ def close(r,n):
     gap=r.union(n).buffer(TOL,join_style=1).buffer(-TOL,join_style=1).difference(r).difference(n)
     gs=[q for q in parts(gap) if q.area<4000 and q.intersects(r.buffer(.5)) and q.intersects(n.buffer(.5))]
     return P(P(unary_union([r]+gs)).difference(n))
-CHAINS=[['rge1','lgr1','rge2','rge3','rge3a'],['rge3','rcx','rcxh'],['rcx','rge4'],['huttemp','hutt1'],['hutt15','hutt12'],['tion','tion25']]
+CHAINS=[['rge1','lgr1','rge2','rge3','rge3a'],['rge3','rcx','rcxh'],['rcx','rge4'],['huttemp','hutt1'],['hutt15','hutt12w','hutt12'],['tion','tion25']]
 MAPS=[('rge1',['tion25','hutt1']),('lgr1',['tion','hutt1']),('rge2',['hutt1']),('rge3',['hutt1']),('rge3a',['corel','expl','hutt1']),('expl',['corel']),
-      ('rcxh',['corel','expl','hutt15']),('rcx',['hutt12']),('rge4',['hutt12']),('lgr2j',['revan','hutt2'])]
+      ('rcxh',['corel','expl','hutt15']),('rcx',['hutt12w']),('rge4',['hutt12']),('lgr2j',['revan','hutt2'])]
 def lines():
     s=open('/home/claude/cronache/index.html').read()
     i=s.index('const REG=')+len('const REG='); REG=json.JSONDecoder().raw_decode(s[i:])[0]

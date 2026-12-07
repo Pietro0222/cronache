@@ -275,10 +275,13 @@ out['rge3']={'name':'Repubblica Galattica, c. 17.000 BBY','note':NOTE+': carta �
 out['rge3a']=dict(out['rge3'],poly=_E(_r3.difference(_cor).difference(_exp)))
 out['corel']={'name':'Egemonia Corelliana','note':NW+': carta delle guerre di Alsakan','col':'#3fb7a0','poly':_E(_cor.difference(_exp))}
 out['expl']={'name':'Regione di Sfruttamento','note':NW+": carta delle guerre di Alsakan, l'area controllata dalle compagnie della Spina (c. 17.000 BBY)",'col':'#d98c4a','poly':_E(_exp)}
-out['hutt15']={'name':'Spazio Hutt, dopo i Cataclismi Hutt','note':NW+': carta delle guerre di Alsakan (c. 15.000 BBY)','col':'#3fd46a','poly':_E(_h15)}
+out['hutt15']={'name':'Spazio Hutt, dopo i Cataclismi Hutt','note':NW+': carta delle guerre di Alsakan (c. 15.000 BBY), ricalcato a mano','col':'#3fd46a','poly':_E(_h15)}
 out['rcx']={'name':'Repubblica Galattica, c. 12.000 BBY','note':NW+': carta delle crociate di Contispex','col':R,'poly':_E(_r12)}
 out['rcxh']=dict(out['rcx'],poly=_E(_r12.difference(_cor).difference(_exp).difference(_h15)))
 out['hutt12']={'name':'Spazio Hutt, c. 12.000 BBY','note':NW+': carta delle crociate di Contispex','col':'#3fd46a','poly':_E(_h12)}
+_HM=json.load(open(SEG+'al_hutt_mano.json'))  # Spazio Hutt della carta di Alsakan, ricalcato a mano: dopo i Cataclismi (c. 15.000) e c. 12.000 BBY
+_h15=Polygon(_HM['small']).buffer(0); out['hutt15']['poly']=_E(_h15)
+out['hutt12w']={'name':'Spazio Hutt, c. 12.000 BBY','note':NW+': carta delle guerre di Alsakan, confine del 12.000 BBY, ricalcato a mano','col':'#3fd46a','poly':_E(Polygon(_HM['big']).buffer(0))}
 out['rge4']={'name':'Repubblica Galattica, c. 8000 BBY','note':NOTE+': carta «Galactic Explorations», area esplorata entro l\'8000 BBY','col':R,'poly':_E(_r8)}
 out['tion25']=dict(out['tion'],poly=_E(_t.difference(_h1)))
 # ---- ritocchi a mano sulle aree create dopo il primo passaggio, poi armonizzazione dei confini
