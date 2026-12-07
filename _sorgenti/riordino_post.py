@@ -104,7 +104,7 @@ AR={'mondi-fondatori':['rge1','tion25','hutt1','zyg'],
  'iperspazio':['rge2','hutt1','zyg'],'mondi-forza':['rge2','hutt1','zyg'],'ordu-aspectu':['rge2','hutt1','zyg'],'schiavisti':['rge2','hutt1','zyg'],
  'grande-manifesto':['rge3','hutt1'],
  'alsakan':['rge3a','corel','expl','hutt1'],
- 'cataclismi-hutt':['rcxh','corel','expl','hutt15'],
+ 'cataclismi-hutt':['rcxh','corel12','expl12','hutt15'],
  'pius-dea':['rcx','hutt12'],
  'tapani':['rge4','hutt12']}
 PTS={'iperspazio':['thisspias'],'grande-manifesto':['ord-mantell','thisspias'],'cataclismi-hutt':['rodia','giju'],'pius-dea':['ord-mantell','ossus']}

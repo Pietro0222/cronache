@@ -227,6 +227,7 @@ def _EP(g):
     R=[[[round(a,1),round(b,1)] for a,b in q.exterior.coords] for q in (g.geoms if isinstance(g,MultiPolygon) else [g]) if q.area>20]
     return R[0] if len(R)==1 else R
 def _addw(k,names,why):
+    if 'ritoccato' in out[k].get('note',''): return  # il ritocco a mano di Pietro vale già come confine
     pts=[_Pt(_S0[n]).buffer(9) for n in names if n in _S0]
     g=unary_union([_GP(out[k]['poly'])]+pts).buffer(6,join_style=1).buffer(-6,join_style=1)
     out[k]['poly']=_EP(g); out[k]['note']=out[k].get('note','')+'; '+why
@@ -280,6 +281,13 @@ out['rcxh']=dict(out['rcx'],poly=_E(_r12.difference(_cor).difference(_exp).diffe
 out['hutt12']={'name':'Spazio Hutt, c. 12.000 BBY','note':NW+': carta delle crociate di Contispex','col':'#3fd46a','poly':_E(_h12)}
 out['rge4']={'name':'Repubblica Galattica, c. 8000 BBY','note':NOTE+': carta «Galactic Explorations», area esplorata entro l\'8000 BBY','col':R,'poly':_E(_r8)}
 out['tion25']=dict(out['tion'],poly=_E(_t.difference(_h1)))
+# ---- ritocchi a mano sulle aree create dopo il primo passaggio, poi armonizzazione dei confini
+import armonizza
+_man=json.load(open(_MF)) if os.path.exists(_MF) else {}
+for _k,_p in _man.items():
+    if _p and _k in out and 'ritoccato' not in out[_k].get('note',''):
+        out[_k]=dict(out[_k],poly=_p if len(_p)>1 else _p[0],note=out[_k].get('note','')+'; ritoccato a mano da Pietro')
+armonizza.run(out,set(k for k,v in _man.items() if v))
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print('hutt ok',round(_full.area),round(_can.area),round(_small.area))
