@@ -33,6 +33,19 @@ def chaikin(c,n=2):
             o+=[(0.75*x0+0.25*x1,0.75*y0+0.25*y1),(0.25*x0+0.75*x1,0.25*y0+0.75*y1)]
         c=o
     return c+[c[0]]
+def light(g):
+    # smussatura leggera (quella della prima armonizzazione): per le aree che Pietro vuole quasi come le ha disegnate
+    g=P(g.union(g.buffer(1.5,join_style=1).buffer(-1.5,join_style=1)))
+    out=[]
+    for q in parts(g):
+        q=q.simplify(0.6)
+        if q.area<25: continue
+        sh=P(Polygon(chaikin(q.exterior.coords,2)))
+        for r in q.interiors:
+            if Polygon(r).area>25: sh=P(sh.difference(P(Polygon(chaikin(r.coords,2)))))
+        out.append(sh)
+    return P(unary_union(out))
+LIGHT={'huttemp'}  # Impero Hutt all'epoca di Xim: va bene com'era disegnato
 def smooth(g):
     g=P(g.union(g.buffer(3,join_style=1).buffer(-3,join_style=1)))  # chiude tacche e seghettature verso l'interno
     th=P(g.difference(g.buffer(-7,join_style=1).buffer(7,join_style=1)))  # parti più strette di circa 14 unità
@@ -115,7 +128,7 @@ def run(out,manual):
     try: L=lines()
     except Exception as e: print('armonizza: niente rotte',e); L=None
     g={k:G(out[k]['poly']) for k in keys}
-    for k in keys: g[k]=P(snap(smooth(g[k]),L))
+    for k in keys: g[k]=P(light(g[k])) if k in LIGHT else P(snap(smooth(g[k]),L))
     for c in CHAINS:
         for a,b in zip(c,c[1:]):
             if a in g and b in g: g[b]=follow(g[a],g[b])
@@ -134,7 +147,8 @@ def run(out,manual):
             if kk not in out: out[kk]=dict(out[src])
     inside('rge3a','rge3','corel','expl','corel','expl',['hutt1'])
     inside('rcxh','rcx','corel','expl','corel12','expl12',['hutt15'])
-    for k in keys: g[k]=final(g[k])
+    for k in keys:
+        if k not in LIGHT: g[k]=final(g[k])
     for r,ns in MAPS+[('rcxh',['corel12','expl12','hutt15']),('expl12',['corel12'])]:
         if r in g:
             for n in ns:
