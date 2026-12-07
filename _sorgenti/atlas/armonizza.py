@@ -18,7 +18,7 @@ def G(v):
 def E(g):
     R=[]
     for q in (g.geoms if isinstance(g,MultiPolygon) else [g]):
-        if q.area<25: continue
+        if q.area<4: continue
         q=q.simplify(0.35)
         R.append([[round(a,1),round(b,1)] for a,b in q.exterior.coords])
         R+=[[[round(a,1),round(b,1)] for a,b in r.coords] for r in q.interiors if Polygon(r).area>25]
@@ -167,6 +167,8 @@ def run(out,manual):
         k=[i for i,t in enumerate(top) if t is not None]
         for i in range(len(top)):  # fuori dall'area ricalcata il bordo alto prosegue in orizzontale
             if top[i] is None: top[i]=top[min(k,key=lambda j:abs(j-i))]
+        ih=min(range(len(top)),key=lambda i:top[i])  # a est del punto più alto il bordo prosegue in orizzontale fino al confine della Repubblica
+        for i in range(ih,len(top)): top[i]=min(top[i],top[ih])
         below=P(Polygon([(x,t) for x,t in zip(xs,top)]+[(xs[-1],5000),(xs[0],5000)]))
         core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
         bs=[x for x in core['coreSectors'] if x['id']=='bothan'][0]; bot=[]
@@ -175,18 +177,23 @@ def run(out,manual):
                 if len(ring)>=3: bot.append(Polygon(ring).buffer(0))
         bot=P(unary_union(bot))
         x=P(o.intersection(below).difference(P(Polygon(REG['col']))).difference(c).difference(bot))
+        c=P(final(c).intersection(o)) if not c.is_empty else c
+        x=P(final(x).intersection(o).difference(c).difference(bot)) if not x.is_empty else x
         r=P(o.difference(c).difference(x))
         for h in hs:
             if h in g: r=P(r.difference(g[h]))
-        return final(c) if not c.is_empty else c, final(x) if not x.is_empty else x, r
+        return c,x,r
     OLDX=P(g['expl']) if 'expl' in g else None
     if OLDX is not None and all(x in g for x in ['rge3','rge3a','corel']):
         c,x,r=alsakan_split(g['rge3'],['hutt1'])
         g['corel'],g['expl']=c,P(x.difference(c)); g['rge3a']=P(r.difference(g['corel']).difference(g['expl']))
-    if OLDX is not None and 'rcx' in g and 'rcxh' in g:
-        c,x,r=alsakan_split(g['rcx'],['hutt15'])
-        g['corel12'],g['expl12']=c,P(x.difference(c)); g['rcxh']=P(r.difference(g['corel12']).difference(g['expl12']))
-        keys.update(['corel12','expl12'])
+    if all(x in g for x in ['rcx','rcxh','rge3','corel','expl']):
+        # Cataclismi Hutt (Pietro): la stessa carta delle guerre di Alsakan, più le terre a nord che la Repubblica ha già sulla carta di Contispex; cambia solo lo Spazio Hutt
+        add=[q for q in parts(P(g['rcx'].difference(g['rge3'].buffer(2)))) if q.centroid.y<900 and q.area>200]
+        o=P(unary_union([g['rge3']]+add).buffer(2,join_style=1).buffer(-2,join_style=1))
+        h=g.get('hutt15'); c=P(g['corel'].difference(h)) if h is not None else g['corel']; x=P(g['expl'].difference(h)) if h is not None else g['expl']
+        r=P(o.difference(c).difference(x)); r=P(r.difference(h)) if h is not None else r
+        g['corel12'],g['expl12'],g['rcxh']=c,x,r; keys.update(['corel12','expl12'])
     for r,ns in MAPS+[('rcxh',['corel12','expl12','hutt15']),('expl12',['corel12'])]:
         if r in g:
             for n in ns:
