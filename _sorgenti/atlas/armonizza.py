@@ -295,6 +295,7 @@ def run(out,manual):
         hyd=max([LineString(l) for l in RT['Via Hydiana']['lines'] if len(l)>1],key=lambda l:l.length)
         cors=[]
         if 'gecyan' in out: cors.append(final(P(G(out['gecyan']['poly'])).buffer(1.5,join_style=1)))  # a nord: la fascia azzurra ricalcata dalla carta
+        if 'gecyan_e' in out: cors.append(final(P(G(out['gecyan_e']['poly'])).buffer(1.5,join_style=1)))  # a est: Iego e Mon Calamari, e la striscia da Gamorr a Naos
         for a,b in [('imynusoph','eriadu')]:
             pa,pb=hyd.project(Point(_S[a][:2])),hyd.project(Point(_S[b][:2]))
             step=-2 if pa<pb else 2; t=pa  # dal primo mondo si risale la rotta fino al confine della Repubblica, così il corridoio vi si attacca
@@ -308,10 +309,20 @@ def run(out,manual):
         if 'hutt2' in g:  # da Mandalore il Grande lo Spazio Hutt è già quello del 4000 BBY
             g['rge5h']=P(g['rge5'].difference(g['hutt2'])); g['rge6']=P(g['rge6'].difference(g['hutt2']))
             from shapely.geometry import box as _bx
-            hb=g['hutt2'].bounds; east=P(_bx(g['hutt2'].centroid.x,hb[1]-5,5000,hb[3]+5).difference(g['lgr2'].buffer(1)) if 'lgr2' in g else _bx(g['hutt2'].centroid.x,hb[1],5000,hb[3]))
+            from shapely import affinity as _af
+            hh=g['hutt2']; cx=hh.centroid.x
+            sweep=P(unary_union([_af.translate(hh,dx,0) for dx in range(0,420,3)]))  # tutto ciò che sta a destra dello Spazio Hutt, alla stessa altezza (bordo curvo come lo Spazio Hutt)
+            east=P(sweep.difference(hh).intersection(_bx(cx,-5000,5000,5000)))
+            if 'lgr2' in g: east=P(east.difference(g['lgr2'].buffer(1)))
             for k in ['rge5h','rge6']:  # niente Repubblica a est dello Spazio Hutt, come nella carta del 4000 BBY
                 r=P(g[k].difference(east)); g[k]=P(unary_union([q for q in parts(r) if q.area>40]))
             out['rge5h']=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add('rge5h')
+        if 'hutt2' in g:  # L15-L17: lo Spazio Hutt della carta della Grande Guerra Sith col lobo a ovest (Sneeve, Randon, Ubrikkia, Nanth'ri, Nixor)
+            lobe=P(Polygon([(1165,795),(1130,810),(1095,822),(1070,835),(1052,850),(1050,880),(1055,920),(1062,955),(1068,975),(1080,983),(1100,978),(1130,972),(1160,968),(1175,960),(1180,880)]))
+            g['hutt2w']=final(P(unary_union([g['hutt2'],lobe]).buffer(3,join_style=1).buffer(-3,join_style=1)))
+            out['hutt2w']=dict(out['hutt2'],name=out['hutt2']['name'],note=out['hutt2'].get('note','')+"; col lobo a ovest della carta della Grande Guerra Sith (Sneeve, Randon, Ubrikkia, Nanth'ri, Nixor)"); keys.add('hutt2w')
+            for a,b in [('rge5h','rge5w'),('rge6','rge6w')]:
+                g[b]=P(g[a].difference(g['hutt2w'])); out[b]=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY' if b=='rge5w' else 'Repubblica Galattica, c. 5000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(b)
         for k,n in [('rge5','Repubblica Galattica, c. 7000 BBY'),('rge6','Repubblica Galattica, c. 5000 BBY')]:
             out[k]=dict(out['rge4'],name=n,note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(k)
     for k in keys:

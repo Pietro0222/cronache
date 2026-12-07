@@ -107,8 +107,8 @@ AR={'mondi-fondatori':['rge1','tion25','hutt1','zyg'],
  'cataclismi-hutt':['rcxh','corel12','expl12','hutt15'],
  'pius-dea':['rge4p','hutt12w'],
  'tapani':['rge5','hutt12t'],
- 'mandalore-grande':['rge5h','hutt2'],'crociate-mandaloriane':['rge5h','hutt2'],
- 'ascendenza':['rge6','hutt2','chiss'],'centanni-oscurita':['rge6','sithemp','hutt2','chiss'],'tempio-coruscant':['rge6','sithemp','hutt2','chiss'],'qel-droma':['rge6','sithemp','hutt2','chiss']}
+ 'mandalore-grande':['rge5h','hutt2'],'crociate-mandaloriane':['rge5w','hutt2w'],
+ 'ascendenza':['rge6w','hutt2w','chiss'],'centanni-oscurita':['rge6w','sithemp','hutt2w','chiss'],'tempio-coruscant':['rge6','sithemp','hutt2','chiss'],'qel-droma':['rge6','sithemp','hutt2','chiss']}
 PTS={'iperspazio':['thisspias'],'grande-manifesto':['ord-mantell','thisspias'],'cataclismi-hutt':['rodia','giju'],'pius-dea':['ord-mantell','ossus']}
 a=s.index('const MAPS={'); e=s.index('\n};',a); mb=s[a:e]
 for k,ar in AR.items():
