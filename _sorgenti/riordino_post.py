@@ -113,7 +113,8 @@ AR.update({'tempio-coruscant':['r16tempiocoruscant', 'sithemp', 'hutt2', 'chiss'
 # stati indipendenti: compaiono nei capitoli del loro periodo
 ORDV=['tapani','mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','frontiera','nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace']
 IND={'tapemp':ORDV[:ORDV.index('frontiera')+1],'argaz':['restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian'],
-     'hapes':ORDV[ORDV.index('frontiera'):],'centr':ORDV[ORDV.index('frontiera'):]}
+}
+LGX=ORDV[ORDV.index('frontiera'):]  # Hapes e Centralità: solo col Legends acceso
 for k,chs in IND.items():
     for ch in chs:
         if ch in AR:
@@ -127,6 +128,20 @@ for k0,extra in [(k,v) for k,v in AR.items() if k.startswith('+')]:
     l=m.group(0); h,t=(l.split('lgm:',1)+[None])[:2]
     h=re.sub(r"(?<![\w])ar:\[([^\]]*)\]",lambda mm:"ar:[%s]"%','.join([x for x in [mm.group(1)]+["'%s'"%e for e in extra] if x]),h,1)
     mb=mb[:m.start()]+h+('lgm:'+t if t is not None else '')+mb[m.end():]
+for k in LGX:
+    m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(k),mb)
+    if not m: MISS.append('lgx '+k); continue
+    l=m.group(0); h,t=(l.split('lgm:',1)+[None])[:2]
+    har=re.search(r"(?<![\w])ar:\[([^\]]*)\]",h)
+    tar=re.search(r"(?<![\w])ar:\[([^\]]*)\]",t.split('}')[0]) if t else None
+    ks=re.findall(r"'([\w-]+)'",(har or tar).group(1)) if (har or tar) else []
+    lk=[x.split('_')[0]+'L' if x.split('_')[0] in ('lgr3f','lgr3','lgr3p') else x for x in ks]+['hapes','centr']
+    lar="ar:[%s]"%','.join("'%s'"%x for x in lk)
+    if t is None: nl=h.rstrip('}')+',lgm:{'+lar+'}}' if h.endswith('}') else h
+    else:
+        t2=re.sub(r"(?<![\w])ar:\[[^\]]*\]",lar,t,1) if re.search(r"(?<![\w])ar:\[",t.split('}')[0]) else t.replace('{','{'+lar+',',1)
+        nl=h+'lgm:'+t2
+    mb=mb[:m.start()]+nl+mb[m.end():]
 for k,ar in [(k,v) for k,v in AR.items() if not k.startswith('+')]:
     m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(k),mb)
     if not m: MISS.append('map '+k); continue

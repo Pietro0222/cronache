@@ -295,21 +295,16 @@ def run(out,manual):
         hyd=max([LineString(l) for l in RT['Via Hydiana']['lines'] if len(l)>1],key=lambda l:l.length)
         cors=[]
         sys.path.insert(0,'/home/claude/build/atlas/seg'); from reg import S as _S
-        if 'gecyan' in out:  # a nord: la fascia di Mandalore ricalcata dalla carta; ricciolo e arco costruiti sui mondi che la carta vi mette (il ricalco lì è spostato)
-            from shapely.geometry import box as _bx4
-            cn=P(G(out['gecyan']['poly'])).intersection(_bx4(0,605,5000,5000))
-            arms=[['axxila','vinsoth','ciutric','argazda','lorrd'],['nez-peron','vandyne','edusa','tangrene','lorrd'],
-                  ['junction','toprawa','serenno','pho-ph-eah','thalassia','telos','listehol','ruuria','cadomai','bonadan','farana']]
-            cn=unary_union([cn]+[LineString([_S[n][:2] for n in a]).buffer(7,cap_style=1,join_style=1) for a in arms])
-            cors.append(final(P(cn).buffer(1.5,join_style=1)))
+        if 'gecyan' in out: cors.append(final(P(G(out['gecyan']['poly'])).buffer(1.5,join_style=1)))  # a nord: la fascia azzurra ricalcata dalla carta
         CYE=final(P(G(out['gecyan_e']['poly'])).buffer(1.5,join_style=1)) if 'gecyan_e' in out else None  # a est: Iego e Mon Calamari, e la striscia da Gamorr a Naos (aggiunta dopo il taglio)
+        HYD=None
         for a,b in [('imynusoph','eriadu')]:
             pa,pb=hyd.project(Point(_S[a][:2])),hyd.project(Point(_S[b][:2]))
             step=-2 if pa<pb else 2; t=pa  # dal primo mondo si risale la rotta fino al confine della Repubblica, così il corridoio vi si attacca
             while 0<t<hyd.length and not g['rge5'].contains(hyd.interpolate(t)) and abs(t-pa)<400: t+=step
             if g['rge5'].contains(hyd.interpolate(t)): pa=t
             da,db=sorted([pa,pb])
-            cors.append(substring(hyd,da,db).buffer(7,cap_style=1,join_style=1))
+            HYD=P(substring(hyd,da,db).buffer(7,cap_style=1,join_style=1))  # la Via Hydiana a sud: compare con la sua creazione (L26)
         add=P(unary_union(cors))
         for m in sith+chiss: add=P(add.difference(m))
         g['rge6']=P(unary_union([g['rge5'],add]).buffer(2,join_style=1).buffer(-2,join_style=1).union(g['rge5']))
@@ -363,6 +358,12 @@ def run(out,manual):
             for o in oth:
                 gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
                 if gg is not None: r=P(r.difference(gg))
+            if HYD is not None and ch in ['hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra']:
+                h=HYD
+                for o in oth:
+                    gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
+                    if gg is not None: h=P(h.difference(gg))
+                r=P(unary_union([r,h]).buffer(1.5,join_style=1).buffer(-1.5,join_style=1).union(r))
             k='r16'+ch.replace('-',''); g[k]=P(unary_union([q for q in parts(r) if q.area>30]))
             out[k]=dict(out['rge4'],name='Repubblica Galattica',note=out['rep5']['note']+": contorno della Repubblica dell'Ascendenza, senza i territori degli altri"); keys.add(k)
     # stati indipendenti, dai settori di HOLOMAP: Ridotta Argazdana (3970-3670 BBY), Impero Tapani (7328-1486 BBY), Concordato di Hapes (dal 3100 BBY), Centralità (dal 3350 BBY)
@@ -373,18 +374,21 @@ def run(out,manual):
             for ring in (part if isinstance(part[0][0],list) else [part]):
                 if len(ring)>=3: ps.append(Polygon(ring).buffer(0))
         return P(unary_union(ps))
-    IND={'argaz':('kanz','Ridotta Argazdana',"settore di Kanz di HOLOMAP: il governatore Myrial lo dichiarò indipendente nel 3970 BBY; i Jedi posero fine ai Disordini di Kanz nel 3670 BBY",'#c98fd6',
+    IND={'argaz':('kanz','Ridotta Argazdana',"settore di Kanz di HOLOMAP: il governatore Myrial lo dichiarò indipendente nel 3970 BBY; i Jedi posero fine ai Disordini di Kanz nel 3670 BBY",'#3fbfbf',
            ['r16restaurazione','r16guerremandaloriane','r16guerracivilejedi','r16purgajedi','r16naboo','r16hydian']),
          'tapemp':('tapani','Impero Tapani',"settore Tapani di HOLOMAP: impero indipendente dal 7328 BBY; il settore entrò nella Repubblica nel 1486 BBY",'#d9a54a',
            ['rge5','rge5h','rge5w','rge6w','rge6','lgr3f']+[k for k in list(g) if k.startswith('r16')]),
-         'hapes':('hapes-cluster','Concordato di Hapes',"Ammasso di Hapes di HOLOMAP: confini chiusi dal 3100 BBY fino all'8 ABY",'#e07ab8',['lgr3f','lgr3','lgr3p']),
-         'centr':('centrality','Centralità',"settore Centralità di HOLOMAP: coalizione indipendente dal 3350 BBY",'#c7b37a',['lgr3f','lgr3','lgr3p'])}
+         'hapes':('hapes-cluster','Concordato di Hapes',"Ammasso di Hapes di HOLOMAP: confini chiusi dal 3100 BBY fino all'8 ABY",'#e07ab8',[]),
+         'centr':('centrality','Centralità',"settore Centralità di HOLOMAP: coalizione indipendente dal 3350 BBY",'#c7b37a',[])}
     for k,(sid,nm,nt,col,reps) in IND.items():
         try: a=_sec(sid)
         except Exception as e: print('armonizza: settore',sid,e); continue
         g[k]=a; out[k]={'name':nm,'note':nt,'col':col,'poly':None}; keys.add(k)
         for r in reps:
             if r in g: g[r]=P(g[r].difference(a))
+    for r in ['lgr3f','lgr3','lgr3p']:  # solo col Legends acceso: la Repubblica senza Hapes e senza la Centralità
+        if r in g and 'hapes' in g and 'centr' in g:
+            g[r+'L']=P(g[r].difference(g['hapes']).difference(g['centr'])); out[r+'L']=dict(out[r]); keys.add(r+'L')
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
