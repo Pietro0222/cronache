@@ -238,18 +238,14 @@ def run(out,manual):
         if r in g:
             for n in ns:
                 if n in g: g[r]=P(g[r].difference(g[n]))
-    if all(k in g for k in ['expl','corel','expl12','corel12','rcxh']):
-        # Cataclismi: Egemonia e Regione identiche a quelle delle guerre di Alsakan (cambia solo lo Spazio Hutt)
+    if all(k in g for k in ['expl','corel','rge3a','rge3','rcx','rcxh']):
+        # Cataclismi (Pietro): Repubblica, Egemonia e Regione identiche alle guerre di Alsakan; cambiano solo lo Spazio Hutt e l'isola in alto della carta di Contispex
         h=g.get('hutt15')
-        g['corel12']=P(g['corel'].difference(h)) if h is not None else g['corel']
-        g['expl12']=P(g['expl'].difference(h).difference(g['corel12'])) if h is not None else g['expl']
-        g['rcxh']=P(g['rcxh'].difference(g['corel12']).difference(g['expl12']))
-        from shapely.geometry import box
-        t=P(g['rcxh'].difference(g['rge3'].buffer(1)).intersection(g['expl12'].buffer(45,join_style=1)).intersection(box(0,830,5000,5000).buffer(30)))  # la gobba lungo la Regione va alla Regione (bordo curvo)
-        ts=[q for q in parts(t) if q.intersects(g['expl12'].buffer(1.5))]
-        if ts:
-            g['expl12']=P(P(unary_union([g['expl12']]+[q.buffer(0.5) for q in ts])).buffer(4,join_style=1).buffer(-4,join_style=1).intersection(P(g['rcxh'].union(g['expl12']))))
-            g['rcxh']=P(g['rcxh'].difference(g['expl12']))
+        isl=[q for q in parts(g['rcx']) if not q.intersects(g['rge3'].buffer(5)) and q.centroid.y<800]
+        r=P(unary_union([g['rge3a']]+isl))
+        c,x=g['corel'],g['expl']
+        if h is not None: r,c,x=P(r.difference(h)),P(c.difference(h)),P(x.difference(h))
+        g['rcxh'],g['corel12'],g['expl12']=r,c,x; keys.update(['corel12','expl12'])
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
