@@ -33,12 +33,15 @@ def chaikin(c,n=2):
         c=o
     return c+[c[0]]
 def smooth(g):
-    g=g.buffer(2,join_style=1).buffer(-4,join_style=1).buffer(2,join_style=1).union(g.buffer(-1)).buffer(0)  # toglie spigoli e schegge
+    g=g.union(g.buffer(1.5,join_style=1).buffer(-1.5,join_style=1)).buffer(0)  # chiude le tacche, senza togliere nulla
     out=[]
     for q in parts(g):
         q=q.simplify(0.6)
         if q.area<25: continue
-        out.append(Polygon(chaikin(q.exterior.coords),[chaikin(r.coords) for r in q.interiors if Polygon(r).area>25]).buffer(0))
+        sh=P(Polygon(chaikin(q.exterior.coords)))
+        for r in q.interiors:
+            if Polygon(r).area>25: sh=P(sh.difference(P(Polygon(chaikin(r.coords)))))
+        out.append(sh)
     return unary_union(out)
 def snap(g,L):
     # i tratti di confine (almeno 3 punti di fila) che corrono vicino a una rotta o al bordo di una regione vi si appoggiano
@@ -55,13 +58,20 @@ def snap(g,L):
                 i=j
             else: i+=1
         return out+[out[0]]
-    return unary_union([Polygon(ring(q.exterior.coords),[ring(r.coords) for r in q.interiors]).buffer(0) for q in parts(g)])
+    out=[]
+    for q in parts(g):
+        sh=P(Polygon(ring(q.exterior.coords)))
+        for r in q.interiors: sh=P(sh.difference(P(Polygon(ring(r.coords)))))
+        out.append(sh)
+    return P(unary_union(out))
 def thin(x,t=TOL):
     if x.is_empty: return x
     return x.difference(x.buffer(-t/2,join_style=1).buffer(t/2,join_style=1))
 def follow(a,b):
     # b (carta successiva) riprende il confine di a dove le due differiscono di poco
-    a,b=P(a),P(b); add=P(thin(a.difference(b))); rem=P(thin(b.difference(a)))
+    a,b=P(a),P(b)
+    near=lambda x,ref: unary_union([q for q in parts(x) if q.difference(ref.buffer(TOL)).area<1]) if not x.is_empty else x
+    add=P(near(thin(a.difference(b)),b)); rem=P(near(thin(b.difference(a)),a))  # solo le differenze lungo il confine, non i bracci nuovi
     return P(P(b.union(add)).difference(P(rem)).buffer(0.3,join_style=1).buffer(-0.3,join_style=1))
 def close(r,n):
     # fessure sottili fra due aree confinanti: vanno a r; poi r non entra in n
@@ -95,17 +105,17 @@ def run(out,manual):
         if r not in g: continue
         for n in ns:
             if n in g: g[r]=close(g[r],g[n])
-    def inside(rk,base,ck,ek,ck2,ek2):
+    def inside(rk,base,ck,ek,ck2,ek2,hs):
         if not all(x in g for x in [rk,base,'corel','expl']): return
         o=P(unary_union([g[rk],P(unary_union([g['corel'],g['expl']])).intersection(g[base].buffer(TOL))]).buffer(TOL,join_style=1).buffer(-TOL,join_style=1))
         c=P(g['corel'].intersection(o)); x=P(g['expl'].intersection(o).difference(c))
-        for h in ['hutt1','hutt15']:
+        for h in hs:
             if h in g: o=P(o.difference(g[h]))
         g[rk]=P(o.difference(c).difference(x)); g[ck2]=c; g[ek2]=x; keys.update([ck2,ek2])
         for kk,src in [(ck2,ck),(ek2,ek)]:
             if kk not in out: out[kk]=dict(out[src])
-    inside('rge3a','rge3','corel','expl','corel','expl')
-    inside('rcxh','rcx','corel','expl','corel12','expl12')
+    inside('rge3a','rge3','corel','expl','corel','expl',['hutt1'])
+    inside('rcxh','rcx','corel','expl','corel12','expl12',['hutt15'])
     for k in keys:
         out[k]['poly']=E(g[k])
         if 'armonizzat' not in out[k].get('note',''): out[k]['note']=out[k].get('note','')+'; bordi smussati e armonizzati con le carte vicine'
