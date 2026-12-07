@@ -292,34 +292,6 @@ _man=json.load(open(_MF)) if os.path.exists(_MF) else {}
 for _k,_p in _man.items():
     if _p and _k in out and 'ritoccato' not in out[_k].get('note',''):
         out[_k]=dict(out[_k],poly=_p if len(_p)>1 else _p[0],note=out[_k].get('note','')+'; ritoccato a mano da Pietro')
-# Impero Sith di The Old Republic dai fotogrammi del video (fonti/swtor, fuori dal repo), registrati con cp/swtor.json.
-# Dove ci sono i settori di HOLOMAP il confine segue i settori: entra ogni settore coperto per almeno metà dal rosso del video;
-# fuori dai settori resta il disegno del video. In più i settori dei mondi che Wookieepedia dà all'Impero e che il video non colora.
-# L'Impero si prende anche la parte nord dello Spazio Hutt: lo Spazio Hutt di ogni capitolo è quello del 4000 BBY meno l'Impero
-from shapely.geometry import shape as _shp
-_SWP=json.load(open(SEG+'swtor_polys.json')); _h2s=_G(out['hutt2']['poly'])
-_core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
-def _secg(sc):
-    ps=[]
-    for part in sc['parts']:
-        for ring in (part if isinstance(part[0][0],list) else [part]):
-            if len(ring)>=3: ps.append(Polygon(ring).buffer(0))
-    return unary_union(ps)
-_SECS=[g for g in (_secg(x) for x in _core['coreSectors']) if not g.is_empty]; _SU=unary_union(_SECS)
-def _secof(pt):
-    for g in _SECS:
-        if g.contains(pt): return g
-    return pt.buffer(9)
-for _k,_y,_n in [('sw27','3667','Impero Sith, massima espansione'),('sw28','3652','Impero Sith dopo il Trattato di Coruscant'),('sw29','3640','Impero Sith nella Guerra Galattica'),('sw30','3630','Impero Sith, c. 3630 BBY')]:
-    _r=_shp(_SWP[_y]['red']).buffer(0)
-    _in=[g for g in _SECS if g.intersection(_r).area>=0.5*g.area]
-    _out=_r.difference(_SU.buffer(2))
-    _out=unary_union([q for q in (_out.geoms if hasattr(_out,'geoms') else [_out]) if q.area>40])
-    _isl=[_secof(_Pt(_S0[w])) for w in _RSE if w in _S0 and not _r.buffer(4).contains(_Pt(_S0[w]))]
-    _e=unary_union(_in+[_out]+_isl).buffer(2.5,join_style=1).buffer(-2.5,join_style=1)
-    out[_k]={'name':_n,'note':"confini approssimati da una carta animata di un video YouTube, ricondotti ai settori di HOLOMAP e incrociati con i pianeti dell'Impero secondo Wookieepedia",'col':'#e05050','poly':enc(_e,r=1,minarea=20)}
-    _hh=_h2s.difference(_e.buffer(0.5))
-    out['h'+_k[2:]]=dict(out['hutt2'],name='Spazio Hutt',poly=enc(unary_union([q for q in (_hh.geoms if hasattr(_hh,'geoms') else [_hh]) if q.area>60]),r=1,minarea=20))
 armonizza.run(out,set(k for k,v in _man.items() if v))
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
