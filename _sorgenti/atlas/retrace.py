@@ -282,6 +282,7 @@ out['hutt12']={'name':'Spazio Hutt, c. 12.000 BBY','note':NW+': carta delle croc
 _HM=json.load(open(SEG+'al_hutt_mano.json'))  # Spazio Hutt della carta di Alsakan, ricalcato a mano: dopo i Cataclismi (c. 15.000) e c. 12.000 BBY
 _h15=Polygon(_HM['small']).buffer(0); out['hutt15']['poly']=_E(_h15)
 out['hutt12w']={'name':'Spazio Hutt, c. 12.000 BBY','note':NW+': carta delle guerre di Alsakan, confine del 12.000 BBY, ricalcato a mano','col':'#3fd46a','poly':_E(Polygon(_HM['big']).buffer(0))}
+out['gecyan']={'name':'Fascia azzurra (5000-3000 BBY)','note':NOTE+': carta «Galactic Explorations», fascia azzurra del nord','col':'#7fd6e0','poly':_E(geom('ge_cyan_n.png',Tg,toG(Age),minarea=30,eps=0.8))}
 out['rge4']={'name':'Repubblica Galattica, c. 8000 BBY','note':NOTE+': carta «Galactic Explorations», area esplorata entro l\'8000 BBY','col':R,'poly':_E(_r8)}
 out['tion25']=dict(out['tion'],poly=_E(_t.difference(_h1)))
 # ---- ritocchi a mano sulle aree create dopo il primo passaggio, poi armonizzazione dei confini

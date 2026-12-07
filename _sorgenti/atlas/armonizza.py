@@ -294,7 +294,8 @@ def run(out,manual):
         src=open('/home/claude/cronache/index.html').read(); RT=json.JSONDecoder().raw_decode(src[src.index('const ROUTES=')+13:])[0]
         hyd=max([LineString(l) for l in RT['Via Hydiana']['lines'] if len(l)>1],key=lambda l:l.length)
         cors=[]
-        for a,b in [('serenno','bonadan'),('imynusoph','eriadu')]:
+        if 'gecyan' in out: cors.append(final(P(G(out['gecyan']['poly'])).buffer(1.5,join_style=1)))  # a nord: la fascia azzurra ricalcata dalla carta
+        for a,b in [('imynusoph','eriadu')]:
             pa,pb=hyd.project(Point(_S[a][:2])),hyd.project(Point(_S[b][:2]))
             step=-2 if pa<pb else 2; t=pa  # dal primo mondo si risale la rotta fino al confine della Repubblica, così il corridoio vi si attacca
             while 0<t<hyd.length and not g['rge5'].contains(hyd.interpolate(t)) and abs(t-pa)<400: t+=step
