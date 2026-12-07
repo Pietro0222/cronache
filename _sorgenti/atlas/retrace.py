@@ -292,6 +292,15 @@ _man=json.load(open(_MF)) if os.path.exists(_MF) else {}
 for _k,_p in _man.items():
     if _p and _k in out and 'ritoccato' not in out[_k].get('note',''):
         out[_k]=dict(out[_k],poly=_p if len(_p)>1 else _p[0],note=out[_k].get('note','')+'; ritoccato a mano da Pietro')
+# Impero Sith di The Old Republic dai fotogrammi del video (fonti/swtor, fuori dal repo), registrati con cp/swtor.json;
+# in più le isole dei mondi e settori che Wookieepedia dà all'Impero e che il video non colora. Lo Spazio Hutt resta fuori
+_SWP=json.load(open(SEG+'swtor_polys.json')); _h2s=_G(out['hutt2']['poly']); _isl=_emp(_RSE)
+for _k,_y,_n in [('sw27','3667','Impero Sith, massima espansione'),('sw28','3652','Impero Sith dopo il Trattato di Coruscant'),('sw29','3640','Impero Sith nella Guerra Galattica'),('sw30','3630','Impero Sith, c. 3630 BBY')]:
+    from shapely.geometry import shape as _shp
+    _r=_shp(_SWP[_y]['red']).buffer(0)
+    _r=unary_union([_r]+[q for q in (_isl.geoms if hasattr(_isl,'geoms') else [_isl]) if not q.intersects(_r.buffer(4))])
+    _r=_r.buffer(3,join_style=1).buffer(-3,join_style=1).difference(_h2s)
+    out[_k]={'name':_n,'note':"confini approssimati da una carta animata di un video YouTube, incrociati con i pianeti dell'Impero secondo Wookieepedia",'col':'#e05050','poly':enc(_r,r=1,minarea=20)}
 armonizza.run(out,set(k for k,v in _man.items() if v))
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
