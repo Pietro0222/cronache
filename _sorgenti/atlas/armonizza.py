@@ -1,6 +1,6 @@
 # Armonizzazione dei confini dopo i ritocchi a mano: bordi smussati, confini che seguono rotte e regioni quando ci passano vicino,
 # continuità fra una carta e la successiva (differenze sottili tolte), aree confinanti senza fessure né sovrapposizioni.
-import json,re,numpy as np,shapely
+import json,re,sys,numpy as np,shapely
 P=lambda g: shapely.set_precision(g.buffer(0),0.05)
 from shapely.geometry import Polygon,MultiPolygon,LineString,MultiLineString,Point
 from shapely.ops import unary_union,nearest_points
@@ -288,9 +288,28 @@ def run(out,manual):
             if arm: g['rge5']=P(unary_union([g['rge5']]+[q.buffer(0.6) for q in arm]).buffer(1.5,join_style=1).buffer(-1.5,join_style=1))
         sith=[P(G(out['sithemp']['poly']))] if 'sithemp' in out else []
         chiss=[P(G(out['chiss']['poly']))] if 'chiss' in out else []
-        g['rge6']=addband(g['rge5'],P(r6.difference(r5)),hs+sith+chiss)
+        # fascia azzurra (5000-3000 BBY): sono i due tratti della Via Hydiana, Telos-Bonadan a nord e Imynusoph-Eriadu a sud
+        from shapely.ops import substring
+        sys.path.insert(0,'/home/claude/build/atlas/seg'); from reg import S as _S
+        src=open('/home/claude/cronache/index.html').read(); RT=json.JSONDecoder().raw_decode(src[src.index('const ROUTES=')+13:])[0]
+        hyd=max([LineString(l) for l in RT['Via Hydiana']['lines'] if len(l)>1],key=lambda l:l.length)
+        cors=[]
+        for a,b in [('serenno','bonadan'),('imynusoph','eriadu')]:
+            pa,pb=hyd.project(Point(_S[a][:2])),hyd.project(Point(_S[b][:2]))
+            step=-2 if pa<pb else 2; t=pa  # dal primo mondo si risale la rotta fino al confine della Repubblica, così il corridoio vi si attacca
+            while 0<t<hyd.length and not g['rge5'].contains(hyd.interpolate(t)) and abs(t-pa)<400: t+=step
+            if g['rge5'].contains(hyd.interpolate(t)): pa=t
+            da,db=sorted([pa,pb])
+            cors.append(substring(hyd,da,db).buffer(7,cap_style=1,join_style=1))
+        add=P(unary_union(cors))
+        for m in sith+chiss: add=P(add.difference(m))
+        g['rge6']=P(unary_union([g['rge5'],add]).buffer(2,join_style=1).buffer(-2,join_style=1).union(g['rge5']))
         if 'hutt2' in g:  # da Mandalore il Grande lo Spazio Hutt è già quello del 4000 BBY
             g['rge5h']=P(g['rge5'].difference(g['hutt2'])); g['rge6']=P(g['rge6'].difference(g['hutt2']))
+            from shapely.geometry import box as _bx
+            hb=g['hutt2'].bounds; east=P(_bx(g['hutt2'].centroid.x,hb[1]-5,5000,hb[3]+5).difference(g['lgr2'].buffer(1)) if 'lgr2' in g else _bx(g['hutt2'].centroid.x,hb[1],5000,hb[3]))
+            for k in ['rge5h','rge6']:  # niente Repubblica a est dello Spazio Hutt, come nella carta del 4000 BBY
+                r=P(g[k].difference(east)); g[k]=P(unary_union([q for q in parts(r) if q.area>40]))
             out['rge5h']=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add('rge5h')
         for k,n in [('rge5','Repubblica Galattica, c. 7000 BBY'),('rge6','Repubblica Galattica, c. 5000 BBY')]:
             out[k]=dict(out['rge4'],name=n,note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(k)
