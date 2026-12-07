@@ -149,6 +149,12 @@ def run(out,manual):
     inside('rcxh','rcx','corel','expl','corel12','expl12',['hutt15'])
     for k in keys:
         if k not in LIGHT: g[k]=final(g[k])
+    if all(x in g for x in ['rge3','rge3a','corel','expl']):
+        # guerre di Alsakan: la Repubblica ha la stessa forma del Grande Manifesto; Egemonia e Regione di Sfruttamento sono pezzi staccati al suo interno
+        o=g['rge3']; c=P(g['corel'].intersection(o)); x=P(g['expl'].intersection(o).difference(c))
+        g['corel'],g['expl']=c,x; r=P(o.difference(c).difference(x))
+        if 'hutt1' in g: r=P(r.difference(g['hutt1']))
+        g['rge3a']=r
     for r,ns in MAPS+[('rcxh',['corel12','expl12','hutt15']),('expl12',['corel12'])]:
         if r in g:
             for n in ns:
