@@ -161,22 +161,28 @@ def run(out,manual):
         c=P(o.intersection(west))
         ex=OLDX
         xs=np.linspace(o.bounds[0]-5,o.bounds[2]+5,300); top=[]
-        for x in xs:
-            seg=ex.intersection(LineString([(x,-5000),(x,5000)]))
-            top.append(seg.bounds[1] if not seg.is_empty else None)
-        k=[i for i,t in enumerate(top) if t is not None]
-        for i in range(len(top)):  # fuori dall'area ricalcata il bordo alto prosegue in orizzontale
-            if top[i] is None: top[i]=top[min(k,key=lambda j:abs(j-i))]
-        ih=min(range(len(top)),key=lambda i:top[i])  # a est del punto più alto il bordo prosegue in orizzontale fino al confine della Repubblica
-        for i in range(ih,len(top)): top[i]=min(top[i],top[ih])
-        below=P(Polygon([(x,t) for x,t in zip(xs,top)]+[(xs[-1],5000),(xs[0],5000)]))
+        for xx in xs:
+            seg=ex.intersection(LineString([(xx,-5000),(xx,5000)]))
+            top.append(seg.bounds[1] if not seg.is_empty else -5000)
+        below=P(Polygon([(xx,t) for xx,t in zip(xs,top)]+[(xs[-1],5000),(xs[0],5000)]))  # sotto il bordo alto ricalcato dalla carta Warfare
         core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
-        bs=[x for x in core['coreSectors'] if x['id']=='bothan'][0]; bot=[]
-        for part in bs['parts']:
-            for ring in (part if isinstance(part[0][0],list) else [part]):
-                if len(ring)>=3: bot.append(Polygon(ring).buffer(0))
-        bot=P(unary_union(bot))
-        x=P(o.intersection(below).difference(P(Polygon(REG['col']))).difference(c).difference(bot))
+        def sect(sc):
+            ps=[]
+            for part in sc['parts']:
+                for ring in (part if isinstance(part[0][0],list) else [part]):
+                    if len(ring)>=3: ps.append(Polygon(ring).buffer(0))
+            return P(unary_union(ps))
+        bot=sect([z for z in core['coreSectors'] if z['id']=='bothan'][0])
+        exr=P(Polygon(REG['exp'])); col=P(Polygon(REG['col']))
+        up=P(o.intersection(exr).intersection(below).difference(col))  # in alto: solo dentro la Regione d'Espansione
+        up=P(unary_union([q for q in parts(up) if q.intersection(ex).area>0.3*q.area]))  # solo i pezzi della regione ricalcata
+        south=[]  # in basso: dallo Spazio Bothan fino al confine est, seguendo i confini dei settori
+        for sc in core['coreSectors']:
+            if sc['id']=='bothan': continue
+            q=sect(sc)
+            if q.is_empty or not q.intersects(o): continue
+            if q.centroid.y>=bot.bounds[1]-2: south.append(q.intersection(o))
+        x=P(unary_union([up]+south).difference(c).difference(bot).buffer(1.5,join_style=1).buffer(-1.5,join_style=1))
         c=P(final(c).intersection(o)) if not c.is_empty else c
         x=P(final(x).intersection(o).difference(c).difference(bot)) if not x.is_empty else x
         r=P(o.difference(c).difference(x))
