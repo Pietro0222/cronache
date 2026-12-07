@@ -105,7 +105,7 @@ AR={'mondi-fondatori':['rge1','tion25','hutt1','zyg'],
  'grande-manifesto':['rge3','hutt1'],
  'alsakan':['rge3a','corel','expl','hutt1'],
  'cataclismi-hutt':['rcxh','corel12','expl12','hutt15'],
- 'pius-dea':['rcx','hutt12w'],
+ 'pius-dea':['rge4p','hutt12w'],
  'tapani':['rge4','hutt12']}
 PTS={'iperspazio':['thisspias'],'grande-manifesto':['ord-mantell','thisspias'],'cataclismi-hutt':['rodia','giju'],'pius-dea':['ord-mantell','ossus']}
 a=s.index('const MAPS={'); e=s.index('\n};',a); mb=s[a:e]

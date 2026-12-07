@@ -72,6 +72,16 @@ def final(g):
             if Polygon(r).area>80: sh=P(sh.difference(P(Polygon(chaikin(Polygon(r).simplify(4.0).exterior.coords,4)))))
         out.append(sh)
     return P(unary_union(out))
+def strong(g,r=10,tol=7.0):
+    # smussatura forte per i bordi pieni di ondine (Repubblica dei Cancellieri Jedi e dei Tapani)
+    g=P(g.buffer(r,join_style=1).buffer(-r,join_style=1))
+    g=P(g.buffer(-r*0.6,join_style=1).buffer(r*0.6,join_style=1).union(g.buffer(-r*0.7,join_style=1).buffer(r*0.7,join_style=1)))
+    out=[]
+    for q in parts(g):
+        q=q.simplify(tol)
+        if q.area<60: continue
+        out.append(P(Polygon(chaikin(q.exterior.coords,4))))
+    return P(unary_union(out))
 def snap(g,L):
     # i tratti di confine (almeno 3 punti di fila) che corrono vicino a una rotta o al bordo di una regione vi si appoggiano
     if L is None: return g
@@ -246,6 +256,13 @@ def run(out,manual):
         c,x=g['corel'],g['expl']
         if h is not None: r,c,x=P(r.difference(h)),P(c.difference(h)),P(x.difference(h))
         g['rcxh'],g['corel12'],g['expl12']=r,c,x; keys.update(['corel12','expl12'])
+    if 'rge4' in g:
+        g['rge4']=strong(g['rge4'])
+        if 'hutt12' in g: g['rge4']=P(g['rge4'].difference(g['hutt12']))
+        if 'hutt12w' in g:  # crociate di Pius Dea: la Repubblica dei Tapani e lo Spazio Hutt grande del 12.000 BBY
+            g['rge4p']=P(strong(g['rge4'].union(g['hutt12']) if 'hutt12' in g else g['rge4']).difference(g['hutt12w']))
+            if 'rge4p' not in out: out['rge4p']=dict(out['rge4'],name='Repubblica Galattica, crociate di Pius Dea')
+            keys.add('rge4p')
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
