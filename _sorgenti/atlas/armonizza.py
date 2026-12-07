@@ -47,18 +47,16 @@ def smooth(g):
         out.append(sh)
     return P(unary_union(out))
 def final(g):
-    # passaggio finale: niente seghettature (filtro morfologico e linea semplificata, poi curve morbide), niente perdite
-    g0=g
-    g=P(g.buffer(3,join_style=1).buffer(-6,join_style=1).buffer(3,join_style=1).union(g.buffer(-2.5,join_style=1)))  # apertura: via i denti verso l'esterno
-    g=P(g.union(g0.buffer(-0.01)).buffer(3,join_style=1).buffer(-3,join_style=1)) if False else P(g.buffer(3,join_style=1).buffer(-3,join_style=1))  # chiusura: via i denti verso l'interno
-    g=P(g.union(g0.difference(g0.buffer(-5,join_style=1).buffer(5,join_style=1))))  # i bracci sottili restano
+    # passaggio finale: linee pulite e semplici, senza ondine né punte (chiusura e apertura larghe, linea molto semplificata, poi curve morbide)
+    g=P(g.buffer(6,join_style=1).buffer(-6,join_style=1))
+    g=P(g.buffer(-4,join_style=1).buffer(4,join_style=1).union(g.buffer(-4.5,join_style=1).buffer(4.5,join_style=1)))
     out=[]
     for q in parts(g):
-        q=q.simplify(2.0)
-        if q.area<25: continue
+        q=q.simplify(4.0)
+        if q.area<40: continue
         sh=P(Polygon(chaikin(q.exterior.coords,4)))
         for r in q.interiors:
-            if Polygon(r).area>40: sh=P(sh.difference(P(Polygon(chaikin(r.coords,4)))))
+            if Polygon(r).area>80: sh=P(sh.difference(P(Polygon(chaikin(Polygon(r).simplify(4.0).exterior.coords,4)))))
         out.append(sh)
     return P(unary_union(out))
 def snap(g,L):
