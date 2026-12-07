@@ -190,8 +190,16 @@ def run(out,manual):
             if h in g: r=P(r.difference(g[h]))
         return c,x,r
     OLDX=P(g['expl']) if 'expl' in g else None
+    MANX=None
+    try:
+        _m=json.load(open('/home/claude/build/atlas/manual.json')).get('expl12')
+        if _m: MANX=P(unary_union([G(r) for r in _m]) if isinstance(_m[0][0],list) else G(_m))
+    except Exception as e: print('armonizza: expl12',e)
     if OLDX is not None and all(x in g for x in ['rge3','rge3a','corel']):
         c,x,r=alsakan_split(g['rge3'],['hutt1'])
+        if MANX is not None:  # la Regione di Sfruttamento disegnata a mano da Pietro vale per Alsakan e per i Cataclismi
+            x=P(final(MANX).intersection(g['rge3']).difference(c)); r=P(g['rge3'].difference(c).difference(x))
+            if 'hutt1' in g: r=P(r.difference(g['hutt1']))
         g['corel'],g['expl']=c,P(x.difference(c)); g['rge3a']=P(r.difference(g['corel']).difference(g['expl']))
     if all(x in g for x in ['rcx','rcxh','rge3','corel','expl']):
         # Cataclismi Hutt (Pietro): la stessa carta delle guerre di Alsakan, più le terre a nord che la Repubblica ha già sulla carta di Contispex; cambia solo lo Spazio Hutt
