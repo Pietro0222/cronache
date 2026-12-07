@@ -387,6 +387,7 @@ def run(out,manual):
         for r in reps:
             if r in g: g[r]=P(g[r].difference(a))
     for r in ['lgr3f','lgr3','lgr3p']:  # solo col Legends acceso: la Repubblica senza Hapes e senza la Centralità
+        if r not in g and r in out: g[r]=P(G(out[r]['poly'])); keys.add(r)
         if r in g and 'hapes' in g and 'centr' in g:
             g[r+'L']=P(g[r].difference(g['hapes']).difference(g['centr'])); out[r+'L']=dict(out[r]); keys.add(r+'L')
     for k in keys:

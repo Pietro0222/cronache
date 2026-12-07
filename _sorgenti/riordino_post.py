@@ -162,3 +162,7 @@ for k,ar in [(k,v) for k,v in AR.items() if not k.startswith('+')]:
 s=s[:a]+mb.replace(',lgm:{}','')+s[e:]
 open(P,'w').write(s)
 print('RIORDINO MISS',MISS)
+# protezione: un'area mancante non deve bloccare la pagina
+s=open(P).read()
+s=s.replace("(M.ar||[]).map(k=>{const A=AREAS[","(M.ar||[]).filter(k=>AREAS[k]).map(k=>{const A=AREAS[",1).replace("(M.ar||[]).map(k=>`<li><i style=\"background:${AREAS[k].col}","(M.ar||[]).filter(k=>AREAS[k]).map(k=>`<li><i style=\"background:${AREAS[k].col}",1)
+open(P,'w').write(s)
