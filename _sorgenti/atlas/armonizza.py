@@ -339,7 +339,7 @@ def run(out,manual):
     # da L16 a L31 la Repubblica ha sempre il contorno esterno dell'Ascendenza; in ogni carta ne restano fuori solo le aree degli altri (Sith, Mandaloriani, Revan, Hutt, Chiss)
     CH31={'tempio-coruscant':['sithemp','hutt2','chiss'],'qel-droma':['sithemp','hutt2','chiss'],'guerre-jedi-sith':['hutt2','sithemp','chiss'],'restaurazione':['hutt2','sithemp','chiss'],
      'guerre-mandaloriane':['mandcon','hutt2','chiss'],'guerra-civile-jedi':['revan','hutt2','chiss'],'purga-jedi':['hutt2','chiss'],'naboo':['hutt2','sithemp','chiss'],'hydian':['hutt2','chiss'],
-     'grande-guerra':['sw27','hutt2','chiss'],'pace-fredda':['sw28','hutt2','chiss'],'guerra-galattica':['sw29','hutt2','chiss'],'impero-eterno':['sw30','hutt2','chiss'],'terza-guerra':['sw30','hutt2','chiss']}
+     'grande-guerra':['sw27','h27','chiss'],'pace-fredda':['sw28','h28','chiss'],'guerra-galattica':['sw29','h29','chiss'],'impero-eterno':['sw30','h30','chiss'],'terza-guerra':['sw30','h30','chiss']}
     if all(k in g for k in ['rge6','hutt2','hutt2w','revan']):
         # L23: l'Impero di Revan prende anche la Repubblica in alto a destra (a nord dello Spazio Hutt), ma non entra nello Spazio Hutt
         from shapely.geometry import box as _bx3
