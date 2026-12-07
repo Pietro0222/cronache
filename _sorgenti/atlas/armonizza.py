@@ -270,6 +270,24 @@ def run(out,manual):
                 if 'hutt12t' not in out: out['hutt12t']=dict(out['hutt12w'],name='Spazio Hutt, dopo le crociate di Pius Dea',note=out['hutt12w'].get('note','')+'; senza i territori conquistati dalle crociate di Pius Dea (Spazio Hutt della carta di Contispex)')
                 g['rge4']=P(g['rge4p'].union(g['hutt12w'].difference(ht)).difference(ht))
                 keys.add('hutt12t')
+    if 'rge4' in g and all(k in out for k in ['rep4','rep5','rep6']):
+        # dopo i Tapani: la Repubblica resta ferma e si aggiungono solo le fasce di Galactic Explorations (verde 8000-5500, azzurra 5000-3000)
+        r4,r5,r6=[P(G(out[k]['poly'])) for k in ['rep4','rep5','rep6']]
+        def addband(base,band,minus):
+            a=P(band.difference(base.buffer(1)))
+            for m in minus: a=P(a.difference(m))
+            a=P(unary_union([q for q in parts(a) if q.area>40]))
+            if a.is_empty: return base
+            a=final(a)
+            for m in minus: a=P(a.difference(m))
+            return P(unary_union([base,a]).buffer(1.5,join_style=1).buffer(-1.5,join_style=1).union(base))
+        hs=[g[k] for k in ['hutt12t'] if k in g]
+        g['rge5']=addband(g['rge4'],P(r5.difference(r4)),hs)
+        sith=[P(G(out['sithemp']['poly']))] if 'sithemp' in out else []
+        chiss=[P(G(out['chiss']['poly']))] if 'chiss' in out else []
+        g['rge6']=addband(g['rge5'],P(r6.difference(r5)),hs+sith+chiss)
+        for k,n in [('rge5','Repubblica Galattica, c. 7000 BBY'),('rge6','Repubblica Galattica, c. 5000 BBY')]:
+            out[k]=dict(out['rge4'],name=n,note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(k)
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])

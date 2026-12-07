@@ -106,7 +106,9 @@ AR={'mondi-fondatori':['rge1','tion25','hutt1','zyg'],
  'alsakan':['rge3a','corel','expl','hutt1'],
  'cataclismi-hutt':['rcxh','corel12','expl12','hutt15'],
  'pius-dea':['rge4p','hutt12w'],
- 'tapani':['rge4','hutt12t']}
+ 'tapani':['rge5','hutt12t'],
+ 'mandalore-grande':['rge5','hutt12t'],'crociate-mandaloriane':['rge5','hutt12t'],
+ 'ascendenza':['rge6','hutt12t','chiss'],'centanni-oscurita':['rge6','sithemp','hutt12t','chiss'],'tempio-coruscant':['rge6','sithemp','hutt12t','chiss'],'qel-droma':['rge6','sithemp','hutt12t','chiss']}
 PTS={'iperspazio':['thisspias'],'grande-manifesto':['ord-mantell','thisspias'],'cataclismi-hutt':['rodia','giju'],'pius-dea':['ord-mantell','ossus']}
 a=s.index('const MAPS={'); e=s.index('\n};',a); mb=s[a:e]
 for k,ar in AR.items():
