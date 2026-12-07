@@ -149,12 +149,44 @@ def run(out,manual):
     inside('rcxh','rcx','corel','expl','corel12','expl12',['hutt15'])
     for k in keys:
         if k not in LIGHT: g[k]=final(g[k])
-    if all(x in g for x in ['rge3','rge3a','corel','expl']):
-        # guerre di Alsakan: la Repubblica ha la stessa forma del Grande Manifesto; Egemonia e Regione di Sfruttamento sono pezzi staccati al suo interno
-        o=g['rge3']; c=P(g['corel'].intersection(o)); x=P(g['expl'].intersection(o).difference(c))
-        g['corel'],g['expl']=c,x; r=P(o.difference(c).difference(x))
-        if 'hutt1' in g: r=P(r.difference(g['hutt1']))
-        g['rge3a']=r
+    def alsakan_split(o,hs):
+        # guerre di Alsakan (Pietro): l'Egemonia Corelliana tiene tutto ciò che sta sotto Corellia e a ovest della Rotta Corelliana;
+        # la Regione di Sfruttamento tutto ciò che sta a est delle Colonie e sotto il bordo alto ricalcato dalla carta Warfare, tranne lo Spazio Bothan
+        src=open('/home/claude/cronache/index.html').read()
+        RT=json.JSONDecoder().raw_decode(src[src.index('const ROUTES=')+13:])[0]
+        REG=json.JSONDecoder().raw_decode(src[src.index('const REG=')+10:])[0]
+        cy=933.49
+        run=[p for p in RT['Rotta Corelliana']['lines'][0] if p[1]>=cy-1]
+        west=P(Polygon([(-5000,cy)]+[tuple(p) for p in run]+[(run[-1][0],5000),(-5000,5000)]))
+        c=P(o.intersection(west))
+        ex=OLDX
+        xs=np.linspace(o.bounds[0]-5,o.bounds[2]+5,300); top=[]
+        for x in xs:
+            seg=ex.intersection(LineString([(x,-5000),(x,5000)]))
+            top.append(seg.bounds[1] if not seg.is_empty else None)
+        k=[i for i,t in enumerate(top) if t is not None]
+        for i in range(len(top)):  # fuori dall'area ricalcata il bordo alto prosegue in orizzontale
+            if top[i] is None: top[i]=top[min(k,key=lambda j:abs(j-i))]
+        below=P(Polygon([(x,t) for x,t in zip(xs,top)]+[(xs[-1],5000),(xs[0],5000)]))
+        core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+        bs=[x for x in core['coreSectors'] if x['id']=='bothan'][0]; bot=[]
+        for part in bs['parts']:
+            for ring in (part if isinstance(part[0][0],list) else [part]):
+                if len(ring)>=3: bot.append(Polygon(ring).buffer(0))
+        bot=P(unary_union(bot))
+        x=P(o.intersection(below).difference(P(Polygon(REG['col']))).difference(c).difference(bot))
+        r=P(o.difference(c).difference(x))
+        for h in hs:
+            if h in g: r=P(r.difference(g[h]))
+        return final(c) if not c.is_empty else c, final(x) if not x.is_empty else x, r
+    OLDX=P(g['expl']) if 'expl' in g else None
+    if OLDX is not None and all(x in g for x in ['rge3','rge3a','corel']):
+        c,x,r=alsakan_split(g['rge3'],['hutt1'])
+        g['corel'],g['expl']=c,P(x.difference(c)); g['rge3a']=P(r.difference(g['corel']).difference(g['expl']))
+    if OLDX is not None and 'rcx' in g and 'rcxh' in g:
+        c,x,r=alsakan_split(g['rcx'],['hutt15'])
+        g['corel12'],g['expl12']=c,P(x.difference(c)); g['rcxh']=P(r.difference(g['corel12']).difference(g['expl12']))
+        keys.update(['corel12','expl12'])
     for r,ns in MAPS+[('rcxh',['corel12','expl12','hutt15']),('expl12',['corel12'])]:
         if r in g:
             for n in ns:
