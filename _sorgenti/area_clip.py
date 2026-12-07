@@ -44,7 +44,7 @@ def smooth(g):
         ps.append(Polygon(ring_smooth(q.exterior.coords,D),[ring_smooth(r.coords,D) for r in q.interiors]).buffer(0))
     return unary_union(ps) if ps else g
 HOLO=re.compile(r'(hr\d|cw\d|oz\d|prerep)')
-NOSM=re.compile(r'(hr\d|cw\d|oz\d|prerep|crep|lgr\d|hutt\d|nsw|rep\d|mandcon|revan|tion)')
+NOSM=re.compile(r'(hr\d|cw\d|oz\d|prerep|crep|lgr\d|hutt\d|nsw|rep\d|mandcon|revan|tion|sw\d\d|h\d\d|r16(grandeguerra|pacefredda|guerragalattica|imperoeterno|terzaguerra))')
 def holo(k): return bool(HOLO.match(k))
 FIX=lambda k:bool(NOSM.match(k)) or any(w in AX.get(k,{}).get('note','') for w in ('ricalcat','ritoccato'))  # ricalchi e ritocchi a mano: forma esatta, niente arrotondamento
 G={k:(geo(v['poly']) if FIX(k) else smooth(geo(v['poly']))) for k,v in AX.items() if v.get('poly')}

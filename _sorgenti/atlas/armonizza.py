@@ -339,7 +339,7 @@ def run(out,manual):
     # da L16 a L31 la Repubblica ha sempre il contorno esterno dell'Ascendenza; in ogni carta ne restano fuori solo le aree degli altri (Sith, Mandaloriani, Revan, Hutt, Chiss)
     CH31={'tempio-coruscant':['sithemp','hutt2','chiss'],'qel-droma':['sithemp','hutt2','chiss'],'guerre-jedi-sith':['hutt2','sithemp','chiss'],'restaurazione':['hutt2','sithemp','chiss'],
      'guerre-mandaloriane':['mandcon','hutt2','chiss'],'guerra-civile-jedi':['revan','hutt2','chiss'],'purga-jedi':['hutt2','chiss'],'naboo':['hutt2','sithemp','chiss'],'hydian':['hutt2','chiss'],
-     'grande-guerra':['sw27','h27','chiss'],'pace-fredda':['sw28','h28','chiss'],'guerra-galattica':['sw29','h29','chiss'],'impero-eterno':['sw30','h30','chiss'],'terza-guerra':['sw30','h31','chiss']}
+     'grande-guerra':['sw27','h27','chiss'],'pace-fredda':['sw28','h28','chiss'],'guerra-galattica':['sw29','h29','chiss'],'impero-eterno':['sw30','h30','chiss'],'terza-guerra':['sw31','h31','chiss']}
     if all(k in g for k in ['rge6','hutt2','hutt2w','revan']):
         # L23: l'Impero di Revan prende anche la Repubblica in alto a destra (a nord dello Spazio Hutt), ma non entra nello Spazio Hutt
         from shapely.geometry import box as _bx3
@@ -368,6 +368,17 @@ def run(out,manual):
             SECS=[x for x in (_sg(c) for c in core['coreSectors']) if not x.is_empty]; SU=unary_union(SECS)
             S0={x['id']:(x['x'],x['y']) for x in core['systems']}
             RSE=json.load(open('/home/claude/build/atlas/rse_ids.json'))
+            SYS=json.load(open('/home/claude/build/atlas/seg/swtor_sys.json'))
+            from shapely.geometry import MultiPoint as _MP
+            from shapely.ops import voronoi_diagram as _vd
+            _ids=[x['id'] for x in core['systems']]; _pts=_MP([(x['x'],x['y']) for x in core['systems']])
+            _V=_vd(_pts,envelope=_MP([(-100,-100),(2100,2100)]).envelope)
+            VOR={}
+            _tree=__import__('shapely.strtree',fromlist=['STRtree']).STRtree(list(_V.geoms))
+            for i_,(sid,pt) in enumerate(zip(_ids,_pts.geoms)):
+                for c_ in _tree.query(pt):
+                    cg=_V.geoms[c_]
+                    if cg.contains(pt): VOR[sid]=cg.buffer(0.05); break
             hr=core['huttRegion'][0]; HR=Polygon(hr[0] if isinstance(hr[0][0],list) else hr).buffer(0)
             H2=g['hutt2']; HW=P(H2.difference(P(H2.intersection(_bx4(0,0,5000,870)).difference(HR))))  # Spazio Hutt con le due guglie
             HW=P(unary_union([q for q in parts(HW) if q.area>200]))
@@ -382,20 +393,19 @@ def run(out,manual):
             def _hh(base,k): return _gr(_gr(base,D3,HST[k][0],SC),D3,HST[k][1],WC)
             for k in ['31']:
                 hh=_hh(H2,k); g['h'+k]=hh; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
-            for k,y,n,war in [('27','3667','Impero Sith, massima espansione',1),('28','3652','Impero Sith dopo il Trattato di Coruscant',1),('29','3640','Impero Sith nella Guerra Galattica',1),('30','3630','Impero Sith, c. 3630 BBY',0)]:
+            for k,y,n,war in [('27','3667','Impero Sith, massima espansione',1),('28','3652','Impero Sith dopo il Trattato di Coruscant',1),('29','3640','Impero Sith nella Guerra Galattica',1),('30','3630','Impero Sith, c. 3630 BBY',0),('31','3630','Impero Sith, c. 3630 BBY',0)]:
                 red=_shp(SWP[y]['red']).buffer(0); hh=_hh(HW if war else H2,k)
                 base=P(RMAX.difference(hh))
-                conq=[P(s_.intersection(base)) for s_ in SECS if s_.intersection(red).area>=0.5*s_.area]
-                conq.append(P(red.intersection(base).difference(SU.buffer(1))))
-                isl=[]
-                for w in RSE:
-                    if w in S0 and not red.buffer(4).contains(_Pt(S0[w])):
-                        sec=[s_ for s_ in SECS if s_.contains(_Pt(S0[w]))]
-                        isl.append(P((sec[0] if sec else _Pt(S0[w]).buffer(9)).intersection(base)))
-                e=unary_union([q for q in conq if not q.is_empty]+isl+[SE]+([P(H2.difference(HW))] if war else []))
-                e=P(unary_union([q for q in parts(e) if q.area>15]).buffer(1,join_style=1).buffer(-1,join_style=1))
-                e=P(e.intersection(unary_union([RMAX,SE,H2]).buffer(0.5)).difference(hh))
-                rest=P(base.difference(e)); e=P(unary_union([e]+[q for q in parts(rest) if q.area<400 and q.buffer(1).intersects(e)]).buffer(0.5,join_style=1).buffer(-0.5,join_style=1).difference(hh))  # niente schegge di Repubblica lungo il confine
+                # territorio dei sistemi: celle di Voronoi dei sistemi di HOLOMAP che nel fotogramma cadono nel rosso, più i mondi dell'Impero per Wookieepedia
+                rs=set(SYS[y])|{w for w in RSE}
+                cells=[VOR[i] for i in rs if i in VOR]
+                cells_isl=[VOR[w].buffer(2) for w in RSE if w in VOR]  # i mondi dell'Impero restano anche se isolati
+                dom=P(unary_union([RMAX,P(red.buffer(12)),SE,H2]))
+                e=P(unary_union(cells).intersection(dom))
+                e=P(unary_union([e,SE]+([P(H2.difference(HW))] if war else [])).difference(hh))
+                e=P(e.buffer(6,join_style=1).buffer(-6,join_style=1)); e=P(e.buffer(-4,join_style=1).buffer(4,join_style=1).union(P(unary_union([SE]+cells_isl))))
+                e=P(unary_union([q for q in parts(e) if q.area>40]).intersection(dom).difference(hh))
+                rest=P(base.difference(e)); e=P(unary_union([e]+[q for q in parts(rest) if q.area<400 and q.buffer(1).intersects(e)]).difference(hh))  # niente schegge di Repubblica lungo il confine
                 g['sw'+k]=e; out['sw'+k]={'name':n,'note':"Spazio Sith e territori conquistati: settori di HOLOMAP indicati da una carta animata di un video YouTube, con i mondi dell'Impero secondo Wookieepedia",'col':'#e05050'}; keys.add('sw'+k)
                 g['h'+k]=hh; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
         except Exception as _ex: print('swtor',_ex)
@@ -411,6 +421,9 @@ def run(out,manual):
                     gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
                     if gg is not None: h=P(h.difference(gg))
                 r=P(unary_union([r,h]).buffer(1.5,join_style=1).buffer(-1.5,join_style=1).union(r))
+            for o in oth:
+                gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
+                if gg is not None: r=P(r.difference(gg))
             k='r16'+ch.replace('-',''); g[k]=P(unary_union([q for q in parts(r) if q.area>30]))
             out[k]=dict(out['rge4'],name='Repubblica Galattica',note=out['rep5']['note']+": contorno della Repubblica dell'Ascendenza, senza i territori degli altri"); keys.add(k)
     # stati indipendenti, dai settori di HOLOMAP: Ridotta Argazdana (3970-3670 BBY), Impero Tapani (7328-1486 BBY), Concordato di Hapes (dal 3100 BBY), Centralità (dal 3350 BBY)
