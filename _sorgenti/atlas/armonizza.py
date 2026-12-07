@@ -295,7 +295,7 @@ def run(out,manual):
         hyd=max([LineString(l) for l in RT['Via Hydiana']['lines'] if len(l)>1],key=lambda l:l.length)
         cors=[]
         if 'gecyan' in out: cors.append(final(P(G(out['gecyan']['poly'])).buffer(1.5,join_style=1)))  # a nord: la fascia azzurra ricalcata dalla carta
-        if 'gecyan_e' in out: cors.append(final(P(G(out['gecyan_e']['poly'])).buffer(1.5,join_style=1)))  # a est: Iego e Mon Calamari, e la striscia da Gamorr a Naos
+        CYE=final(P(G(out['gecyan_e']['poly'])).buffer(1.5,join_style=1)) if 'gecyan_e' in out else None  # a est: Iego e Mon Calamari, e la striscia da Gamorr a Naos (aggiunta dopo il taglio)
         for a,b in [('imynusoph','eriadu')]:
             pa,pb=hyd.project(Point(_S[a][:2])),hyd.project(Point(_S[b][:2]))
             step=-2 if pa<pb else 2; t=pa  # dal primo mondo si risale la rotta fino al confine della Repubblica, così il corridoio vi si attacca
@@ -316,10 +316,18 @@ def run(out,manual):
             if 'lgr2' in g: east=P(east.difference(g['lgr2'].buffer(1)))
             for k in ['rge5h','rge6']:  # niente Repubblica a est dello Spazio Hutt, come nella carta del 4000 BBY
                 r=P(g[k].difference(east)); g[k]=P(unary_union([q for q in parts(r) if q.area>40]))
+            if CYE is not None: g['rge6']=P(unary_union([g['rge6'],CYE.difference(g['hutt2'])]).buffer(1.5,join_style=1).buffer(-1.5,join_style=1).union(g['rge6']))
             out['rge5h']=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add('rge5h')
         if 'hutt2' in g:  # L15-L17: lo Spazio Hutt della carta della Grande Guerra Sith col lobo a ovest (Sneeve, Randon, Ubrikkia, Nanth'ri, Nixor)
             lobe=P(Polygon([(1165,795),(1130,810),(1095,822),(1070,835),(1052,850),(1050,880),(1055,920),(1062,955),(1068,975),(1080,983),(1100,978),(1130,972),(1160,968),(1175,960),(1180,880)]))
-            g['hutt2w']=final(P(unary_union([g['hutt2'],lobe]).buffer(3,join_style=1).buffer(-3,join_style=1)))
+            rng=np.random.default_rng(7); lb=lobe.buffer(0).exterior; L=lb.length; n=int(L/2)
+            nz=np.convolve(rng.normal(0,1,n+20),np.ones(5)/5,'same')[10:10+n]*2.6  # rumore morbido: un bordo frastagliato come quelli disegnati
+            pts=[]
+            for i in range(n):
+                p0=lb.interpolate(i*L/n); p1=lb.interpolate(((i+1)%n)*L/n); dx,dy=p1.x-p0.x,p1.y-p0.y; d=(dx*dx+dy*dy)**0.5 or 1
+                pts.append((p0.x-dy/d*nz[i],p0.y+dx/d*nz[i]))
+            lobe=P(Polygon(pts))
+            g['hutt2w']=P(unary_union([g['hutt2'],lobe]).buffer(1,join_style=1).buffer(-1,join_style=1))
             out['hutt2w']=dict(out['hutt2'],name=out['hutt2']['name'],note=out['hutt2'].get('note','')+"; col lobo a ovest della carta della Grande Guerra Sith (Sneeve, Randon, Ubrikkia, Nanth'ri, Nixor)"); keys.add('hutt2w')
             for a,b in [('rge5h','rge5w'),('rge6','rge6w')]:
                 g[b]=P(g[a].difference(g['hutt2w'])); out[b]=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY' if b=='rge5w' else 'Repubblica Galattica, c. 5000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(b)
