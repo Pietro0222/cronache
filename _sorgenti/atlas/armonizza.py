@@ -386,6 +386,9 @@ def run(out,manual):
         g[k]=a; out[k]={'name':nm,'note':nt,'col':col,'poly':None}; keys.add(k)
         for r in reps:
             if r in g: g[r]=P(g[r].difference(a))
+        if k=='tapemp' and 'revan' in g:  # L23: il settore Tapani è un'isola dell'Impero di Revan (Wookieepedia, Darth Revan's Sith Empire)
+            g['revan']=P(unary_union([g['revan'],a]).buffer(1,join_style=1).buffer(-1,join_style=1))
+            if 'r16guerracivilejedi' in g: g['r16guerracivilejedi']=P(g['r16guerracivilejedi'].difference(g['revan']))
     for r in ['lgr3f','lgr3','lgr3p']:  # solo col Legends acceso: la Repubblica senza Hapes e senza la Centralità
         if r not in g and r in out: g[r]=P(G(out[r]['poly'])); keys.add(r)
         if r in g and 'hapes' in g and 'centr' in g:
