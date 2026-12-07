@@ -208,10 +208,48 @@ def run(out,manual):
         h=g.get('hutt15'); c=P(g['corel'].difference(h)) if h is not None else g['corel']; x=P(g['expl'].difference(h)) if h is not None else g['expl']
         r=P(o.difference(c).difference(x)); r=P(r.difference(h)) if h is not None else r
         g['corel12'],g['expl12'],g['rcxh']=c,x,r; keys.update(['corel12','expl12'])
+    def absorb(rk,nks,w=7,amax=600):
+        # strisce e pezzetti di Repubblica rimasti fra il bordo e le aree indipendenti: vanno all'area vicina con cui confinano di più
+        if rk not in g: return
+        r=g[rk]; thin=P(r.difference(r.buffer(-w,join_style=1).buffer(w,join_style=1)))
+        small=[q for q in parts(r) if q.area<amax]
+        for q in [q for q in parts(thin) if q.area>1]+small:
+            best=None;bl=0
+            for n in nks:
+                if n not in g: continue
+                l=q.boundary.intersection(g[n].buffer(1.0)).length
+                if l>bl: best,bl=n,l
+            if best and bl>0.15*q.boundary.length:
+                g[best]=P(g[best].union(q.buffer(0.3))); r=P(r.difference(q.buffer(0.3)))
+        g[rk]=r
+        for n in nks:
+            if n in g: g[rk]=P(g[rk].difference(g[n]))
+    if all(k in g for k in ['rcxh','expl12','rge3']):
+        # Cataclismi: la lingua di Repubblica aggiunta dalla carta di Contispex lungo il bordo della Regione di Sfruttamento va alla Regione
+        from shapely.geometry import box
+        t=P(g['rcxh'].difference(g['rge3'].buffer(1)).intersection(box(0,850,5000,5000)))
+        ts=[q for q in parts(t) if q.intersects(g['expl12'].buffer(1.5))]
+        if ts:
+            g['expl12']=P(P(unary_union([g['expl12']]+[q.buffer(0.5) for q in ts])).buffer(4,join_style=1).buffer(-4,join_style=1).intersection(g['rcxh'].union(g['expl12'])))
+            g['rcxh']=P(g['rcxh'].difference(g['expl12']))
+    absorb('rge3a',['expl','corel'],w=12)
+    absorb('rcxh',['expl12','corel12'],w=12)
     for r,ns in MAPS+[('rcxh',['corel12','expl12','hutt15']),('expl12',['corel12'])]:
         if r in g:
             for n in ns:
                 if n in g: g[r]=P(g[r].difference(g[n]))
+    if all(k in g for k in ['expl','corel','expl12','corel12','rcxh']):
+        # Cataclismi: Egemonia e Regione identiche a quelle delle guerre di Alsakan (cambia solo lo Spazio Hutt)
+        h=g.get('hutt15')
+        g['corel12']=P(g['corel'].difference(h)) if h is not None else g['corel']
+        g['expl12']=P(g['expl'].difference(h).difference(g['corel12'])) if h is not None else g['expl']
+        g['rcxh']=P(g['rcxh'].difference(g['corel12']).difference(g['expl12']))
+        from shapely.geometry import box
+        t=P(g['rcxh'].difference(g['rge3'].buffer(1)).intersection(g['expl12'].buffer(45,join_style=1)).intersection(box(0,830,5000,5000).buffer(30)))  # la gobba lungo la Regione va alla Regione (bordo curvo)
+        ts=[q for q in parts(t) if q.intersects(g['expl12'].buffer(1.5))]
+        if ts:
+            g['expl12']=P(P(unary_union([g['expl12']]+[q.buffer(0.5) for q in ts])).buffer(4,join_style=1).buffer(-4,join_style=1).intersection(P(g['rcxh'].union(g['expl12']))))
+            g['rcxh']=P(g['rcxh'].difference(g['expl12']))
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
