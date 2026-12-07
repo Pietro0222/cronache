@@ -72,7 +72,7 @@ def final(g):
             if Polygon(r).area>80: sh=P(sh.difference(P(Polygon(chaikin(Polygon(r).simplify(4.0).exterior.coords,4)))))
         out.append(sh)
     return P(unary_union(out))
-def strong(g,r=5,tol=3.5):
+def strong(g,r=2.5,tol=2.2):
     # smussatura forte per i bordi pieni di ondine (Repubblica dei Cancellieri Jedi e dei Tapani)
     g=P(g.buffer(r,join_style=1).buffer(-r,join_style=1))
     g=P(g.buffer(-r*0.6,join_style=1).buffer(r*0.6,join_style=1).union(g.buffer(-r*0.7,join_style=1).buffer(r*0.7,join_style=1)))
@@ -263,6 +263,13 @@ def run(out,manual):
             g['rge4p']=P(strong(g['rge4'].union(g['hutt12']) if 'hutt12' in g else g['rge4']).difference(g['hutt12w']))
             if 'rge4p' not in out: out['rge4p']=dict(out['rge4'],name='Repubblica Galattica, crociate di Pius Dea')
             keys.add('rge4p')
+            # Tapani: stessa Repubblica delle crociate, più le zone che le crociate tolsero agli Hutt (lo Spazio Hutt della carta di Contispex è quello rimasto)
+            if 'hutt12' in g:
+                ht=P(g['hutt12w'].intersection(g['hutt12'].buffer(2)))
+                g['hutt12t']=ht
+                if 'hutt12t' not in out: out['hutt12t']=dict(out['hutt12w'],name='Spazio Hutt, dopo le crociate di Pius Dea',note=out['hutt12w'].get('note','')+'; senza i territori conquistati dalle crociate di Pius Dea (Spazio Hutt della carta di Contispex)')
+                g['rge4']=P(g['rge4p'].union(g['hutt12w'].difference(ht)).difference(ht))
+                keys.add('hutt12t')
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
