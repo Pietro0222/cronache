@@ -19,6 +19,7 @@ def E(g):
     R=[]
     for q in (g.geoms if isinstance(g,MultiPolygon) else [g]):
         if q.area<25: continue
+        q=q.simplify(0.35)
         R.append([[round(a,1),round(b,1)] for a,b in q.exterior.coords])
         R+=[[[round(a,1),round(b,1)] for a,b in r.coords] for r in q.interiors if Polygon(r).area>25]
     return R[0] if len(R)==1 else R
@@ -33,16 +34,33 @@ def chaikin(c,n=2):
         c=o
     return c+[c[0]]
 def smooth(g):
-    g=g.union(g.buffer(1.5,join_style=1).buffer(-1.5,join_style=1)).buffer(0)  # chiude le tacche, senza togliere nulla
+    g=P(g.union(g.buffer(3,join_style=1).buffer(-3,join_style=1)))  # chiude tacche e seghettature verso l'interno
+    th=P(g.difference(g.buffer(-7,join_style=1).buffer(7,join_style=1)))  # parti più strette di circa 14 unità
+    if not th.is_empty: g=P(g.union(th.buffer(6,join_style=1)))  # allargate perché si vedano
     out=[]
     for q in parts(g):
-        q=q.simplify(0.6)
+        q=q.simplify(1.2)
         if q.area<25: continue
-        sh=P(Polygon(chaikin(q.exterior.coords)))
+        sh=P(Polygon(chaikin(q.exterior.coords,3)))
         for r in q.interiors:
-            if Polygon(r).area>25: sh=P(sh.difference(P(Polygon(chaikin(r.coords)))))
+            if Polygon(r).area>40: sh=P(sh.difference(P(Polygon(chaikin(r.coords,3)))))
         out.append(sh)
-    return unary_union(out)
+    return P(unary_union(out))
+def final(g):
+    # passaggio finale: niente seghettature (filtro morfologico e linea semplificata, poi curve morbide), niente perdite
+    g0=g
+    g=P(g.buffer(3,join_style=1).buffer(-6,join_style=1).buffer(3,join_style=1).union(g.buffer(-2.5,join_style=1)))  # apertura: via i denti verso l'esterno
+    g=P(g.union(g0.buffer(-0.01)).buffer(3,join_style=1).buffer(-3,join_style=1)) if False else P(g.buffer(3,join_style=1).buffer(-3,join_style=1))  # chiusura: via i denti verso l'interno
+    g=P(g.union(g0.difference(g0.buffer(-5,join_style=1).buffer(5,join_style=1))))  # i bracci sottili restano
+    out=[]
+    for q in parts(g):
+        q=q.simplify(2.0)
+        if q.area<25: continue
+        sh=P(Polygon(chaikin(q.exterior.coords,4)))
+        for r in q.interiors:
+            if Polygon(r).area>40: sh=P(sh.difference(P(Polygon(chaikin(r.coords,4)))))
+        out.append(sh)
+    return P(unary_union(out))
 def snap(g,L):
     # i tratti di confine (almeno 3 punti di fila) che corrono vicino a una rotta o al bordo di una regione vi si appoggiano
     if L is None: return g
@@ -60,9 +78,11 @@ def snap(g,L):
         return out+[out[0]]
     out=[]
     for q in parts(g):
-        sh=P(Polygon(ring(q.exterior.coords)))
-        for r in q.interiors: sh=P(sh.difference(P(Polygon(ring(r.coords)))))
-        out.append(sh)
+        try:
+            sh=P(shapely.make_valid(Polygon(ring(q.exterior.coords))))
+            for r in q.interiors: sh=P(sh.difference(P(shapely.make_valid(Polygon(ring(r.coords))))))
+        except Exception: sh=q
+        out.append(sh if abs(sh.area-q.area)<0.15*q.area else q)  # se l'aggancio rovina il pezzo, resta com'era
     return P(unary_union(out))
 def thin(x,t=TOL):
     if x.is_empty: return x
@@ -116,7 +136,13 @@ def run(out,manual):
             if kk not in out: out[kk]=dict(out[src])
     inside('rge3a','rge3','corel','expl','corel','expl',['hutt1'])
     inside('rcxh','rcx','corel','expl','corel12','expl12',['hutt15'])
+    for k in keys: g[k]=final(g[k])
+    for r,ns in MAPS+[('rcxh',['corel12','expl12','hutt15']),('expl12',['corel12'])]:
+        if r in g:
+            for n in ns:
+                if n in g: g[r]=P(g[r].difference(g[n]))
     for k in keys:
+        if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
         if 'armonizzat' not in out[k].get('note',''): out[k]['note']=out[k].get('note','')+'; bordi smussati e armonizzati con le carte vicine'
     print('armonizza',sorted(keys))
