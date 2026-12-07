@@ -283,9 +283,15 @@ def run(out,manual):
             return P(unary_union([base,a]).buffer(1.5,join_style=1).buffer(-1.5,join_style=1).union(base))
         hs=[g[k] for k in ['hutt12t'] if k in g]
         g['rge5']=addband(g['rge4'],P(r5.difference(r4)),hs)
+        if 'lgr2' in g:  # il braccio in basso a sinistra (verso Takodana e Mustafar) della Repubblica del 4000 BBY è già fascia verde: vale da L13
+            arm=[q for q in parts(P(g['lgr2'].difference(g['rge5'].buffer(1)))) if q.centroid.y>1080 and q.centroid.x<960 and q.area>30]
+            if arm: g['rge5']=P(unary_union([g['rge5']]+[q.buffer(0.6) for q in arm]).buffer(1.5,join_style=1).buffer(-1.5,join_style=1))
         sith=[P(G(out['sithemp']['poly']))] if 'sithemp' in out else []
         chiss=[P(G(out['chiss']['poly']))] if 'chiss' in out else []
         g['rge6']=addband(g['rge5'],P(r6.difference(r5)),hs+sith+chiss)
+        if 'hutt2' in g:  # da Mandalore il Grande lo Spazio Hutt è già quello del 4000 BBY
+            g['rge5h']=P(g['rge5'].difference(g['hutt2'])); g['rge6']=P(g['rge6'].difference(g['hutt2']))
+            out['rge5h']=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add('rge5h')
         for k,n in [('rge5','Repubblica Galattica, c. 7000 BBY'),('rge6','Repubblica Galattica, c. 5000 BBY')]:
             out[k]=dict(out['rge4'],name=n,note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(k)
     for k in keys:
