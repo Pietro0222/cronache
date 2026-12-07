@@ -337,6 +337,13 @@ def run(out,manual):
     CH31={'tempio-coruscant':['sithemp','hutt2','chiss'],'qel-droma':['sithemp','hutt2','chiss'],'guerre-jedi-sith':['hutt2','sithemp','chiss'],'restaurazione':['hutt2','sithemp','chiss'],
      'guerre-mandaloriane':['mandcon','hutt2','chiss'],'guerra-civile-jedi':['revan','hutt2','chiss'],'purga-jedi':['hutt2','chiss'],'naboo':['hutt2','sithemp','chiss'],'hydian':['hutt2','chiss'],
      'grande-guerra':['sithgg','hutt2','chiss'],'pace-fredda':['sithcw','hutt2','chiss'],'guerra-galattica':['sithcw','hutt2','chiss'],'impero-eterno':['sithcw','hutt2','chiss'],'terza-guerra':['sithcw','hutt2','chiss']}
+    if all(k in g for k in ['rge6','hutt2','hutt2w','revan']):
+        # L23: l'Impero di Revan prende anche la Repubblica in alto a destra (a nord dello Spazio Hutt), ma non entra nello Spazio Hutt
+        from shapely.geometry import box as _bx3
+        R0=P(unary_union([g['rge6'],P(g['hutt2w'].difference(g['hutt2']))]))
+        ne=P(R0.difference(g['revan']).intersection(_bx3(1100,0,5000,780)))
+        g['revan']=P(unary_union([g['revan']]+[q for q in parts(ne) if q.intersects(g['revan'].buffer(3))]).buffer(1,join_style=1).buffer(-1,join_style=1).difference(g['hutt2']))
+        keys.add('revan')
     if all(k in g for k in ['rge6','hutt2','hutt2w']):
         RMAX=P(unary_union([g['rge6'],P(g['hutt2w'].difference(g['hutt2']))]).buffer(1,join_style=1).buffer(-1,join_style=1))
         for ch,oth in CH31.items():
