@@ -109,7 +109,7 @@ AR={'mondi-fondatori':['rge1','tion25','hutt1','zyg'],
  'tapani':['rge5','hutt12t'],
  'mandalore-grande':['rge5h','hutt2'],'crociate-mandaloriane':['rge5w','hutt2w'],
  'ascendenza':['rge6w','hutt2w','chiss'],'centanni-oscurita':['rge6w','sithemp','hutt2w','chiss']}
-AR.update({'tempio-coruscant':['r16tempiocoruscant', 'sithemp', 'hutt2', 'chiss'],'qel-droma':['r16qeldroma', 'sithemp', 'hutt2', 'chiss'],'guerre-jedi-sith':['r16guerrejedisith', 'hutt2', 'sithemp', 'chiss'],'restaurazione':['r16restaurazione', 'hutt2', 'sithemp', 'chiss'],'guerre-mandaloriane':['r16guerremandaloriane', 'mandcon', 'hutt2', 'chiss'],'guerra-civile-jedi':['r16guerracivilejedi', 'revan', 'hutt2', 'chiss'],'purga-jedi':['r16purgajedi', 'hutt2', 'chiss'],'naboo':['r16naboo', 'hutt2', 'sithemp', 'chiss'],'hydian':['r16hydian', 'hutt2', 'chiss'],'grande-guerra':['r16grandeguerra', 'sw27', 'h27', 'chiss'],'pace-fredda':['r16pacefredda', 'sw28', 'h28', 'chiss'],'guerra-galattica':['r16guerragalattica', 'sw29', 'h29', 'chiss'],'impero-eterno':['r16imperoeterno', 'sw30', 'h30', 'chiss'],'terza-guerra':['r16terzaguerra', 'sw31', 'h31', 'chiss']})
+AR.update({'tempio-coruscant':['r16tempiocoruscant', 'sithemp', 'hutt2', 'chiss'],'qel-droma':['r16qeldroma', 'sithemp', 'hutt2', 'chiss'],'guerre-jedi-sith':['r16guerrejedisith', 'hutt2', 'sithemp', 'chiss'],'restaurazione':['r16restaurazione', 'hutt2', 'sithemp', 'chiss'],'guerre-mandaloriane':['r16guerremandaloriane', 'mandcon', 'hutt2', 'chiss'],'guerra-civile-jedi':['r16guerracivilejedi', 'revan', 'hutt2', 'chiss'],'purga-jedi':['r16purgajedi', 'h24', 'chiss'],'naboo':['r16naboo', 'h25', 'sithemp', 'chiss'],'hydian':['r16hydian', 'h26', 'chiss'],'grande-guerra':['r16grandeguerra', 'sw27', 'h27', 'chiss'],'pace-fredda':['r16pacefredda', 'sw28', 'h28', 'chiss'],'guerra-galattica':['r16guerragalattica', 'sw29', 'h29', 'chiss'],'impero-eterno':['r16imperoeterno', 'sw30', 'h30', 'chiss'],'terza-guerra':['r16terzaguerra', 'sw31', 'h31', 'chiss']})
 # stati indipendenti: compaiono nei capitoli del loro periodo
 ORDV=['tapani','mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','frontiera','nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace']
 IND={'tapemp':[c for c in ORDV[:ORDV.index('frontiera')+1] if c!='guerra-civile-jedi'],'argaz':['restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian'],
@@ -165,4 +165,11 @@ print('RIORDINO MISS',MISS)
 # protezione: un'area mancante non deve bloccare la pagina
 s=open(P).read()
 s=s.replace("(M.ar||[]).map(k=>{const A=AREAS[","(M.ar||[]).filter(k=>AREAS[k]).map(k=>{const A=AREAS[",1).replace("(M.ar||[]).map(k=>`<li><i style=\"background:${AREAS[k].col}","(M.ar||[]).filter(k=>AREAS[k]).map(k=>`<li><i style=\"background:${AREAS[k].col}",1)
+open(P,'w').write(s)
+
+# niente «Mondi imperiali / Mondi della Repubblica» sulla carta della pace fredda (Pietro)
+s=open(P).read()
+s=re.sub(r"(\n 'pace-fredda':\{c:[^\n]*?)dots:\[\[.*?\]\],dl:'[^']*',dc:'[^']*',dots2:\[\[.*?\]\],dl2:'[^']*',dc2:'[^']*',",r'\1',s)
+# L32: lo Spazio Hutt ha già la forma completa del cap. 37 (Pietro)
+s=re.sub(r"\n 'frontiera':\{c:[^\n]*",lambda m:m.group(0).replace("'hutt2'","'hutt3'"),s,1)
 open(P,'w').write(s)
