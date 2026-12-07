@@ -110,9 +110,24 @@ AR={'mondi-fondatori':['rge1','tion25','hutt1','zyg'],
  'mandalore-grande':['rge5h','hutt2'],'crociate-mandaloriane':['rge5w','hutt2w'],
  'ascendenza':['rge6w','hutt2w','chiss'],'centanni-oscurita':['rge6w','sithemp','hutt2w','chiss']}
 AR.update({'tempio-coruscant':['r16tempiocoruscant', 'sithemp', 'hutt2', 'chiss'],'qel-droma':['r16qeldroma', 'sithemp', 'hutt2', 'chiss'],'guerre-jedi-sith':['r16guerrejedisith', 'hutt2', 'sithemp', 'chiss'],'restaurazione':['r16restaurazione', 'hutt2', 'sithemp', 'chiss'],'guerre-mandaloriane':['r16guerremandaloriane', 'mandcon', 'hutt2', 'chiss'],'guerra-civile-jedi':['r16guerracivilejedi', 'revan', 'hutt2', 'chiss'],'purga-jedi':['r16purgajedi', 'hutt2', 'chiss'],'naboo':['r16naboo', 'hutt2', 'sithemp', 'chiss'],'hydian':['r16hydian', 'hutt2', 'chiss'],'grande-guerra':['r16grandeguerra', 'sithgg', 'hutt2', 'chiss'],'pace-fredda':['r16pacefredda', 'sithcw', 'hutt2', 'chiss'],'guerra-galattica':['r16guerragalattica', 'sithcw', 'hutt2', 'chiss'],'impero-eterno':['r16imperoeterno', 'sithcw', 'hutt2', 'chiss'],'terza-guerra':['r16terzaguerra', 'sithcw', 'hutt2', 'chiss']})
+# stati indipendenti: compaiono nei capitoli del loro periodo
+ORDV=['tapani','mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','frontiera','nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace']
+IND={'tapemp':ORDV[:ORDV.index('frontiera')+1],'argaz':['restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian'],
+     'hapes':ORDV[ORDV.index('frontiera'):],'centr':ORDV[ORDV.index('frontiera'):]}
+for k,chs in IND.items():
+    for ch in chs:
+        if ch in AR:
+            if k not in AR[ch]: AR[ch]=AR[ch]+[k]
+        else: AR.setdefault('+'+ch,[]).append(k)
 PTS={'iperspazio':['thisspias'],'grande-manifesto':['ord-mantell','thisspias'],'cataclismi-hutt':['rodia','giju'],'pius-dea':['ord-mantell','ossus']}
 a=s.index('const MAPS={'); e=s.index('\n};',a); mb=s[a:e]
-for k,ar in AR.items():
+for k0,extra in [(k,v) for k,v in AR.items() if k.startswith('+')]:
+    k=k0[1:]; m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(k),mb)
+    if not m: MISS.append('map+ '+k); continue
+    l=m.group(0); h,t=(l.split('lgm:',1)+[None])[:2]
+    h=re.sub(r"(?<![\w])ar:\[([^\]]*)\]",lambda mm:"ar:[%s]"%','.join([x for x in [mm.group(1)]+["'%s'"%e for e in extra] if x]),h,1)
+    mb=mb[:m.start()]+h+('lgm:'+t if t is not None else '')+mb[m.end():]
+for k,ar in [(k,v) for k,v in AR.items() if not k.startswith('+')]:
     m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(k),mb)
     if not m: MISS.append('map '+k); continue
     l=m.group(0)

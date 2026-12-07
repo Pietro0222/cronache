@@ -294,7 +294,14 @@ def run(out,manual):
         src=open('/home/claude/cronache/index.html').read(); RT=json.JSONDecoder().raw_decode(src[src.index('const ROUTES=')+13:])[0]
         hyd=max([LineString(l) for l in RT['Via Hydiana']['lines'] if len(l)>1],key=lambda l:l.length)
         cors=[]
-        if 'gecyan' in out: cors.append(final(P(G(out['gecyan']['poly'])).buffer(1.5,join_style=1)))  # a nord: la fascia azzurra ricalcata dalla carta
+        sys.path.insert(0,'/home/claude/build/atlas/seg'); from reg import S as _S
+        if 'gecyan' in out:  # a nord: la fascia di Mandalore ricalcata dalla carta; ricciolo e arco costruiti sui mondi che la carta vi mette (il ricalco lì è spostato)
+            from shapely.geometry import box as _bx4
+            cn=P(G(out['gecyan']['poly'])).intersection(_bx4(0,605,5000,5000))
+            arms=[['axxila','vinsoth','ciutric','argazda','lorrd'],['nez-peron','vandyne','edusa','tangrene','lorrd'],
+                  ['junction','toprawa','serenno','pho-ph-eah','thalassia','telos','listehol','ruuria','cadomai','bonadan','farana']]
+            cn=unary_union([cn]+[LineString([_S[n][:2] for n in a]).buffer(7,cap_style=1,join_style=1) for a in arms])
+            cors.append(final(P(cn).buffer(1.5,join_style=1)))
         CYE=final(P(G(out['gecyan_e']['poly'])).buffer(1.5,join_style=1)) if 'gecyan_e' in out else None  # a est: Iego e Mon Calamari, e la striscia da Gamorr a Naos (aggiunta dopo il taglio)
         for a,b in [('imynusoph','eriadu')]:
             pa,pb=hyd.project(Point(_S[a][:2])),hyd.project(Point(_S[b][:2]))
@@ -329,7 +336,8 @@ def run(out,manual):
             lobe=P(Polygon(pts))
             g['hutt2w']=P(unary_union([g['hutt2'],lobe]).buffer(1,join_style=1).buffer(-1,join_style=1))
             out['hutt2w']=dict(out['hutt2'],name=out['hutt2']['name'],note=out['hutt2'].get('note','')+"; col lobo a ovest della carta della Grande Guerra Sith (Sneeve, Randon, Ubrikkia, Nanth'ri, Nixor)"); keys.add('hutt2w')
-            for a,b in [('rge5h','rge5w'),('rge6','rge6w')]:
+            if CYE is not None: g['rge6e']=P(g['rge6'].difference(P(CYE.difference(g['rge5h'].buffer(1)))))
+            for a,b in [('rge5h','rge5w'),('rge6e','rge6w')]:
                 g[b]=P(g[a].difference(g['hutt2w'])); out[b]=dict(out['rge4'],name='Repubblica Galattica, c. 7000 BBY' if b=='rge5w' else 'Repubblica Galattica, c. 5000 BBY',note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(b)
         for k,n in [('rge5','Repubblica Galattica, c. 7000 BBY'),('rge6','Repubblica Galattica, c. 5000 BBY')]:
             out[k]=dict(out['rge4'],name=n,note=out['rep5']['note']+': fasce di «Galactic Explorations» aggiunte alla Repubblica dei Tapani'); keys.add(k)
@@ -341,18 +349,42 @@ def run(out,manual):
         # L23: l'Impero di Revan prende anche la Repubblica in alto a destra (a nord dello Spazio Hutt), ma non entra nello Spazio Hutt
         from shapely.geometry import box as _bx3
         R0=P(unary_union([g['rge6'],P(g['hutt2w'].difference(g['hutt2']))]))
+        CYEx=P(CYE.difference(g['rge5h'].buffer(1))) if CYE is not None else None  # azzurro a est (Iego, Mon Calamari, Tund): Repubblica solo da L25
+        if CYEx is not None: R0=P(R0.difference(CYEx))
         ne=P(R0.difference(g['revan']).intersection(_bx3(1100,0,5000,780)))
         g['revan']=P(unary_union([g['revan']]+[q for q in parts(ne) if q.intersects(g['revan'].buffer(3))]).buffer(1,join_style=1).buffer(-1,join_style=1).difference(g['hutt2']))
         keys.add('revan')
     if all(k in g for k in ['rge6','hutt2','hutt2w']):
         RMAX=P(unary_union([g['rge6'],P(g['hutt2w'].difference(g['hutt2']))]).buffer(1,join_style=1).buffer(-1,join_style=1))
+        ORD31=list(CH31)
         for ch,oth in CH31.items():
             r=RMAX
+            if CYEx is not None and ch in ['tempio-coruscant','qel-droma','guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi']: r=P(r.difference(CYEx))
             for o in oth:
                 gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
                 if gg is not None: r=P(r.difference(gg))
             k='r16'+ch.replace('-',''); g[k]=P(unary_union([q for q in parts(r) if q.area>30]))
             out[k]=dict(out['rge4'],name='Repubblica Galattica',note=out['rep5']['note']+": contorno della Repubblica dell'Ascendenza, senza i territori degli altri"); keys.add(k)
+    # stati indipendenti, dai settori di HOLOMAP: Ridotta Argazdana (3970-3670 BBY), Impero Tapani (7328-1486 BBY), Concordato di Hapes (dal 3100 BBY), Centralità (dal 3350 BBY)
+    core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+    def _sec(i):
+        sc=[x for x in core['coreSectors'] if x['id']==i][0]; ps=[]
+        for part in sc['parts']:
+            for ring in (part if isinstance(part[0][0],list) else [part]):
+                if len(ring)>=3: ps.append(Polygon(ring).buffer(0))
+        return P(unary_union(ps))
+    IND={'argaz':('kanz','Ridotta Argazdana',"settore di Kanz di HOLOMAP: il governatore Myrial lo dichiarò indipendente nel 3970 BBY; i Jedi posero fine ai Disordini di Kanz nel 3670 BBY",'#c98fd6',
+           ['r16restaurazione','r16guerremandaloriane','r16guerracivilejedi','r16purgajedi','r16naboo','r16hydian']),
+         'tapemp':('tapani','Impero Tapani',"settore Tapani di HOLOMAP: impero indipendente dal 7328 BBY; il settore entrò nella Repubblica nel 1486 BBY",'#d9a54a',
+           ['rge5','rge5h','rge5w','rge6w','rge6','lgr3f']+[k for k in list(g) if k.startswith('r16')]),
+         'hapes':('hapes-cluster','Concordato di Hapes',"Ammasso di Hapes di HOLOMAP: confini chiusi dal 3100 BBY fino all'8 ABY",'#e07ab8',['lgr3f','lgr3','lgr3p']),
+         'centr':('centrality','Centralità',"settore Centralità di HOLOMAP: coalizione indipendente dal 3350 BBY",'#c7b37a',['lgr3f','lgr3','lgr3p'])}
+    for k,(sid,nm,nt,col,reps) in IND.items():
+        try: a=_sec(sid)
+        except Exception as e: print('armonizza: settore',sid,e); continue
+        g[k]=a; out[k]={'name':nm,'note':nt,'col':col,'poly':None}; keys.add(k)
+        for r in reps:
+            if r in g: g[r]=P(g[r].difference(a))
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
