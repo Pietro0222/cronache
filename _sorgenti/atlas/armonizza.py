@@ -181,7 +181,7 @@ def run(out,manual):
             if sc['id']=='bothan': continue
             q=sect(sc)
             if q.is_empty or not q.intersects(o): continue
-            if q.centroid.y>=bot.bounds[1]-2: south.append(q.intersection(o))
+            if q.centroid.y>=bot.centroid.y-3: south.append(q.intersection(o))  # alla latitudine dello Spazio Bothan e più a sud, non più in alto
         x=P(unary_union([up]+south).difference(c).difference(bot).buffer(1.5,join_style=1).buffer(-1.5,join_style=1))
         c=P(final(c).intersection(o)) if not c.is_empty else c
         x=P(final(x).intersection(o).difference(c).difference(bot)) if not x.is_empty else x
