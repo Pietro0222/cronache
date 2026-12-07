@@ -225,15 +225,15 @@ if 'id="v-frontiera"' in s:
     a,b=bounds('frontiera'); s=s[:a]+s[b:]
 a,b=bounds('hydian'); s=s[:b]+_fr+s[b:]
 # ---------- LG chapter sections (Vol I) ----------
-PARTS=[('I',['primo-tempio','mondo-cristalli']),('II',['mondi-fondatori','iperspazio','mondi-forza','schiavisti','grande-manifesto','ordu-aspectu']),
+PARTS=[('I',['primo-tempio','mondo-cristalli']),('II',['mondi-fondatori','iperspazio','mondi-forza','ordu-aspectu','schiavisti','grande-manifesto']),
  ('III',['mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith']),('IV',['naboo','hydian','frontiera']),
  ('V',['spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace'])]
-PTIT={'I':("Le origini dei Jedi",'c. 25.000 BBY'),'II':('La nascita della Repubblica','c. 25.000 – 10.000 BBY'),'III':('Guerrieri e Sith','c. 10.000 – 3950 BBY'),'IV':('Nuovi mondi','c. 4000 – 2000 BBY'),'V':("Dall'età oscura alla Grande Pace",'c. 1100 – 501 BBY')}
-LGC['ordu-aspectu']=LGC.pop('grande-manifesto')
+PTIT={'I':("Le origini dei Jedi",'c. 25.000 BBY'),'II':('La nascita della Repubblica','c. 25.000 – 7300 BBY'),'III':('Guerrieri e Sith','c. 7000 – 3950 BBY'),'IV':('Nuovi mondi','c. 4000 – 2000 BBY'),'V':("Dall'età oscura alla Grande Pace",'c. 1100 – 501 BBY')}
+LGC['mondi-fondatori']=LGC.pop('iperspazio'); LGC['mondi-fondatori'][0]['num']='L3.1'  # periodi in sequenza: lo scisma (24.500-23.900) prima delle grandi rotte
 LGC['frontiera']=[c for c in LGC['hydian'] if c['slug']=='nuove-guerre-sith']; LGC['hydian']=[c for c in LGC['hydian'] if c['slug']!='nuove-guerre-sith']
-for _i,_c in enumerate(LGC['ordu-aspectu']): _c['num']='L8.%d'%(_i+1)
 LGC['frontiera'][0]['num']='L17.1'
-LGC['ordu-aspectu'].insert(1,{'num':'L8.2','slug':'cataclismi-hutt','title':'I Cataclismi Hutt','old':True})
+LGC['grande-manifesto'].insert(1,{'num':'L8.2','slug':'cataclismi-hutt','title':'I Cataclismi Hutt','old':True})
+for _i,_c in enumerate(LGC['grande-manifesto']): _c['num']='L8.%d'%(_i+1)
 for sl in ['repubblica-fondatori','scisma-tion','alsakan','pius-dea','tapani','signori-sith','iperspazio-guerra','guerra-sith','revan','grande-guerra','nuove-guerre-sith','cataclismi-hutt','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','pace-fredda','guerra-galattica','impero-eterno','terza-guerra']:
     if f'id="v-{sl}"' in s:
         a,b=bounds(sl)

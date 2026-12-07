@@ -252,6 +252,34 @@ _b2=_h2g.bounds
 _l3f=_l3f.difference(_bx2(_cx2,_b2[1],5000,_b2[3]))  # niente Repubblica a est dello Spazio Hutt
 _l3f=max(_l3f.geoms,key=lambda q:q.area) if isinstance(_l3f,MultiPolygon) and False else _l3f
 out['lgr3f']=dict(out['lgr3p'],poly=_E(_l3f.buffer(1).buffer(-1)),name='Repubblica Galattica, prima delle Nuove Guerre Sith',note='stima: stessa estensione della Repubblica e dello spazio conteso della carta delle Nuove Guerre Sith (The Essential Atlas)')
+# ---- Parte II della Vecchia Repubblica: una carta per periodo (Galactic Explorations dell'Atlas; The Essential Guide to Warfare per Alsakan e Contispex)
+Tal=_tf('alsakan'); Tcx=_tf('contispex')
+NW='confini ricalcati da The Essential Guide to Warfare'
+def _ge(i): return geom('ge_rep%d.png'%i,Tg,toG(Age),minarea=60,eps=0.8)
+_t=_G(out['tion']['poly']); _h1=_G(out['hutt1']['poly']); _l1t=_G(out['lgr1t']['poly'])
+_cor=geom('al_corel.png',Tal,minarea=2000); _exp=geom('al_expl.png',Tal,minarea=2000)
+_h15=geom('al_hutt.png',Tal,minarea=1500).buffer(3,join_style=1).buffer(-3,join_style=1)
+_cxr=geom('cx_rep.png',Tcx,minarea=500); _h12=geom('cx_hutt.png',Tcx,minarea=1500)
+_r1=_ge(1).difference(_t).difference(_h1)
+_r2=unary_union([_ge(2),_l1t]).difference(_h1)
+_r3=unary_union([_ge(3),_l1t]).difference(_h1)
+_r12=unary_union([_cxr,_l1t.intersection(Polygon(_R0['deep']).buffer(0))]).difference(_h12)
+_dc=_cxr.intersection(Polygon(_R0['deep']).buffer(0))  # il Nucleo Profondo vicino a Coruscant, già della Repubblica
+_r2=unary_union([_r2,_dc]).difference(_h1).buffer(2,join_style=1).buffer(-2,join_style=1); _r3=unary_union([_r3,_dc]).difference(_h1).buffer(2,join_style=1).buffer(-2,join_style=1)
+_r8=unary_union([_ge(4),_r12]).difference(_h12)
+R='#a77be6'
+out['rge1']={'name':'Repubblica Galattica, c. 25.000 BBY','note':NOTE+': carta «Galactic Explorations», area esplorata entro il 25.000 BBY','col':R,'poly':_E(_r1)}
+out['rge2']={'name':'Repubblica Galattica, c. 20.000 BBY','note':NOTE+': carta «Galactic Explorations», area esplorata entro il 20.000 BBY, e confini del 22.000 BBY','col':R,'poly':_E(_r2)}
+out['rge3']={'name':'Repubblica Galattica, c. 17.000 BBY','note':NOTE+': carta «Galactic Explorations», area esplorata entro il 15.000 BBY, la stessa della carta delle guerre di Alsakan','col':R,'poly':_E(_r3)}
+out['rge3a']=dict(out['rge3'],poly=_E(_r3.difference(_cor).difference(_exp)))
+out['corel']={'name':'Egemonia Corelliana','note':NW+': carta delle guerre di Alsakan','col':'#3fb7a0','poly':_E(_cor.difference(_exp))}
+out['expl']={'name':'Regione di Sfruttamento','note':NW+": carta delle guerre di Alsakan, l'area controllata dalle compagnie della Spina (c. 17.000 BBY)",'col':'#d98c4a','poly':_E(_exp)}
+out['hutt15']={'name':'Spazio Hutt, dopo i Cataclismi Hutt','note':NW+': carta delle guerre di Alsakan (c. 15.000 BBY)','col':'#3fd46a','poly':_E(_h15)}
+out['rcx']={'name':'Repubblica Galattica, c. 12.000 BBY','note':NW+': carta delle crociate di Contispex','col':R,'poly':_E(_r12)}
+out['rcxh']=dict(out['rcx'],poly=_E(_r12.difference(_cor).difference(_exp).difference(_h15)))
+out['hutt12']={'name':'Spazio Hutt, c. 12.000 BBY','note':NW+': carta delle crociate di Contispex','col':'#3fd46a','poly':_E(_h12)}
+out['rge4']={'name':'Repubblica Galattica, c. 8000 BBY','note':NOTE+': carta «Galactic Explorations», area esplorata entro l\'8000 BBY','col':R,'poly':_E(_r8)}
+out['tion25']=dict(out['tion'],poly=_E(_t.difference(_h1)))
 json.dump(_drop if os.path.exists(_MF) else [],open('/home/claude/build/atlas/manual_drop.json','w'))
 json.dump(out,open('/home/claude/build/atlas/retrace.json','w'),ensure_ascii=False)
 print('hutt ok',round(_full.area),round(_can.area),round(_small.area))
