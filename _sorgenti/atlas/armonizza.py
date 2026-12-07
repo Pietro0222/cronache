@@ -72,7 +72,7 @@ def final(g):
             if Polygon(r).area>80: sh=P(sh.difference(P(Polygon(chaikin(Polygon(r).simplify(4.0).exterior.coords,4)))))
         out.append(sh)
     return P(unary_union(out))
-def strong(g,r=10,tol=7.0):
+def strong(g,r=5,tol=3.5):
     # smussatura forte per i bordi pieni di ondine (Repubblica dei Cancellieri Jedi e dei Tapani)
     g=P(g.buffer(r,join_style=1).buffer(-r,join_style=1))
     g=P(g.buffer(-r*0.6,join_style=1).buffer(r*0.6,join_style=1).union(g.buffer(-r*0.7,join_style=1).buffer(r*0.7,join_style=1)))
