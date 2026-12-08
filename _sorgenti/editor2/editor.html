@@ -49,6 +49,7 @@ textarea{width:100%;min-height:90px;background:#0a1019;color:var(--tx);border:1p
   <div id="stepT" style="margin-top:6px"></div><div id="chs"></div></div>
  <div class="sec keep"><h2>Attrezzo</h2><div class="row"><button id="tAdd" class="on">Allarga l'area</button><button id="tDel">Togli dall'area</button><button id="tPan">Sposta</button></div>
   <div class="row" style="margin-top:6px"><button id="undo">Annulla</button><button id="redo">Ripeti</button><button id="rst">Ripristina step</button><button id="zfit">Adatta</button></div>
+  <label class="row" style="gap:6px;margin-top:8px;font-size:14px"><input type="checkbox" id="cProp" checked>Modifica anche gli step dopo, finché c'è la stessa area</label><div class="row" style="margin-top:6px"><button id="fwd">Porta negli step dopo le modifiche di questo step</button></div>
   <div id="msg"></div></div>
  <div class="sec"><h2>Aree di questo step (tocca per sceglierne una)</h2><div id="zl"></div>
   <div class="u" style="grid-template-columns:auto minmax(0,1fr)"><span>Opacità aree</span><input id="zop" type="range" min="10" max="100" value="55"></div></div>
@@ -94,7 +95,7 @@ const $=s=>document.querySelector(s), svg=$('#svg'), vw=$('#vw'), PC=window.poly
 let D=null, cur=0, tool='add', sel=null, fonti={}, onU=new Set(), opU={}, TR={}, aU=null;
 try{TR=JSON.parse(localStorage.getItem('cdg-editor-allinea')||'{}')}catch(e){}
 const saveTR=()=>{try{localStorage.setItem('cdg-editor-allinea',JSON.stringify(TR))}catch(e){}};
-const W={}, UN={}, RE={};               // W[step][key]=multipoligono modificato; UN/RE: pile per step
+const W={}, UN=[], RE=[];               // W[step][key]=multipoligono modificato; UN/RE: pile per step
 const LS='cdg-editor-step-v1';
 const msg=t=>{$('#msg').textContent=t};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -132,17 +133,29 @@ function step(i){cur=Math.max(0,Math.min(D.steps.length-1,i));const st=D.steps[c
  onU=new Set((st.u||[]).filter(k=>fonti[k]).slice(0,1));
  try{localStorage.setItem(LS+'-cur',cur)}catch(e){}
  zlist();ulist();drawUnder();drawZones();drawAux();fit();drawSn();upd()}
-function upd(){const s=sid(cur);$('#undo').disabled=!(UN[s]&&UN[s].length);$('#redo').disabled=!(RE[s]&&RE[s].length)}
+function upd(){$('#undo').disabled=!UN.length;$('#redo').disabled=!RE.length}
 // modifica
-function snapshot(){const s=sid(cur);return JSON.stringify(W[s]||{})}
-function apply(op,ring){const s=sid(cur),st=D.steps[cur];if(!sel)return;
- const poly=[[ring.concat([ring[0]])]];
- (UN[s]=UN[s]||[]).push(snapshot());RE[s]=[];W[s]=W[s]||{};
- try{
-  if(op==='add'){W[s][sel]=PC.union(geomOf(cur,sel),poly);for(const k of st.keys)if(k!==sel){const g0=geomOf(cur,k);if(!PC.intersection(g0,poly).length)continue;W[s][k]=PC.difference(g0,poly)}}
-  else W[s][sel]=PC.difference(geomOf(cur,sel),poly);
-  msg(op==='add'?'Area allargata: le altre aree le hanno fatto posto.':'Tolto dall\'area: ora quel pezzo non è di nessuno.')
- }catch(e){W[s]=JSON.parse(UN[s].pop());msg('Non riesco a fare questa operazione: prova un tratto più semplice.')}
+const nmN=n=>String(n).split(',')[0].replace(/\s+/g,' ').trim().toLowerCase();
+const bk=k=>k.replace(/L$/,'').replace(/(_f[0-9a-f]{6}|_v[0-9a-f]+|_m)+$/,'');
+function same(i,k){const n=nmN(D.areas[k].n),b=bk(k);return D.steps[i].keys.find(x=>nmN(D.areas[x].n)===n||bk(x)===b)}
+function later(k){const o=[];if(!$('#cProp').checked)return o;for(let j=cur+1;j<D.steps.length;j++){const x=same(j,k);if(!x)break;o.push([j,x])}return o}
+function snapAll(ix){const o={};for(const i of ix){const s=sid(i);o[s]=JSON.stringify(W[s]||{})}return o}
+function opOn(i,k,op,poly){const s=sid(i),st=D.steps[i];W[s]=W[s]||{};
+ if(op==='add'){W[s][k]=PC.union(geomOf(i,k),poly);for(const x of st.keys)if(x!==k){const g0=geomOf(i,x);if(!PC.intersection(g0,poly).length)continue;W[s][x]=PC.difference(g0,poly)}}
+ else W[s][k]=PC.difference(geomOf(i,k),poly)}
+function apply(op,ring){if(!sel)return;const poly=[[ring.concat([ring[0]])]],tg=[[cur,sel],...later(sel)];
+ const u=snapAll(tg.map(t=>t[0]));
+ try{for(const [i,k] of tg)opOn(i,k,op,poly);UN.push(u);RE.length=0;
+  msg((op==='add'?'Area allargata: le altre aree le hanno fatto posto.':'Tolto dall\'area: ora quel pezzo non è di nessuno.')+(tg.length>2?` Fatto anche nei ${tg.length-1} step dopo.`:tg.length>1?' Fatto anche nello step dopo.':''))
+ }catch(e){for(const s in u)W[s]=JSON.parse(u[s]);msg('Non riesco a fare questa operazione: prova un tratto più semplice.')}
+ save();drawZones();zlist();upd()}
+// porta negli step dopo le modifiche già fatte in questo step
+function forward(){const s=sid(cur),w=W[s]||{},ks=Object.keys(w);if(!ks.length){msg('In questo step non ci sono modifiche da portare avanti.');return}
+ const ops=[];for(const k of ks){const g0=D.areas[k].g;try{const ad=PC.difference(w[k],g0),rm=PC.difference(g0,w[k]);if(ad.length)ops.push([k,'add',ad]);if(rm.length)ops.push([k,'del',rm])}catch(e){}}
+ const ix=new Set();for(const [k] of ops)for(const [j] of later(k))ix.add(j);if(!ix.size){msg('Negli step dopo non ci sono queste aree.');return}
+ const u=snapAll([...ix]);let n=0;
+ try{for(const [k,op,g] of ops)for(const [j,x] of later(k)){opOn(j,x,op,g);n++}UN.push(u);RE.length=0;msg(ix.size>1?`Modifiche di questo step portate nei ${ix.size} step dopo.`:'Modifiche di questo step portate nello step dopo.')}
+ catch(e){for(const t in u)W[t]=JSON.parse(u[t]);msg('Non riesco a portarle avanti.')}
  save();drawZones();zlist();upd()}
 function simplify(pts,t){const o=[pts[0]];for(const p of pts){const q=o[o.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])>t)o.push(p)}return o}
 // puntatori: matita o mouse disegnano, il dito sposta e ingrandisce
@@ -152,7 +165,7 @@ svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);P.set(
  if(pen&&P.size===1){draw=[toMap(e.clientX,e.clientY)];tap={x:e.clientX,y:e.clientY,tm:Date.now(),el:e.target};return}
  draw=null;tap=P.size===1?{x:e.clientX,y:e.clientY,tm:Date.now(),el:e.target}:null;pan={V:{...V},pts:[...P.values()].map(p=>({...p})),T:aU?{...(TR[aU]||{dx:0,dy:0,s:1,r:0})}:null}});
 svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.get(e.pointerId).x=e.clientX;P.get(e.pointerId).y=e.clientY;
- if(draw){draw.push(toMap(e.clientX,e.clientY));$('#las').setAttribute('d','M'+draw.map(q=>q.join(',')).join('L')+'Z');return}
+ if(draw){if(tap)tap.mv=Math.max(tap.mv||0,Math.hypot(e.clientX-tap.x,e.clientY-tap.y));draw.push(toMap(e.clientX,e.clientY));$('#las').setAttribute('d','M'+draw.map(q=>q.join(',')).join('L')+'Z');return}
  if(!pan)return;const a=[...P.values()],r=svg.getBoundingClientRect(),sc=pan.V.w/r.width;
  if(aU&&pan.T){const T=pan.T,t={...T};
   if(a.length===1){t.dx=T.dx+(a[0].x-pan.pts[0].x)*sc;t.dy=T.dy+(a[0].y-pan.pts[0].y)*sc}
@@ -167,7 +180,7 @@ svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.get(e.poi
  setV()});
 function end(e){const was=P.get(e.pointerId);P.delete(e.pointerId);
  if(draw){const pts=simplify(draw,V.w/700);draw=null;$('#las').setAttribute('d','');
-  const moved=tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6;
+  const moved=!tap||(tap.mv||0)>6;
   if(!moved){pick(e)}else if(pts.length>=3)apply(tool==='del'?'del':'add',pts);tap=null;return}
  if(tap&&P.size===0&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<6&&Date.now()-tap.tm<350)pick(e);
  if(aU)saveTR();
@@ -180,10 +193,11 @@ const setT=t=>{tool=t;for(const [id,v] of [['#tAdd','add'],['#tDel','del'],['#tP
 $('#tAdd').onclick=()=>setT('add');$('#tDel').onclick=()=>setT('del');$('#tPan').onclick=()=>setT('pan');
 $('#prev').onclick=()=>step(cur-1);$('#next').onclick=()=>step(cur+1);$('#stepSel').onchange=()=>step(+$('#stepSel').value);
 $('#zfit').onclick=fit;$('#zop').oninput=drawZones;
-$('#undo').onclick=()=>{const s=sid(cur);if(!(UN[s]&&UN[s].length))return;(RE[s]=RE[s]||[]).push(snapshot());W[s]=JSON.parse(UN[s].pop());save();drawZones();zlist();upd()};
-$('#redo').onclick=()=>{const s=sid(cur);if(!(RE[s]&&RE[s].length))return;UN[s].push(snapshot());W[s]=JSON.parse(RE[s].pop());save();drawZones();zlist();upd()};
+$('#fwd').onclick=forward;
+$('#undo').onclick=()=>{if(!UN.length)return;const u=UN.pop(),r={};for(const t in u){r[t]=JSON.stringify(W[t]||{});W[t]=JSON.parse(u[t])}RE.push(r);save();drawZones();zlist();upd()};
+$('#redo').onclick=()=>{if(!RE.length)return;const r=RE.pop(),u={};for(const t in r){u[t]=JSON.stringify(W[t]||{});W[t]=JSON.parse(r[t])}UN.push(u);save();drawZones();zlist();upd()};
 let rstArm=0;$('#rst').onclick=()=>{if(Date.now()-rstArm>3000){rstArm=Date.now();msg('Tocca di nuovo «Ripristina step» per tornare alla carta pubblicata.');return}
- const s=sid(cur);(UN[s]=UN[s]||[]).push(snapshot());W[s]={};save();drawZones();zlist();upd();msg('Step tornato com\'è pubblicato.')};
+ const s=sid(cur);UN.push({[s]:JSON.stringify(W[s]||{})});W[s]={};save();drawZones();zlist();upd();msg('Step tornato com\'è pubblicato.')};
 $('#zl').onclick=e=>{const z=e.target.closest('.z');if(z){sel=z.dataset.k;zlist();drawZones()}};
 $('#ul').addEventListener('click',e=>{const a=e.target.dataset.al,r=e.target.dataset.ar;if(a){aU=aU===a?null:a;$('#alk').hidden=!aU;ulist();drawUnder()}if(r){delete TR[r];saveTR();ulist();drawUnder()}});
 $('#ul').addEventListener('change',()=>setTimeout(drawSn,0));
