@@ -108,6 +108,36 @@ NEW['v2fro']=dict(ALL['hr0f'],poly=enc(_fv2),col='#7fd6e0',note="l'ultima fascia
 m=mapline('alta-frontiera'); t=m.group(0)
 t2=re.sub(r"ar:\[[^\]]*\]","ar:['v2rep','hr0h','v2fro','chiss']",t)
 s=s[:m.start()]+t2+s[m.end():]
+# tutto il volume II (Pietro): Repubblica, Spazio Hutt e Frontiera del primo capitolo; restano le aggiunte (annessi, colonizzati)
+# e le Zone di Occlusione tali e quali a HOLOMAP, che ritagliano Repubblica, Hutt e Frontiera
+V2=['alta-frontiera','alta-guerra-eterna','alta-sentiero','crisi-di-jedha','alta-esploratori','alta-notte-dolore','alta-predoni','alta-grandi-lavori','alta-disastro','alta-starlight-drengir','alta-fiera','alta-frontiera-guerra','alta-caduta-starlight','alta-galassia-mia','alta-dentro-zona','alta-piaga','alta-fine-nihil','alta-dopo-tempesta','alta-brendok','alta-omicidi','alta-fine-eta']
+_base={'rep':geo(NEW['v2rep']['poly']),'hutt':_hh,'fro':geo(NEW['v2fro']['poly'])}
+_bk={'rep':'v2rep','hutt':'hr0h','fro':'v2fro'}
+for ch in V2:
+    m=mapline(ch)
+    if not m: continue
+    t=m.group(0)
+    def _f(a):
+        ks=re.findall(r"'([^']+)'",a.group(1))
+        extra=[k for k in ks if ALL.get(k,{}).get('name','') in ('Annessi alla Repubblica','Territori colonizzati') or ALL.get(k,{}).get('name','').startswith('Zona di Occlusione')]
+        cut=unary_union([geo(ALL[k]['poly']) for k in extra]) if extra else None
+        sig=hashlib.md5(','.join(sorted(extra)).encode()).hexdigest()[:5]
+        lst=[]
+        for role in ['rep','hutt']:
+            if cut is None: lst.append(_bk[role]); continue
+            nk=_bk[role]+'_v'+sig
+            if nk not in NEW: NEW[nk]=dict((NEW.get(_bk[role]) or ALL[_bk[role]]),poly=enc(_base[role].difference(cut.buffer(0.2))))
+            lst.append(nk)
+        lst+= [k for k in extra if not ALL[k]['name'].startswith('Zona')]
+        if cut is None: lst.append('v2fro')
+        else:
+            nk='v2fro_v'+sig
+            if nk not in NEW: NEW[nk]=dict(NEW['v2fro'],poly=enc(_base['fro'].difference(cut.buffer(0.2))))
+            lst.append(nk)
+        lst+= [k for k in extra if ALL[k]['name'].startswith('Zona')]+['chiss']
+        return "ar:["+",".join("'%s'"%k for k in lst)+"]"
+    t2=re.sub(r"ar:\[([^\]]*)\]",_f,t)
+    s=s[:m.start()]+t2+s[m.end():]
 blob='Object.assign(AREAS,'+json.dumps(NEW,separators=(',',':'),ensure_ascii=False)+');'
 j=s.find('Object.assign(AREAS,')
 s=s[:j]+blob+s[j:]
