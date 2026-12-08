@@ -352,6 +352,7 @@ def run(out,manual):
     if all(k in g for k in ['rge6','hutt2','hutt2w']):
         RMAX=P(unary_union([g['rge6'],P(g['hutt2w'].difference(g['hutt2']))]).buffer(1,join_style=1).buffer(-1,join_style=1))
         ORD31=list(CH31)
+        from shapely.geometry import box as _bx5
         # Impero Sith di The Old Republic (L27-L30), dai fotogrammi del video (fonti/swtor, fuori dal repo; seg/swtor_polys.json):
         # l'Impero è lo Spazio Sith più ciò che conquista della Repubblica (i settori di HOLOMAP coperti per almeno metà dal rosso del video)
         # più le isole dei mondi che Wookieepedia gli dà; nelle guerre prende anche lo Spazio Hutt a nord, finché resta la forma con le due guglie di HOLOMAP
@@ -396,7 +397,7 @@ def run(out,manual):
                 return P(unary_union([base,a]).buffer(3,join_style=1).buffer(-3,join_style=1))
             def _hh(base,k):
                 h=_south(P(unary_union([base,HR]).buffer(2,join_style=1).buffer(-2,join_style=1)),1)
-                h=P(h.buffer(9,join_style=1).buffer(-9,join_style=1).intersection(unary_union([H3,H2,HR]).buffer(1)))  # lato sinistro pulito, senza tasche
+                h=P(unary_union([h,P(h.buffer(9,join_style=1).buffer(-9,join_style=1).intersection(unary_union([H3,H2,HR]).buffer(1)).intersection(_bx4(0,880,5000,5000)))]))  # lato sinistro pulito, senza tasche; le guglie in alto restano come sono
                 h=P(h.buffer(-2.5,join_style=1).buffer(2.5,join_style=1)); return P(max(parts(h),key=lambda q:q.area))  # niente strisce verdi staccate
             hh=_hh(H2,'31'); g['h31']=hh; out['h31']=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h31')
             # Pietro: dal L23 al L25 lo Spazio Hutt resta quello del 4000 BBY; nel L26 ha già la forma che terrà fino al L31
@@ -426,6 +427,13 @@ def run(out,manual):
                     e=P(unary_union([e,_ho.buffer(11),_LS4([_np,_ho]).buffer(9,cap_style=1)]).buffer(3,join_style=1).buffer(-3,join_style=1).difference(hh))  # fino a Hoth e Bespin
                 _U=unary_union([e,hh,P(RMAX.difference(e).difference(hh))]); _gap=P(_U.buffer(10,join_style=1).buffer(-10,join_style=1).difference(_U))
                 e=P(unary_union([e]+[q for q in parts(_gap) if q.buffer(1).intersects(e) and q.buffer(1).intersects(hh)]))  # niente vuoti fra Impero e Spazio Hutt
+                _band=P(hh.buffer(12,join_style=1).difference(hh).difference(e))  # lungo lo Spazio Hutt: le strisce sottili fra Impero e Hutt passano all'Impero
+                _thin=P(_band.difference(_band.buffer(-5,join_style=1).buffer(5,join_style=1)))
+                e=P(unary_union([e]+[q for q in parts(_thin) if q.buffer(1).intersects(e) and q.buffer(1).intersects(hh) and q.area<600]).buffer(1,join_style=1).buffer(-1,join_style=1).difference(hh))
+                e=P(unary_union([Polygon(q.exterior,[r_ for r_ in q.interiors if Polygon(r_).area>400]) for q in parts(e)]).difference(hh))  # niente buchetti dentro l'Impero
+                _rest=P(base.difference(e).difference(hh)); _eh=unary_union([e,hh]).buffer(1.5)
+                _abs=[q for q in parts(_rest) if q.area<1500 and q.exterior.intersection(_eh).length>0.6*q.exterior.length]
+                if _abs: e=P(unary_union([e]+_abs).buffer(0.5,join_style=1).buffer(-0.5,join_style=1).difference(hh))  # tasche di Repubblica chiuse fra Impero e Hutt: all'Impero
                 g['sw'+k]=e; out['sw'+k]={'name':n,'note':"Spazio Sith e territori conquistati: settori di HOLOMAP indicati da una carta animata di un video YouTube, con i mondi dell'Impero secondo Wookieepedia",'col':'#e05050'}; keys.add('sw'+k)
                 g['h'+k]=hh; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
         except Exception as _ex: print('swtor',_ex)
@@ -445,12 +453,16 @@ def run(out,manual):
                 gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
                 if gg is not None: r=P(r.difference(gg))
             if CYEx is not None and ch in ['grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra']: r=P(r.difference(CYEx))  # la fascia a est (Mon Calamari, Tund, Gamorr-Naos) resta di nessuno fino alla Centralità
+            if ch=='hydian' and CYEx is not None: r=P(r.difference(CYEx.intersection(_bx5(0,880,5000,5000)).buffer(1)))  # L26: la striscia Gamorr-Naos accanto allo Spazio Hutt non è Repubblica
             _hk={'hydian':'h26','grande-guerra':'h27','pace-fredda':'h28','guerra-galattica':'h29','impero-eterno':'h30','terza-guerra':'h31'}.get(ch)
             if _hk and _hk in g:  # niente striscia viola a est e sotto lo Spazio Hutt
                 _h=g[_hk]; _th=P(r.difference(r.buffer(-7,join_style=1).buffer(7,join_style=1)))
                 r=P(r.difference(unary_union([q for q in parts(_th) if q.buffer(1.5).intersects(_h) and q.centroid.x>_h.centroid.x-10]+[Polygon()])))
             k='r16'+ch.replace('-',''); g[k]=P(unary_union([q for q in parts(r) if q.area>30]))
             out[k]=dict(out['rge4'],name='Repubblica Galattica',note=out['rep5']['note']+": contorno della Repubblica dell'Ascendenza, senza i territori degli altri"); keys.add(k)
+    if 'r16imperoeterno' in g and 'sw30' in g:  # L30 (Pietro): Repubblica e Impero Sith pagano tributo a Zakuul, un solo colore; lo Spazio Hutt no (Wookieepedia non lo dà soggiogato)
+        g['eter']=P(unary_union([g['r16imperoeterno'],g['sw30']]).buffer(0.5,join_style=1).buffer(-0.5,join_style=1))
+        out['eter']={'name':"Soggiogati all'Impero Eterno",'note':"Repubblica e Impero Sith, costretti da Zakuul a pagare tributo e a limitare gli armamenti (Wookieepedia, Eternal Empire)",'col':'#e8c66a'}; keys.add('eter')
     # stati indipendenti, dai settori di HOLOMAP: Ridotta Argazdana (3970-3670 BBY), Impero Tapani (7328-1486 BBY), Concordato di Hapes (dal 3100 BBY), Centralità (dal 3350 BBY)
     core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
     def _sec(i):
