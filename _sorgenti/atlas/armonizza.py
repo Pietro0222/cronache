@@ -535,6 +535,14 @@ def run(out,manual):
         _r=P(P(G(out['lgr3s']['poly'])).buffer(2,join_style=1).buffer(-2,join_style=1).intersection(_lim).difference(_s))
         _r=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_r) if q.area>150]).intersection(_lim).difference(_s))
         _x=P(_lim.difference(_s).difference(_r))
+        # dove Repubblica e Sith quasi si toccano, la striscia di conteso in mezzo si divide a metà fra i due (confine comune)
+        _th=P(_x.difference(_x.buffer(-5,join_style=1).buffer(5,join_style=1)))
+        for q in parts(_th):
+            if q.buffer(1).intersects(_r) and q.buffer(1).intersects(_s):
+                qr=P(q.intersection(_r.buffer(5.5))); qs=P(q.difference(qr))
+                _r=P(_r.union(qr)); _s=P(_s.union(qs))
+        _r=P(_r.buffer(0.3).buffer(-0.3)); _s=P(_s.buffer(0.3).buffer(-0.3).difference(_r))
+        _x=P(_lim.difference(_s).difference(_r))
         # pezzetti di spazio conteso chiusi dentro Repubblica o Sith: a chi li circonda
         for q in parts(_x):
             if q.area<400:
