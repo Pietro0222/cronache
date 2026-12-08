@@ -531,10 +531,34 @@ def run(out,manual):
         _s=P(unary_union([P(P(G(out['nsw1']['poly'])).intersection(_lim)),g['hutt3'],g['centr']]).intersection(_lim))
         _s=P(_s.buffer(4,join_style=1).buffer(-4,join_style=1).intersection(_lim))
         _s=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_s) if q.area>60]).intersection(_lim))
-        # Repubblica: l'area che Pietro ha delimitato in giallo sulla carta dell'Atlas
-        _r=P(P(G(out['lgr3s']['poly'])).buffer(2,join_style=1).buffer(-2,join_style=1).intersection(_lim))  # contorno di Pietro: prevale sul rosso
-        _s=P(_s.difference(_r))
-        _r=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_r) if q.area>150]).intersection(_lim).difference(_s))
+        # Ogni sistema di HOLOMAP dentro i confini prende il colore della carta (Repubblica = contorno giallo di Pietro, Sith = rosso dell'Atlas,
+        # Spazio Hutt e Centralità sempre Sith), poi un voto fra i vicini toglie i puntini isolati; il territorio è fatto dalle celle dei sistemi,
+        # così i confini passano fra un sistema e l'altro e Repubblica e Sith confinano davvero
+        import numpy as _np
+        from shapely.geometry import MultiPoint as _MP
+        from shapely.ops import voronoi_diagram as _vd
+        from shapely.strtree import STRtree as _ST
+        _core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+        _BL=P(G(out['lgr3s']['poly'])); _HC=unary_union([g['hutt3'],g['centr']])
+        from shapely.prepared import prep as _prep
+        _limb=_prep(_lim.buffer(3)); _HCp=_prep(_HC); _BLp=_prep(_BL); _Sp=_prep(_s)
+        _pts=[(x['x'],x['y']) for x in _core['systems'] if _limb.contains(Point(x['x'],x['y']))]
+        _inhc=_np.array([_HCp.contains(Point(q)) for q in _pts])
+        _lab=_np.array([2 if _inhc[i_] else (1 if _BLp.contains(Point(q)) else (2 if _Sp.contains(Point(q)) else 0)) for i_,q in enumerate(_pts)])
+        _A=_np.array(_pts); _new=_lab.copy()
+        for i_ in range(len(_A)):
+            if _inhc[i_]: continue
+            d=((_A-_A[i_])**2).sum(1); nn=_np.argsort(d)[:9]; cnt=_np.bincount(_lab[nn],minlength=3)
+            if cnt.max()>=6: _new[i_]=cnt.argmax()
+        _V=_vd(_MP(_pts),envelope=_lim.envelope.buffer(60)); _tr=_ST(list(_V.geoms)); _cel={0:[],1:[],2:[]}
+        for i_,q in enumerate(_pts):
+            for c_ in _tr.query(Point(q)):
+                if _V.geoms[c_].contains(Point(q)): _cel[int(_new[i_])].append(_V.geoms[c_].buffer(0.05)); break
+        def _reg(c): 
+            u=P(unary_union(c).intersection(_lim)); u=P(u.buffer(2,join_style=1).buffer(-2,join_style=1)); return P(u.simplify(1.0))
+        _s=P(unary_union([_reg(_cel[2]),P(_HC.intersection(_lim))]).intersection(_lim))
+        _r=P(_reg(_cel[1]).difference(_s))
+        _s=P(unary_union([q for q in parts(_s) if q.area>40])); _r=P(unary_union([q for q in parts(_r) if q.area>40]))
         _x=P(_lim.difference(_s).difference(_r))
         # dove Repubblica e Sith quasi si toccano, la striscia di conteso in mezzo si divide a metà fra i due (confine comune)
         _th=P(_x.difference(_x.buffer(-5,join_style=1).buffer(5,join_style=1)))
