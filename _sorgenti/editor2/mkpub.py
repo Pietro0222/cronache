@@ -3,6 +3,7 @@ import json,shutil,os
 s=open('index.html').read()
 f=json.load(open('/home/claude/fonti/editor/fonti-editor.json'))
 for k in ['alsakan','contispex']: f.pop(k,None)
+s=s.replace('<script','<script>window.__DATI='+open('dati.json').read()+';</script><script',1)
 s=s.replace('<script','<script>window.__FONTI='+json.dumps(f,separators=(',',':')).replace('</','<\\/')+';</script><script',1)
 old="idb('readonly').then(t=>{if(t)try{useFonti(t,'salvate sul dispositivo')}catch(e){}})"
 assert old in s
