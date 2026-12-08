@@ -402,7 +402,9 @@ def run(out,manual):
             hh=_hh(H2,'31'); g['h31']=hh; out['h31']=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h31')
             # Pietro: dal L23 al L25 lo Spazio Hutt resta quello del 4000 BBY; nel L26 ha già la forma che terrà fino al L31
             for k,hv in [('24',H2),('25',H2),('26',_hh(H2,'26'))]: g['h'+k]=hv; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
-            if 'hutt3' not in g: g['hutt3']=H3; keys.add('hutt3')
+            # dal L32 (Pietro): lo Spazio Hutt del cap. 37 più l'estensione in basso a sinistra fino a Tatooine delle carte dell'Alta Repubblica
+            HR0=P(G(json.load(open('/home/claude/build/atlas/hr0h.json'))))
+            g['hutt3']=P(unary_union([H3,P(HR0.intersection(_bx4(0,1040,1200,5000)))]).buffer(2,join_style=1).buffer(-2,join_style=1)); keys.add('hutt3')
             for k,y,n,war in [('27','3667','Impero Sith, massima espansione',1),('28','3652','Impero Sith dopo il Trattato di Coruscant',1),('29','3640','Impero Sith nella Guerra Galattica',1),('30','3630','Impero Sith, c. 3630 BBY',0),('31','3630','Impero Sith, c. 3630 BBY',0)]:
                 red=_shp(SWP[y]['red']).buffer(0); hh=_hh(HW if war else H2,k)
                 base=P(RMAX.difference(hh))
