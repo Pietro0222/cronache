@@ -104,3 +104,7 @@ for st in d['steps']:
                 if k not in pr: pr[k]=0
     st['s']=[[round(_byid[k]['x'],1),round(_byid[k]['y'],1),_byid[k].get('alias') or _byid[k]['name'],v] for k,v in pr.items()]
 json.dump(d,open('dati.json','w'),separators=(',',':'))
+# sistemi leggibili su ciascuna carta delle fonti (ocr_sys.py)
+_fs=json.load(open('fonti_sys.json'))
+d['fs']={k:[[round(_byid[i]['x'],1),round(_byid[i]['y'],1),_byid[i].get('alias') or _byid[i]['name']] for i in v if i in _byid] for k,v in _fs.items()}
+json.dump(d,open('dati.json','w'),separators=(',',':'))
