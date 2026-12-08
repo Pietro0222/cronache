@@ -555,7 +555,7 @@ def run(out,manual):
             for c_ in _tr.query(Point(q)):
                 if _V.geoms[c_].contains(Point(q)): _cel[int(_new[i_])].append(_V.geoms[c_].buffer(0.05)); break
         def _reg(c): 
-            u=P(unary_union(c).intersection(_lim)); u=P(u.buffer(2,join_style=1).buffer(-2,join_style=1)); return P(u.simplify(1.0))
+            u=P(unary_union(c).intersection(_lim)); u=P(u.buffer(5,join_style=1).buffer(-5,join_style=1)); u=P(u.buffer(-3,join_style=1).buffer(3,join_style=1)); return P(u.simplify(2.0).buffer(2,join_style=1).buffer(-2,join_style=1))  # bordi meno frastagliati
         _s=P(unary_union([_reg(_cel[2]),P(_HC.intersection(_lim))]).intersection(_lim))
         _r=P(_reg(_cel[1]).difference(_s))
         _s=P(unary_union([q for q in parts(_s) if q.area>40])); _r=P(unary_union([q for q in parts(_r) if q.area>40]))
