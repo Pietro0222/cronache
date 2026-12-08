@@ -502,6 +502,17 @@ def run(out,manual):
         if r in ('lgr3f','lgr3p') and r in g and 'hutt3' in g: g[r]=P(g[r].difference(g['hutt3']))  # dal L32: lo Spazio Hutt non è Repubblica
         if r in g and 'hapes' in g and 'centr' in g:
             g[r+'L']=P(g[r].difference(g['hapes']).difference(g['centr'])); out[r+'L']=dict(out[r]); keys.add(r+'L')
+    # L33 (Pietro): dentro i confini massimi del L32 (Repubblica, Spazio Hutt, Centralità) lo Spazio Sith dell'Atlas più tutto lo Spazio Hutt e la Centralità,
+    # la Repubblica dell'Atlas in blu, il resto conteso
+    if all(k in g for k in ['lgr3f','hutt3','centr']) and 'nsw1' in out and 'lgr3' in out:
+        _lim=P(unary_union([g['lgr3f'],g['hutt3'],g['centr']]).buffer(0.5,join_style=1).buffer(-0.5,join_style=1))
+        if 'hapes' in g: _lim=P(_lim.difference(g['hapes']))
+        _s=P(unary_union([P(P(G(out['nsw1']['poly'])).intersection(_lim)),g['hutt3'],g['centr']]).intersection(_lim))
+        _s=P(unary_union([q for q in parts(_s) if q.area>40]))
+        _r=P(P(G(out['lgr3']['poly'])).intersection(_lim).difference(_s)); _r=P(unary_union([q for q in parts(_r) if q.area>40]))
+        _x=P(_lim.difference(_s).difference(_r))
+        for k,v,n,c in [('n33s',_s,'Spazio Sith','#e04848'),('n33r',_r,'Repubblica Galattica','#5b8def'),('n33x',_x,'Spazio conteso','#9aa3b5')]:
+            g[k]=v; out[k]={'name':n,'note':"dentro i confini massimi della Repubblica e dello Spazio Hutt del capitolo precedente: Spazio Sith e Repubblica dalla carta delle Nuove Guerre Sith (The Essential Atlas); lo Spazio Hutt e la Centralità sono conquistati dai Sith",'col':c}; keys.add(k)
     if 'hutt3' in g and 'centr' in g: g['hutt3L']=P(g['hutt3'].difference(g['centr'])); out['hutt3L']=dict(out['hutt3']); keys.add('hutt3L')  # col Legends acceso la Centralità non si sovrappone
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
