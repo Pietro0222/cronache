@@ -586,6 +586,16 @@ def run(out,manual):
                     if lr>=ls: _r=P(_r.union(q))
                     else: _s=P(_s.union(q))
         _x=P(_lim.difference(_s).difference(_r)); _x=P(unary_union([q for q in parts(_x) if q.area>20]))
+        # L33 (Pietro): solo i primi nuclei sith, cioè i blocchi rossi più esterni (ramo Korriban-Ziost, Iridonia, Dathomir); il resto è Repubblica,
+        # Spazio Hutt e Centralità non ancora toccati
+        _S0={x['id']:(x['x'],x['y']) for x in _core['systems']}
+        _seed=[Point(_S0[w]) for w in ['moraband','ziost','dromund-kaas','iridonia','dathomir'] if w in _S0]
+        _sn=P(_s.difference(_HC.buffer(0.5)))
+        _nuc=P(unary_union([q for q in parts(_sn) if any(q.buffer(6).contains(pt) for pt in _seed)]))
+        _rep33=P(_lim.difference(_nuc).difference(_HC))
+        for k,v,n,c in [('n33a',_nuc,'Spazio Sith','#e04848'),('n33b',_rep33,'Repubblica Galattica','#a77be6')]:
+            g[k]=v; out[k]={'name':n,'note':"primi nuclei sith: i blocchi più esterni dello Spazio Sith della carta delle Nuove Guerre Sith (The Essential Atlas), dentro i confini del capitolo precedente",'col':c}; keys.add(k)
+        if 'tapemp' in g: g['lgr37']=P(unary_union([g['lgr3f'],g['tapemp']]).buffer(0.5,join_style=1).buffer(-0.5,join_style=1).difference(g['hutt3'])); g['lgr37']=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>800]) for q in parts(g['lgr37']) if q.area>300]).difference(g['hutt3'])); out['lgr37']=dict(out['lgr3f'],name='Repubblica Galattica, dopo Ruusan',note="i confini massimi del L32, con il settore Tapani rientrato nella Repubblica nel 1486 BBY"); keys.add('lgr37')
         for k,v,n,c in [('n33s',_s,'Spazio Sith','#e04848'),('n33r',_r,'Repubblica Galattica','#5b8def'),('n33x',_x,'Spazio conteso','#9aa3b5')]:
             g[k]=v; out[k]={'name':n,'note':"dentro i confini massimi della Repubblica e dello Spazio Hutt del capitolo precedente: Spazio Sith e Repubblica dalla carta delle Nuove Guerre Sith (The Essential Atlas); lo Spazio Hutt e la Centralità sono conquistati dai Sith",'col':c}; keys.add(k)
     if 'hutt3' in g and 'centr' in g: g['hutt3L']=P(g['hutt3'].difference(g['centr'])); out['hutt3L']=dict(out['hutt3']); keys.add('hutt3L')  # col Legends acceso la Centralità non si sovrappone
