@@ -51,7 +51,7 @@ textarea{width:100%;min-height:90px;background:#0a1019;color:var(--tx);border:1p
   <div class="row" style="margin-top:6px"><button id="undo">Annulla</button><button id="redo">Ripeti</button><button id="rst">Ripristina step</button><button id="zfit">Adatta</button></div>
   <label class="row" style="gap:6px;margin-top:8px;font-size:14px"><input type="checkbox" id="cProp" checked>Usa la stessa forma anche negli step dopo, finché c'è quest'area</label><div class="row" style="margin-top:6px"><button id="fwd">Copia quest'area negli step dopo</button></div>
   <div id="msg"></div></div>
- <div class="sec"><h2>Aree di questo step (tocca per sceglierne una)</h2><div id="zl"></div>
+ <div class="sec"><h2>Aree di questo step (tocca per sceglierne una)</h2><div id="zl"></div><div class="row" style="margin-top:8px"><button id="cpA">Copia l'area scelta</button><button id="psA" disabled>Incolla al posto dell'area scelta</button></div><div class="k" id="clipk"></div>
   <div class="u" style="grid-template-columns:auto minmax(0,1fr)"><span>Opacità aree</span><input id="zop" type="range" min="10" max="100" value="55"></div></div>
  <div class="sec"><h2>Sotto la carta</h2>
   <div class="row"><label class="btn" for="ff">Carica le carte delle fonti</label><input id="ff" type="file" accept=".json,application/json" hidden></div>
@@ -99,7 +99,9 @@ const W={}, UN=[], RE=[];               // W[step][key]=multipoligono modificato
 const LS='cdg-editor-step-v1';let PR={};try{PR=JSON.parse(localStorage.getItem(LS+'-pr')||'{}')}catch(e){}
 const msg=t=>{$('#msg').textContent=t};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in o)W[k]=o[k]}catch(e){}}
+function load(){let o={};try{o=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}for(const k in o)W[k]=o[k];
+ // modifiche già consegnate: tornano anche se il browser ha perso le sue
+ const S=(window.__SALVATE||{}).edits||{};for(const k in S)if(!(k in W))W[k]=JSON.parse(JSON.stringify(S[k].a))}
 function save(){try{localStorage.setItem(LS,JSON.stringify(W));localStorage.setItem(LS+'-pr',JSON.stringify(PR))}catch(e){}cnt()}
 function cnt(){const n=Object.keys(W).filter(k=>Object.keys(W[k]).length).length;$('#nmod').textContent=n?`Step modificati: ${n}`:'Nessuna modifica'}
 const sid=i=>D.steps[i].ch[0][0];
@@ -200,6 +202,17 @@ $('#tAdd').onclick=()=>setT('add');$('#tDel').onclick=()=>setT('del');$('#tPan')
 $('#prev').onclick=()=>step(cur-1);$('#next').onclick=()=>step(cur+1);$('#stepSel').onchange=()=>step(+$('#stepSel').value);
 $('#zfit').onclick=fit;$('#zop').oninput=drawZones;
 $('#fwd').onclick=forward;
+// copia e incolla di un'area, valido anche tra step diversi
+let CLIP=null;try{CLIP=JSON.parse(localStorage.getItem(LS+'-clip')||'null')}catch(e){}
+function clipUI(){$('#psA').disabled=!CLIP;$('#clipk').textContent=CLIP?`Copiata: ${CLIP.n}`:''}
+$('#cpA').onclick=()=>{if(!sel){msg('Prima scegli un\'area.');return}CLIP={n:D.areas[sel].n,g:geomOf(cur,sel)};try{localStorage.setItem(LS+'-clip',JSON.stringify(CLIP))}catch(e){}clipUI();msg('Area copiata. Ora scegli lo step e l\'area da sostituire e tocca «Incolla».')};
+$('#psA').onclick=()=>{if(!CLIP)return;if(!sel){msg('Scegli l\'area da sostituire.');return}const s=sid(cur),L=later(sel),u=snapAll([cur,...L.map(t=>t[0])]);
+ try{const g=CLIP.g;W[s]=W[s]||{};if(PR[s])delete PR[s][sel];W[s][sel]=JSON.parse(JSON.stringify(g));
+  for(const y of D.steps[cur].keys)if(y!==sel){const g0=geomOf(cur,y);if(!PC.intersection(g0,g).length)continue;W[s][y]=PC.difference(g0,g)}
+  const n=replLater(sel,g);UN.push(u);RE.length=0;msg('Area incollata: le altre aree le hanno fatto posto.'+(n>1?` Stessa forma anche nei ${n} step dopo.`:n?' Stessa forma anche nello step dopo.':''))}
+ catch(e){for(const t in u)W[t]=JSON.parse(u[t]);msg('Non riesco a incollarla.')}
+ save();drawZones();zlist();upd()};
+clipUI();
 $('#undo').onclick=()=>{if(!UN.length)return;const u=UN.pop(),r={};for(const t in u){r[t]=JSON.stringify(W[t]||{});W[t]=JSON.parse(u[t])}RE.push(r);save();drawZones();zlist();upd()};
 $('#redo').onclick=()=>{if(!RE.length)return;const r=RE.pop(),u={};for(const t in r){u[t]=JSON.stringify(W[t]||{});W[t]=JSON.parse(r[t])}UN.push(u);save();drawZones();zlist();upd()};
 let rstArm=0;$('#rst').onclick=()=>{if(Date.now()-rstArm>3000){rstArm=Date.now();msg('Tocca di nuovo «Ripristina step» per tornare alla carta pubblicata.');return}
