@@ -57,3 +57,4 @@ import subprocess; subprocess.run(['python3','/home/claude/build/final_post.py']
 subprocess.run(['python3','/home/claude/build/riordino_post.py'],check=True)
 subprocess.run(['python3','/home/claude/build/fill_gaps.py'],check=True)
 subprocess.run(['python3','/home/claude/build/centr_post.py'],check=True)
+subprocess.run(['python3','/home/claude/build/mand_post.py'],check=True)
