@@ -488,6 +488,10 @@ def run(out,manual):
             if 'r16guerracivilejedi' in g: g['r16guerracivilejedi']=P(g['r16guerracivilejedi'].difference(g['revan']))
     for r in ['lgr3f','lgr3','lgr3p']:  # solo col Legends acceso: la Repubblica senza Hapes e senza la Centralità
         if r not in g and r in out: g[r]=P(G(out[r]['poly'])); keys.add(r)
+        if r=='lgr3f' and 'r16terzaguerra' in g and 'lgr3' in out:  # L32 (Pietro): la Repubblica del L31 più le zone blu della carta dell'Atlas
+            _blu=P(P(G(out['rep7']['poly'])).difference(P(G(out['rep6']['poly']))))  # fascia blu (3000-1000 BBY) di «Galactic Explorations»
+            g[r]=P(unary_union([g['r16terzaguerra'],_blu]).buffer(2,join_style=1).buffer(-2,join_style=1)); keys.add(r)
+            out[r]['note']="la Repubblica del capitolo precedente più la fascia blu (3000-1000 BBY) della carta «Galactic Explorations» (The Essential Atlas)"
         if r in ('lgr3f','lgr3p') and r in g and 'hutt3' in g: g[r]=P(g[r].difference(g['hutt3']))  # dal L32: lo Spazio Hutt non è Repubblica
         if r in g and 'hapes' in g and 'centr' in g:
             g[r+'L']=P(g[r].difference(g['hapes']).difference(g['centr'])); out[r+'L']=dict(out[r]); keys.add(r+'L')
