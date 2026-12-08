@@ -96,11 +96,11 @@ let D=null, cur=0, tool='add', sel=null, fonti={}, onU=new Set(), opU={}, TR={},
 try{TR=JSON.parse(localStorage.getItem('cdg-editor-allinea')||'{}')}catch(e){}
 const saveTR=()=>{try{localStorage.setItem('cdg-editor-allinea',JSON.stringify(TR))}catch(e){}};
 const W={}, UN=[], RE=[];               // W[step][key]=multipoligono modificato; UN/RE: pile per step
-const LS='cdg-editor-step-v1';
+const LS='cdg-editor-step-v1';let PR={};try{PR=JSON.parse(localStorage.getItem(LS+'-pr')||'{}')}catch(e){}
 const msg=t=>{$('#msg').textContent=t};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in o)W[k]=o[k]}catch(e){}}
-function save(){try{localStorage.setItem(LS,JSON.stringify(W))}catch(e){}cnt()}
+function save(){try{localStorage.setItem(LS,JSON.stringify(W));localStorage.setItem(LS+'-pr',JSON.stringify(PR))}catch(e){}cnt()}
 function cnt(){const n=Object.keys(W).filter(k=>Object.keys(W[k]).length).length;$('#nmod').textContent=n?`Step modificati: ${n}`:'Nessuna modifica'}
 const sid=i=>D.steps[i].ch[0][0];
 function geomOf(i,k){const w=W[sid(i)];return (w&&w[k])||D.areas[k].g}
@@ -138,13 +138,19 @@ function upd(){$('#undo').disabled=!UN.length;$('#redo').disabled=!RE.length}
 const nmN=n=>String(n).split(',')[0].replace(/\s+/g,' ').trim().toLowerCase();
 const bk=k=>k.replace(/L$/,'').replace(/(_f[0-9a-f]{6}|_v[0-9a-f]+|_m)+$/,'');
 function same(i,k){const n=nmN(D.areas[k].n),b=bk(k);return D.steps[i].keys.find(x=>nmN(D.areas[x].n)===n||bk(x)===b)}
-function later(k){const o=[];if(!$('#cProp').checked)return o;for(let j=cur+1;j<D.steps.length;j++){const x=same(j,k);if(!x)break;o.push([j,x])}return o}
+// area di un multipoligono (anelli interni sottratti)
+function ringA(r){let a=0;for(let i=0,n=r.length;i<n;i++){const p=r[i],q=r[(i+1)%n];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2}
+function mpA(g){let a=0;for(const p of g){a+=ringA(p[0]);for(const h of p.slice(1))a-=ringA(h)}return a}
+// forma pubblicata uguale (a meno di piccoli ritagli dovuti alle aree vicine)?
+function sameShape(a,b){if(a===b)return true;try{const ga=D.areas[a].g,gb=D.areas[b].g,d=mpA(PC.xor(ga,gb));return d<=0.1*Math.max(mpA(ga),mpA(gb),1)}catch(e){return false}}
+// step dopo in cui l'area resta com'era: ci si ferma dove la carta pubblicata la cambia o dove l'hai già ridisegnata a mano
+function later(k){const o=[];if(!$('#cProp').checked)return o;for(let j=cur+1;j<D.steps.length;j++){const x=same(j,k);if(!x||!sameShape(k,x))break;const w=W[sid(j)];if(w&&w[x]&&!(PR[sid(j)]||{})[x])break;o.push([j,x])}return o}
 function snapAll(ix){const o={};for(const i of ix){const s=sid(i);o[s]=JSON.stringify(W[s]||{})}return o}
-function opOn(i,k,op,poly){const s=sid(i),st=D.steps[i];W[s]=W[s]||{};
+function opOn(i,k,op,poly){const s=sid(i),st=D.steps[i];W[s]=W[s]||{};if(PR[s])delete PR[s][k];
  if(op==='add'){W[s][k]=PC.union(geomOf(i,k),poly);for(const x of st.keys)if(x!==k){const g0=geomOf(i,x);if(!PC.intersection(g0,poly).length)continue;W[s][x]=PC.difference(g0,poly)}}
  else W[s][k]=PC.difference(geomOf(i,k),poly)}
 // copia la forma dell'area negli step dopo: l'area vecchia viene sostituita, le altre le fanno posto
-function replLater(k,g){const L=later(k);for(const [j,x] of L){const s=sid(j);W[s]=W[s]||{};W[s][x]=JSON.parse(JSON.stringify(g));
+function replLater(k,g){const L=later(k);for(const [j,x] of L){const s=sid(j);W[s]=W[s]||{};W[s][x]=JSON.parse(JSON.stringify(g));(PR[s]=PR[s]||{})[x]=1;
  for(const y of D.steps[j].keys)if(y!==x){const g0=geomOf(j,y);if(!PC.intersection(g0,g).length)continue;W[s][y]=PC.difference(g0,g)}}return L.length}
 function apply(op,ring){if(!sel)return;const poly=[[ring.concat([ring[0]])]],L=later(sel);
  const u=snapAll([cur,...L.map(t=>t[0])]);
