@@ -404,7 +404,8 @@ def run(out,manual):
             for k,hv in [('24',H2),('25',H2),('26',_hh(H2,'26'))]: g['h'+k]=hv; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
             # dal L32 (Pietro): lo Spazio Hutt del cap. 37 più l'estensione in basso a sinistra fino a Tatooine delle carte dell'Alta Repubblica
             HR0=P(G(json.load(open('/home/claude/build/atlas/hr0h.json'))))
-            g['hutt3']=P(unary_union([H3,P(HR0.intersection(_bx4(0,1040,1200,5000)))]).buffer(2,join_style=1).buffer(-2,join_style=1)); keys.add('hutt3')
+            _HC=P(G(json.load(open('/home/claude/build/atlas/hutt3_chris.json'))))  # vecchio disegno che arrivava fino a Christophsis
+            g['hutt3']=P(unary_union([H3,P(HR0.intersection(_bx4(0,1040,1200,5000))),P(_HC.intersection(_bx4(0,1040,1200,5000)))]).buffer(6,join_style=1).buffer(-6,join_style=1)); keys.add('hutt3')
             for k,y,n,war in [('27','3667','Impero Sith, massima espansione',1),('28','3652','Impero Sith dopo il Trattato di Coruscant',1),('29','3640','Impero Sith nella Guerra Galattica',1),('30','3630','Impero Sith, c. 3630 BBY',0),('31','3630','Impero Sith, c. 3630 BBY',0)]:
                 red=_shp(SWP[y]['red']).buffer(0); hh=_hh(HW if war else H2,k)
                 base=P(RMAX.difference(hh))
@@ -509,10 +510,40 @@ def run(out,manual):
     if all(k in g for k in ['lgr3f','hutt3','centr']) and 'nsw1' in out and 'lgr3' in out:
         _lim=P(unary_union([g['lgr3f'],g['hutt3'],g['centr']]).buffer(0.5,join_style=1).buffer(-0.5,join_style=1))
         if 'hapes' in g: _lim=P(_lim.difference(g['hapes']))
+        if 'hapes' in g: _lim=P(unary_union([_lim,g['hapes'].buffer(10)]).difference(g['hapes']))  # aderisce a Hapes
+        _lim=P(unary_union([Polygon(q.exterior) for q in parts(_lim)]).difference(g['hapes']) if 'hapes' in g else unary_union([Polygon(q.exterior) for q in parts(_lim)]))
         _s=P(unary_union([P(P(G(out['nsw1']['poly'])).intersection(_lim)),g['hutt3'],g['centr']]).intersection(_lim))
-        _s=P(unary_union([q for q in parts(_s) if q.area>40]))
-        _r=P(P(G(out['lgr3']['poly'])).intersection(_lim).difference(_s)); _r=P(unary_union([q for q in parts(_r) if q.area>40]))
+        _s=P(_s.buffer(4,join_style=1).buffer(-4,join_style=1).intersection(_lim))
+        _s=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_s) if q.area>60]).intersection(_lim))
+        # Repubblica: sistemi di HOLOMAP nella Repubblica dell'Atlas, con un voto fra vicini per togliere i puntini isolati, poi le loro celle
+        import numpy as _np
+        from shapely.geometry import MultiPoint as _MP
+        from shapely.ops import voronoi_diagram as _vd
+        from shapely.strtree import STRtree as _ST
+        _core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+        _pts=[(x['x'],x['y']) for x in _core['systems'] if _lim.contains(Point(x['x'],x['y']))]
+        _R3=P(G(out['lgr3']['poly'])).buffer(3); _lab=_np.array([1 if _R3.contains(Point(q)) else 0 for q in _pts])
+        _A=_np.array(_pts); _vote=_lab.copy()
+        for i_ in range(len(_A)):
+            d=((_A-_A[i_])**2).sum(1); nn=_np.argsort(d)[1:9]; _vote[i_]=1 if _lab[nn].sum()+_lab[i_]>=5 else 0
+        _V=_vd(_MP(_pts),envelope=_lim.envelope.buffer(50)); _tr=_ST(list(_V.geoms))
+        _cells=[]
+        for i_,q in enumerate(_pts):
+            if not _vote[i_]: continue
+            for c_ in _tr.query(Point(q)):
+                if _V.geoms[c_].contains(Point(q)): _cells.append(_V.geoms[c_].buffer(0.05)); break
+        _r=P(unary_union(_cells).buffer(5,join_style=1).buffer(-5,join_style=1).buffer(-3,join_style=1).buffer(3,join_style=1))
+        _r=P(_r.simplify(1.5).intersection(_lim).difference(_s))
+        _r=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_r) if q.area>150]).intersection(_lim).difference(_s))
         _x=P(_lim.difference(_s).difference(_r))
+        # pezzetti di spazio conteso chiusi dentro Repubblica o Sith: a chi li circonda
+        for q in parts(_x):
+            if q.area<400:
+                lr=q.exterior.intersection(_r.buffer(1)).length; ls=q.exterior.intersection(_s.buffer(1)).length
+                if max(lr,ls)>0.6*q.exterior.length:
+                    if lr>=ls: _r=P(_r.union(q))
+                    else: _s=P(_s.union(q))
+        _x=P(_lim.difference(_s).difference(_r)); _x=P(unary_union([q for q in parts(_x) if q.area>20]))
         for k,v,n,c in [('n33s',_s,'Spazio Sith','#e04848'),('n33r',_r,'Repubblica Galattica','#5b8def'),('n33x',_x,'Spazio conteso','#9aa3b5')]:
             g[k]=v; out[k]={'name':n,'note':"dentro i confini massimi della Repubblica e dello Spazio Hutt del capitolo precedente: Spazio Sith e Repubblica dalla carta delle Nuove Guerre Sith (The Essential Atlas); lo Spazio Hutt e la Centralità sono conquistati dai Sith",'col':c}; keys.add(k)
     if 'hutt3' in g and 'centr' in g: g['hutt3L']=P(g['hutt3'].difference(g['centr'])); out['hutt3L']=dict(out['hutt3']); keys.add('hutt3L')  # col Legends acceso la Centralità non si sovrappone
