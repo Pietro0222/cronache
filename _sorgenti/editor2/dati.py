@@ -69,3 +69,38 @@ for st in d['steps']:
     for r,u in G:
         if re.search(r,st['ch'][0][0]): st['u']=u; break
 json.dump(d,open('dati.json','w'),separators=(',',':'))
+# sistemi utili per ogni step: quelli sulla carta del capitolo e quelli nominati nel testo
+import html as _h
+_S=open('/home/claude/cronache/index.html').read()
+_byid={x['id']:x for x in core['systems']}
+_nm={x['name']:x['id'] for x in core['systems'] if len(x['name'])>=3}
+for x in core['systems']:
+    if x.get('alias'): _nm[x['alias']]=x['id']
+def _txt(ch):
+    i=_S.find('<section class="view" id="v-%s"'%ch)
+    if i<0: return ''
+    j=_S.find('<section class="view"',i+10)
+    x=re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>',' ',_S[i:j if j>0 else None])
+    return _h.unescape(re.sub(r'<[^>]+>',' ',x))
+def _pts(ch):
+    m=re.search(r"\n '%s':\{c:[^\n]*?pts:\[([^\]]*)\]"%re.escape(ch),_S)
+    return re.findall(r"'([^']+)'",m.group(1)) if m else []
+for st in d['steps']:
+    pr={};
+    for c in st['ch']:
+        ch=c[0]
+        for p in _pts(ch):
+            if p in _byid: pr[p]=1
+        t=_txt(ch)
+        w=re.findall(r"[\wÀ-ÿ'’-]+",t); low=set(x for x in w if x.islower())
+        cov=set()
+        for n in range(4,0,-1):
+            for i in range(len(w)-n+1):
+                if any(j in cov for j in range(i,i+n)): continue
+                k=_nm.get(' '.join(w[i:i+n]))
+                if not k or w[i] in ('Braccio','Council'): continue
+                if n==1 and w[i].lower() in low: continue
+                cov.update(range(i,i+n))
+                if k not in pr: pr[k]=0
+    st['s']=[[round(_byid[k]['x'],1),round(_byid[k]['y'],1),_byid[k].get('alias') or _byid[k]['name'],v] for k,v in pr.items()]
+json.dump(d,open('dati.json','w'),separators=(',',':'))

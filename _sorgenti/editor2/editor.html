@@ -39,7 +39,7 @@ textarea{width:100%;min-height:90px;background:#0a1019;color:var(--tx);border:1p
 .sec h2{font-size:13px;margin:0 0 6px;color:var(--mu);font-weight:600}
 @media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 42dvh}#pn{border-left:0;border-top:1px solid var(--ln)}}
 </style></head><body>
-<div id="map"><svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="vw"><g id="und"></g><g id="zon"></g><g id="sec"></g><g id="reg"></g><g id="sys"></g><path id="las" fill="rgba(240,180,76,.25)" stroke="#f0b44c" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g></svg></div>
+<div id="map"><svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="vw"><g id="und"></g><g id="zon"></g><g id="sec"></g><g id="reg"></g><g id="sys"></g><g id="snm" style="pointer-events:none"></g><path id="las" fill="rgba(240,180,76,.25)" stroke="#f0b44c" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g></svg></div>
 <div id="pn">
  <div><h1>Editor delle carte</h1><div class="k">Matita o mouse: disegni un'area chiusa. Dito: sposti e ingrandisci. Tocco breve su un'area: la scegli.</div></div>
  <div class="sec"><div class="row"><button id="prev" aria-label="Step precedente">‹</button><select id="stepSel" style="flex:1"></select><button id="next" aria-label="Step successivo">›</button></div>
@@ -53,7 +53,7 @@ textarea{width:100%;min-height:90px;background:#0a1019;color:var(--tx);border:1p
   <div class="row"><label class="btn" for="ff">Carica le carte delle fonti</label><input id="ff" type="file" accept=".json,application/json" hidden></div>
   <div class="k" id="fk">Scegli una volta il file fonti-editor.json: resta salvato solo su questo dispositivo e non viene caricato da nessuna parte.</div>
   <div id="ul" style="margin-top:6px;display:grid;gap:6px"></div><div class="k" id="alk" hidden>Allineamento: un dito (o il mouse) sposta la carta, due dita la ingrandiscono e la ruotano. Tocca di nuovo il pulsante per finire.</div>
-  <div class="row" style="margin-top:6px"><label class="row" style="gap:4px"><input type="checkbox" id="cReg" checked>Regioni</label><label class="row" style="gap:4px"><input type="checkbox" id="cSec" checked>Settori</label><label class="row" style="gap:4px"><input type="checkbox" id="cSys">Sistemi</label></div></div>
+  <div class="row" style="margin-top:6px"><label class="row" style="gap:4px"><input type="checkbox" id="cReg" checked>Regioni</label><label class="row" style="gap:4px"><input type="checkbox" id="cSec" checked>Settori</label><label class="row" style="gap:4px"><input type="checkbox" id="cSn" checked>Sistemi dell'epoca</label><label class="row" style="gap:4px"><input type="checkbox" id="cSys">Tutti i sistemi</label></div></div>
  <div class="sec"><h2>Modifiche</h2><div class="k" id="nmod"></div>
   <div class="row"><button id="exp">Copia le modifiche</button><button id="imp">Incolla modifiche</button></div>
   <textarea id="ta" placeholder="Qui compaiono le modifiche da mandare a Claude, o incolli quelle da riprendere." hidden></textarea></div>
@@ -103,7 +103,9 @@ function geomOf(i,k){const w=W[sid(i)];return (w&&w[k])||D.areas[k].g}
 const dOf=mp=>mp.map(p=>p.map(r=>'M'+r.map(q=>q[0]+','+q[1]).join('L')+'Z').join('')).join('');
 // vista
 let V={x:0,y:0,w:2000,h:2000};
-function setV(){svg.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.h}`)}
+function setV(){svg.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.h}`);if(D)drawSn()}
+function drawSn(){const g=$('#snm');if(!$('#cSn').checked){g.innerHTML='';return}const r=svg.getBoundingClientRect(),u=V.w/Math.max(r.width,1),fs=12*u;
+ g.innerHTML=(D.steps[cur].s||[]).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${(q[3]?3.2:2.4)*u}" fill="${q[3]?'#fff':'#ffe9a8'}" stroke="#000" stroke-width="${.8*u}"/><text x="${q[0]+4.5*u}" y="${q[1]+4*u}" font-size="${fs}" font-weight="${q[3]?700:500}" fill="#fff" stroke="#000" stroke-width="${2.6*u}" paint-order="stroke" style="font-family:system-ui,sans-serif">${esc(q[2])}</text>`).join('')}
 function fit(){const b=[1e9,1e9,-1e9,-1e9];for(const k of D.steps[cur].keys)for(const p of geomOf(cur,k))for(const q of p[0]){b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]);b[3]=Math.max(b[3],q[1])}
  if(b[0]>b[2]){V={x:0,y:0,w:2000,h:2000}}else{const m=40;V={x:b[0]-m,y:b[1]-m,w:b[2]-b[0]+2*m,h:b[3]-b[1]+2*m}}
  const r=svg.clientWidth/svg.clientHeight||1;if(V.w/V.h<r){const n=V.h*r;V.x-=(n-V.w)/2;V.w=n}else{const n=V.w/r;V.y-=(n-V.h)/2;V.h=n}setV()}
@@ -124,7 +126,7 @@ function step(i){cur=Math.max(0,Math.min(D.steps.length-1,i));const st=D.steps[c
  $('#chs').innerHTML=st.ch.map(c=>`${esc(c[2])} — ${esc(c[1])}`).join('<br>');
  onU=new Set((st.u||[]).filter(k=>fonti[k]).slice(0,1));
  try{localStorage.setItem(LS+'-cur',cur)}catch(e){}
- zlist();ulist();drawUnder();drawZones();drawAux();fit();upd()}
+ zlist();ulist();drawUnder();drawZones();drawAux();fit();drawSn();upd()}
 function upd(){const s=sid(cur);$('#undo').disabled=!(UN[s]&&UN[s].length);$('#redo').disabled=!(RE[s]&&RE[s].length)}
 // modifica
 function snapshot(){const s=sid(cur);return JSON.stringify(W[s]||{})}
@@ -181,7 +183,7 @@ $('#zl').onclick=e=>{const z=e.target.closest('.z');if(z){sel=z.dataset.k;zlist(
 $('#ul').addEventListener('click',e=>{const a=e.target.dataset.al,r=e.target.dataset.ar;if(a){aU=aU===a?null:a;$('#alk').hidden=!aU;ulist();drawUnder()}if(r){delete TR[r];saveTR();ulist();drawUnder()}});
 $('#ul').addEventListener('change',e=>{const k=e.target.dataset.u;if(k){e.target.checked?onU.add(k):onU.delete(k);drawUnder()}});
 $('#ul').addEventListener('input',e=>{const k=e.target.dataset.o;if(k){opU[k]=+e.target.value;drawUnder()}});
-$('#cSec').onchange=drawAux;$('#cReg').onchange=drawAux;$('#cSys').onchange=drawAux;
+$('#cSec').onchange=drawAux;$('#cReg').onchange=drawAux;$('#cSn').onchange=drawSn;$('#cSys').onchange=drawAux;
 const idb=(mode,val)=>new Promise(res=>{try{const r=indexedDB.open('cdg-editor',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);
  r.onsuccess=()=>{try{const tx=r.result.transaction('f',mode),st=tx.objectStore('f');if(mode==='readwrite'){st.put(val,'fonti');tx.oncomplete=()=>res(true)}else{const q=st.get('fonti');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}}catch(e){res(null)}}}catch(e){res(null)}});
 function useFonti(t,src){fonti=JSON.parse(t);$('#fk').textContent=`Carte caricate (${src}): ${Object.keys(fonti).length}. Restano solo su questo dispositivo.`;onU=new Set((D.steps[cur].u||[]).filter(k=>fonti[k]).slice(0,1));ulist();drawUnder()}
