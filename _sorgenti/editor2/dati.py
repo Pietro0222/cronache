@@ -21,12 +21,12 @@ def mp(g):
         out.append([[[round(x,1),round(y,1)] for x,y in q.exterior.coords]]+[[[round(x,1),round(y,1)] for x,y in h.coords] for h in q.interiors if Polygon(h).area>3])
     return out
 _html=re.findall(r'<section class="view" id="v-([a-z0-9-]+)"',s)
-ORD=['primi-viaggiatori','primi-voli','primo-tempio','mondo-cristalli','mondi-fondatori','scisma-tion','iperspazio','mondi-forza','ordu-aspectu','schiavisti','grande-manifesto','alsakan','cataclismi-hutt','pius-dea','tapani','mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','frontiera','nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace','alta-frontiera','alta-guerra-eterna','alta-sentiero','crisi-di-jedha','alta-esploratori','alta-notte-dolore','alta-predoni','alta-grandi-lavori','alta-disastro','alta-starlight-drengir','alta-fiera','alta-frontiera-guerra','alta-caduta-starlight','alta-galassia-mia','alta-dentro-zona','alta-piaga','alta-fine-nihil','alta-dopo-tempesta','alta-brendok','alta-omicidi','alta-fine-eta']
+ORD=['origini','notron','primi-viaggiatori','architetti','impero-infinito','via-stelle','primi-voli','xim','primo-tempio','mondo-cristalli','mondi-fondatori','scisma-tion','iperspazio','mondi-forza','ordu-aspectu','schiavisti','grande-manifesto','alsakan','cataclismi-hutt','pius-dea','tapani','mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','frontiera','nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace','alta-frontiera','alta-guerra-eterna','alta-sentiero','crisi-di-jedha','alta-esploratori','alta-notte-dolore','alta-predoni','alta-grandi-lavori','alta-disastro','alta-starlight-drengir','alta-fiera','alta-frontiera-guerra','alta-caduta-starlight','alta-galassia-mia','alta-dentro-zona','alta-piaga','alta-fine-nihil','alta-dopo-tempesta','alta-brendok','alta-omicidi','alta-fine-eta']
 _i0=_html.index('alta-fine-eta')+1 if 'alta-fine-eta' in _html else len(_html)
 order=[c for c in ORD if c in _html]+[c for c in _html[_i0:] if c not in ORD]+[c for c in _html[:_i0] if c not in ORD]
 steps=[];last=None;need=set()
 for ch in order:
-    m=re.search(r"\n '%s':\{c:[^\n]*"%re.escape(ch),s)
+    m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(ch),s)
     if not m: continue
     ars=[re.findall(r"'([^']+)'",a) for a in re.findall(r"ar:\[([^\]]*)\]",m.group(0))]
     if not ars or not ars[-1]: continue
@@ -60,11 +60,11 @@ json.dump({'steps':steps,'areas':AR,'sys':SY,'sec':SE,'reg':RG},open('dati.json'
 print(len(steps),'step',len(AR),'aree')
 # carte delle fonti suggerite per ogni step
 d=json.load(open('dati.json'))
-G=[(r'^(primo-tempio|mondo-cristalli)$',['xim']),(r'^(scisma-tion|iperspazio|mondi-fondatori)$',['er','ge']),(r'^(alsakan)$',['alsakan','ge']),(r'^(cataclismi-hutt|pius-dea)$',['contispex','alsakan','ge']),
+G=[(r'^(xim|primo-tempio|mondo-cristalli)$',['xim']),(r'^(scisma-tion|iperspazio|mondi-fondatori)$',['er','ge']),(r'^(alsakan)$',['alsakan','ge']),(r'^(cataclismi-hutt|pius-dea)$',['contispex','alsakan','ge']),
  (r'^(mondi-forza|ordu-aspectu|schiavisti|grande-manifesto|tapani|mandalore-grande|crociate-mandaloriane|ascendenza|centanni-oscurita)$',['ge','sith']),
  (r'^(tempio-coruscant|qel-droma|guerre-jedi-sith|restaurazione)$',['gsw','ghw','sith','ge']),(r'^guerre-mandaloriane$',['mw','gsw']),(r'^guerra-civile-jedi$',['jcw','gsw']),(r'^(purga-jedi|naboo|hydian)$',['gsw','ge']),
  (r'^grande-guerra$',['sw3667','gsw']),(r'^pace-fredda$',['sw3652']),(r'^guerra-galattica$',['sw3640']),(r'^(impero-eterno|terza-guerra)$',['sw3630']),
- (r'^(frontiera|nuove-guerre-sith|spada-oscura|sacco-tempio|caduta-coruscant|ultimo-sith|rinascita|grande-pace)$',['nsw','ge']),(r'^(alta|crisi)',['ge','o66']),(r'.',['o66'])]
+ (r'^(frontiera|nuove-guerre-sith|spada-oscura|sacco-tempio|caduta-coruscant|ultimo-sith|rinascita|grande-pace)$',['nsw','ge']),(r'^(alta|crisi)',['ge','o66']),(r'^(origini|notron|primi-viaggiatori|architetti|impero-infinito|via-stelle|primi-voli)$',['er','ge']),(r'.',['o66'])]
 for st in d['steps']:
     for r,u in G:
         if re.search(r,st['ch'][0][0]): st['u']=u; break
@@ -83,7 +83,7 @@ def _txt(ch):
     x=re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>',' ',_S[i:j if j>0 else None])
     return _h.unescape(re.sub(r'<[^>]+>',' ',x))
 def _pts(ch):
-    m=re.search(r"\n '%s':\{c:[^\n]*?pts:\[([^\]]*)\]"%re.escape(ch),_S)
+    m=re.search(r"\n '?%s'?:\{c:[^\n]*?pts:\[([^\]]*)\]"%re.escape(ch),_S)
     return re.findall(r"'([^']+)'",m.group(1)) if m else []
 for st in d['steps']:
     pr={};
