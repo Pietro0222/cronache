@@ -531,8 +531,9 @@ def run(out,manual):
         _s=P(unary_union([P(P(G(out['nsw1']['poly'])).intersection(_lim)),g['hutt3'],g['centr']]).intersection(_lim))
         _s=P(_s.buffer(4,join_style=1).buffer(-4,join_style=1).intersection(_lim))
         _s=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_s) if q.area>60]).intersection(_lim))
-        # Repubblica: le zone blu della carta dell'Atlas (scansione con saturazione alzata), bordi appena arrotondati
-        _r=P(P(G(out['lgr3s']['poly'])).buffer(2,join_style=1).buffer(-2,join_style=1).intersection(_lim).difference(_s))
+        # Repubblica: l'area che Pietro ha delimitato in giallo sulla carta dell'Atlas
+        _r=P(P(G(out['lgr3s']['poly'])).buffer(2,join_style=1).buffer(-2,join_style=1).intersection(_lim))  # contorno di Pietro: prevale sul rosso
+        _s=P(_s.difference(_r))
         _r=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_r) if q.area>150]).intersection(_lim).difference(_s))
         _x=P(_lim.difference(_s).difference(_r))
         # dove Repubblica e Sith quasi si toccano, la striscia di conteso in mezzo si divide a metà fra i due (confine comune)

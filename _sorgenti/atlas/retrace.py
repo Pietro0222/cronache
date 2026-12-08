@@ -113,7 +113,7 @@ g_rep=_fill(g_blue.buffer(4,join_style=1).buffer(-4,join_style=1)).difference(g_
 g_env=geom(envf.astype(np.uint8)*255,Tn,minarea=600)
 out['nsw1']={'name':'Spazio Sith','note':NOTE,'col':'#e04848','poly':enc(g_sith,r=5,minarea=600)}
 out['lgr3']={'name':'Repubblica Galattica, c. 1000 BBY','note':NOTE,'col':'#a77be6','poly':enc(g_rep,r=5,minarea=600)}
-out['lgr3s']={'name':'Repubblica Galattica','note':NOTE,'col':'#5b8def','poly':enc(geom(cv2.imread(SEG+'nsw_blue_sat.png',0),Tn,minarea=200),r=1,minarea=100)}  # dalla scansione con saturazione alzata da Pietro
+out['lgr3s']={'name':'Repubblica Galattica','note':NOTE,'col':'#5b8def','poly':enc(geom(cv2.imread(SEG+'nsw_blue_pietro.png',0),Tn,minarea=200),r=1,minarea=100)}  # contorno giallo tracciato da Pietro sulla carta dell'Atlas
 out['nswx']={'name':'Spazio conteso o non allineato','note':NOTE+'; il resto della galassia conosciuta, fra Repubblica e Sith','col':'#9aa3b5','poly':enc(g_env,r=5,minarea=600)}
 
 # Galassia esplorata per epoca (carta «Galactic Explorations»)
