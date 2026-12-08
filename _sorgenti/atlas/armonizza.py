@@ -491,6 +491,13 @@ def run(out,manual):
         if r=='lgr3f' and 'r16hydian' in g and 'rep7' in out:  # L32 (Pietro): la Repubblica del L26 più le zone blu della carta dell'Atlas
             _blu=P(P(G(out['rep7']['poly'])).difference(P(G(out['rep6']['poly']))))  # fascia blu (3000-1000 BBY) di «Galactic Explorations»
             g[r]=P(unary_union([g['r16hydian'],_blu]).buffer(2,join_style=1).buffer(-2,join_style=1)); keys.add(r)
+            from shapely.geometry import box as _bx5
+            if 'hutt3' in g and ('centr' in g or 'centr' in out):  # L32 (Pietro): niente Repubblica a est dello Spazio Hutt né sotto la Centralità, che è l'ultimo pezzo di Repubblica lì
+                _h3=g['hutt3']; _ce=g['centr'] if 'centr' in g else P(G(out['centr']['poly']))
+                g[r]=P(g[r].difference(_bx5(_h3.centroid.x,_ce.bounds[1],5000,5000)).difference(_ce.buffer(1)).difference(_h3))
+                _th=P(g[r].difference(g[r].buffer(-6,join_style=1).buffer(6,join_style=1)))
+                g[r]=P(g[r].difference(unary_union([q for q in parts(_th) if q.buffer(1.5).intersects(_h3)]+[Polygon()])))
+                g[r]=P(unary_union([q for q in parts(g[r]) if q.area>40]))
             out[r]['note']="la Repubblica del L26 più la fascia blu (3000-1000 BBY) della carta «Galactic Explorations» (The Essential Atlas)"
         if r in ('lgr3f','lgr3p') and r in g and 'hutt3' in g: g[r]=P(g[r].difference(g['hutt3']))  # dal L32: lo Spazio Hutt non è Repubblica
         if r in g and 'hapes' in g and 'centr' in g:
