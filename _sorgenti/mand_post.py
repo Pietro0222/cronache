@@ -67,6 +67,12 @@ def clip(lst):
         out.append(k)
     return out+['mandsp']
 for ch in CH: setlists(ch,clip)
+# L38-L39: la stessa carta del L37 (Pietro)
+m37=mapline('ultimo-sith'); l37=[a for a in re.findall(r"ar:\[[^\]]*\]",m37.group(0))]
+for ch in ['rinascita','grande-pace']:
+    m=mapline(ch); t=m.group(0); arr=list(re.finditer(r"ar:\[[^\]]*\]",t))
+    for j,a in reversed(list(enumerate(arr))): t=t[:a.start()]+l37[min(j,len(l37)-1)]+t[a.end():]
+    s=s[:m.start()]+t+s[m.end():]
 blob='Object.assign(AREAS,'+json.dumps(NEW,separators=(',',':'),ensure_ascii=False)+');'
 j=s.find('Object.assign(AREAS,')
 s=s[:j]+blob+s[j:]
