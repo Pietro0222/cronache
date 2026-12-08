@@ -48,5 +48,24 @@ for sc in core['coreSectors']:
     for part in sc['parts']:
         for ring in (part if isinstance(part[0][0],list) else [part]):
             if len(ring)>=3: SE.append([[round(a,1),round(b,1)] for a,b in Polygon(ring).simplify(0.6).exterior.coords])
-json.dump({'steps':steps,'areas':AR,'sys':SY,'sec':SE},open('dati.json','w'),separators=(',',':'))
+RG=[]
+def _rings(v):
+    d=0;x=v
+    while isinstance(x,list): x=x[0];d+=1
+    return [v] if d==2 else (v if d==3 else [r for p in v for r in p])
+for k in ['region','coreRegion','colRegion','innRegion','expRegion','midRegion','midHole','outerRegion','outerHole','wildRegion','unkRegion']:
+    for r in _rings(core.get(k,[])):
+        if len(r)>=3: RG.append([[round(a,1),round(b,1)] for a,b in Polygon(r).simplify(0.4).exterior.coords])
+json.dump({'steps':steps,'areas':AR,'sys':SY,'sec':SE,'reg':RG},open('dati.json','w'),separators=(',',':'))
 print(len(steps),'step',len(AR),'aree')
+# carte delle fonti suggerite per ogni step
+d=json.load(open('dati.json'))
+G=[(r'^(primo-tempio|mondo-cristalli)$',['xim']),(r'^(scisma-tion|iperspazio|mondi-fondatori)$',['er','ge']),(r'^(alsakan)$',['alsakan','ge']),(r'^(cataclismi-hutt|pius-dea)$',['contispex','alsakan','ge']),
+ (r'^(mondi-forza|ordu-aspectu|schiavisti|grande-manifesto|tapani|mandalore-grande|crociate-mandaloriane|ascendenza|centanni-oscurita)$',['ge','sith']),
+ (r'^(tempio-coruscant|qel-droma|guerre-jedi-sith|restaurazione)$',['gsw','ghw','sith','ge']),(r'^guerre-mandaloriane$',['mw','gsw']),(r'^guerra-civile-jedi$',['jcw','gsw']),(r'^(purga-jedi|naboo|hydian)$',['gsw','ge']),
+ (r'^grande-guerra$',['sw3667','gsw']),(r'^pace-fredda$',['sw3652']),(r'^guerra-galattica$',['sw3640']),(r'^(impero-eterno|terza-guerra)$',['sw3630']),
+ (r'^(frontiera|nuove-guerre-sith|spada-oscura|sacco-tempio|caduta-coruscant|ultimo-sith|rinascita|grande-pace)$',['nsw','ge']),(r'^(alta|crisi)',['ge','o66']),(r'.',['o66'])]
+for st in d['steps']:
+    for r,u in G:
+        if re.search(r,st['ch'][0][0]): st['u']=u; break
+json.dump(d,open('dati.json','w'),separators=(',',':'))
