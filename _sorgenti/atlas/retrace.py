@@ -186,6 +186,15 @@ _exp=Polygon(_R['exp']).buffer(0)
 _can=_full  # stessa forma in canon e Legends (nessuna contraddizione esplicita)
 _can=max(_can.geoms,key=lambda q:q.area) if isinstance(_can,MultiPolygon) else _can
 _can=_can.buffer(-4,join_style=1).buffer(4,join_style=1)
+# dal primo capitolo del volume II (Pietro): la forma dello Spazio Hutt del cap. 37 (1000 BBY) più, in basso e a destra, quella delle carte delle Guerre dei Cloni, senza la sporgenza a ovest
+from shapely.geometry import box as _bxh
+def _Gr(v):
+    d=0;x=v
+    while isinstance(x,list): x=x[0];d+=1
+    return unary_union([Polygon(q).buffer(0) for q in ([v] if d==2 else v)])
+_h3o=_Gr(out['hutt3']['poly'])
+_can=unary_union([_h3o,_can.difference(_bxh(0,0,1140,1040))]).buffer(3,join_style=1).buffer(-3,join_style=1)
+_full=unary_union([_h3o,_full.difference(_bxh(0,0,1140,1040))]).buffer(3,join_style=1).buffer(-3,join_style=1)
 _NT='confini da The Essential Atlas, Guerre dei Cloni'
 for _k in ['hr0h','hr1h','hr2h','cw1h','cw2h']:
     out[_k]={'name':'Spazio Hutt','note':_NT,'col':'#3fd46a','poly':enc(_can,r=3,minarea=600)}

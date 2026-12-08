@@ -394,20 +394,14 @@ def run(out,manual):
                 if f<=0: return base
                 a=S3 if f>=1 else P(S3.intersection(_Pt(*SC).buffer(f*RS,resolution=64)))
                 return P(unary_union([base,a]).buffer(3,join_style=1).buffer(-3,join_style=1))
-            FR={'24':0.25,'25':0.5,'26':0.75}
-            for k,f in FR.items():
-                hh=_south(H2,f); g['h'+k]=hh; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
             def _hh(base,k):
                 h=_south(P(unary_union([base,HR]).buffer(2,join_style=1).buffer(-2,join_style=1)),1)
+                h=P(h.buffer(9,join_style=1).buffer(-9,join_style=1).intersection(unary_union([H3,H2,HR]).buffer(1)))  # lato sinistro pulito, senza tasche
                 h=P(h.buffer(-2.5,join_style=1).buffer(2.5,join_style=1)); return P(max(parts(h),key=lambda q:q.area))  # niente strisce verdi staccate
             hh=_hh(H2,'31'); g['h31']=hh; out['h31']=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h31')
-            try:
-                _src=open('/home/claude/cronache/index.html').read() if False else None
-                HR0=P(G(json.load(open('/home/claude/build/atlas/hr0h.json'))))
-                N3=P(unary_union([H3,P(HR0.difference(_bx4(0,0,1140,1040)))]).buffer(2,join_style=1).buffer(-2,join_style=1))
-                g['hutt3']=N3; out['hutt3']['poly']=None; keys.add('hutt3')
-                out['hutt3']['note']=out['hutt3'].get('note','')+"; in basso e a destra i confini dello Spazio Hutt dell'Alta Repubblica (The Essential Atlas)"
-            except Exception as _e3: print('hutt3',_e3)
+            # Pietro: dal L23 al L25 lo Spazio Hutt resta quello del 4000 BBY; nel L26 ha già la forma che terrà fino al L31
+            for k,hv in [('24',H2),('25',H2),('26',_hh(H2,'26'))]: g['h'+k]=hv; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
+            if 'hutt3' not in g: g['hutt3']=H3; keys.add('hutt3')
             for k,y,n,war in [('27','3667','Impero Sith, massima espansione',1),('28','3652','Impero Sith dopo il Trattato di Coruscant',1),('29','3640','Impero Sith nella Guerra Galattica',1),('30','3630','Impero Sith, c. 3630 BBY',0),('31','3630','Impero Sith, c. 3630 BBY',0)]:
                 red=_shp(SWP[y]['red']).buffer(0); hh=_hh(HW if war else H2,k)
                 base=P(RMAX.difference(hh))
@@ -451,6 +445,10 @@ def run(out,manual):
                 gg=g.get(o) if o in g else (P(G(out[o]['poly'])) if o in out else None)
                 if gg is not None: r=P(r.difference(gg))
             if CYEx is not None and ch in ['grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra']: r=P(r.difference(CYEx))  # la fascia a est (Mon Calamari, Tund, Gamorr-Naos) resta di nessuno fino alla Centralità
+            _hk={'hydian':'h26','grande-guerra':'h27','pace-fredda':'h28','guerra-galattica':'h29','impero-eterno':'h30','terza-guerra':'h31'}.get(ch)
+            if _hk and _hk in g:  # niente striscia viola a est e sotto lo Spazio Hutt
+                _h=g[_hk]; _th=P(r.difference(r.buffer(-7,join_style=1).buffer(7,join_style=1)))
+                r=P(r.difference(unary_union([q for q in parts(_th) if q.buffer(1.5).intersects(_h) and q.centroid.x>_h.centroid.x-10]+[Polygon()])))
             k='r16'+ch.replace('-',''); g[k]=P(unary_union([q for q in parts(r) if q.area>30]))
             out[k]=dict(out['rge4'],name='Repubblica Galattica',note=out['rep5']['note']+": contorno della Repubblica dell'Ascendenza, senza i territori degli altri"); keys.add(k)
     # stati indipendenti, dai settori di HOLOMAP: Ridotta Argazdana (3970-3670 BBY), Impero Tapani (7328-1486 BBY), Concordato di Hapes (dal 3100 BBY), Centralità (dal 3350 BBY)
