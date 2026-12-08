@@ -405,7 +405,23 @@ def run(out,manual):
             # dal L32 (Pietro): lo Spazio Hutt del cap. 37 più l'estensione in basso a sinistra fino a Tatooine delle carte dell'Alta Repubblica
             HR0=P(G(json.load(open('/home/claude/build/atlas/hr0h.json'))))
             _HC=P(G(json.load(open('/home/claude/build/atlas/hutt3_chris.json'))))  # vecchio disegno che arrivava fino a Christophsis
-            g['hutt3']=P(unary_union([H3,P(HR0.intersection(_bx4(0,1040,1200,5000))),P(_HC.intersection(_bx4(0,1040,1200,5000)))]).buffer(6,join_style=1).buffer(-6,join_style=1)); keys.add('hutt3')
+            _N=P(unary_union([H3,P(HR0.intersection(_bx4(0,1040,1200,5000))),P(_HC.intersection(_bx4(0,1040,1200,5000)))]).buffer(6,join_style=1).buffer(-6,join_style=1))
+            # il lato sud-ovest scende senza strozzature dal lobo ovest fino a Christophsis, con un bordo che passa fra i sistemi
+            _N=P(unary_union([_N,P(_N.buffer(30,join_style=1).buffer(-30,join_style=1).intersection(_bx4(0,990,1200,1160)))]))
+            _ll=_Pt(*[ (x['x'],x['y']) for x in core['systems'] if x['id']=='llanic'][0])  # fino a Llanic (Pietro)
+            _bot=P(_N.intersection(_bx4(0,1120,1200,1300)))
+            _N=P(unary_union([_N,P(unary_union([_bot,_ll.buffer(12)]).convex_hull.intersection(_bx4(0,1120,1200,1300)))]).buffer(4,join_style=1).buffer(-4,join_style=1))
+            from shapely.geometry import MultiPoint as _MPh
+            from shapely.ops import voronoi_diagram as _vdh
+            from shapely.strtree import STRtree as _STh
+            _B=_bx4(0,990,1200,1320); _pts=[(x['x'],x['y']) for x in core['systems'] if 1000<x['x']<1260 and 960<x['y']<1340]
+            _V=_vdh(_MPh(_pts),envelope=_bx4(950,900,1300,1400)); _tr=_STh(list(_V.geoms)); _cl=[]
+            for q in _pts:
+                if _N.contains(_Pt(q)) and _B.contains(_Pt(q)):
+                    for c_ in _tr.query(_Pt(q)):
+                        if _V.geoms[c_].contains(_Pt(q)): _cl.append(_V.geoms[c_]); break
+            _N=P(unary_union([_N.difference(_B),P(unary_union(_cl).intersection(_B)),P(_N.intersection(_B).buffer(-6))]).buffer(2,join_style=1).buffer(-2,join_style=1))
+            g['hutt3']=P(Polygon(max(parts(_N),key=lambda q:q.area).exterior)); keys.add('hutt3')  # senza buchi
             for k,y,n,war in [('27','3667','Impero Sith, massima espansione',1),('28','3652','Impero Sith dopo il Trattato di Coruscant',1),('29','3640','Impero Sith nella Guerra Galattica',1),('30','3630','Impero Sith, c. 3630 BBY',0),('31','3630','Impero Sith, c. 3630 BBY',0)]:
                 red=_shp(SWP[y]['red']).buffer(0); hh=_hh(HW if war else H2,k)
                 base=P(RMAX.difference(hh))
@@ -515,25 +531,8 @@ def run(out,manual):
         _s=P(unary_union([P(P(G(out['nsw1']['poly'])).intersection(_lim)),g['hutt3'],g['centr']]).intersection(_lim))
         _s=P(_s.buffer(4,join_style=1).buffer(-4,join_style=1).intersection(_lim))
         _s=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_s) if q.area>60]).intersection(_lim))
-        # Repubblica: sistemi di HOLOMAP nella Repubblica dell'Atlas, con un voto fra vicini per togliere i puntini isolati, poi le loro celle
-        import numpy as _np
-        from shapely.geometry import MultiPoint as _MP
-        from shapely.ops import voronoi_diagram as _vd
-        from shapely.strtree import STRtree as _ST
-        _core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
-        _pts=[(x['x'],x['y']) for x in _core['systems'] if _lim.contains(Point(x['x'],x['y']))]
-        _R3=P(G(out['lgr3']['poly'])).buffer(3); _lab=_np.array([1 if _R3.contains(Point(q)) else 0 for q in _pts])
-        _A=_np.array(_pts); _vote=_lab.copy()
-        for i_ in range(len(_A)):
-            d=((_A-_A[i_])**2).sum(1); nn=_np.argsort(d)[1:9]; _vote[i_]=1 if _lab[nn].sum()+_lab[i_]>=5 else 0
-        _V=_vd(_MP(_pts),envelope=_lim.envelope.buffer(50)); _tr=_ST(list(_V.geoms))
-        _cells=[]
-        for i_,q in enumerate(_pts):
-            if not _vote[i_]: continue
-            for c_ in _tr.query(Point(q)):
-                if _V.geoms[c_].contains(Point(q)): _cells.append(_V.geoms[c_].buffer(0.05)); break
-        _r=P(unary_union(_cells).buffer(5,join_style=1).buffer(-5,join_style=1).buffer(-3,join_style=1).buffer(3,join_style=1))
-        _r=P(_r.simplify(1.5).intersection(_lim).difference(_s))
+        # Repubblica: le zone blu della carta dell'Atlas (scansione con saturazione alzata), bordi appena arrotondati
+        _r=P(P(G(out['lgr3s']['poly'])).buffer(2,join_style=1).buffer(-2,join_style=1).intersection(_lim).difference(_s))
         _r=P(unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>300]) for q in parts(_r) if q.area>150]).intersection(_lim).difference(_s))
         _x=P(_lim.difference(_s).difference(_r))
         # pezzetti di spazio conteso chiusi dentro Repubblica o Sith: a chi li circonda
