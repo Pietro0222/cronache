@@ -381,7 +381,7 @@ def run(out,manual):
                     if cg.contains(pt): VOR[sid]=cg.buffer(0.05); break
             hr=core['huttRegion'][0]; HR=Polygon(hr[0] if isinstance(hr[0][0],list) else hr).buffer(0)
             H2=g['hutt2']; HW=P(H2.difference(P(H2.intersection(_bx4(0,0,5000,870)).difference(HR))))  # Spazio Hutt con le due guglie
-            HW=P(unary_union([q for q in parts(HW) if q.area>200]))
+            HW=P(max(parts(HW),key=lambda q:q.area))  # solo il corpo principale con le due guglie, niente strisce rimaste
             SE=P(G(out['sithemp']['poly']))
             # lo Spazio Hutt cresce un passo alla volta verso la forma del 1000 BBY (L37): prima verso sud, poi, quando l'Impero cade, verso ovest
             # Spazio Hutt (Pietro): dal 3956 al 3700 BBY cresce verso sud fino all'estensione del cap. 37 (1000 BBY);
@@ -397,8 +397,17 @@ def run(out,manual):
             FR={'24':0.25,'25':0.5,'26':0.75}
             for k,f in FR.items():
                 hh=_south(H2,f); g['h'+k]=hh; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
-            def _hh(base,k): return _south(P(unary_union([base,HR]).buffer(2,join_style=1).buffer(-2,join_style=1)),1)
+            def _hh(base,k):
+                h=_south(P(unary_union([base,HR]).buffer(2,join_style=1).buffer(-2,join_style=1)),1)
+                h=P(h.buffer(-2.5,join_style=1).buffer(2.5,join_style=1)); return P(max(parts(h),key=lambda q:q.area))  # niente strisce verdi staccate
             hh=_hh(H2,'31'); g['h31']=hh; out['h31']=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h31')
+            try:
+                _src=open('/home/claude/cronache/index.html').read() if False else None
+                HR0=P(G(json.load(open('/home/claude/build/atlas/hr0h.json'))))
+                N3=P(unary_union([H3,P(HR0.difference(_bx4(0,0,1140,1040)))]).buffer(2,join_style=1).buffer(-2,join_style=1))
+                g['hutt3']=N3; out['hutt3']['poly']=None; keys.add('hutt3')
+                out['hutt3']['note']=out['hutt3'].get('note','')+"; in basso e a destra i confini dello Spazio Hutt dell'Alta Repubblica (The Essential Atlas)"
+            except Exception as _e3: print('hutt3',_e3)
             for k,y,n,war in [('27','3667','Impero Sith, massima espansione',1),('28','3652','Impero Sith dopo il Trattato di Coruscant',1),('29','3640','Impero Sith nella Guerra Galattica',1),('30','3630','Impero Sith, c. 3630 BBY',0),('31','3630','Impero Sith, c. 3630 BBY',0)]:
                 red=_shp(SWP[y]['red']).buffer(0); hh=_hh(HW if war else H2,k)
                 base=P(RMAX.difference(hh))
@@ -421,6 +430,8 @@ def run(out,manual):
                     from shapely.geometry import LineString as _LS4
                     _ho=_Pt(*S0['hoth']); _np=nearest_points(e,_ho)[0]
                     e=P(unary_union([e,_ho.buffer(11),_LS4([_np,_ho]).buffer(9,cap_style=1)]).buffer(3,join_style=1).buffer(-3,join_style=1).difference(hh))  # fino a Hoth e Bespin
+                _U=unary_union([e,hh,P(RMAX.difference(e).difference(hh))]); _gap=P(_U.buffer(10,join_style=1).buffer(-10,join_style=1).difference(_U))
+                e=P(unary_union([e]+[q for q in parts(_gap) if q.buffer(1).intersects(e) and q.buffer(1).intersects(hh)]))  # niente vuoti fra Impero e Spazio Hutt
                 g['sw'+k]=e; out['sw'+k]={'name':n,'note':"Spazio Sith e territori conquistati: settori di HOLOMAP indicati da una carta animata di un video YouTube, con i mondi dell'Impero secondo Wookieepedia",'col':'#e05050'}; keys.add('sw'+k)
                 g['h'+k]=hh; out['h'+k]=dict(out['hutt2'],name='Spazio Hutt'); keys.add('h'+k)
         except Exception as _ex: print('swtor',_ex)
@@ -467,9 +478,10 @@ def run(out,manual):
             if 'r16guerracivilejedi' in g: g['r16guerracivilejedi']=P(g['r16guerracivilejedi'].difference(g['revan']))
     for r in ['lgr3f','lgr3','lgr3p']:  # solo col Legends acceso: la Repubblica senza Hapes e senza la Centralità
         if r not in g and r in out: g[r]=P(G(out[r]['poly'])); keys.add(r)
-        if r=='lgr3f' and r in g and 'hutt3' in out: g[r]=P(g[r].difference(P(G(out['hutt3']['poly']))))  # L32: lo Spazio Hutt del cap. 37 non è Repubblica
+        if r in ('lgr3f','lgr3p') and r in g and 'hutt3' in g: g[r]=P(g[r].difference(g['hutt3']))  # dal L32: lo Spazio Hutt non è Repubblica
         if r in g and 'hapes' in g and 'centr' in g:
             g[r+'L']=P(g[r].difference(g['hapes']).difference(g['centr'])); out[r+'L']=dict(out[r]); keys.add(r+'L')
+    if 'hutt3' in g and 'centr' in g: g['hutt3L']=P(g['hutt3'].difference(g['centr'])); out['hutt3L']=dict(out['hutt3']); keys.add('hutt3L')  # col Legends acceso la Centralità non si sovrappone
     for k in keys:
         if g[k].is_empty or g[k].area<25: print('armonizza: area vuota, resta com era',k); continue
         out[k]['poly']=E(g[k])
