@@ -1,0 +1,52 @@
+# Dati per l'editor delle carte a step: per ogni carta diversa (nell'ordine di lettura, col Legends acceso) le aree come multipoligoni
+import re,json
+from shapely.geometry import Polygon,MultiPolygon,mapping
+from shapely.ops import unary_union
+s=open('/home/claude/cronache/index.html').read()
+i=s.find('const AREAS=')+12; A,_=json.JSONDecoder().raw_decode(s[i:])
+for m in re.finditer(r'Object\.assign\(AREAS,',s):
+    o,_=json.JSONDecoder().raw_decode(s[m.end():]); A.update(o)
+def geo(p):
+    if isinstance(p[0][0],list):
+        g=Polygon(p[0]).buffer(0)
+        for r in p[1:]: g=g.symmetric_difference(Polygon(r).buffer(0))
+        return g
+    return Polygon(p).buffer(0)
+def mp(g):
+    g=g.simplify(0.25)
+    ps=g.geoms if hasattr(g,'geoms') else [g]
+    out=[]
+    for q in ps:
+        if q.is_empty or q.area<3: continue
+        out.append([[[round(x,1),round(y,1)] for x,y in q.exterior.coords]]+[[[round(x,1),round(y,1)] for x,y in h.coords] for h in q.interiors if Polygon(h).area>3])
+    return out
+_html=re.findall(r'<section class="view" id="v-([a-z0-9-]+)"',s)
+ORD=['primi-viaggiatori','primi-voli','primo-tempio','mondo-cristalli','mondi-fondatori','scisma-tion','iperspazio','mondi-forza','ordu-aspectu','schiavisti','grande-manifesto','alsakan','cataclismi-hutt','pius-dea','tapani','mandalore-grande','crociate-mandaloriane','ascendenza','centanni-oscurita','tempio-coruscant','qel-droma','guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','frontiera','nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace','alta-frontiera','alta-guerra-eterna','alta-sentiero','crisi-di-jedha','alta-esploratori','alta-notte-dolore','alta-predoni','alta-grandi-lavori','alta-disastro','alta-starlight-drengir','alta-fiera','alta-frontiera-guerra','alta-caduta-starlight','alta-galassia-mia','alta-dentro-zona','alta-piaga','alta-fine-nihil','alta-dopo-tempesta','alta-brendok','alta-omicidi','alta-fine-eta']
+_i0=_html.index('alta-fine-eta')+1 if 'alta-fine-eta' in _html else len(_html)
+order=[c for c in ORD if c in _html]+[c for c in _html[_i0:] if c not in ORD]+[c for c in _html[:_i0] if c not in ORD]
+steps=[];last=None;need=set()
+for ch in order:
+    m=re.search(r"\n '%s':\{c:[^\n]*"%re.escape(ch),s)
+    if not m: continue
+    ars=[re.findall(r"'([^']+)'",a) for a in re.findall(r"ar:\[([^\]]*)\]",m.group(0))]
+    if not ars or not ars[-1]: continue
+    ks=[k for k in ars[-1] if k in A and A[k].get('poly')]
+    if not ks: continue
+    i0=s.find('id="v-%s"'%ch); hm=re.search(r'<h1>(.*?)</h1>',s[i0:i0+3000]); tit=re.sub('<[^>]+>','',hm.group(1)) if hm else ch
+    km=re.search(r'<div class="k">(.*?)</div>',s[i0:i0+3000]); lab=re.sub('<[^>]+>','',km.group(1)) if km else ''
+    if last and last['keys']==ks: last['ch'].append([ch,tit,lab]); continue
+    last={'keys':ks,'ch':[[ch,tit,lab]]}; steps.append(last); need|=set(ks)
+AR={}
+for k in need:
+    try: AR[k]={'n':A[k]['name'],'c':A[k].get('col','#888'),'g':mp(geo(A[k]['poly']))}
+    except Exception as e: print('salto',k,e)
+# sistemi e settori di HOLOMAP, per vedere come confinano
+core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+SY=[[round(x['x'],1),round(x['y'],1)] for x in core['systems']]
+SE=[]
+for sc in core['coreSectors']:
+    for part in sc['parts']:
+        for ring in (part if isinstance(part[0][0],list) else [part]):
+            if len(ring)>=3: SE.append([[round(a,1),round(b,1)] for a,b in Polygon(ring).simplify(0.6).exterior.coords])
+json.dump({'steps':steps,'areas':AR,'sys':SY,'sec':SE},open('dati.json','w'),separators=(',',':'))
+print(len(steps),'step',len(AR),'aree')
