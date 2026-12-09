@@ -482,28 +482,31 @@ def _intersezione_v2():
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar')
         rk=[k for k in ks if k.startswith('v2rep')][0]; fk=[k for k in ks if k.startswith('v2fro')][0]
-        out=[]
+        ni='v2int_'+ch; out=[]
         for lg in (False,True):
-            R=geo(gk(rk,lg)['poly']); I=_pulisci(R.intersection(Z),amin=40); out.append((R.difference(I.buffer(0.05)).buffer(0),I))
-        nr=tagk(rk,'interz'); ni='v2int_'+ch
-        NEW[nr]=dict(gk(rk,False),poly=enc(out[0][0]))
-        NEW[ni]={'name':'Repubblica e Frontiera','col':gk(rk,False)['col'],'pat':gk(fk,False)['col'],'poly':enc(out[0][1])}
-        if out[0][0].symmetric_difference(out[1][0]).area>1:
-            NEW[nr+'L']=dict(gk(rk,False),poly=enc(out[1][0])); NEW[ni+'L']=dict(NEW[ni],poly=enc(out[1][1]))
+            R=geo(gk(rk,lg)['poly']); I=_pulisci(R.intersection(Z),amin=40)
+            halo=I.buffer(25).difference(R.difference(I).buffer(-0.5)).buffer(0)
+            out.append((I,halo))
+        NEW[ni]={'name':'Repubblica e Frontiera','col':gk(fk,False)['col'],'col0':gk(rk,False)['col'],'poly':enc(out[0][0]),'halo':enc(out[0][1])}
+        if out[0][0].symmetric_difference(out[1][0]).area>1: NEW[ni+'L']=dict(NEW[ni],poly=enc(out[1][0]),halo=enc(out[1][1]))
         nks=[]
         for k in ks:
-            nks.append(nr if k==rk else k)
+            nks.append(k)
             if k==rk: nks.append(ni)
         setline(m,putlist(t,'ar',nks))
-    print('Repubblica e Frontiera',round(Z.area))
+    print('Repubblica, zona di frontiera',round(Z.area))
 _intersezione_v2()
 # righe alternate per le aree con due colori (pat)
 _old='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];return `<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.col}"'
 _new='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];const pid=\'pt-\'+svg.dataset.map+\'-\'+k;return (A.pat?`<defs><pattern id="${pid}" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><rect width="4.5" height="9" fill="${A.col}"/><rect x="4.5" width="4.5" height="9" fill="${A.pat}"/></pattern></defs>`:\'\')+`<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.pat?\'url(#\'+pid+\')\':A.col}"'
 assert _old in s, 'drawMap'
 s=s.replace(_old,_new,1)
+_o1='return (A.pat?`<defs>'
+_n1='const dd=(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \');if(A.halo)return `<defs><clipPath id="${pid}c"><path d="${dd}" clip-rule="evenodd"/></clipPath><filter id="${pid}f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter></defs><g clip-path="url(#${pid}c)"><path d="${(Array.isArray(A.halo[0][0])?A.halo:[A.halo]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.col}" fill-opacity=".2" filter="url(#${pid}f)"/></g>`;return (A.pat?`<defs>'
+assert _o1 in s
+s=s.replace(_o1,_n1,1)
 _old2='`<li><i style="background:${AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
-_new2='`<li><i style="background:${AREAS[k].pat?`repeating-linear-gradient(45deg,${AREAS[k].col} 0 3px,${AREAS[k].pat} 3px 6px)`:AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
+_new2='`<li><i style="background:${AREAS[k].pat?`repeating-linear-gradient(45deg,${AREAS[k].col} 0 3px,${AREAS[k].pat} 3px 6px)`:AREAS[k].halo?`linear-gradient(90deg,${AREAS[k].col0},${AREAS[k].col})`:AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
 assert _old2 in s, 'legenda'
 s=s.replace(_old2,_new2,1)
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
