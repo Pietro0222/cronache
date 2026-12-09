@@ -486,6 +486,16 @@ def _intersezione_v2():
     fam=lambda k:k.split('_')[0]
     _td=line('alta-disastro').group(0)
     ANN={lg:unary_union([geo(gk(k,lg)['poly']) for k in getlist(_td,'ar') if fam(k)=='hr0a']) for lg in (False,True)}
+    # Parmel: unito alla Repubblica in modo uniforme, colmando la striscia di Frontiera fra settore e bordo (Pietro)
+    _R1=geo(gk(getlist(line('alta-frontiera').group(0),'ar')[0],True)['poly'])
+    for lg in (False,True):
+        pz=[]
+        for q in getattr(ANN[lg],'geoms',[ANN[lg]]):
+            if q.centroid.y>1250 and q.centroid.x>940 and q.distance(_R1)>0.5:
+                d=q.distance(_R1); ponte=unary_union([q,_R1.intersection(q.buffer(d+8))]).convex_hull
+                q=unary_union([q,ponte]).buffer(0)
+            pz.append(q)
+        ANN[lg]=unary_union(pz).buffer(0)
     i9=VOL2.index('alta-disastro')
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar')
