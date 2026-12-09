@@ -417,6 +417,19 @@ def _applica_v2():
                 rep[k]=nk
             if rep: setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks])); print('editor V2',ch,len(rep))
 _applica_v2()
+# isole viola in alto del capitolo 39 (Legends) anche nel giallo del primo capitolo del Volume II
+def _isole_39():
+    m39=line('grande-pace'); V=geo(gk(getlist(m39.group(0),'ar',True)[0],True)['poly'])
+    isole=unary_union([q for q in getattr(V,'geoms',[V]) if q.area<5000 and q.centroid.y<600])
+    m=line('alta-frontiera'); t=m.group(0); ks=getlist(t,'ar'); rk=[k for k in ks if k.startswith('v2rep')][0]
+    alt=unary_union([geo(gk(k,False)['poly']) for k in ks if k!=rk and not k.startswith('v2fro')])
+    nk=tagk(rk,'isole39'); rep={rk:nk}
+    NEW[nk]=dict(gk(rk,False),poly=enc(unary_union([geo(gk(rk,False)['poly']),isole.difference(alt)]).buffer(0)))
+    for k in ks:
+        if k.startswith('v2fro'):
+            nf=tagk(k,'isole39'); rep[k]=nf; NEW[nf]=dict(gk(k,False),poly=enc(geo(gk(k,False)['poly']).difference(isole.buffer(0.2)).buffer(0)))
+    setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks])); print('isole 39',round(isole.area))
+_isole_39()
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
 LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\nconst LGX=(ar,k)=>{const n=LGN(AREAS[k].name);return ar.some(x=>AREAS[x]&&x!==k&&AREAS[x].col!==AREAS[k].col&&LGN(AREAS[x].name)===n)?AREAS[k].name:n};\n"
 if 'const LGN=' not in s:
