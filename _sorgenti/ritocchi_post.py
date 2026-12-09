@@ -430,6 +430,31 @@ def _isole_39():
             nf=tagk(k,'isole39'); rep[k]=nf; NEW[nf]=dict(gk(k,False),poly=enc(geo(gk(k,False)['poly']).difference(isole.buffer(0.2)).buffer(0)))
     setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks])); print('isole 39',round(isole.area))
 _isole_39()
+# Volume II: la carta del capitolo 1 vale per tutto il volume; gli eventi (annessioni, Zona di Occlusione,
+# Settore Corporativo) si disegnano sopra e le aree di base fanno loro posto (decisione di Pietro, 9 dicembre 2026)
+def _base_v2():
+    fam=lambda k:k.split('_')[0]
+    def gl(k,lg):
+        if lg: return NEW.get(k+'L') or A.get(k+'L') or NEW.get(k) or A[k]
+        return NEW.get(k) or A[k]
+    t1=line('alta-frontiera').group(0); B={fam(k):k for k in getlist(t1,'ar')}
+    for ch in VOL2:
+        if ch=='alta-frontiera': continue
+        m=line(ch); t=m.group(0); ks=getlist(t,'ar') or []
+        ev=[k for k in ks if fam(k) not in B]
+        E={lg:unary_union([geo(gl(k,lg)['poly']) for k in ev]) if ev else Polygon() for lg in (False,True)}
+        rep={}
+        for k in ks:
+            f=fam(k)
+            if f not in B: continue
+            gc=geo(gl(B[f],False)['poly']).difference(E[False]).buffer(0)
+            gL=geo(gl(B[f],True)['poly']).difference(E[True]).buffer(0)
+            nk=tagk(k,'base1'); rep[k]=nk
+            NEW[nk]=dict(gl(k,False),poly=enc(gc))
+            if gc.symmetric_difference(gL).area>1: NEW[nk+'L']=dict(gl(k,False),poly=enc(gL))
+        setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks]))
+    print('base V2 dal capitolo 1')
+_base_v2()
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
 LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\nconst LGX=(ar,k)=>{const n=LGN(AREAS[k].name);return ar.some(x=>AREAS[x]&&x!==k&&AREAS[x].col!==AREAS[k].col&&LGN(AREAS[x].name)===n)?AREAS[k].name:n};\n"
 if 'const LGN=' not in s:
