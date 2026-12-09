@@ -315,14 +315,17 @@ def _prima_v2():
     VC=geo(gk([k for k in l39 if _nm(k).startswith('Repubblica')][0],False)['poly'])
     VL=geo(gk([k for k in l39L if _nm(k).startswith('Repubblica')][0],True)['poly'])
     top=H39.difference(H).intersection(box(0,0,3000,900)).intersection(F).buffer(-0.3).buffer(0.3)
-    R2=unary_union([R,top.buffer(0.3)]).difference(H).intersection(VC).buffer(0); F2=F.difference(R2).buffer(0)
+    # eccezione voluta da Pietro: la zona sopra lo Spazio Hutt, Hutt nel 39, diventa Repubblica
+    R2=unary_union([R.intersection(VC),top.buffer(0.3)]).difference(H).buffer(0); F2=F.difference(R2).buffer(0)
     _d=VL.difference(R2).buffer(-0.3).buffer(0.3)
     extra=unary_union([p for p in getattr(_d,'geoms',[_d]) if p.area>5 and p.centroid.x>1000 and p.centroid.y>900])
-    R2L=unary_union([R2,extra.buffer(0.3)]).intersection(VL).buffer(0)
+    R2L=unary_union([R2.intersection(VL),top.buffer(0.3),extra.buffer(0.3)]).intersection(unary_union([VL,top.buffer(0.3)])).difference(geo(gk(hk,True)['poly'])).buffer(0)
     # lo Spazio Hutt non si tocca: il giallo prende solo ciò che non è Hutt
     HL=geo(gk(hk,True)['poly']); R2L=R2L.difference(HL).buffer(0); FL=F2.difference(R2L).buffer(0)
     _ps=sorted(getattr(FL,'geoms',[FL]),key=lambda p:-p.area); _isole=[p for p in _ps[1:] if p.area<3000 and p.centroid.x>1000 and p.centroid.y>900]
-    if _isole: R2L=unary_union([R2L]+[p.buffer(0.3) for p in _isole]).difference(HL).intersection(VL).buffer(0); FL=FL.difference(R2L).buffer(0)
+    if _isole: R2L=unary_union([R2L]+[p.buffer(0.3) for p in _isole]).difference(HL).intersection(unary_union([VL,top.buffer(0.3)])).buffer(0); FL=FL.difference(R2L).buffer(0)
+    _keep=lambda g:unary_union([p for p in getattr(g,'geoms',[g]) if p.area>20])
+    R2=_keep(R2); R2L=_keep(R2L)
     nr,nf,nh=[tagk(k,'v2c1') for k in (rk,fk,hk)]
     NEW[nr]=dict(gk(rk,False),poly=enc(R2)); NEW[nf]=dict(gk(fk,False),poly=enc(F2)); NEW[nh]=dict(gk(hk,False))
     NEW[nr+'L']=dict(gk(rk,False),poly=enc(R2L)); NEW[nf+'L']=dict(gk(fk,False),poly=enc(FL)); NEW[nh+'L']=dict(gk(hk,True))
