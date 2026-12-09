@@ -315,6 +315,16 @@ def _hutt_passaggio():
             if cont and max(cont.values())>0:
                 kb=max(cont,key=cont.get); G[kb]=unary_union([G[kb],q])
         G=clean(G,{kh},old.symmetric_difference(nh).buffer(5))
+        nh=G[kh]
+        # niente spigoli: il bordo del vicino attorno alla striscia ricevuta viene arrotondato (lo Spazio Hutt non si tocca)
+        zona=old.difference(nh).buffer(25)
+        for k in G:
+            if k==kh or not G[k].intersects(zona): continue
+            loc=G[k].intersection(zona.buffer(15))
+            sm=loc.buffer(30,join_style=1).buffer(-44,join_style=1).buffer(14,join_style=1)   # chiusura larga (riempie il gradino), apertura (arrotonda)
+            sm=sm.intersection(zona).difference(G[kh].buffer(0.05))
+            altri=unary_union([G[x] for x in G if x not in (k,kh)])
+            G[k]=unary_union([G[k].difference(zona),sm.difference(altri)])
         prevh=G[kh]
         RES[i]=G; commit(i,G,list(G)); print('passaggio hutt',sid,round(old.area),'->',round(G[kh].area))
 if not TEST and not CACHED:
