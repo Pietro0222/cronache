@@ -319,21 +319,13 @@ def _prima_v2():
     _d=VL.difference(R2).buffer(-0.3).buffer(0.3)
     extra=unary_union([p for p in getattr(_d,'geoms',[_d]) if p.area>5 and p.centroid.x>1000 and p.centroid.y>900])
     R2L=unary_union([R2,extra.buffer(0.3)]).buffer(0)
-    # in basso a destra, tra Repubblica e Hutt, resta lo Spazio Hutt del 39 (niente Frontiera in mezzo)
-    H39L=geo(gk([k for k in l39L if _nm(k).startswith('Spazio Hutt')][0],True)['poly'])
-    bc=H39.difference(H).intersection(box(0,900,3000,3000)).intersection(F2).buffer(-0.3).buffer(0.3)
-    H=unary_union([H,bc.buffer(0.3)]).difference(R2).buffer(0); F2=F2.difference(H).buffer(0)
-    HL=geo(gk(hk,True)['poly']).difference(R2L)
-    bl=H39L.difference(HL).intersection(box(0,900,3000,3000)).intersection(F2).buffer(-0.3).buffer(0.3)
-    HL=unary_union([HL,bl.buffer(0.3)]).difference(R2L).buffer(0); FL=F2.difference(R2L).difference(HL).buffer(0)
-    _alt=unary_union([geo(gk(k,True)['poly']) for k in ks if k not in (rk,fk,hk)])
-    _Z=unary_union([R2L,HL,FL,_alt]); _fill=unary_union([Polygon(p.exterior) for p in getattr(_Z,'geoms',[_Z])])
-    _pk=_fill.difference(_Z).difference(_alt)
-    _pk=[p for p in getattr(_pk,'geoms',[_pk]) if p.area>0.5 and p.distance(HL)<1 and p.centroid.x>1000]
-    if _pk: HL=unary_union([HL]+[p.buffer(0.3) for p in _pk]).difference(R2L).difference(_alt).buffer(0)
+    # lo Spazio Hutt non si tocca: il giallo prende solo ciò che non è Hutt
+    HL=geo(gk(hk,True)['poly']); R2L=R2L.difference(HL).buffer(0); FL=F2.difference(R2L).buffer(0)
+    _ps=sorted(getattr(FL,'geoms',[FL]),key=lambda p:-p.area); _isole=[p for p in _ps[1:] if p.area<3000 and p.centroid.x>1000 and p.centroid.y>900]
+    if _isole: R2L=unary_union([R2L]+[p.buffer(0.3) for p in _isole]).difference(HL).buffer(0); FL=FL.difference(R2L).buffer(0)
     nr,nf,nh=[tagk(k,'v2c1') for k in (rk,fk,hk)]
-    NEW[nr]=dict(gk(rk,False),poly=enc(R2)); NEW[nf]=dict(gk(fk,False),poly=enc(F2)); NEW[nh]=dict(gk(hk,False),poly=enc(H))
-    NEW[nr+'L']=dict(gk(rk,False),poly=enc(R2L)); NEW[nf+'L']=dict(gk(fk,False),poly=enc(FL)); NEW[nh+'L']=dict(gk(hk,True),poly=enc(HL))
+    NEW[nr]=dict(gk(rk,False),poly=enc(R2)); NEW[nf]=dict(gk(fk,False),poly=enc(F2)); NEW[nh]=dict(gk(hk,False))
+    NEW[nr+'L']=dict(gk(rk,False),poly=enc(R2L)); NEW[nf+'L']=dict(gk(fk,False),poly=enc(FL)); NEW[nh+'L']=dict(gk(hk,True))
     t=putlist(t,'ar',[{rk:nr,fk:nf,hk:nh}.get(k,k) for k in ks]); setline(m,t)
 _prima_v2()
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
