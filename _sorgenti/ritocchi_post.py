@@ -476,11 +476,25 @@ def _oz1_forma():
     z=aderisci_orlo(z,d=30,ext=LIMP.exterior,outer=LIMP)
     z=z.buffer(2,join_style=1).buffer(-2,join_style=1).intersection(LIMP).buffer(-1.8,join_style=1).buffer(1.8,join_style=1)
     return unary_union([q for q in getattr(z,'geoms',[z]) if q.area>200]).buffer(0)
+# Prima espansione della Zona (capitoli 15–17), dai testi (Pietro, 9 dicembre 2026): i due settori interi Mayagil e Danjar,
+# metà del Seswenna fermandosi prima di Eriadu, e i settori dei pianeti presi secondo The Eye of Darkness (ed. digitale):
+# Sluis (Sluis Van), Tarabba (Utapau), Elrood (Elrood), Gaulus (Ryloth)
+_SESW_META=None
+def _meta_seswenna():
+    import math
+    Sw=_SEC['seswenna'].intersection(_OUTER); er=Point(PL['eriadu'])
+    c0=Sw.centroid; c1=unary_union([_SEC['mayagil'],_SEC['danjar']]).centroid
+    ang=math.atan2(c1.y-c0.y,c1.x-c0.x); ux,uy=math.cos(ang),math.sin(ang)
+    pe=(er.x-c0.x)*ux+(er.y-c0.y)*uy+4; cx,cy=c0.x+ux*pe,c0.y+uy*pe; L=400
+    half=Polygon([(cx-uy*L,cy+ux*L),(cx+uy*L,cy-ux*L),(cx+uy*L+ux*L,cy-ux*L+uy*L),(cx-uy*L+ux*L,cy+ux*L+uy*L)])
+    return Sw.intersection(half).buffer(0)
+def _oz2_forma():
+    return unary_union([_SEC[i] for i in ('mayagil','danjar','sluis','tarabba','elrood','gaulus')]+[_meta_seswenna()]).intersection(_OUTER).buffer(0)
 def _oz_holomap():
     _oz=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/eras.json'))['eras']['hr']['oz']['blocks']
     def mk(polys):
         return unary_union([(Polygon(p) if isinstance(p[0][0],(int,float)) else Polygon(p[0],p[1:])).buffer(0) for p in polys]).buffer(0)
-    B1=_oz1_forma(); B2=unary_union([mk(_oz[1]['polys']),mk(_oz[2]['polys'])]).difference(B1.buffer(0.3)).buffer(0)
+    B1=_oz1_forma(); B2=_oz2_forma().difference(B1.buffer(0.3)).buffer(0)
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar') or []; rep={}
         for k in ks:
@@ -599,7 +613,7 @@ def _intersezione_v2():
 # Volume II, zona sud-est (Zona di Occlusione, Spazio Hutt, Frontiera): ogni settore va per intero all'area che ne
 # copre la parte maggiore, così tutti i confini sono confini di settore (Pietro, 9 dicembre 2026)
 _WSE=box(800,1020,1360,1500)
-_SEC_SE=[n for n,g in _SEC.items() if _WSE.contains(g.representative_point())]
+_SEC_SE=[n for n,g in _SEC.items() if _WSE.contains(g.representative_point()) and n!='seswenna']   # il Seswenna è diviso dall'espansione
 def _settori_v2():
     FAM=('v2rep','v2fro','hr0h','oz1','oz2')
     for ch in VOL2:
