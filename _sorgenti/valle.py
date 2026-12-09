@@ -6,7 +6,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 from shapely import vectorized
 from skimage import measure
-def livelli(I,C,R,N=10,res=1.5):
+def livelli(I,C,R,N=6,res=1.5):
     if I.is_empty: return [],[]
     x0,y0,x1,y1=R.buffer(18).bounds
     xs=np.arange(x0,x1,res); ys=np.arange(y0,y1,res); X,Y=np.meshgrid(xs,ys)
@@ -31,6 +31,6 @@ def livelli(I,C,R,N=10,res=1.5):
             # anelli annidati: pari/dispari
             g=Polygon()
             for p in sorted(ps,key=lambda q:-q.area): g=g.symmetric_difference(p)
-            g=g.intersection(R.buffer(12)).simplify(0.7).buffer(0)
+            g=g.intersection(R.buffer(12)).simplify(1.2).buffer(0)
             dst.append(g)
     return ya,az

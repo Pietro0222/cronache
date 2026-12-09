@@ -454,6 +454,72 @@ def _base_v2():
             if gc.symmetric_difference(gL).area>1: NEW[nk+'L']=dict(gl(k,False),poly=enc(gL))
         setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks]))
     print('base V2 dal capitolo 1')
+# Zona di Occlusione 230 BBY = i dieci settori delle fonti (Wookieepedia), bordi arrotondati, estesa fino al bordo
+# dell'Orlo Esterno (anche nelle parti senza settore); 229–228 BBY per ora come HOLOMAP (Pietro, 9 dicembre 2026)
+import json as _json
+_CORE=_json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+_SEC={sc['id']:unary_union([Polygon((q if not isinstance(q[0][0],list) else q[0])).buffer(0) for q in sc['parts']]) for sc in _CORE['coreSectors']}
+_S1=['kathol','minos-cluster','rseik','svivreni','sujimis','samix','merel','lol','tolonda','pelgrin']
+_U1=unary_union([_SEC[i] for i in _S1])
+_TUTTI=unary_union(list(_SEC.values()))
+def _oz1_forma():
+    z=_U1.buffer(6,join_style=1).buffer(-6,join_style=1).buffer(-3,join_style=1).buffer(3,join_style=1)
+    vuoto=_OUTER.difference(_TUTTI.buffer(0.5))
+    vz=vuoto.intersection(z.buffer(40))
+    pz=[q for q in getattr(vz,'geoms',[vz]) if q.distance(z)<2 and q.area>3]
+    z=unary_union([z]+[q.buffer(0.6) for q in pz])
+    # il bordo è quello esterno della carta (Orlo Esterno più la Frontiera che lo supera)
+    _t1=line('alta-frontiera').group(0); _fk=[k for k in getlist(_t1,'ar') if k.startswith('v2fro')][0]
+    LIM=unary_union([_OUTER,geo(gk(_fk,True)['poly']),geo(gk(_fk,False)['poly'])]).buffer(0.3).buffer(-0.3)
+    LIMP=_OUTER   # la Frontiera oltre il bordo dell'Orlo Esterno è tolta (Pietro): il limite è il bordo dell'Orlo
+    z=unary_union([z,vuoto.intersection(LIMP)]).intersection(z.buffer(40)) if False else z
+    z=aderisci_orlo(z,d=30,ext=LIMP.exterior,outer=LIMP)
+    z=z.buffer(2,join_style=1).buffer(-2,join_style=1).intersection(LIMP).buffer(-1.8,join_style=1).buffer(1.8,join_style=1)
+    return unary_union([q for q in getattr(z,'geoms',[z]) if q.area>200]).buffer(0)
+def _oz_holomap():
+    _oz=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/eras.json'))['eras']['hr']['oz']['blocks']
+    def mk(polys):
+        return unary_union([(Polygon(p) if isinstance(p[0][0],(int,float)) else Polygon(p[0],p[1:])).buffer(0) for p in polys]).buffer(0)
+    B1=_oz1_forma(); B2=unary_union([mk(_oz[1]['polys']),mk(_oz[2]['polys'])]).difference(B1.buffer(0.3)).buffer(0)
+    for ch in VOL2:
+        m=line(ch); t=m.group(0); ks=getlist(t,'ar') or []; rep={}
+        for k in ks:
+            f=k.split('_')[0]
+            if f in ('oz1','oz2'):
+                nk=tagk(k,'ozsett'); NEW[nk]=dict(gk(k,False),poly=enc(B1 if f=='oz1' else B2)); rep[k]=nk
+        if rep: setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks]))
+_oz_holomap()
+# Volume II, carta di base (capitolo 1): dove la Repubblica tocca la Zona, il suo bordo segue i confini dei settori
+def _rep_sui_settori():
+    S=unary_union([_SEC[i] for i in ('minos-cluster','rseik','tolonda','pelgrin')])
+    m=line('alta-frontiera'); t=m.group(0); ks=getlist(t,'ar')
+    rk=[k for k in ks if k.startswith('v2rep')][0]; fk=[k for k in ks if k.startswith('v2fro')][0]; hk=[k for k in ks if k.startswith('hr0h')][0]
+    nr=tagk(rk,'settori'); nf=tagk(fk,'settori'); nh=tagk(hk,'settori')
+    # Spazio Hutt sui settori (Pietro): Gaulus e Arkanis agli Hutt; Dalchon diviso dalla Rotta Corelliana,
+    # la parte verso la Repubblica alla Repubblica, la rotta e il resto agli Hutt
+    from shapely.geometry import LineString
+    _cr=[r for r in _CORE['routes'] if r['name']=='Rotta Corelliana'][0]
+    _CR=unary_union([LineString(l) for l in _cr['lines'] if len(l)>1])
+    D=_SEC['dalchon']; band=_CR.buffer(0.8).intersection(D)
+    pezzi=D.difference(band); pezzi=list(getattr(pezzi,'geoms',[pezzi]))
+    R1=geo(gk(rk,True)['poly'])
+    dalR=unary_union([q for q in pezzi if q.intersection(R1).area>q.intersection(geo(gk(hk,True)['poly'])).area])
+    HUT=unary_union([_SEC['gaulus'],_SEC['arkanis'],_SEC['bitrose'],D.difference(dalR)])   # anche Bitrose; Arboo resta fuori
+    for lg,suf in ((False,''),(True,'L')):
+        H=geo(gk(hk,lg)['poly'])
+        NEW[nh+suf]=dict(gk(hk,False),poly=enc(_pulisci(unary_union([H,HUT]).difference(dalR).intersection(_OUTER).buffer(0),amin=30)))   # niente oltre l'Orlo Esterno
+    for lg,suf in ((False,''),(True,'L')):
+        R=geo(gk(rk,lg)['poly']); F=geo(gk(fk,lg)['poly'])
+        R=unary_union([R,dalR]).difference(HUT).buffer(0); F=F.difference(HUT).difference(dalR).buffer(0)
+        R0=R.difference(S)
+        chiuso=unary_union([R0,S]).buffer(5,join_style=1).buffer(-5,join_style=1)
+        add=chiuso.difference(S).difference(R0).intersection(R.buffer(8))
+        R2=unary_union([R0]+[q for q in getattr(add,'geoms',[add]) if q.distance(S)<0.5 and q.distance(R0)<0.5]).buffer(0)
+        R2=_pulisci(R2.buffer(-0.8).buffer(0.8),amin=30)
+        F2=unary_union([F,R.difference(R2)]).difference(R2.buffer(0.2)).intersection(_OUTER).buffer(0)   # niente Frontiera oltre l'Orlo Esterno
+        NEW[nr+suf]=dict(gk(rk,False),poly=enc(R2.intersection(_OUTER).buffer(0))); NEW[nf+suf]=dict(gk(fk,False),poly=enc(F2))
+    setline(m,putlist(t,'ar',[nr if k==rk else nf if k==fk else nh if k==hk else k for k in ks]))
+_rep_sui_settori()
 _base_v2()
 # L28 e L29: chiusa la fessura in basso a sinistra fra il braccio e il corpo della Repubblica, come nel L30
 def _fessura_l28():
@@ -484,20 +550,9 @@ def _intersezione_v2():
     # annessi alla Repubblica (dal Grande Disastro in poi): entrano nel territorio della Repubblica, nella zona mista;
     # i territori colonizzati tornano Frontiera (decisione di Pietro, 9 dicembre 2026)
     fam=lambda k:k.split('_')[0]
-    _td=line('alta-disastro').group(0)
-    ANN={lg:unary_union([geo(gk(k,lg)['poly']) for k in getlist(_td,'ar') if fam(k)=='hr0a']) for lg in (False,True)}
-    # Parmel: unito alla Repubblica in modo uniforme, colmando la striscia di Frontiera fra settore e bordo (Pietro)
-    _R1=geo(gk(getlist(line('alta-frontiera').group(0),'ar')[0],True)['poly'])
-    for lg in (False,True):
-        pz=[]
-        for q in getattr(ANN[lg],'geoms',[ANN[lg]]):
-            if q.centroid.y>1250 and q.centroid.x>940 and q.distance(_R1)>0.5:
-                d=q.distance(_R1); ponte=unary_union([q,_R1.intersection(q.buffer(d+8))]).convex_hull
-                q=unary_union([q,ponte]).buffer(0)
-            pz.append(q)
-        ANN[lg]=unary_union(pz).buffer(0)
-    # tutto il settore Corva (Jaresh, membro chiave della Repubblica) entra con gli annessi (Pietro)
-    for lg in (False,True): ANN[lg]=unary_union([ANN[lg],sector('Corva')]).buffer(0)
+    # annessi = settori interi: Parmel, Danjar (HOLOMAP: il settore faceva parte della Repubblica) e Corva (Jaresh; tutto il settore per scelta di Pietro)
+    _A=unary_union([_SEC['parmel'],_SEC['danjar'],_SEC['corva']]).intersection(_OUTER).buffer(0)
+    ANN={False:_A,True:_A}
     i9=VOL2.index('alta-disastro')
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar')
@@ -541,6 +596,38 @@ def _intersezione_v2():
             if k==rk: nks.append(ni)
         setline(m,putlist(t,'ar',nks))
     print('Repubblica e Frontiera',round(Z.area))
+# Volume II, zona sud-est (Zona di Occlusione, Spazio Hutt, Frontiera): ogni settore va per intero all'area che ne
+# copre la parte maggiore, così tutti i confini sono confini di settore (Pietro, 9 dicembre 2026)
+_WSE=box(800,1020,1360,1500)
+_SEC_SE=[n for n,g in _SEC.items() if _WSE.contains(g.representative_point())]
+def _settori_v2():
+    FAM=('v2rep','v2fro','hr0h','oz1','oz2')
+    for ch in VOL2:
+        m=line(ch); t=m.group(0); ks=getlist(t,'ar'); rep={}
+        fk=[k for k in ks if k.split('_')[0] in FAM]
+        res={}
+        for lg in (False,True):
+            G={k:geo(gk(k,lg)['poly']) for k in fk}
+            altri=unary_union([geo(gk(k,lg)['poly']) for k in ks if k not in fk])
+            out={k:[] for k in fk}; usati=[]
+            for n in _SEC_SE:
+                g=_SEC[n].intersection(_OUTER).difference(altri)
+                if g.area<1: continue
+                best=max(fk,key=lambda k:G[k].intersection(g).area)
+                if G[best].intersection(g).area<0.15*g.area: continue
+                out[best].append(g); usati.append(g)
+            U=unary_union(usati).buffer(0.8,join_style=2)
+            r={}; preso=Polygon()
+            for k in fk:
+                gg=unary_union([G[k].difference(U)]+[x.buffer(0.8,join_style=2) for x in out[k]]).intersection(_OUTER).difference(altri).difference(preso)
+                gg=_pulisci(gg,amin=40); r[k]=gg; preso=unary_union([preso,gg])
+            res[lg]=r
+        for k in fk:
+            nk=tagk(k,'settse'); rep[k]=nk
+            NEW[nk]=dict(gk(k,False),poly=enc(res[False][k]))
+            if res[True][k].symmetric_difference(res[False][k]).area>1: NEW[nk+'L']=dict(gk(k,False),poly=enc(res[True][k]))
+        setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks]))
+_settori_v2()
 _intersezione_v2()
 # righe alternate per le aree con due colori (pat)
 _old='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];return `<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.col}"'
