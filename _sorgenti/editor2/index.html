@@ -91,7 +91,11 @@ textarea{width:100%;min-height:90px;background:#0a1019;color:var(--tx);border:1p
 </script>
 <script>
 {
-const $=s=>document.querySelector(s), svg=$('#svg'), vw=$('#vw'), PC=window.polygonClipping;
+const $=s=>document.querySelector(s), svg=$('#svg'), vw=$('#vw'), PC0=window.polygonClipping;
+// operazioni sulle aree a prova di errori di arrotondamento: si arrotonda il risultato e, se la libreria si blocca, si riprova con coordinate più grossolane
+const rdG=(g,f)=>(g||[]).map(p=>p.map(r=>r.map(([x,y])=>[Math.round(x*f)/f,Math.round(y*f)/f])));
+const PCs=op=>(...a)=>{for(const f of [0,20,10,4]){try{return rdG(PC0[op](...(f?a.map(g=>rdG(g,f)):a)),100)}catch(e){if(f===4)throw e}}};
+const PC={union:PCs('union'),difference:PCs('difference'),intersection:PCs('intersection'),xor:PCs('xor')};
 let D=null, cur=0, tool='add', sel=null, fonti={}, onU=new Set(), opU={}, TR={}, aU=null;
 try{TR=JSON.parse(localStorage.getItem('cdg-editor-allinea')||'{}')}catch(e){}
 const saveTR=()=>{try{localStorage.setItem('cdg-editor-allinea',JSON.stringify(TR))}catch(e){}};
