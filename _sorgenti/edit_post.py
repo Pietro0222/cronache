@@ -123,6 +123,41 @@ def clean(G,E,band):
                 nb=[x for x in K if x!=k and G[x].distance(q)<0.5]
                 if nb: G[nb[0]]=unary_union([G[nb[0]],q])
     print('   pezzi',round(time.time()-t0,1),flush=True)
+    # 4b. strisce sottili che costeggiano un'area vicina (es. un filo di Spazio Hutt lungo il bordo della Repubblica): via
+    for k in K:
+        g=G[k]
+        if not band.intersects(g): continue
+        th=g.difference(g.buffer(-2.5).buffer(2.5)).intersection(band)
+        oth=unary_union([G[x] for x in K if x!=k and PG[x].intersects(th.buffer(3))]) if not th.is_empty else Polygon()
+        for q in parts(th):
+            if q.area<3 or q.area>250 or oth.is_empty: continue
+            if oth.buffer(1.2).intersection(q.boundary).length>=0.4*q.boundary.length:
+                G[k]=G[k].difference(q.buffer(0.05))
+    # 4c. rami staccati per un soffio: si ricollegano (solo attraverso spazio vuoto)
+    Uall=unary_union(list(G.values()))
+    for k in K:
+        ps=parts(G[k])
+        if len(ps)<2: continue
+        cl=G[k].buffer(3,join_style=1).buffer(-3,join_style=1)
+        for q in parts(cl.difference(G[k])):
+            if q.area<0.2: continue
+            if sum(1 for p in ps if p.distance(q)<0.3)>=2:
+                q2=q.difference(Uall.difference(G[k]))
+                G[k]=unary_union([G[k],q2])
+    # 4d. filamenti sottili staccati (sbavature di matita): via
+    for k in K:
+        for q in parts(G[k]):
+            if q.area<120 and q.buffer(-2).is_empty and len(parts(G[k]))>1:
+                G[k]=G[k].difference(q.buffer(0.05))
+    # pezzetti staccati appoggiati al bordo di un'altra area (sbavature): via
+    for k in K:
+        ps=parts(G[k])
+        if len(ps)<2: continue
+        big=max(ps,key=lambda q:q.area)
+        for q in ps:
+            if q is big or q.area>=400 or q.distance(big)<5: continue
+            if any(G[x].distance(q)<1.5 for x in K if x!=k):
+                G[k]=G[k].difference(q.buffer(0.05))
     # 5. di nuovo partizione pulita
     acc=Polygon()
     for k in pri:
@@ -215,7 +250,62 @@ def _fix_flicker(steps_ids,ref_id,name,to):
         G[kh[0]]=G[kh[0]].difference(lobe); G[kt[0]]=unary_union([G[kt[0]],lobe])
         commit(i,G,[kh[0],kt[0]]); print('lobo tolto',sid,round(lobe.area))
 if not TEST and not CACHED:
-    _fix_flicker(['crociate-mandaloriane','ascendenza','centanni-oscurita'],'tempio-coruscant','spazio hutt','repubblica galattica')
+    pass   # il lobo verso Ubrikkia del 5100-5000 BBY resta: Fry lo spiega come voluto nelle note dell'Essential Atlas
+
+# Spazio Hutt, parte bassa: tra la Guerra Galattica e la Frontiera (Impero eterno e Terza guerra) la forma passa
+# gradualmente dall'una all'altra (interpolazione delle distanze dal bordo), così fa da passaggio.
+def _ras(g,bb,res):
+    import numpy as np,cv2
+    x0,y0,x1,y1=bb; W=int((x1-x0)/res)+1; H=int((y1-y0)/res)+1
+    im=np.zeros((H,W),np.uint8)
+    for q in parts(g):
+        cv2.fillPoly(im,[np.round((np.array(q.exterior.coords)-[x0,y0])/res).astype(np.int32)],1)
+        for h in q.interiors: cv2.fillPoly(im,[np.round((np.array(h.coords)-[x0,y0])/res).astype(np.int32)],0)
+    return im
+def _sdf(g,bb,res):
+    from scipy.ndimage import distance_transform_edt as edt
+    m=_ras(g,bb,res); return (edt(1-m)-edt(m))*res
+def _vec(f,bb,res):
+    import numpy as np,cv2
+    x0,y0,_,_=bb; m=(f<0).astype(np.uint8)
+    cs,hi=cv2.findContours(m,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
+    out=Polygon()
+    for c in cs:
+        if len(c)>=3: out=out.symmetric_difference(Polygon(c[:,0,:]*res+[x0,y0]).buffer(0))
+    return out.buffer(0.6).buffer(-0.6).simplify(0.35)
+def _hutt_passaggio():
+    import numpy as np
+    ia,ib=sidx.get('guerra-galattica'),sidx.get('frontiera')
+    if ia is None or ib is None: return
+    def GG(i): return dict(RES.get(i) or {k:geo(A[k]['poly']) for k in steps[i]['keys']})
+    def H(G): return [k for k in G if nm(k)=='spazio hutt'][0]
+    GA,GB=GG(ia),GG(ib); hA,hB=GA[H(GA)],GB[H(GB)]
+    res=1.0
+    for sid,t in (('impero-eterno',1/3),('terza-guerra',2/3)):
+        i=sidx.get(sid)
+        if i is None: continue
+        G=GG(i); kh=H(G); cur=G[kh]
+        bb=tuple(np.round(unary_union([hA,hB,cur]).buffer(30).bounds))
+        fA,fB,fC=_sdf(hA,bb,res),_sdf(hB,bb,res),_sdf(cur,bb,res)
+        ys=np.arange(fA.shape[0])*res+bb[1]
+        w=np.clip((ys-1000)/150,0,1); w=(w*w*(3-2*w))[:,None]     # 0 sopra y=1000, 1 sotto y=1150, raccordo morbido
+        f=(1-w)*fC+w*((1-t)*fA+t*fB)
+        nh=_vec(f,bb,res); nh=unary_union([q for q in parts(nh) if q.area>30])
+        old=cur; G[kh]=nh
+        for k in G:
+            if k!=kh: G[k]=G[k].difference(nh)
+        # dove lo Spazio Hutt si ritira: la parte a ovest del nuovo confine va al vicino a ovest, il resto (sud e est) torna spazio libero
+        m=_ras(nh,bb,res); has_east=np.flip(np.maximum.accumulate(np.flip(m,1),1),1)>0   # c'è Spazio Hutt più a est sulla stessa riga
+        west=_vec(np.where(has_east&(m==0),-1.0,1.0),bb,res)
+        for q in parts(old.difference(nh).intersection(west).buffer(-6,join_style=1).buffer(6,join_style=1)):
+            if q.area<1: continue
+            cont={k:G[k].buffer(0.6).intersection(q.boundary).length for k in G if k!=kh}
+            if cont and max(cont.values())>0:
+                kb=max(cont,key=cont.get); G[kb]=unary_union([G[kb],q])
+        G=clean(G,{kh},old.symmetric_difference(nh).buffer(5))
+        RES[i]=G; commit(i,G,list(G)); print('passaggio hutt',sid,round(old.area),'->',round(G[kh].area))
+if not TEST and not CACHED:
+    _hutt_passaggio()
 if TEST:
     import pickle; pickle.dump({k:geo(v['poly']) for k,v in NEW.items()},open('/tmp/test_%s.pkl'%TEST,'wb')); sys.exit()
 if not CACHED: json.dump({'h':H,'new':NEW,'repl':REPL},open(CF,'w'))
