@@ -229,6 +229,45 @@ for ch in IDS:
 ALL3=V3PRE+V3CW
 # Settore Corporativo: indipendente dalla Repubblica almeno dal 132 BBY, mai annesso dall'Impero, esiste ancora con la Nuova Repubblica
 for ch in ['alta-fine-eta']+ALL3+V4+V6+V8: add_area(ch,'corp_'+ch,sector('Settore Corporativo'),CORP)
+# Volume II: per continuità la Repubblica ha la stessa area che ha alla fine del Volume I, dopo Ruusan;
+# ciò che prima era Repubblica fuori da quell'area passa alla Frontiera
+_t=line('grande-pace').group(0)
+_vk=[k for k in getlist(_t,'ar') if (NEW.get(k) or A.get(k) or {}).get('name','').startswith('Repubblica Galattica')][0]
+_VIOLA=geo((NEW.get(_vk) or A.get(_vk))['poly'])
+def _rep_come_39(G,lg):
+    nm=lambda k:(gk(k,lg) or {}).get('name','')
+    rk=[k for k in G if nm(k)=='Repubblica Galattica']; fk=[k for k in G if nm(k)=='Frontiera Galattica']
+    if not rk: return {},{}
+    rk=rk[0]; altri=unary_union([g for k,g in G.items() if k!=rk and k not in fk and g is not None])
+    nr=_VIOLA.difference(altri).buffer(0)
+    out={rk:nr}
+    if fk:
+        fk=fk[0]; out[fk]=unary_union([G[fk],G[rk]]).difference(nr).difference(altri).buffer(-0.4).buffer(0.4)
+    return out,{}
+for ch in VOL2: edit_areas(ch,_rep_come_39)
+# e la Frontiera si estende ai pezzi di Orlo Esterno che nessuna area copre
+def _ring(x): return x if isinstance(x[0][0],(int,float)) else x[0]
+_OR=Polygon(_ring(CORE['outerRegion'][0])).buffer(0).difference(Polygon(_ring(CORE['outerHole'][0])).buffer(0))
+def _frontiera_orlo(G,lg):
+    fk=[k for k in G if (gk(k,lg) or {}).get('name')=='Frontiera Galattica']
+    if not fk: return {},{}
+    fk=fk[0]; tutte=unary_union([g for g in G.values() if g is not None])
+    libero=_OR.difference(tutte).buffer(-0.5).buffer(0.5)
+    pezzi=[p for p in getattr(libero,'geoms',[libero]) if p.area>3]
+    if not pezzi: return {},{}
+    return {fk:unary_union([G[fk]]+[p.buffer(0.3) for p in pezzi]).difference(unary_union([g for k,g in G.items() if k!=fk and g is not None])).buffer(0)},{}
+for ch in VOL2: edit_areas(ch,_frontiera_orlo)
+# pulizia: briciole di Frontiera staccate dentro la Repubblica passano alla Repubblica
+def _briciole(G,lg):
+    nm=lambda k:(gk(k,lg) or {}).get('name','')
+    rk=[k for k in G if nm(k)=='Repubblica Galattica']; fk=[k for k in G if nm(k)=='Frontiera Galattica']
+    if not rk or not fk: return {},{}
+    rk,fk=rk[0],fk[0]; f=G[fk]; ps=sorted(getattr(f,'geoms',[f]),key=lambda p:-p.area)
+    br=[p for p in ps[1:] if p.area<25 and p.buffer(1).difference(G[rk]).difference(p).area<p.buffer(1).difference(p).area*0.5]
+    if not br: return {},{}
+    b=unary_union(br)
+    return {fk:f.difference(b.buffer(0.2)).buffer(0),rk:unary_union([G[rk],b.buffer(0.2)]).buffer(0)},{}
+for ch in VOL2: edit_areas(ch,_briciole)
 # il Settore Corporativo è l'ultimo spazio esplorato a nord-est: nessun'altra area sopra o a destra di esso,
 # e in quella zona nulla oltre il confine esterno dell'Orlo Esterno
 _CS=sector('Settore Corporativo'); _x0,_y0,_x1,_y1=_CS.bounds
