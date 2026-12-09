@@ -237,6 +237,18 @@ _Z=unary_union([box(_x0,-1000,3000,_y1),box(1080,-1000,3000,720).difference(_LIM
 def _taglia_ne(G,lg):
     return {k:g.difference(_Z) for k,g in G.items() if g is not None and not k.startswith('corp_') and g.intersects(_Z) and g.intersection(_Z).area>0.5},{}
 for ch in ['alta-fine-eta']+ALL3+V4+V6+V8: edit_areas(ch,_taglia_ne)
+# 21 del Volume II: la Frontiera Galattica aderisce al Settore Corporativo e alle aree vicine, senza fessure
+def _aderisci_frontiera(G,lg):
+    fk=[k for k in G if (gk(k,lg) or {}).get('name')=='Frontiera Galattica']
+    if not fk: return {},{}
+    f=fk[0]; tutte=unary_union([g for g in G.values() if g is not None])
+    chiuso=tutte.buffer(9,join_style=2).buffer(-9,join_style=2)
+    buchi=chiuso.difference(tutte)
+    pezzi=[p for p in getattr(buchi,'geoms',[buchi]) if not p.is_empty and p.distance(G[f])<0.6]
+    if not pezzi: return {},{}
+    nf=unary_union([G[f]]+[p.buffer(0.3) for p in pezzi]).difference(unary_union([g for k,g in G.items() if k!=f and g is not None])).buffer(0)
+    return {f:nf},{}
+edit_areas('alta-fine-eta',_aderisci_frontiera)
 # Hapes e Centralità: indipendenti in tutte le epoche successive
 for ch in ALL3+V4+V6+V8:
     add_area(ch,'hapes_'+ch,geo(A['hapes']['poly']),A['hapes'])
