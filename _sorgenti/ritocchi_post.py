@@ -24,6 +24,10 @@ def enc(g):
         for h in q.interiors: rings.append([[round(x,1),round(y,1)] for x,y in h.coords])
     return rings
 NEW={}
+# Centralità: aderisce al bordo esterno dell'Orlo Esterno (vale in tutto il sito)
+import sys as _sys; _sys.path.insert(0,'/home/claude/build')
+from aderisci_orlo import aderisci_orlo, OUTER as _OUTER, EXT as _EXT
+A['centr']=dict(A['centr'],poly=enc(aderisci_orlo(geo(A['centr']['poly']))))
 CORE=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
 def sector(*names):
     ps=[]
@@ -345,6 +349,74 @@ def _prima_v2():
     NEW[nr+'L']=dict(gk(rk,False),poly=enc(R2L)); NEW[nf+'L']=dict(gk(fk,False),poly=enc(FL)); NEW[nh+'L']=dict(gk(hk,True))
     t=putlist(t,'ar',[{rk:nr,fk:nf,hk:nh}.get(k,k) for k in ks]); setline(m,t)
 _prima_v2()
+# ---- modifiche di Pietro nell'editor al Volume II (9 dicembre 2026), con tolleranza sulle sbavature ----
+def _gmp(m):
+    ps=[Polygon(p[0],[h for h in p[1:] if len(h)>=3]).buffer(0) for p in m if p and len(p[0])>=3]
+    return unary_union(ps).buffer(0) if ps else Polygon()
+def _pulisci(g,amin=20,hmin=30,e=0.45):
+    g=g.buffer(0).buffer(-e,join_style=2).buffer(e,join_style=2).buffer(0)
+    out=[]
+    for q in getattr(g,'geoms',[g]):
+        if q.geom_type!='Polygon' or q.area<amin: continue
+        out.append(Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>=hmin]))
+    return unary_union(out).buffer(0) if out else Polygon()
+def _prio(k):
+    for i,p in enumerate(('centr','hapes','neutr','mandsp','chiss','oz','hr0a','hr0c','hr2a','hr2c','hr0h','v2fro','v2rep')):
+        if k.startswith(p): return i
+    return 5
+_ED=json.load(open('/home/claude/cronache/_sorgenti/editor2/modifiche/v2/2026-12-09-pietro.json'))['edits']
+def _applica_v2():
+    for sid,e in _ED.items():
+        for ch in e['ch']:
+            m=line(ch)
+            if not m: continue
+            t=m.group(0); ks=getlist(t,'ar') or []
+            old={k:geo(gk(k,True)['poly']) for k in ks}
+            G=dict(old)
+            _rad=lambda k:re.sub(r'(_r[0-9a-f]{4})+$','',k)
+            for k,v in e['a'].items():
+                kk=[x for x in G if _rad(x)==_rad(k)]
+                if kk and v: G[kk[0]]=_pulisci(_gmp(v))
+                elif v: print('   chiave non trovata',ch,k)
+            # sovrapposizioni: vince l'area più specifica
+            ordk=sorted(G,key=_prio); sopra=Polygon()
+            for k in ordk:
+                G[k]=_pulisci(G[k].difference(sopra),amin=30); sopra=unary_union([sopra,G[k]])
+            # fessure fra aree vicine: vanno all'area con cui confinano di più
+            U=unary_union(list(G.values()))
+            gaps=U.buffer(1.6,join_style=2).buffer(-1.6,join_style=2).difference(U)
+            gaps=unary_union([gaps]+[Polygon(h) for q in getattr(U,'geoms',[U]) for h in q.interiors if Polygon(h).area<40]).difference(U)
+            for q in getattr(gaps,'geoms',[gaps]):
+                if q.is_empty or q.area>60: continue
+                best=max(G,key=lambda k:G[k].intersection(q.buffer(0.4)).area)
+                if G[best].intersection(q.buffer(0.4)).area>0: G[best]=unary_union([G[best],q.buffer(0.05)]).buffer(0)
+            for k in G:
+                if k.startswith('centr'):
+                    G[k]=_pulisci(aderisci_orlo(G[k]))
+                    for kk in G:
+                        if kk!=k: G[kk]=_pulisci(G[kk].difference(G[k]),amin=30)
+            # brandelli: pezzi piccoli di Repubblica, Frontiera e Hutt incastrati fra altre aree vanno al vicino
+            for k in [x for x in G if x.startswith(('v2fro','v2rep','hr0h'))]:
+                for q in list(getattr(G[k],'geoms',[G[k]])):
+                    if q.area>=250: continue
+                    rim=q.exterior.buffer(0.8)
+                    sh={kk:G[kk].intersection(rim).area for kk in G if kk!=k}
+                    best=max(sh,key=sh.get)
+                    if sum(sh.values())>0.3*rim.area or (q.distance(_EXT)<1.5 and sum(sh.values())>0.12*rim.area):
+                        G[k]=_pulisci(G[k].difference(q.buffer(0.05)),amin=30)
+                        G[best]=unary_union([G[best],q.buffer(0.3)]).difference(unary_union([G[x] for x in G if x not in (k,best)])).buffer(0)
+            rep={}
+            for k in ks:
+                if G[k].symmetric_difference(old[k]).area<1: continue
+                nk=tagk(k,'ed1209'); base=geo(gk(k,False)['poly'])
+                if (k+'L') in A:
+                    nb=base.union(G[k].difference(old[k])).difference(old[k].difference(G[k]))
+                    nb=nb.difference(unary_union([G[x] for x in G if x!=k and _prio(x)<_prio(k)]))
+                    NEW[nk]=dict(gk(k,False),poly=enc(_pulisci(nb))); NEW[nk+'L']=dict(gk(k,True),poly=enc(G[k]))
+                else: NEW[nk]=dict(gk(k,False),poly=enc(G[k]))
+                rep[k]=nk
+            if rep: setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks])); print('editor V2',ch,len(rep))
+_applica_v2()
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
 LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\nconst LGX=(ar,k)=>{const n=LGN(AREAS[k].name);return ar.some(x=>AREAS[x]&&x!==k&&AREAS[x].col!==AREAS[k].col&&LGN(AREAS[x].name)===n)?AREAS[k].name:n};\n"
 if 'const LGN=' not in s:

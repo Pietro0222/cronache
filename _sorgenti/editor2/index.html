@@ -107,7 +107,7 @@ function load(){let o={};try{o=JSON.parse(localStorage.getItem(LS)||'{}')}catch(
  // modifiche già consegnate: tornano anche se il browser ha perso le sue
  const S=(window.__SALVATE||{}).edits||{};for(const k in S)if(!(k in W))W[k]=JSON.parse(JSON.stringify(S[k].a));
  // step riportati alla versione pubblicata (una volta sola per richiesta)
- const RESET={'2026-12-09a':['alta-frontiera'],'2026-12-09b':['alta-frontiera']};
+ const RESET={'2026-12-09a':['alta-frontiera'],'2026-12-09c':['alta-frontiera']};
  for(const t in RESET){const f=LS+'-reset-'+t;let done=false;try{done=!!localStorage.getItem(f)}catch(e){}
   if(!done){for(const c of RESET[t]){delete W[c];delete PR[c]}try{localStorage.setItem(f,'1');localStorage.setItem(LS,JSON.stringify(W));localStorage.setItem(LS+'-pr',JSON.stringify(PR))}catch(e){}}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(W));localStorage.setItem(LS+'-pr',JSON.stringify(PR))}catch(e){}cnt()}
