@@ -38,7 +38,7 @@ for ch in order:
     last={'keys':ks,'ch':[[ch,tit,lab]]}; steps.append(last); need|=set(ks)
 AR={}
 for k in need:
-    try: AR[k]={'n':A[k]['name'],'c':A[k].get('col','#888'),'g':mp(geo(A[k]['poly']))}
+    try: AR[k]={'n':A[k]['name'],'c':A[k].get('col','#888'),'g':mp(geo(A.get(k+'L',A[k])['poly']))}   # col Legends acceso, come il sito
     except Exception as e: print('salto',k,e)
 # sistemi e settori di HOLOMAP, per vedere come confinano
 core=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
