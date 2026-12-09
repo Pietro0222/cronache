@@ -159,6 +159,14 @@ def clean(G,E,band):
             if any(unary_union([Polygon(p.exterior) for p in parts(G[x])]).buffer(0.5).contains(q) for x in K if x!=k): continue   # enclave dentro un'altra area: si tiene
             if any(G[x].distance(q)<1.5 for x in K if x!=k):
                 G[k]=G[k].difference(q.buffer(0.05))
+    # 4e. fili e crepe sottilissime (larghe meno di 2): via i fili, chiuse le crepe
+    for k in K:
+        out=[]
+        for q in parts(G[k]):
+            if q.buffer(-1.0).is_empty: continue
+            hs=[h for h in q.interiors if not Polygon(h).buffer(-1.0).is_empty]
+            out.append(Polygon(q.exterior,hs))
+        G[k]=unary_union(out) if out else Polygon()
     # 5. di nuovo partizione pulita
     acc=Polygon()
     for k in pri:
@@ -311,6 +319,63 @@ def _hutt_passaggio():
         RES[i]=G; commit(i,G,list(G)); print('passaggio hutt',sid,round(old.area),'->',round(G[kh].area))
 if not TEST and not CACHED:
     _hutt_passaggio()
+
+# Spazio Sith delle Nuove Guerre Sith: aderisce al lato alto dello Spazio mandaloriano (niente striscia di Repubblica in mezzo)
+def _aderisci(sids,a,b,r=7):
+    for sid in sids:
+        i=sidx.get(sid)
+        if i is None: continue
+        G=dict(RES.get(i) or {k:geo(A[k]['poly']) for k in steps[i]['keys']})
+        ka=[k for k in G if nm(k)==a]; kb=[k for k in G if nm(k)==b]
+        if not ka or not kb: continue
+        ka,kb=ka[0],kb[0]
+        for pa in parts(G[ka]):
+            if pa.distance(G[kb])>r*2: continue
+            br=unary_union([pa,G[kb]]).buffer(r,join_style=1).buffer(-r,join_style=1).difference(G[kb]).difference(G[ka])
+            br=br.intersection(G[kb].buffer(r*2))
+            if br.is_empty: continue
+            for k in G:
+                if k not in (ka,kb): G[k]=G[k].difference(br)
+            G[ka]=unary_union([G[ka],br])
+        G=clean(G,{ka},G[kb].buffer(r*3))
+        RES[i]=G; commit(i,G,list(G)); print('aderisce',sid,a,'->',b)
+if not TEST and not CACHED:
+    _aderisci(['nuove-guerre-sith'],'spazio sith','spazio mandaloriano')
+
+# Nuove Guerre Sith e Spada Oscura: lucidatura di tutta la carta (sbavature, buchini lungo i confini, anello attorno a Hapes)
+# e le tre isole in alto a sinistra passano allo spazio conteso (non erano Sith).
+def _lucida(sid,mods=(),isole=None):
+    i=sidx.get(sid)
+    if i is None: return
+    G=dict(RES.get(i) or {k:geo(A[k]['poly']) for k in steps[i]['keys']})
+    if isole:
+        src,dst,bx=isole; ks=[k for k in G if nm(k)==src]; kd=[k for k in G if nm(k)==dst]
+        if ks and kd:
+            for q in parts(G[ks[0]]):
+                if box(*bx).contains(q.centroid) and q.area<3000:
+                    G[ks[0]]=G[ks[0]].difference(q.buffer(0.05)); G[kd[0]]=unary_union([G[kd[0]],q])
+    E={k for k in G if nm(k) in mods}
+    tot=unary_union(list(G.values())).buffer(30)
+    G=clean(G,E,tot)
+    # buchi bianchi chiusi o quasi: a chi li circonda di più (anche grandi fino a 600)
+    U=unary_union(list(G.values()))
+    for gp in parts(U.buffer(4,join_style=1).buffer(-4,join_style=1).difference(U)):
+        if gp.area>600: continue
+        cont={k:G[k].buffer(0.6).intersection(gp.boundary).length for k in G}
+        if max(cont.values())>0: kb=max(cont,key=cont.get); G[kb]=unary_union([G[kb],gp])
+    for k in list(G):
+        out=[]
+        for q in parts(G[k]):
+            hs=[h for h in q.interiors if Polygon(h).area>600 or not unary_union([G[x] for x in G if x!=k]).contains(Polygon(h).buffer(-0.5)) and Polygon(h).area>600]
+            out.append(Polygon(q.exterior,hs))
+        G[k]=unary_union(out) if out else Polygon()
+    acc=Polygon()
+    for k in sorted(G,key=lambda k:G[k].area):
+        G[k]=G[k].difference(acc); acc=unary_union([acc,G[k]])
+    RES[i]=G; commit(i,G,list(G)); print('lucidata',sid)
+if not TEST and not CACHED:
+    _lucida('nuove-guerre-sith',('spazio sith','repubblica galattica'))
+    _lucida('spada-oscura',('spazio sith','repubblica galattica','spazio conteso'),('spazio sith','spazio conteso',(650,420,860,540)))
 if TEST:
     import pickle; pickle.dump({k:geo(v['poly']) for k,v in NEW.items()},open('/tmp/test_%s.pkl'%TEST,'wb')); sys.exit()
 if not CACHED: json.dump({'h':H,'new':NEW,'repl':REPL},open(CF,'w'))
