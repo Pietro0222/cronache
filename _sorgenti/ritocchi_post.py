@@ -455,6 +455,57 @@ def _base_v2():
         setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks]))
     print('base V2 dal capitolo 1')
 _base_v2()
+# L28 e L29: chiusa la fessura in basso a sinistra fra il braccio e il corpo della Repubblica, come nel L30
+def _fessura_l28():
+    m30=line('impero-eterno'); t30=m30.group(0)
+    u30=unary_union([geo(gk(k,True)['poly']) for k in (getlist(t30,'ar',True) or getlist(t30,'ar'))])
+    for ch in ('pace-fredda','guerra-galattica'):
+        m=line(ch); t=m.group(0); lgm=getlist(t,'ar',True) is not None
+        ks=getlist(t,'ar',lgm); rk=[k for k in ks if gk(k,True)['name'].startswith('Repubblica')][0]
+        U=unary_union([geo(gk(k,True)['poly']) for k in ks])
+        d=u30.difference(U).buffer(-0.5).buffer(0.5)
+        pz=[q for q in getattr(d,'geoms',[d]) if q.area>30 and 760<q.centroid.x<850 and 1130<q.centroid.y<1230]
+        if not pz: continue
+        altre=unary_union([geo(gk(k,True)['poly']) for k in ks if k!=rk])
+        g=unary_union([geo(gk(rk,True)['poly'])]+[q.buffer(0.6) for q in pz]).difference(altre).buffer(0)
+        nk=tagk(rk,'fessura'); NEW[nk]=dict(gk(rk,True),poly=enc(g))
+        setline(m,putlist(t,'ar',[nk if k==rk else k for k in ks],lgm)); print('fessura',ch,round(sum(q.area for q in pz)))
+_fessura_l28()
+# Volume II: «Repubblica e Frontiera», la fascia dove la Repubblica arrivò fra il L26 e il L32 (Essential Atlas),
+# a righe gialle e azzurre dentro la Repubblica (decisione di Pietro, 9 dicembre 2026)
+def _intersezione_v2():
+    def rep(ch):
+        t=line(ch).group(0); ks=getlist(t,'ar',True) or getlist(t,'ar')
+        return geo(gk([k for k in ks if gk(k,True)['name'].startswith('Repubblica')][0],True)['poly'])
+    Z=rep('frontiera').difference(rep('hydian')).buffer(-1).buffer(1)
+    Z=unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>400]) for q in getattr(Z,'geoms',[Z]) if q.area>1000])
+    for ch in VOL2:
+        m=line(ch); t=m.group(0); ks=getlist(t,'ar')
+        rk=[k for k in ks if k.startswith('v2rep')][0]; fk=[k for k in ks if k.startswith('v2fro')][0]
+        out=[]
+        for lg in (False,True):
+            R=geo(gk(rk,lg)['poly']); I=_pulisci(R.intersection(Z),amin=40); out.append((R.difference(I.buffer(0.05)).buffer(0),I))
+        nr=tagk(rk,'interz'); ni='v2int_'+ch
+        NEW[nr]=dict(gk(rk,False),poly=enc(out[0][0]))
+        NEW[ni]={'name':'Repubblica e Frontiera','col':gk(rk,False)['col'],'pat':gk(fk,False)['col'],'poly':enc(out[0][1])}
+        if out[0][0].symmetric_difference(out[1][0]).area>1:
+            NEW[nr+'L']=dict(gk(rk,False),poly=enc(out[1][0])); NEW[ni+'L']=dict(NEW[ni],poly=enc(out[1][1]))
+        nks=[]
+        for k in ks:
+            nks.append(nr if k==rk else k)
+            if k==rk: nks.append(ni)
+        setline(m,putlist(t,'ar',nks))
+    print('Repubblica e Frontiera',round(Z.area))
+_intersezione_v2()
+# righe alternate per le aree con due colori (pat)
+_old='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];return `<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.col}"'
+_new='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];const pid=\'pt-\'+svg.dataset.map+\'-\'+k;return (A.pat?`<defs><pattern id="${pid}" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><rect width="4.5" height="9" fill="${A.col}"/><rect x="4.5" width="4.5" height="9" fill="${A.pat}"/></pattern></defs>`:\'\')+`<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.pat?\'url(#\'+pid+\')\':A.col}"'
+assert _old in s, 'drawMap'
+s=s.replace(_old,_new,1)
+_old2='`<li><i style="background:${AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
+_new2='`<li><i style="background:${AREAS[k].pat?`repeating-linear-gradient(45deg,${AREAS[k].col} 0 3px,${AREAS[k].pat} 3px 6px)`:AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
+assert _old2 in s, 'legenda'
+s=s.replace(_old2,_new2,1)
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
 LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\nconst LGX=(ar,k)=>{const n=LGN(AREAS[k].name);return ar.some(x=>AREAS[x]&&x!==k&&AREAS[x].col!==AREAS[k].col&&LGN(AREAS[x].name)===n)?AREAS[k].name:n};\n"
 if 'const LGN=' not in s:
