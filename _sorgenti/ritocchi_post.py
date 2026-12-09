@@ -505,7 +505,7 @@ def _oz3_forma():
     yA=_SEC['alui'].bounds[1]
     ch=_SEC['chommell'].intersection(box(0,yA,5000,5000))
     return unary_union([_SEC[i] for i in ('parmel','tamarin','khuiumin','toblain','sanbra','alui')]+[ch]).buffer(1.3,join_style=2).buffer(-1.3,join_style=2)   # chiuso il corridoio della rotta fra Sanbra e Alui
-_OZ3_CAP=('alta-dentro-zona','alta-piaga')
+_OZ3_CAP=('alta-dentro-zona','alta-piaga','alta-fine-nihil')
 def _oz_holomap():
     _oz=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/eras.json'))['eras']['hr']['oz']['blocks']
     def mk(polys):
