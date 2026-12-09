@@ -496,6 +496,8 @@ def _intersezione_v2():
                 q=unary_union([q,ponte]).buffer(0)
             pz.append(q)
         ANN[lg]=unary_union(pz).buffer(0)
+    # tutto il settore Corva (Jaresh, membro chiave della Repubblica) entra con gli annessi (Pietro)
+    for lg in (False,True): ANN[lg]=unary_union([ANN[lg],sector('Corva')]).buffer(0)
     i9=VOL2.index('alta-disastro')
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar')
