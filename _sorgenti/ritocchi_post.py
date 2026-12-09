@@ -24,6 +24,15 @@ def enc(g):
         for h in q.interiors: rings.append([[round(x,1),round(y,1)] for x,y in h.coords])
     return rings
 NEW={}
+CORE=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+def sector(*names):
+    ps=[]
+    for sc in CORE['coreSectors']:
+        if sc['name'] in names:
+            for part in sc['parts']:
+                rings=part if isinstance(part[0][0],list) else [part]
+                ps.append(Polygon(rings[0],[r for r in rings[1:] if len(r)>=3]).buffer(0))
+    return unary_union(ps).buffer(0.8).buffer(-0.8)
 def line(ch):
     m=re.search(r"\n '?%s'?:\{c:[^\n]*"%re.escape(ch),s); return m
 def setline(m,t):
@@ -84,7 +93,7 @@ def edit_areas(ch,fn):
 NEUTR={'name':'Spazio neutrale','col':'#eef1f5'}
 def neutrali(ch,places,r=5):
     def fn(G,lg):
-        c=unary_union([circ(p,r) for p in places])
+        c=unary_union([sector('Bothan') if p=='bothawui' else circ(p,r) for p in places])
         new={k:g.difference(c) for k,g in G.items() if g.intersects(c)}
         return new,{'neutr_'+ch:(NEUTR,c)}
     edit_areas(ch,fn)
@@ -163,7 +172,8 @@ def add_area(ch,key,geom,base,mode='both',cut=True):
     setline(m,t)
 def neutral(chs,places,r=6):
     for ch in chs:
-        add_area(ch,'neutr_'+'_'.join(places)[:20]+'_'+ch,unary_union([circ(p,r) for p in places]),NEUTR)
+        g=unary_union([sector('Bothan') if p=='bothawui' else circ(p,r) for p in places])
+        add_area(ch,'neutr_'+'_'.join(places)[:20]+'_'+ch,g,NEUTR)
 def enclave(chs,place,name_start,r=6):
     for ch in chs:
         def fn(G,lg):
@@ -188,11 +198,52 @@ for ch in ['nuove-guerre-sith']: add_area(ch,'tapemp_'+ch,geo(A['tapemp']['poly'
 add_area('grande-guerra','argaz_grande-guerra',geo(A['argaz']['poly']),A['argaz'])
 # Concordato di Hapes (Legends): dal 4050 BBY circa, isolato fino all'8 ABY
 HAP=['guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','spada-oscura','sacco-tempio','caduta-coruscant']+VOL2
-for ch in HAP: add_area(ch,'hapes_'+ch,geo(A['hapes']['poly']),A['hapes'],mode='L')
+for ch in HAP: add_area(ch,'hapes_'+ch,geo(A['hapes']['poly']),A['hapes'])
 # Centralità (Legends): dal 3350 BBY, ancora in piedi in epoca imperiale
-for ch in ['spada-oscura','sacco-tempio','caduta-coruscant']+VOL2: add_area(ch,'centr_'+ch,geo(A['centr']['poly']),A['centr'],mode='L')
+for ch in ['spada-oscura','sacco-tempio','caduta-coruscant']+VOL2: add_area(ch,'centr_'+ch,geo(A['centr']['poly']),A['centr'])
 # Spazio mandaloriano nel Volume II (indipendenza garantita da un trattato)
 for ch in VOL2: add_area(ch,'mandsp_'+ch,geo(A['mandsp']['poly']),A['mandsp'])
+
+# ---- stati minori in tutto il sito (decisioni di Pietro, 9 dicembre 2026) ----
+# indipendenti: area col proprio colore; neutrali: spazio neutrale bianco; autonomi dentro l'Impero: un solo colore,
+# sottotono dell'Impero; occupati: nessuna area. Hapes e Centralità valgono anche nel canon (il canon non li smentisce).
+_vs=s[s.find('VOLS=['):]; _vs=_vs[:_vs.find('\n];')]
+IDS=[]
+for _c in re.findall(r"\[[^\[\],]*,(?:'[^']*'|\"[^\"]*\"),'([a-z0-9-]+)'(?:,1)?\]",_vs):
+    if _c not in IDS: IDS.append(_c)
+def span(a,b): return IDS[IDS.index(a):IDS.index(b)+1]
+V3PRE=span('caduta-ragazzi-tempio','caduta-separatisti'); V3CW=span('caduta-kamino','ordine-66')
+V4=span('caduta-nuovo-ordine','ribellione-jakku'); V6=span('nuova-concordato','ordine-hosnian'); V8=span('ordine-starkiller','ordine-exegol')
+CORP={'name':'Settore Corporativo','col':'#d9a441'}
+AUTO={'name':"Regioni autonome dell'Impero",'col':'#f2a0a4'}
+BOTHAN=sector('Bothan')
+# Hapes e Centralità anche nel canon: dove c'erano solo nella lista Legends, vanno anche in quella base
+for ch in IDS:
+    m=line(ch)
+    if not m: continue
+    t=m.group(0); lgl=getlist(t,'ar',True)
+    if not lgl: continue
+    for nm_,src in (('Concordato di Hapes','hapes'),('Centralità','centr')):
+        if any((NEW.get(k) or A.get(k) or {}).get('name','').startswith(nm_) for k in lgl):
+            add_area(ch,src+'_c_'+ch,geo(A[src]['poly']),A[src])
+ALL3=V3PRE+V3CW
+# Settore Corporativo: indipendente dalla Repubblica almeno dal 132 BBY, mai annesso dall'Impero, esiste ancora con la Nuova Repubblica
+for ch in ['alta-fine-eta']+ALL3+V4+V6+V8: add_area(ch,'corp_'+ch,sector('Settore Corporativo'),CORP)
+# Hapes e Centralità: indipendenti in tutte le epoche successive
+for ch in ALL3+V4+V6+V8:
+    add_area(ch,'hapes_'+ch,geo(A['hapes']['poly']),A['hapes'])
+    add_area(ch,'centr_'+ch,geo(A['centr']['poly']),A['centr'])
+# Spazio mandaloriano indipendente prima delle Guerre dei Cloni (nelle Guerre dei Cloni sta nel Consiglio dei Sistemi Neutrali)
+for ch in V3PRE: add_area(ch,'mandsp_'+ch,geo(A['mandsp']['poly']),A['mandsp'])
+# Spazio Bothan neutrale (tutto il settore) dal Trattato di Coruscant alla fine delle Guerre dei Cloni
+for ch in ALL3: neutral([ch],['bothawui'])
+# Bardotta neutrale fino alla fine delle Guerre dei Cloni
+for ch in ALL3: neutral([ch],['bardotta'])
+# sotto l'Impero: Spazio Bothan, Tapani, Egemonia di Tion (indipendenza nominale), Senex e Juvex (presenza simbolica)
+AUTOG=unary_union([BOTHAN,sector('Tapani'),sector('Egemonia di Tion','Allied Tion'),sector('Senex','Juvex')])
+for ch in V4: add_area(ch,'auto_'+ch,AUTOG,AUTO)
+# Senex e Juvex non entrano mai nella Nuova Repubblica: indipendenti
+for ch in V6: add_area(ch,'senex_'+ch,sector('Senex','Juvex'),{'name':'Settori di Senex e Juvex','col':'#b7a6d9'})
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
 LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\nconst LGX=(ar,k)=>{const n=LGN(AREAS[k].name);return ar.some(x=>AREAS[x]&&x!==k&&AREAS[x].col!==AREAS[k].col&&LGN(AREAS[x].name)===n)?AREAS[k].name:n};\n"
 if 'const LGN=' not in s:
