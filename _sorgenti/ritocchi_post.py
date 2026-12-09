@@ -53,7 +53,9 @@ def modes(t):
     out=[('ar',False)]
     if getlist(t,'ar',True) is not None: out.append(('ar',True))
     return out
-def gk(k,lg): return A[k+'L'] if lg and (k+'L') in A else A[k]
+def gk(k,lg):
+    if lg and (k+'L') in A: return A[k+'L']
+    return NEW.get(k) or A[k]
 def tagk(k,ch): return k+'_r'+hashlib.md5(ch.encode()).hexdigest()[:4]
 def circ(p,r): x,y=PL[p]; return Point(x,y).buffer(r,32)
 LGONLY=set(re.findall(r"\[(?:\d+|'L'),(?:'[^']*'|\"[^\"]*\"),'([a-z0-9-]+)',1\]",s[s.find('const VOLS='):s.find('const VOLS=')+200000]))
@@ -66,10 +68,10 @@ def edit_areas(ch,fn):
         runs=[True] if (lgm or ch in LGONLY) else [False,True]
         out=list(ks); done={}
         for lg in runs:
-            G={k:geo(gk(k,lg)['poly']) for k in ks if k in A}
+            G={k:geo(gk(k,lg)['poly']) for k in ks if k in A or k in NEW}
             ch_new,add=fn(G,lg)
             for k,g in ch_new.items():
-                nk=tagk(k,ch)
+                nk=tagk(k,ch+str(len(NEW)))
                 suffix='L' if (lg and not lgm and ch not in LGONLY) else ''
                 if suffix and (k+'L') not in A: continue   # nessuna variante Legends: vale quella base
                 if g is None or g.is_empty: done[k]=None; continue
@@ -87,7 +89,7 @@ def neutrali(ch,places,r=5):
         return new,{'neutr_'+ch:(NEUTR,c)}
     edit_areas(ch,fn)
 # 1. Pace fredda: Alderaan si dichiara indipendente; Bothawui e Rodia escono dalla Repubblica per il trattato
-neutrali('pace-fredda',['alderaan','bothawui','rodia'],6)
+neutrali('pace-fredda',['alderaan','bothawui'],6)
 # 4. Mondi di frontiera: Bardotta neutrale
 neutrali('frontiera',['bardotta'],6)
 # 2. Terza guerra: Ossus (colonia Jedi) è della Repubblica, non dell'Impero
@@ -126,11 +128,76 @@ for ch,(add,rem) in PTS.items():
 # Ord Mantell nella carta Legends del Grande Manifesto: il testo Legends non lo cita
 m=line('grande-manifesto'); t=m.group(0); p=getlist(t,'pts',True) or getlist(t,'pts')
 t=putlist(t,'pts',[x for x in p if x!='ord-mantell'],True); setline(m,t)
+
+# ---- continuità degli stati minori e dei mondi neutrali (verifica sulle fonti del 9 dicembre 2026) ----
+VOL2=[c for c in re.findall(r"<section class=\"view\" id=\"v-([a-z0-9-]+)\"",s) if c.startswith('alta-') or c=='crisi-di-jedha']
+def add_area(ch,key,geom,base,mode='both',cut=True):
+    """aggiunge un'area alla carta del capitolo; le altre aree le fanno posto. mode: both, L (solo Legends)"""
+    m=line(ch)
+    if not m: return
+    t=m.group(0)
+    targets=[]
+    if mode=='both': targets=[(False,)] + ([(True,)] if getlist(t,'ar',True) is not None else [])
+    else:
+        if getlist(t,'ar',True) is not None or ch not in LGONLY: targets=[(True,)]
+        else: targets=[(False,)]
+    for (lgm,) in targets:
+        ks=getlist(t,'ar',lgm)
+        if ks is None: ks=list(getlist(t,'ar') or [])   # nuova lista Legends a partire da quella base
+        same=[k for k in ks if (NEW.get(k) or A.get(k) or {}).get('name','').split(',')[0]==base['name'].split(',')[0]]
+        if same:
+            if base is not NEUTR: continue
+            k0=same[0]; g0=geo((NEW.get(k0) or A[k0])['poly']); geom=unary_union([g0,geom]); ks=[k for k in ks if k!=k0]
+        out=[]
+        for k in ks:
+            src=NEW.get(k) or A.get(k)
+            if cut and src and src.get('poly'):
+                lgv=(lgm or ch in LGONLY) and (k+'L') in A
+                g=geo((A[k+'L'] if lgv else src)['poly'])
+                if g.intersects(geom):
+                    nk=tagk(k,ch+key+str(len(NEW))); NEW[nk]=dict(A[k+'L'] if lgv else src,poly=enc(g.difference(geom))); out.append(nk); continue
+            out.append(k)
+        key2=key+str(len(NEW)) if key in NEW else key
+        NEW[key2]=dict(base,poly=enc(geom)); out.append(key2)
+        t=putlist(t,'ar',out,lgm)
+    setline(m,t)
+def neutral(chs,places,r=6):
+    for ch in chs:
+        add_area(ch,'neutr_'+'_'.join(places)[:20]+'_'+ch,unary_union([circ(p,r) for p in places]),NEUTR)
+def enclave(chs,place,name_start,r=6):
+    for ch in chs:
+        def fn(G,lg):
+            c=circ(place,r); kk=[k for k in G if (NEW.get(k) or A[k])['name'].startswith(name_start)]
+            new={k:g.difference(c) for k,g in G.items() if g.intersects(c) and k not in kk}
+            if kk: new[kk[0]]=unary_union([G[kk[0]],c])
+            return new,{}
+        edit_areas(ch,fn)
+CW=['pace-fredda','guerra-galattica','terza-guerra']
+# Alderaan indipendente e in guerra civile dal Trattato di Coruscant fino all'invasione dell'Impero Eterno
+neutral(['guerra-galattica','terza-guerra'],['alderaan'])
+# Bothawui espulsa dal trattato: fuori dalla Repubblica (e mai sotto i Sith) fino alle Guerre dei Cloni
+BOTH=['guerra-galattica','terza-guerra','frontiera','nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace']+VOL2
+neutral(BOTH,['bothawui'])
+# Rodia annessa all'Impero Sith dal trattato: enclave sith (nella Pace fredda era stata messa neutrale: si corregge sotto)
+enclave(CW,'rodia','Impero Sith')
+# Bardotta neutrale dal 2000 BBY circa alla fine delle Guerre dei Cloni
+neutral(['nuove-guerre-sith','spada-oscura','sacco-tempio','caduta-coruscant','ultimo-sith','rinascita','grande-pace']+VOL2,['bardotta'])
+# Impero Tapani: 7328 - 1582 BBY
+for ch in ['nuove-guerre-sith']: add_area(ch,'tapemp_'+ch,geo(A['tapemp']['poly']),A['tapemp'])
+# Ridotta Argazdana: 3970 - 3670 BBY
+add_area('grande-guerra','argaz_grande-guerra',geo(A['argaz']['poly']),A['argaz'])
+# Concordato di Hapes (Legends): dal 4050 BBY circa, isolato fino all'8 ABY
+HAP=['guerre-jedi-sith','restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra','spada-oscura','sacco-tempio','caduta-coruscant']+VOL2
+for ch in HAP: add_area(ch,'hapes_'+ch,geo(A['hapes']['poly']),A['hapes'],mode='L')
+# Centralità (Legends): dal 3350 BBY, ancora in piedi in epoca imperiale
+for ch in ['spada-oscura','sacco-tempio','caduta-coruscant']+VOL2: add_area(ch,'centr_'+ch,geo(A['centr']['poly']),A['centr'],mode='L')
+# Spazio mandaloriano nel Volume II (indipendenza garantita da un trattato)
+for ch in VOL2: add_area(ch,'mandsp_'+ch,geo(A['mandsp']['poly']),A['mandsp'])
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
-LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\n"
+LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\nconst LGX=(ar,k)=>{const n=LGN(AREAS[k].name);return ar.some(x=>AREAS[x]&&x!==k&&AREAS[x].col!==AREAS[k].col&&LGN(AREAS[x].name)===n)?AREAS[k].name:n};\n"
 if 'const LGN=' not in s:
     s=s.replace("const drawMap=svg=>{",LGN+"const drawMap=svg=>{",1)
-    s=s.replace("${esc(AREAS[k].name)}</li>`))]","${esc(LGN(AREAS[k].name))}</li>`))]",1)
+    s=s.replace("${esc(AREAS[k].name)}</li>`))]","${esc(LGX(M.ar||[],k))}</li>`))]",1)
 blob='Object.assign(AREAS,'+json.dumps(NEW,separators=(',',':'),ensure_ascii=False)+');'
 j=s.find('Object.assign(AREAS,'); s=s[:j]+blob+s[j:]
 open(P,'w').write(s); print('ritocchi',len(NEW),'aree')
