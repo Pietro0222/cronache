@@ -2,7 +2,7 @@
 # mondi neutrali in bianco, Ossus nella Repubblica, Spazio mandaloriano nell'età oscura, luoghi e rotte citati nel testo,
 # legenda senza date.
 import re,json,hashlib,math
-from shapely.geometry import Polygon,Point
+from shapely.geometry import box, Polygon,Point
 from shapely.ops import unary_union
 P='/home/claude/cronache/index.html'; s=open(P).read()
 i=s.find('const AREAS=')+12; A,_=json.JSONDecoder().raw_decode(s[i:])
@@ -229,6 +229,14 @@ for ch in IDS:
 ALL3=V3PRE+V3CW
 # Settore Corporativo: indipendente dalla Repubblica almeno dal 132 BBY, mai annesso dall'Impero, esiste ancora con la Nuova Repubblica
 for ch in ['alta-fine-eta']+ALL3+V4+V6+V8: add_area(ch,'corp_'+ch,sector('Settore Corporativo'),CORP)
+# il Settore Corporativo è l'ultimo spazio esplorato a nord-est: nessun'altra area sopra o a destra di esso,
+# e in quella zona nulla oltre il confine esterno dell'Orlo Esterno
+_CS=sector('Settore Corporativo'); _x0,_y0,_x1,_y1=_CS.bounds
+_LIM=unary_union([Polygon(CORE['outerRegion'][0]).buffer(0),Polygon(CORE['huttRegion'][0]).buffer(0)]).buffer(0)
+_Z=unary_union([box(_x0,-1000,3000,_y1),box(1080,-1000,3000,720).difference(_LIM)]).difference(_CS)
+def _taglia_ne(G,lg):
+    return {k:g.difference(_Z) for k,g in G.items() if g is not None and not k.startswith('corp_') and g.intersects(_Z) and g.intersection(_Z).area>0.5},{}
+for ch in ['alta-fine-eta']+ALL3+V4+V6+V8: edit_areas(ch,_taglia_ne)
 # Hapes e Centralità: indipendenti in tutte le epoche successive
 for ch in ALL3+V4+V6+V8:
     add_area(ch,'hapes_'+ch,geo(A['hapes']['poly']),A['hapes'])
