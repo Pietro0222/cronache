@@ -96,7 +96,7 @@ let D=null, cur=0, tool='add', sel=null, fonti={}, onU=new Set(), opU={}, TR={},
 try{TR=JSON.parse(localStorage.getItem('cdg-editor-allinea')||'{}')}catch(e){}
 const saveTR=()=>{try{localStorage.setItem('cdg-editor-allinea',JSON.stringify(TR))}catch(e){}};
 const W={}, UN=[], RE=[];               // W[step][key]=multipoligono modificato; UN/RE: pile per step
-const LS='cdg-editor-step-v1';let PR={};try{PR=JSON.parse(localStorage.getItem(LS+'-pr')||'{}')}catch(e){}
+const LS='cdg-editor-step-v2';let PR={};try{PR=JSON.parse(localStorage.getItem(LS+'-pr')||'{}')}catch(e){}
 const msg=t=>{$('#msg').textContent=t};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(){let o={};try{o=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}for(const k in o)W[k]=o[k];
