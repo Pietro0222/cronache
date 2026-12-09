@@ -511,6 +511,11 @@ LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|dur
 if 'const LGN=' not in s:
     s=s.replace("const drawMap=svg=>{",LGN+"const drawMap=svg=>{",1)
     s=s.replace("${esc(AREAS[k].name)}</li>`))]","${esc(LGX(M.ar||[],k))}</li>`))]",1)
+# aree di passaggio non più usate da nessuna carta: fuori dal file
+_usate=set(re.findall(r"'([^'\n]+)'",s[s.find('const MAPS='):]))
+for _k in list(NEW):
+    _b=_k[:-1] if _k.endswith('L') and _k[:-1] in NEW else _k
+    if _b not in _usate: del NEW[_k]
 blob='Object.assign(AREAS,'+json.dumps(NEW,separators=(',',':'),ensure_ascii=False)+');'
 j=s.find('Object.assign(AREAS,'); s=s[:j]+blob+s[j:]
 open(P,'w').write(s); print('ritocchi',len(NEW),'aree')
