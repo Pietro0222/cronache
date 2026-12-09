@@ -303,6 +303,39 @@ AUTOG=unary_union([BOTHAN,sector('Tapani'),sector('Egemonia di Tion','Allied Tio
 for ch in V4: add_area(ch,'auto_'+ch,AUTOG,AUTO)
 # Senex e Juvex non entrano mai nella Nuova Repubblica: indipendenti
 for ch in V6: add_area(ch,'senex_'+ch,sector('Senex','Juvex'),{'name':'Settori di Senex e Juvex','col':'#b7a6d9'})
+# primo capitolo del Volume II: sopra lo Spazio Hutt torna Repubblica, e in Legends il giallo combacia col viola in basso a destra
+def _nm(k): return (NEW.get(k) or A.get(k) or {}).get('name','')
+def _prima_v2():
+    m=line('alta-frontiera'); t=m.group(0); ks=getlist(t,'ar')
+    rk=[k for k in ks if _nm(k)=='Repubblica Galattica'][0]; fk=[k for k in ks if _nm(k)=='Frontiera Galattica'][0]
+    hk=[k for k in ks if _nm(k).startswith('Spazio Hutt')][0]
+    R,F,H=[geo(gk(k,False)['poly']) for k in (rk,fk,hk)]
+    t39=line('grande-pace').group(0); l39=getlist(t39,'ar'); l39L=getlist(t39,'ar',True) or l39
+    H39=geo(gk([k for k in l39 if _nm(k).startswith('Spazio Hutt')][0],False)['poly'])
+    VC=geo(gk([k for k in l39 if _nm(k).startswith('Repubblica')][0],False)['poly'])
+    VL=geo(gk([k for k in l39L if _nm(k).startswith('Repubblica')][0],True)['poly'])
+    top=H39.difference(H).intersection(box(0,0,3000,900)).intersection(F).buffer(-0.3).buffer(0.3)
+    R2=unary_union([R,top.buffer(0.3)]).difference(H).buffer(0); F2=F.difference(R2).buffer(0)
+    _d=VL.difference(R2).buffer(-0.3).buffer(0.3)
+    extra=unary_union([p for p in getattr(_d,'geoms',[_d]) if p.area>5 and p.centroid.x>1000 and p.centroid.y>900])
+    R2L=unary_union([R2,extra.buffer(0.3)]).buffer(0)
+    # in basso a destra, tra Repubblica e Hutt, resta lo Spazio Hutt del 39 (niente Frontiera in mezzo)
+    H39L=geo(gk([k for k in l39L if _nm(k).startswith('Spazio Hutt')][0],True)['poly'])
+    bc=H39.difference(H).intersection(box(0,900,3000,3000)).intersection(F2).buffer(-0.3).buffer(0.3)
+    H=unary_union([H,bc.buffer(0.3)]).difference(R2).buffer(0); F2=F2.difference(H).buffer(0)
+    HL=geo(gk(hk,True)['poly']).difference(R2L)
+    bl=H39L.difference(HL).intersection(box(0,900,3000,3000)).intersection(F2).buffer(-0.3).buffer(0.3)
+    HL=unary_union([HL,bl.buffer(0.3)]).difference(R2L).buffer(0); FL=F2.difference(R2L).difference(HL).buffer(0)
+    _alt=unary_union([geo(gk(k,True)['poly']) for k in ks if k not in (rk,fk,hk)])
+    _Z=unary_union([R2L,HL,FL,_alt]); _fill=unary_union([Polygon(p.exterior) for p in getattr(_Z,'geoms',[_Z])])
+    _pk=_fill.difference(_Z).difference(_alt)
+    _pk=[p for p in getattr(_pk,'geoms',[_pk]) if p.area>0.5 and p.distance(HL)<1 and p.centroid.x>1000]
+    if _pk: HL=unary_union([HL]+[p.buffer(0.3) for p in _pk]).difference(R2L).difference(_alt).buffer(0)
+    nr,nf,nh=[tagk(k,'v2c1') for k in (rk,fk,hk)]
+    NEW[nr]=dict(gk(rk,False),poly=enc(R2)); NEW[nf]=dict(gk(fk,False),poly=enc(F2)); NEW[nh]=dict(gk(hk,False),poly=enc(H))
+    NEW[nr+'L']=dict(gk(rk,False),poly=enc(R2L)); NEW[nf+'L']=dict(gk(fk,False),poly=enc(FL)); NEW[nh+'L']=dict(gk(hk,True),poly=enc(HL))
+    t=putlist(t,'ar',[{rk:nr,fk:nf,hk:nh}.get(k,k) for k in ks]); setline(m,t)
+_prima_v2()
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
 LGN="const LGN=n=>String(n).split(',')[0].replace(/\\s+(dopo|prima|nella|nel|durante|alla vigilia)\\s.*$/,'').trim();\nconst LGX=(ar,k)=>{const n=LGN(AREAS[k].name);return ar.some(x=>AREAS[x]&&x!==k&&AREAS[x].col!==AREAS[k].col&&LGN(AREAS[x].name)===n)?AREAS[k].name:n};\n"
 if 'const LGN=' not in s:
