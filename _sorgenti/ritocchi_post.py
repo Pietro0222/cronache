@@ -460,7 +460,7 @@ import json as _json
 _CORE=_json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
 _SEC={sc['id']:unary_union([Polygon((q if not isinstance(q[0][0],list) else q[0])).buffer(0) for q in sc['parts']]) for sc in _CORE['coreSectors']}
 _S1=['kathol','minos-cluster','rseik','svivreni','sujimis','samix','merel','lol','tolonda','pelgrin']
-_U1=unary_union([_SEC[i] for i in _S1])
+_U1=unary_union([_SEC[i] for i in _S1+['skine']])   # Skine: dentro la Muraglia nella mappa di THRA (2023) 1 (Pietro)
 _TUTTI=unary_union(list(_SEC.values()))
 def _oz1_forma():
     z=_U1.buffer(6,join_style=1).buffer(-6,join_style=1).buffer(-3,join_style=1).buffer(3,join_style=1)
@@ -488,20 +488,42 @@ def _meta_seswenna():
     pe=(er.x-c0.x)*ux+(er.y-c0.y)*uy+4; cx,cy=c0.x+ux*pe,c0.y+uy*pe; L=400
     half=Polygon([(cx-uy*L,cy+ux*L),(cx+uy*L,cy-ux*L),(cx+uy*L+ux*L,cy-ux*L+uy*L),(cx-uy*L+ux*L,cy+ux*L+uy*L)])
     return Sw.intersection(half).buffer(0)
+def _meta_verso(G,verso,frac=.5):
+    import math
+    c0=G.centroid; c1=verso.centroid
+    a=math.atan2(c1.y-c0.y,c1.x-c0.x); ux,uy=math.cos(a),math.sin(a)
+    pr=[(x-c0.x)*ux+(y-c0.y)*uy for q in getattr(G,'geoms',[G]) for x,y in q.exterior.coords]
+    t=max(pr)-(max(pr)-min(pr))*frac; L=500; cx,cy=c0.x+ux*t,c0.y+uy*t
+    return G.intersection(Polygon([(cx-uy*L,cy+ux*L),(cx+uy*L,cy-ux*L),(cx+uy*L+ux*L,cy-ux*L+uy*L),(cx-uy*L+ux*L,cy+ux*L+uy*L)])).buffer(0)
 def _oz2_forma():
-    return unary_union([_SEC[i] for i in ('mayagil','danjar','sluis','tarabba','elrood','gaulus')]+[_meta_seswenna()]).intersection(_OUTER).buffer(0)
+    # più la metà di Kibilini verso Tolonda e Lol (The Eye of Darkness: nel 229 parte del settore è nella Zona)
+    kib=_meta_verso(_SEC['kibilini'],unary_union([_SEC['tolonda'],_SEC['lol']]),.5)
+    return unary_union([_SEC[i] for i in ('mayagil','danjar','sluis','tarabba','elrood','gaulus')]+[_meta_seswenna(),kib]).intersection(_OUTER).buffer(0)
+# Espansioni successive (dopo la fuga di Avar), capitoli 15–16: fino all'area della mappa di The Acolyte, senza Savareen,
+# Arkanis e Tatooine; Chommell tagliato all'altezza della parte alta di Alui, con Naboo (Pietro, 9 dicembre 2026)
+def _oz3_forma():
+    yA=_SEC['alui'].bounds[1]
+    ch=_SEC['chommell'].intersection(box(0,yA,5000,5000))
+    return unary_union([_SEC[i] for i in ('parmel','tamarin','khuiumin','toblain','sanbra','alui')]+[ch]).buffer(1.3,join_style=2).buffer(-1.3,join_style=2)   # chiuso il corridoio della rotta fra Sanbra e Alui
+_OZ3_CAP=('alta-dentro-zona','alta-piaga')
 def _oz_holomap():
     _oz=json.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/eras.json'))['eras']['hr']['oz']['blocks']
     def mk(polys):
         return unary_union([(Polygon(p) if isinstance(p[0][0],(int,float)) else Polygon(p[0],p[1:])).buffer(0) for p in polys]).buffer(0)
     B1=_oz1_forma(); B2=_oz2_forma().difference(B1.buffer(0.3)).buffer(0)
+    B3=_oz3_forma().difference(unary_union([B1,B2]).buffer(0.3)).buffer(0)
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar') or []; rep={}
         for k in ks:
             f=k.split('_')[0]
             if f in ('oz1','oz2'):
-                nk=tagk(k,'ozsett'); NEW[nk]=dict(gk(k,False),poly=enc(B1 if f=='oz1' else B2)); rep[k]=nk
-        if rep: setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks]))
+                nk=tagk(k,'ozsett'); NEW[nk]=dict(gk(k,False),note='settori delle fonti',poly=enc(B1 if f=='oz1' else B2)); rep[k]=nk
+        nks=[rep.get(k,k) for k in ks]
+        if ch in _OZ3_CAP and any(k.startswith('oz2') for k in ks):
+            k2=[k for k in ks if k.startswith('oz2')][0]; nk3='oz3_succ'
+            NEW[nk3]=dict(gk(k2,False),name='Zona di Occlusione, espansioni successive (228 BBY)',note='settori delle fonti',col='#c2306a',poly=enc(B3))
+            nks.insert(nks.index(rep.get(k2,k2))+1,nk3); rep[k2]=rep.get(k2,k2)
+        if rep: setline(m,putlist(t,'ar',nks))
 _oz_holomap()
 # Volume II, carta di base (capitolo 1): dove la Repubblica tocca la Zona, il suo bordo segue i confini dei settori
 def _rep_sui_settori():
@@ -578,7 +600,7 @@ def _intersezione_v2():
             ks=[k for k in ks if k not in ann and k not in col]
             nf=tagk(fk,'annessi')
             for lg,suf in ((False,''),(True,'L')):
-                oz=unary_union([geo(gk(k,lg)['poly']) for k in ks if fam(k) in ('oz1','oz2')])
+                oz=unary_union([geo(gk(k,lg)['poly']) for k in ks if fam(k) in ('oz1','oz2','oz3')])
                 altri=unary_union([geo(gk(k,lg)['poly']) for k in ks if fam(k) not in ('v2rep','v2fro')])
                 AX=ANN[lg].difference(altri).buffer(0)
                 Rr=unary_union([geo(gk(rk,lg)['poly']),AX]).buffer(3).buffer(-3)
@@ -613,16 +635,19 @@ def _intersezione_v2():
 # Volume II, zona sud-est (Zona di Occlusione, Spazio Hutt, Frontiera): ogni settore va per intero all'area che ne
 # copre la parte maggiore, così tutti i confini sono confini di settore (Pietro, 9 dicembre 2026)
 _WSE=box(800,1020,1360,1500)
-_SEC_SE=[n for n,g in _SEC.items() if _WSE.contains(g.representative_point()) and n!='seswenna']   # il Seswenna è diviso dall'espansione
+_SEC_SE=[n for n,g in _SEC.items() if _WSE.contains(g.representative_point()) and n not in ('seswenna','kibilini','chommell')]   # divisi dalle espansioni   # il Seswenna è diviso dall'espansione
 def _settori_v2():
-    FAM=('v2rep','v2fro','hr0h','oz1','oz2')
+    FAM=('v2rep','v2fro','hr0h','oz1','oz2','oz3')
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar'); rep={}
         fk=[k for k in ks if k.split('_')[0] in FAM]
+        fk=sorted(fk,key=lambda k:0 if k.startswith('oz3') else 1)   # le espansioni successive per prime
         res={}
         for lg in (False,True):
             G={k:geo(gk(k,lg)['poly']) for k in fk}
             altri=unary_union([geo(gk(k,lg)['poly']) for k in ks if k not in fk])
+            _o3=[k for k in fk if k.startswith('oz3')]
+            if _o3: altri=altri.difference(G[_o3[0]]).buffer(0)   # le espansioni successive prevalgono sugli annessi (Parmel)
             out={k:[] for k in fk}; usati=[]
             for n in _SEC_SE:
                 g=_SEC[n].intersection(_OUTER).difference(altri)
