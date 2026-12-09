@@ -324,8 +324,22 @@ def _prima_v2():
     HL=geo(gk(hk,True)['poly']); R2L=R2L.difference(HL).buffer(0); FL=F2.difference(R2L).buffer(0)
     _ps=sorted(getattr(FL,'geoms',[FL]),key=lambda p:-p.area); _isole=[p for p in _ps[1:] if p.area<3000 and p.centroid.x>1000 and p.centroid.y>900]
     if _isole: R2L=unary_union([R2L]+[p.buffer(0.3) for p in _isole]).difference(HL).intersection(unary_union([VL,top.buffer(0.3)])).buffer(0); FL=FL.difference(R2L).buffer(0)
+    # in basso, come nell'Essential Atlas: la Repubblica arriva al lato sinistro della Rotta Corelliana e confina con lo Spazio Hutt fino a Ryloth
+    _rc=[x for x in CORE['routes'] if x['name']=='Rotta Corelliana'][0]
+    _pts=[p for ln in _rc['lines'] for p in ln if 1040<=p[0]<=1163 and 1120<=p[1]<=1274]
+    _pts=sorted(_pts,key=lambda p:p[0])
+    _Q=Polygon([(1000,1080),(1040,_pts[0][1]-25)]+[tuple(p) for p in _pts]+[(1163,1273.3),(1158,1284),(1148,1290),(1132,1289),(1112,1283),(1090,1276),(1065,1272),(1035,1266),(1000,1262)]).buffer(0)
+    _add=_Q.intersection(F2).difference(H).buffer(-2).buffer(2)
+    R2=unary_union([R2,_add.buffer(0.3)]).difference(H).buffer(0); F2=F2.difference(R2).buffer(0)
+    _addL=_Q.intersection(FL).difference(HL).buffer(-0.3).buffer(0.3)
+    R2L=unary_union([R2L,_addL.buffer(0.3),_add.buffer(0.3)]).difference(HL).buffer(0); FL=FL.difference(R2L).buffer(0)
     _keep=lambda g:unary_union([p for p in getattr(g,'geoms',[g]) if p.area>20])
     R2=_keep(R2); R2L=_keep(R2L)
+    for _F,_R in ((F2,'R2'),(FL,'R2L')):
+        _sm=[p for p in getattr(_F,'geoms',[_F]) if p.area<20]
+        if _sm:
+            if _R=='R2': R2=unary_union([R2]+[p.buffer(0.3) for p in _sm]).difference(H).buffer(0); F2=F2.difference(R2).buffer(0)
+            else: R2L=unary_union([R2L]+[p.buffer(0.3) for p in _sm]).difference(HL).buffer(0); FL=FL.difference(R2L).buffer(0)
     nr,nf,nh=[tagk(k,'v2c1') for k in (rk,fk,hk)]
     NEW[nr]=dict(gk(rk,False),poly=enc(R2)); NEW[nf]=dict(gk(fk,False),poly=enc(F2)); NEW[nh]=dict(gk(hk,False))
     NEW[nr+'L']=dict(gk(rk,False),poly=enc(R2L)); NEW[nf+'L']=dict(gk(fk,False),poly=enc(FL)); NEW[nh+'L']=dict(gk(hk,True))
