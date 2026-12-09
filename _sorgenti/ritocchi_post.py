@@ -473,6 +473,8 @@ def _fessura_l28():
 _fessura_l28()
 # Volume II: «Repubblica e Frontiera», la fascia dove la Repubblica arrivò fra il L26 e il L32 (Essential Atlas),
 # a righe gialle e azzurre dentro la Repubblica (decisione di Pietro, 9 dicembre 2026)
+from valle import livelli
+_VALLE={}
 def _intersezione_v2():
     def rep(ch):
         t=line(ch).group(0); ks=getlist(t,'ar',True) or getlist(t,'ar')
@@ -482,19 +484,27 @@ def _intersezione_v2():
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar')
         rk=[k for k in ks if k.startswith('v2rep')][0]; fk=[k for k in ks if k.startswith('v2fro')][0]
-        ni='v2int_'+ch; out=[]
+        nr=tagk(rk,'interz'); ni='v2int_'+ch; G={}
         for lg in (False,True):
-            R=geo(gk(rk,lg)['poly']); I=_pulisci(R.intersection(Z),amin=40)
-            halo=I.buffer(25).difference(R.difference(I).buffer(-0.5)).buffer(0)
-            out.append((I,halo))
-        NEW[ni]={'name':'Repubblica e Frontiera','col':gk(fk,False)['col'],'col0':gk(rk,False)['col'],'poly':enc(out[0][0]),'halo':enc(out[0][1])}
-        if out[0][0].symmetric_difference(out[1][0]).area>1: NEW[ni+'L']=dict(NEW[ni],poly=enc(out[1][0]),halo=enc(out[1][1]))
+            R=geo(gk(rk,lg)['poly']); I=_pulisci(unary_union([R.intersection(Z),R.intersection(box(600,430,900,700))]).buffer(1.5).buffer(-1.5).intersection(R),amin=40)   # con la fascia gialla in alto a sinistra (Pietro)
+            # la zona arriva fino al bordo della Repubblica verso la Frontiera: si aggiunge la fascia fra la zona e il bordo
+            C=R.difference(I).buffer(0)
+            # la zona come una valle: l'azzurro entra dal lato della Frontiera e si spegne salendo verso il giallo pieno
+            _key=(round(R.area,1),round(I.area,1))
+            if _key not in _VALLE: _VALLE[_key]=livelli(I,C,R)
+            ya,az=_VALLE[_key]
+            G[lg]=dict(core=C,zona=I,ya=ya,az=az,R=R)
+        for lg,suf in ((False,''),(True,'L')):
+            g=G[lg]
+            if lg and all(G[True][x].symmetric_difference(G[False][x]).area<1 for x in ('R','zona')): continue
+            NEW[nr+suf]=dict(gk(rk,False),poly=enc(g['core']),ns=1,nf=1)
+            NEW[ni+suf]={'name':'Repubblica e Frontiera','col':gk(fk,False)['col'],'col0':gk(rk,False)['col'],'poly':enc(g['R']),'zona':enc(g['zona']),'ly':[enc(x) for x in g['ya']],'la':[enc(x) for x in g['az']]}
         nks=[]
         for k in ks:
-            nks.append(k)
+            nks.append(nr if k==rk else k)
             if k==rk: nks.append(ni)
         setline(m,putlist(t,'ar',nks))
-    print('Repubblica, zona di frontiera',round(Z.area))
+    print('Repubblica e Frontiera',round(Z.area))
 _intersezione_v2()
 # righe alternate per le aree con due colori (pat)
 _old='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];return `<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.col}"'
@@ -502,11 +512,17 @@ _new='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];const pid=\'pt-\'+svg.datase
 assert _old in s, 'drawMap'
 s=s.replace(_old,_new,1)
 _o1='return (A.pat?`<defs>'
-_n1='const dd=(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \');if(A.halo)return `<defs><clipPath id="${pid}c"><path d="${dd}" clip-rule="evenodd"/></clipPath><filter id="${pid}f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter></defs><g clip-path="url(#${pid}c)"><path d="${(Array.isArray(A.halo[0][0])?A.halo:[A.halo]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.col}" fill-opacity=".2" filter="url(#${pid}f)"/></g>`;return (A.pat?`<defs>'
+_n1='const dd=(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \');const DD=P=>(Array.isArray(P[0][0])?P:[P]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \');if(A.zona){const a=(1-Math.pow(.8,1/A.la.length)).toFixed(4),aa=(1-Math.pow(.62,1/A.la.length)).toFixed(4);const L=(arr,c,o)=>arr.filter(p=>p.length).map(p=>`<path d="${DD(p)}" fill-rule="evenodd" fill="${c}" fill-opacity="${o}"/>`).join(\'\');return `<defs><clipPath id="${pid}c"><path d="${dd}" clip-rule="evenodd"/></clipPath><filter id="${pid}f" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="9"/></filter></defs><g clip-path="url(#${pid}c)"><g filter="url(#${pid}f)">${L(A.ly,A.col0,a)}${L(A.la,A.col,aa)}</g></g><path d="${dd}" fill-rule="evenodd" fill="none" stroke="${A.col0}" stroke-opacity=".95" stroke-width="1.5" stroke-linejoin="round"/>`}return (A.pat?`<defs>'
 assert _o1 in s
 s=s.replace(_o1,_n1,1)
+_o4='fill-opacity="${/^rep\\d/.test(k)?.06:.2}"'
+assert _o4 in s
+s=s.replace(_o4,'fill-opacity="${A.nf?0:/^rep\\d/.test(k)?.06:.2}"',1)
+_o3='stroke-opacity="${/^rep\\d/.test(k)?.7:.95}"'
+assert _o3 in s
+s=s.replace(_o3,'stroke-opacity="${A.ns?0:/^rep\\d/.test(k)?.7:.95}"',1)
 _old2='`<li><i style="background:${AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
-_new2='`<li><i style="background:${AREAS[k].pat?`repeating-linear-gradient(45deg,${AREAS[k].col} 0 3px,${AREAS[k].pat} 3px 6px)`:AREAS[k].halo?`linear-gradient(90deg,${AREAS[k].col0},${AREAS[k].col})`:AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
+_new2='`<li><i style="background:${AREAS[k].pat?`repeating-linear-gradient(45deg,${AREAS[k].col} 0 3px,${AREAS[k].pat} 3px 6px)`:AREAS[k].zona?`linear-gradient(90deg,${AREAS[k].col0},${AREAS[k].col})`:AREAS[k].col};opacity:.6;border:1px solid ${AREAS[k].col}"></i>'
 assert _old2 in s, 'legenda'
 s=s.replace(_old2,_new2,1)
 # 5. legenda: solo il nome dell'area, senza date e precisazioni
