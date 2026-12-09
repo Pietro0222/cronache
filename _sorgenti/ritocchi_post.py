@@ -481,12 +481,36 @@ def _intersezione_v2():
         return geo(gk([k for k in ks if gk(k,True)['name'].startswith('Repubblica')][0],True)['poly'])
     Z=rep('frontiera').difference(rep('hydian')).buffer(-1).buffer(1)
     Z=unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>400]) for q in getattr(Z,'geoms',[Z]) if q.area>1000])
+    # annessi alla Repubblica (dal Grande Disastro in poi): entrano nel territorio della Repubblica, nella zona mista;
+    # i territori colonizzati tornano Frontiera (decisione di Pietro, 9 dicembre 2026)
+    fam=lambda k:k.split('_')[0]
+    _td=line('alta-disastro').group(0)
+    ANN={lg:unary_union([geo(gk(k,lg)['poly']) for k in getlist(_td,'ar') if fam(k)=='hr0a']) for lg in (False,True)}
+    i9=VOL2.index('alta-disastro')
     for ch in VOL2:
         m=line(ch); t=m.group(0); ks=getlist(t,'ar')
         rk=[k for k in ks if k.startswith('v2rep')][0]; fk=[k for k in ks if k.startswith('v2fro')][0]
         nr=tagk(rk,'interz'); ni='v2int_'+ch; G={}
+        dopo=VOL2.index(ch)>=i9
+        if dopo:
+            ann=[k for k in ks if fam(k) in ('hr0a','hr2a')]; col=[k for k in ks if fam(k) in ('hr0c','hr2c')]
+            ks=[k for k in ks if k not in ann and k not in col]
+            nf=tagk(fk,'annessi')
+            for lg,suf in ((False,''),(True,'L')):
+                oz=unary_union([geo(gk(k,lg)['poly']) for k in ks if fam(k) in ('oz1','oz2')])
+                altri=unary_union([geo(gk(k,lg)['poly']) for k in ks if fam(k) not in ('v2rep','v2fro')])
+                AX=ANN[lg].difference(altri).buffer(0)
+                Rr=unary_union([geo(gk(rk,lg)['poly']),AX]).buffer(3).buffer(-3)
+                Fg=unary_union([geo(gk(fk,lg)['poly'])]+[geo(gk(k,lg)['poly']) for k in col]).difference(Rr.buffer(0.2)).difference(altri).buffer(0)
+                if lg and Fg.symmetric_difference(geo(NEW[nf]['poly'])).area<1: continue
+                NEW[nf+suf]=dict(gk(fk,False),poly=enc(Fg))
+            ks=[nf if k==fk else k for k in ks]; fk_new=nf
         for lg in (False,True):
-            R=geo(gk(rk,lg)['poly']); I=_pulisci(unary_union([R.intersection(Z),R.intersection(box(600,430,900,700))]).buffer(1.5).buffer(-1.5).intersection(R),amin=40)   # con la fascia gialla in alto a sinistra (Pietro)
+            R=geo(gk(rk,lg)['poly'])
+            if dopo:
+                altri=unary_union([geo(gk(k,lg)['poly']) for k in ks if fam(k) not in ('v2rep','v2fro')])
+                R=unary_union([R,ANN[lg].difference(altri)]).buffer(3).buffer(-3).difference(altri).buffer(0)
+            I=_pulisci(unary_union([R.intersection(Z),R.intersection(box(600,430,900,700))]+([ANN[lg].intersection(R)] if dopo else [])).buffer(1.5).buffer(-1.5).intersection(R),amin=40)   # con la fascia gialla in alto a sinistra (Pietro)
             # la zona arriva fino al bordo della Repubblica verso la Frontiera: si aggiunge la fascia fra la zona e il bordo
             C=R.difference(I).buffer(0)
             # la zona come una valle: l'azzurro entra dal lato della Frontiera e si spegne salendo verso il giallo pieno
