@@ -668,6 +668,30 @@ def _settori_v2():
         setline(m,putlist(t,'ar',[rep.get(k,k) for k in ks]))
 _settori_v2()
 _intersezione_v2()
+
+# Volume III, capitoli 1–10 (prima della guerra): lo Spazio Hutt è quello della fine del Volume II; quel che era Hutt
+# solo nel Volume III torna alla Repubblica, dentro l'Orlo Esterno (Pietro, 9 dicembre 2026)
+def _hutt_v3():
+    def gl(k,lg):
+        if lg: return NEW.get(k+'L') or A.get(k+'L') or NEW.get(k) or A[k]
+        return NEW.get(k) or A[k]
+    tv=line('alta-fine-eta').group(0); hv=[k for k in getlist(tv,'ar') if gl(k,False)['name']=='Spazio Hutt'][0]
+    PRE=['caduta-ragazzi-tempio','caduta-jedi-perduto','caduta-senatore','caduta-maestro-apprendista','caduta-guardiani',
+         'caduta-forza-vivente','caduta-blocco-naboo','caduta-battaglia-naboo','caduta-tyranus','caduta-separatisti']
+    for ch in PRE:
+        m=line(ch); t=m.group(0); ks=getlist(t,'ar')
+        hk=[k for k in ks if gl(k,False)['name']=='Spazio Hutt'][0]; rk=[k for k in ks if gl(k,False)['name']=='Repubblica Galattica'][0]
+        nh=tagk(hk,'huttv2'); nr=tagk(rk,'huttv2')
+        for lg,suf in ((False,''),(True,'L')):
+            H2=geo(gl(hv,lg)['poly']); H3=geo(gl(hk,lg)['poly']); R=geo(gl(rk,lg)['poly'])
+            altri=unary_union([geo(gl(k,lg)['poly']) for k in ks if k not in (hk,rk)])
+            Rn=unary_union([R,H3.difference(H2).intersection(_OUTER)]).difference(H2).difference(altri)
+            Rn=_pulisci(Rn.buffer(0),amin=30); Hn=H2.difference(altri).buffer(0)
+            if lg and Hn.symmetric_difference(geo(NEW[nh]['poly'])).area<1 and Rn.symmetric_difference(geo(NEW[nr]['poly'])).area<1: continue
+            NEW[nh+suf]=dict(gl(hk,False),poly=enc(Hn)); NEW[nr+suf]=dict(gl(rk,False),poly=enc(Rn))
+        setline(m,putlist(t,'ar',[nh if k==hk else nr if k==rk else k for k in ks]))
+    print('Hutt V3 dal Volume II',len(PRE))
+_hutt_v3()
 # righe alternate per le aree con due colori (pat)
 _old='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];return `<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.col}"'
 _new='const A=AREAS[LG()&&AREAS[k+\'L\']?k+\'L\':k];const pid=\'pt-\'+svg.dataset.map+\'-\'+k;return (A.pat?`<defs><pattern id="${pid}" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><rect width="4.5" height="9" fill="${A.col}"/><rect x="4.5" width="4.5" height="9" fill="${A.pat}"/></pattern></defs>`:\'\')+`<path d="${(Array.isArray(A.poly[0][0])?A.poly:[A.poly]).map(q=>\'M\'+ps(q)+\'Z\').join(\' \')}" fill-rule="evenodd" fill="${A.pat?\'url(#\'+pid+\')\':A.col}"'
