@@ -156,6 +156,7 @@ def clean(G,E,band):
         big=max(ps,key=lambda q:q.area)
         for q in ps:
             if q is big or q.area>=400 or q.distance(big)<5: continue
+            if any(unary_union([Polygon(p.exterior) for p in parts(G[x])]).buffer(0.5).contains(q) for x in K if x!=k): continue   # enclave dentro un'altra area: si tiene
             if any(G[x].distance(q)<1.5 for x in K if x!=k):
                 G[k]=G[k].difference(q.buffer(0.05))
     # 5. di nuovo partizione pulita
@@ -281,7 +282,8 @@ def _hutt_passaggio():
     def H(G): return [k for k in G if nm(k)=='spazio hutt'][0]
     GA,GB=GG(ia),GG(ib); hA,hB=GA[H(GA)],GB[H(GB)]
     res=1.0
-    for sid,t in (('impero-eterno',1/3),('terza-guerra',2/3)):
+    prevh=None
+    for sid,t in (('impero-eterno',1/3),('terza-guerra',None)):   # nella Terza guerra lo Spazio Hutt resta come nell'Impero eterno
         i=sidx.get(sid)
         if i is None: continue
         G=GG(i); kh=H(G); cur=G[kh]
@@ -289,8 +291,10 @@ def _hutt_passaggio():
         fA,fB,fC=_sdf(hA,bb,res),_sdf(hB,bb,res),_sdf(cur,bb,res)
         ys=np.arange(fA.shape[0])*res+bb[1]
         w=np.clip((ys-1000)/150,0,1); w=(w*w*(3-2*w))[:,None]     # 0 sopra y=1000, 1 sotto y=1150, raccordo morbido
-        f=(1-w)*fC+w*((1-t)*fA+t*fB)
-        nh=_vec(f,bb,res); nh=unary_union([q for q in parts(nh) if q.area>30])
+        if t is None: nh=prevh
+        else:
+            f=(1-w)*fC+w*((1-t)*fA+t*fB)
+            nh=_vec(f,bb,res); nh=unary_union([q for q in parts(nh) if q.area>30])
         old=cur; G[kh]=nh
         for k in G:
             if k!=kh: G[k]=G[k].difference(nh)
@@ -303,6 +307,7 @@ def _hutt_passaggio():
             if cont and max(cont.values())>0:
                 kb=max(cont,key=cont.get); G[kb]=unary_union([G[kb],q])
         G=clean(G,{kh},old.symmetric_difference(nh).buffer(5))
+        prevh=G[kh]
         RES[i]=G; commit(i,G,list(G)); print('passaggio hutt',sid,round(old.area),'->',round(G[kh].area))
 if not TEST and not CACHED:
     _hutt_passaggio()
