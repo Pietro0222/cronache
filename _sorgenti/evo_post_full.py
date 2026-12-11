@@ -3,6 +3,10 @@
 import json,re
 P='/home/claude/cronache/index.html'; s=open(P).read()
 E=json.load(open('/home/claude/build/evo/evo_aree.json'))
+# capitoli della Spada oscura: Repubblica viola come nelle altre carte (Pietro, 11 dicembre 2026)
+for _ch in ['spada-oscura','sacco-tempio','caduta-coruscant']:
+    for _k,_o in E.get(_ch,{}).get('areas',[]):
+        if _o['name']=='Repubblica Galattica': _o['col']='#a77be6'
 NEWA={}
 j=s.index('const MAPS=')
 for ch,d in E.items():
