@@ -724,3 +724,4 @@ for _k in list(NEW):
 blob='Object.assign(AREAS,'+json.dumps(NEW,separators=(',',':'),ensure_ascii=False)+');'
 j=s.find('Object.assign(AREAS,'); s=s[:j]+blob+s[j:]
 open(P,'w').write(s); print('ritocchi',len(NEW),'aree')
+exec(open('/home/claude/build/evo_post.py').read())
