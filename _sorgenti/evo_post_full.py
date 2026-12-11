@@ -3,6 +3,14 @@
 import json,re
 P='/home/claude/cronache/index.html'; s=open(P).read()
 E=json.load(open('/home/claude/build/evo/evo_aree.json'))
+# Volume II: niente sfumature, Repubblica e Frontiera piena come nelle tavole; via il contorno della Repubblica sovrapposto (Pietro, 11 dicembre 2026)
+for _ch,_d in E.items():
+    if any(_o.get('zona') for _k,_o in _d['areas']):
+        _d['keep']=[]
+        for _k,_o in _d['areas']:
+            if _o.get('zona'):
+                _o['col']=_o.get('col0','#ffd21f')
+                for _x in ('zona','la','ly','col0'): _o.pop(_x,None)
 # capitoli della Spada oscura: Repubblica viola come nelle altre carte (Pietro, 11 dicembre 2026)
 for _ch in ['spada-oscura','sacco-tempio','caduta-coruscant']:
     for _k,_o in E.get(_ch,{}).get('areas',[]):
