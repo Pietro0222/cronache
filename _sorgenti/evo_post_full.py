@@ -1,0 +1,33 @@
+# Carte riviste, ripulite da isole e schegge con evo/pulizia.py (11 dicembre 2026). Carte riviste (revisione finale, dicembre 2026): le aree dei capitoli vengono da evo/evo_aree.json (generato da evo/evo_export.py).
+# Una sola carta per capitolo, uguale con Legends acceso o spento (decisione di Pietro, 6 dicembre 2026).
+import json,re
+P='/home/claude/cronache/index.html'; s=open(P).read()
+E=json.load(open('/home/claude/build/evo/evo_aree.json'))
+NEWA={}
+j=s.index('const MAPS=')
+for ch,d in E.items():
+    k=s.find(f"\n '{ch}':{{c:",j)
+    if k<0: continue
+    e=s.index('\n',k+1); seg=s[k+1:e]
+    keys=d['keep']+[x for x,_ in d['areas']]
+    for x,ob in d['areas']: NEWA[x]=ob
+    arr='['+','.join("'"+x+"'" for x in keys)+']'
+    seg2=re.sub(r"(?<![a-z])ar:\[[^\]]*\]","ar:"+arr,seg,count=1)
+    seg2=re.sub(r"(lgm:\{[^{}]*?),?\bar:\[[^\]]*\]",r"\1",seg2)
+    seg2=seg2.replace('lgm:{,','lgm:{')
+    s=s[:k+1]+seg2+s[e:]
+blob='Object.assign(AREAS,'+json.dumps(NEWA,separators=(',',':'),ensure_ascii=False)+');'
+i=s.find('Object.assign(AREAS,'); s=s[:i]+blob+s[i:]
+# aree non più usate da nessuna carta: fuori dal file
+D=json.JSONDecoder(); spans=[]
+a0=s.index('const AREAS=')+12; o,end=D.raw_decode(s[a0:]); spans.append((a0,a0+end,o))
+for m in re.finditer(r'Object\.assign\(AREAS,',s):
+    o,end=D.raw_decode(s[m.end():]); spans.append((m.end(),m.end()+end,o))
+rest=''.join(s[b:c] for (b,c) in zip([0]+[x[1] for x in spans],[x[0] for x in spans]+[len(s)]))
+used=set(re.findall(r"'([^'\n]{2,})'",rest))|set(re.findall(r'"([^"\n]{2,})"',rest))
+tolti=0
+for b,c,o in reversed(spans):
+    o2={k:v for k,v in o.items() if k in used or (k.endswith('L') and k[:-1] in used)}
+    tolti+=len(o)-len(o2)
+    s=s[:b]+json.dumps(o2,separators=(',',':'),ensure_ascii=False)+s[c:]
+open(P,'w').write(s); print('carte riviste',len(E),'capitoli,',len(NEWA),'aree; tolte',tolti,'aree inutilizzate')
