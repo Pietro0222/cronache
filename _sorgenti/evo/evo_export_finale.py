@@ -1,9 +1,9 @@
 # Converte le carte riviste (evo3.pkl) in aree del sito: /home/claude/build/evo/evo_aree.json
-exec(open('/home/claude/frecce/match.py').read())
+exec(open('/home/claude/frecce/match.py').read().replace('/home/claude/evo/evo3.pkl','/home/claude/evo/evo3_finale.pkl'))
 from shapely.geometry import Polygon,MultiPolygon,mapping
 from shapely.ops import unary_union
 import copy
-exec(open('/home/claude/build/evo/pulizia.py').read())
+exec(open('/home/claude/build/evo/chiusura.py').read())
 LOG=[]
 for _ch in list(RES): RES[_ch]=pulisci_capitolo(RES[_ch],LOG)
 print(len(LOG),'isole riassegnate')
