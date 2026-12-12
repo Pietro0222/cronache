@@ -44,14 +44,16 @@ def sdiff(a,b):
         return shapely.set_precision(a.buffer(0),0.01).difference(shapely.set_precision(b.buffer(0),0.01))
 def smooth(lay,ordr,D):
     if D.is_empty: return lay
-    Z=D.buffer(6)
+    Z=D.buffer(6); Zb=Z.buffer(10)
+    allg={f:lay[f].intersection(Zb) for f in ordr}
     out={}
     for f in ordr:
-        g=lay[f]
-        gz=g.intersection(Z.buffer(8))
-        sm=gz.buffer(2).buffer(-4).buffer(2)   # chiusura+apertura: via righe di pennello e buchi tra tratti
+        g=lay[f]; gz=allg[f]
+        others=unary_union([allg[k] for k in ordr if k!=f])
+        cl=gz.buffer(4).buffer(-4)                 # chiude tagli e buchi stretti lasciati dal pennello
+        add=sdiff(sdiff(cl,gz),others)              # ma solo nello spazio vuoto
+        sm=gz.union(add).buffer(-2).buffer(2)       # e toglie righe sottili
         out[f]=sdiff(g,Z).union(sm.intersection(Z)).buffer(0)
-    # chi viene dopo nell'ordine sta sopra
     for a in range(len(ordr)):
         for b in range(a+1,len(ordr)): out[ordr[a]]=sdiff(out[ordr[a]],out[ordr[b]].intersection(Z))
     return out
