@@ -58,7 +58,7 @@ for ch in SEQ:
         else:
             o2=next((A[k] for k in A if A[k]['name']==n and not A[k].get('zona')),None)
             ob=({x:copy.deepcopy(v) for x,v in o2.items() if x not in('poly','col')}|{'col':c}) if o2 else {'name':n,'col':c}
-        if f=='misto': ob={'name':n,'col':repcol,'pat':'#3fd46a','note':'convenzione delle Cronache: parte dello Spazio Hutt a ovest della Trax Tube dove convivono Repubblica e clan hutt'}
+        if f=='misto': ob={'name':n,'col':repcol,'pat':'#3fd46a','note':'convenzione delle Cronache: parte dello Spazio Hutt a ovest della Trax Tube dove convivono '+('Impero' if 'Impero' in n else 'Repubblica')+' e clan hutt'}
         ob['name']=n
         if n=='Spazio mandaloriano': ob['col']='#c9b458'
         if ob.get('zona'):
