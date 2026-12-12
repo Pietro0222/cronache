@@ -40,7 +40,7 @@ _k=s.find("\n 'caduta-ragazzi-tempio':{c:",_j); _base=_re.search(r"(?<![a-z])ar:
 _m=_re.search(r"'naboo':\[\"Naboo\",([\d.]+),([\d.]+)",s); _nx,_ny=float(_m.group(1)),float(_m.group(2))
 import math as _math
 NEW_NABOO={'name':'Naboo occupata dalla Federazione dei Mercanti','col':'#c8823a','poly':[[[round(_nx+32*_math.cos(a*_math.pi/12),1),round(_ny+32*_math.sin(a*_math.pi/12),1)] for a in range(24)]]}
-for _ch in ['caduta-jedi-perduto','caduta-senatore','caduta-guardiani','caduta-forza-vivente','caduta-blocco-naboo','caduta-battaglia-naboo']:
+for _ch in ['caduta-jedi-perduto','caduta-senatore','caduta-maestro-apprendista','caduta-guardiani','caduta-forza-vivente','caduta-blocco-naboo','caduta-battaglia-naboo','caduta-tyranus']:
     _k=s.find(f"\n '{_ch}':{{c:",_j); _e=s.index('\n',_k+1)
     _lst=_base[:-1]+(",'naboo_occ']" if _ch in ('caduta-blocco-naboo','caduta-battaglia-naboo') else ']')
     s=s[:_k+1]+_re.sub(r"(?<![a-z])ar:\[[^\]]*\]",lambda m:'ar:'+_lst,s[_k+1:_e])+s[_e:]
