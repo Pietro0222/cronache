@@ -28,6 +28,9 @@ for ch,d in E.items():
     seg2=re.sub(r"(lgm:\{[^{}]*?),?\bar:\[[^\]]*\]",r"\1",seg2)
     seg2=seg2.replace('lgm:{,','lgm:{')
     s=s[:k+1]+seg2+s[e:]
+
+# Sfondo delle carte: mai la forma dello Spazio Hutt nelle linee delle regioni, solo le regioni con l'Orlo Intermedio interpolato (Pietro, 12 dicembre 2026)
+s=s.replace("x[0]=='hutt'?HU:x[1]<=lv","x[0]=='hutt'?false:x[1]<=lv").replace("k=='mid'&&HU?(HA?'midHA':'midH'):k","k").replace("k=='hutt'&&HA?'huttA':","")
 blob='Object.assign(AREAS,'+json.dumps(NEWA,separators=(',',':'),ensure_ascii=False)+');'
 i=s.find('Object.assign(AREAS,'); s=s[:i]+blob+s[i:]
 # aree non più usate da nessuna carta: fuori dal file
