@@ -46,6 +46,12 @@ for _ch in ('caduta-blocco-naboo','caduta-battaglia-naboo'):
 NEWA['naboo_occ']=NEW_NABOO
 blob='Object.assign(AREAS,'+json.dumps(NEWA,separators=(',',':'),ensure_ascii=False)+');'
 i=s.find('Object.assign(AREAS,'); s=s[:i]+blob+s[i:]
+# capitolo 34 (L'Ordine 66): la sua carta 'o66' usa le stesse aree del capitolo ordine-66
+_m=_re.search(r"\n 'ordine-66':\{c:[^\n]*?ar:\[([^\]]*)\]",s)
+if _m:
+    _k=s.find('o66:{hu:1,ar:[')
+    if _k>=0:
+        _e=s.index(']',_k+14); s=s[:_k]+'o66:{ar:['+_m.group(1)+s[_e:]
 # aree non più usate da nessuna carta: fuori dal file
 D=json.JSONDecoder(); spans=[]
 a0=s.index('const AREAS=')+12; o,end=D.raw_decode(s[a0:]); spans.append((a0,a0+end,o))

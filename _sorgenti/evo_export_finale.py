@@ -60,6 +60,7 @@ for ch in SEQ:
             ob=({x:copy.deepcopy(v) for x,v in o2.items() if x not in('poly','col')}|{'col':c}) if o2 else {'name':n,'col':c}
         if f=='misto': ob={'name':n,'col':repcol,'pat':'#3fd46a','note':'convenzione delle Cronache: parte dello Spazio Hutt a ovest della Trax Tube dove convivono '+('Impero' if 'Impero' in n else 'Repubblica')+' e clan hutt'}
         ob['name']=n
+        if f=='rep': ob['col']=c
         if n=='Spazio mandaloriano': ob['col']='#c9b458'
         if ob.get('zona'):
             old=unary_union([geo2(p) for p in ob['la'] if p and geo2(p) is not None]) if ob.get('la') else None
