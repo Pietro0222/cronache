@@ -405,7 +405,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 .dz .hd u{text-decoration:none;font:400 12px 'AurebeshCanon',sans-serif;letter-spacing:.08em;opacity:.55;white-space:nowrap}
 .dz .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
 .dz .w{position:relative;margin-top:14px;display:flex;flex-direction:column}
-.dz .w .tab{position:absolute;left:0;top:-24px;z-index:2;padding:5px 22px 4px 12px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:#06101e;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)}
+.dz .w .tab{position:absolute;left:0;top:-24px;z-index:2;padding:4px 22px 5px 12px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:#06101e;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)}
 .dz a{position:relative;display:flex;flex-direction:column;flex:1;padding:18px 20px 16px;text-decoration:none;color:inherit;border:1px solid var(--l);
  background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--era) 5%,transparent) 23px 24px),linear-gradient(180deg,color-mix(in srgb,var(--era) 13%,transparent),color-mix(in srgb,var(--era) 3%,transparent));
  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);transition:border-color .2s,box-shadow .25s,filter .25s}
@@ -420,13 +420,15 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 .dz a:hover,.dz a:focus-visible{border-color:color-mix(in srgb,var(--era) 88%,#fff 12%);box-shadow:inset 0 0 14px color-mix(in srgb,var(--era) 18%,transparent);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--era) 45%,transparent));outline:none}
 @media (max-width:1100px){.dz .gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:699px){.dz .gr{grid-template-columns:1fr}.dz .hd u{display:none}}
+/* Legends in oro */
+:root{--lg:#e6b84a}
 /* Legends: paragrafi in riquadro con intestazione «L · LEGENDS» e riga laterale; frasi evidenziate con bollo L */
 .lgp{position:relative;margin:26px 0 22px -16px!important;padding:42px 20px 14px 20px!important;border:1px solid color-mix(in srgb,var(--lg) 25%,transparent)!important;border-left:2px solid var(--lg)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);background:linear-gradient(90deg,color-mix(in srgb,var(--lg) 11%,transparent),transparent 60%);color:var(--ink)!important}
-.lgp:before{content:"L";position:absolute;left:20px;top:11px;width:22px;height:22px;display:grid;place-items:center;font:800 13px 'Saira Condensed',var(--f-d);color:#0b1a12;background:var(--lg);border-radius:4px}
+.lgp:before{content:"L";position:absolute;left:20px;top:11px;width:22px;height:22px;display:grid;place-items:center;font:800 13px 'Saira Condensed',var(--f-d);color:#1a1203;background:var(--lg);border-radius:4px}
 .lgp:after{content:"LEGENDS";position:absolute;left:50px;top:15px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.2em;color:var(--lg)}
 .lgi{color:inherit!important;background:color-mix(in srgb,var(--lg) 14%,transparent);border-radius:5px;padding:2px 5px}
 .lgi.lb{margin-left:.3em}.lgi.la{margin-right:.3em}
-.lgi:before{content:"L";display:inline-block;margin-right:6px;width:14px;height:14px;line-height:14px;text-align:center;font:800 9px 'Saira Condensed',var(--f-d);color:#0b1a12;background:var(--lg);border-radius:3px;vertical-align:2px}
+.lgi:before{content:"L";display:inline-block;margin-right:6px;width:14px;height:14px;line-height:14px;text-align:center;font:800 9px 'Saira Condensed',var(--f-d);color:#1a1203;background:var(--lg);border-radius:3px;vertical-align:2px}
 @media (max-width:699px){.lgp{margin-left:0!important;padding:40px 14px 12px!important}.lgp:before{left:14px}.lgp:after{left:44px}}
 /* 1. caratteri armonizzati: Saira Condensed per sommario ed etichette; capitolo attivo nel colore del volume */
 .toc h3,.toc summary,.toc .sec a,.toc li a,.toc a,.view .k,.lab,.crumb,.crumb *,.home,.lgbtn,.tline .lab,.cap2 .lb{font-family:'Saira Condensed',var(--f-d)!important}
@@ -453,8 +455,8 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 .oob>.k{position:absolute!important;left:0;top:0;margin:0!important;padding:6px 26px 5px 14px!important;font:800 11px 'Saira Condensed',var(--f-d)!important;letter-spacing:.18em!important;color:#06101e!important;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%);text-transform:uppercase}
 .oob>.k:after{content:" · Registro delle fonti"}
 .oob h3{font:800 12px 'Saira Condensed',var(--f-d)!important;letter-spacing:.18em!important;text-transform:uppercase;color:var(--era)!important;padding-bottom:7px;border-bottom:1px dashed color-mix(in srgb,var(--era) 30%,transparent);margin:16px 0 10px!important}
-.oob .watch li{display:flex;align-items:center;gap:10px}
-.oob .watch li:before{content:"C";display:grid;place-items:center;width:18px;height:18px;flex:none;font:800 11px 'Saira Condensed',var(--f-d);color:#06101e;background:var(--era);border-radius:4px}
+.oob .watch li{display:block;position:relative;padding-left:28px;margin:7px 0}
+.oob .watch li:before{box-sizing:border-box;padding-top:.5px;content:"C";position:absolute;left:0;top:2px;display:grid;place-items:center;width:18px;height:18px;font:800 11px 'Saira Condensed',var(--f-d);color:#06101e;background:var(--era);border-radius:4px}
 .oob .watch li.lgonly:before{content:"L";background:var(--lg)}
 .oob .src,.oob .watch li,.oob .watch a,.oob .lgsrc{font-family:var(--f-r)!important}.oob .src{font-size:13.5px!important;color:#9fb0c3!important}.oob .watch a{font-size:15px!important}
 /* 5. note d'archivio */
@@ -489,6 +491,13 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 @media (max-width:699px){.pager{grid-template-columns:1fr;gap:10px}.pager a b{font-size:18px!important}}
 /* 6. copertina: colore dell'era sullo sfondo dei riquadri */
 .vc{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 3%,transparent) 70%)!important}
+/* date in un colore unico (argento), titoli di «Dove vederlo» e riquadri nel colore dell'era: l'oro resta solo alle Legends */
+.body .dt{color:#e8eef6!important;text-shadow:0 0 10px rgba(200,220,245,.25)}
+.yr,.meta2 dd a.yr{color:#e8eef6!important;border-bottom-color:rgba(232,238,246,.35)!important}
+.oob ul.watch li{padding-left:0!important;margin:0!important}.oob ul.watch li:before{left:12px!important;top:50%!important;transform:translateY(-50%)}.oob ul.watch li:not(:has(a)){padding:9px 12px 9px 40px!important;color:#9fb0c3;border-bottom:1px solid rgba(148,178,206,.1)}.oob ul.watch a{display:flex!important;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px 9px 40px!important;color:#e2eaf4!important;text-decoration:none;border-bottom:1px solid rgba(148,178,206,.1);transition:background .15s}.oob ul.watch a:after{content:"Timeline";flex:none;font:700 11px 'Saira Condensed',var(--f-d);letter-spacing:.16em;text-transform:uppercase;color:var(--era)}.oob ul.watch a:hover,.oob ul.watch a:focus-visible{background:color-mix(in srgb,var(--era) 16%,transparent);box-shadow:inset 3px 0 0 var(--era);outline:none}@media (max-width:699px){.oob ul.watch a:after{content:"";}}
+.box{position:relative;padding:40px 22px 16px!important;border:1px solid color-mix(in srgb,var(--era) 35%,transparent)!important;border-left:2px solid var(--era)!important;border-radius:0!important;background:linear-gradient(90deg,color-mix(in srgb,var(--era) 10%,transparent),transparent 70%)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.box>.k{position:absolute!important;left:0;top:0;margin:0!important;padding:5px 26px 6px 14px!important;font:800 11px 'Saira Condensed',var(--f-d)!important;letter-spacing:.18em!important;color:#06101e!important;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%);text-transform:uppercase}
+.box h3{margin-top:0!important;font:700 21px 'Saira Condensed',var(--f-d)!important;text-transform:uppercase;letter-spacing:.02em!important;color:#fff!important}
 /* 9. riprendi la lettura */
 .resume{display:none;margin:26px auto 0;max-width:640px;text-align:left;padding:12px 18px;text-decoration:none;border:1px solid color-mix(in srgb,var(--c,#6fd9ff) 40%,transparent);border-left:2px solid var(--c,#6fd9ff);background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 12%,transparent),transparent 70%);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
 .resume.on{display:block}
@@ -503,7 +512,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 .tline{margin-top:30px;max-width:660px}
 .tline .lab{margin-bottom:12px}
 .tl-bar{gap:5px;height:auto;align-items:stretch;padding:0}
-.tl-s{position:relative;flex:1 1 0;min-width:0;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:skewX(-16deg);
+.tl-s{position:relative;flex:1 1 0;min-width:0;padding:7px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:skewX(-16deg);
   border-radius:4px;border:1px solid color-mix(in srgb,var(--c) 26%,transparent);
   background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 4%,transparent));
   overflow:hidden;isolation:isolate;box-shadow:none;transition:border-color .2s ease,box-shadow .25s ease,transform .22s cubic-bezier(.3,.8,.3,1)}
