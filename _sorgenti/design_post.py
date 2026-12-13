@@ -214,7 +214,7 @@ CSS=r'''
 .rx .ix:before,.rx .ix:after{content:none!important;display:none!important}.rx dl>.rxg{border:0!important;padding:0!important;display:block!important}.rx dl>.rxg[hidden]{display:none!important}.rx .rxl,.rx .rxb{border:0!important;padding:0!important}.rx .rxg{scroll-margin-top:calc(var(--hh,58px) + 14px);margin:0 0 26px}
 .rx .rxl{display:flex;align-items:center;gap:14px;font:700 30px/1 'Saira Condensed',sans-serif;color:#6fd9ff;margin:0 0 10px;text-shadow:0 0 18px rgba(111,217,255,.35)}
 .rx .rxl:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(111,217,255,.35),transparent)}
-.rx .rxb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.rx .rxb{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 @media(max-width:900px){.rx .rxb{grid-template-columns:1fr}}
 .rx .rxe{break-inside:avoid;padding:11px 0 12px;border-bottom:1px solid rgba(111,217,255,.1)}
 .rx .rxe[hidden]{display:none}
