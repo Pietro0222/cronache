@@ -110,3 +110,62 @@ s=open(f).read()
 a="const dt=dd?dd.textContent.trim():''"
 b="const dt=dd?(()=>{const c=dd.cloneNode(true);c.querySelectorAll(document.body.classList.contains('lg')?'.nolg':'.lgonly').forEach(x=>x.remove());return c.textContent.trim()})():''"
 print('data didascalia:',s.count(a));s=s.replace(a,b);open(f,'w').write(s)
+
+# nuova linea del tempo nell'intestazione dei capitoli (asse dei volumi + lente sul volume con i capitoli)
+s=open(f).read()
+_i=s.find("/* linea del tempo nell'intestazione dei capitoli */")
+_j=s.find("/* pagina di volume */",_i)
+if _i>0 and _j>_i:
+  NEW=r"""/* linea del tempo nell'intestazione dei capitoli */
+(()=>{const VS=VOLS.filter(v=>!v.lg);const N=VS.length;
+ const VSTART={prologo:'origini',vecchia:'25.000',alta:'500',caduta:'100',impero:'19 BBY',ribellione:'0',nuova:'5 ABY',ordine:'34',jedi:'35'};
+ const VEND={prologo:'25.000 BBY',vecchia:'501 BBY',alta:'100 BBY',caduta:'19 BBY',impero:'0 BBY',ribellione:'5 ABY',nuova:'34 ABY',ordine:'35 ABY',jedi:'oggi'};
+ const VFROM={prologo:'Prima della storia',vecchia:'25.000 BBY',alta:'500 BBY',caduta:'100 BBY',impero:'19 BBY',ribellione:'0 BBY',nuova:'5 ABY',ordine:'34 ABY',jedi:'35 ABY'};
+ const EV={prologo:[['via-stelle','27.000 BBY','Nasce l\'iperguida']],
+  vecchia:[['primo-tempio','25.025 BBY','Nasce l\'Ordine Jedi'],['mondi-fondatori','25.000 BBY','Fondazione della Repubblica'],['ultimo-sith','1032 BBY','Battaglia di Ruusan: i Sith scompaiono']],
+  alta:[['alta-disastro','232 BBY','Grande Disastro iperspaziale'],['alta-caduta-starlight','230 BBY','Caduta del Faro Starlight'],['alta-fine-nihil','228 BBY','Sconfitta dei Nihil']],
+  caduta:[['caduta-battaglia-naboo','32 BBY','Battaglia di Naboo: tornano i Sith'],['caduta-geonosis','22 BBY','Inizio delle Guerre dei Cloni'],['ordine-66','19 BBY','Ordine 66 e nascita dell\'Impero']],
+  impero:[['impero-ghorman','2 BBY','Massacro di Ghorman'],['impero-atollon','2 BBY','Nasce l\'Alleanza Ribelle'],['impero-scarif','1 BBY','Battaglia di Scarif']],
+  ribellione:[['ribellione-yavin','0 BBY','Distruzione della Morte Nera'],['ribellione-hoth','3 ABY','Battaglia di Hoth'],['ribellione-endor','4 ABY','Endor: muore l\'Imperatore'],['ribellione-jakku','5 ABY','Battaglia di Jakku: fine dell\'Impero']],
+  nuova:[['nuova-concordato','5 ABY','Concordato galattico'],['nuova-legami','28 ABY','Leia fonda la Resistenza'],['nuova-kylo-ren','28 ABY','Distruzione del tempio di Luke'],['nuova-guerra-fredda','29 ABY','Il Primo Ordine si riarma']],
+  ordine:[['ordine-starkiller','34 ABY','Distruzione della Repubblica'],['ordine-crait','34 ABY','Battaglia di Crait'],['ordine-exegol','35 ABY','Battaglia di Exegol: fine dei Sith']],jedi:[]};
+ const chs=(v,lg)=>{const a=[];(v.parts||[]).forEach(p=>(p.ch||[]).forEach(c=>{if(c[2]&&(lg||!c[3]))a.push(c)}));return a};
+ const SPAN={prologo:[-100000,-25000],vecchia:[-25000,-501],alta:[-500,-100],caduta:[-100,-19],impero:[-19,0],ribellione:[0,5],nuova:[5,34],ordine:[34,35],jedi:[35,36]};
+ const VLAB={prologo:['100.000 BBY','25.000 BBY'],vecchia:['25.000 BBY','501 BBY'],alta:['500 BBY','100 BBY'],caduta:['100 BBY','19 BBY'],impero:['19 BBY','0 BBY'],ribellione:['0 BBY','5 ABY'],nuova:['5 ABY','34 ABY'],ordine:['34 ABY','35 ABY'],jedi:['35 ABY','']};
+ const yrs=t=>{t=(t||'').replace(/(\d)\.(\d{3})/g,'$1$2');const out=[];const re=/(\d+)\s*(BBY|ABY)?/g;let m,pend=[];while((m=re.exec(t))){pend.push(+m[1]);if(m[2]){pend.forEach(n=>out.push(m[2]==='BBY'?-n:n));pend=[]}}
+  if(pend.length){const era=/ABY/.test(t)?1:-1;pend.forEach(n=>out.push(era*n))}return out};
+ const mid=t=>{const y=yrs(t);return y.length?(Math.min(...y)+Math.max(...y))/2:null};
+ const dtxt=(id,lg)=>{const sc=document.getElementById('v-'+id);const d=sc&&sc.querySelector('.meta2 dd');if(!d)return '';const c=d.cloneNode(true);c.querySelectorAll(lg?'.nolg':'.lgonly').forEach(z=>z.remove());return c.textContent.trim()};
+ const bar=(v,sl,lg,dd)=>{const a=chs(v,lg);const k=a.findIndex(c=>c[2]===sl);if(k<0)return '';const sp=SPAN[v.id]||[0,1];
+  const fy=y=>Math.max(0,Math.min(1,(y-sp[0])/(sp[1]-sp[0])));const X=f=>(12+76*f).toFixed(2);
+  const ys=a.map(c=>mid(dtxt(c[2],lg)));
+  for(let i=0;i<ys.length;i++)if(ys[i]===null||ys[i]<sp[0]-1||ys[i]>sp[1]+1){let p=i-1;while(p>=0&&ys[p]===null)p--;let q=i+1;while(q<ys.length&&(ys[q]===null))q++;const yp=p>=0?ys[p]:sp[0],yq=q<ys.length?ys[q]:sp[1];ys[i]=ys[i]===null?(yp+yq)/2:Math.max(sp[0],Math.min(sp[1],ys[i]))}
+  const fk=fy(ys[k]);const yk=yrs(dtxt(sl,lg));const fa=yk.length?fy(Math.min(...yk)):fk,fb=yk.length?fy(Math.max(...yk)):fk;
+  const yr=dtxt(sl,lg);
+  const E=(EV[v.id]||[]).map(e=>({e,f:fy(mid(e[1])),on:e[0]===sl}));
+  const build=(W,mw,vis)=>{const ev=E.filter(o=>!o.on).map(o=>({o,f:o.f,px:(.12+.76*o.f)*W,w:Math.max(o.e[1].length*7,Math.min(mw,o.e[2].length*6.4))})).sort((p,q)=>p.f-q.f);
+    const cl=[];ev.forEach(z=>{const g=cl[cl.length-1];if(g){const p=g[g.length-1];if(z.px-z.w/2<p.px+p.w/2+10){g.push(z);return}}cl.push([z])});
+    let h=46,out='';
+    cl.forEach(g=>{if(g.length===1){const z=g[0];out+=`<i class="tl2-k ${vis}" style="left:${X(z.f)}%;height:9px"></i><span class="tl2-e1 ${vis}" style="left:${X(z.f)}%"><b>${esc(z.o.e[1])}</b><span class="tl2-et">${esc(z.o.e[2])}</span></span>`;return}
+     const toLeft=g[0].f>.42;const rows=toLeft?g:[...g].reverse();const x0=X(g[0].f),x1=X(g[g.length-1].f);
+     rows.forEach((z,r)=>{const y=16+r*21,x=X(z.f);
+      out+=`<i class="tl2-k ${vis}" style="left:${x}%;height:${y}px"></i>`;
+      out+=toLeft?`<i class="tl2-h ${vis}" style="left:calc(${x0}% - 8px);width:calc(${(x-x0).toFixed(2)}% + 8px);top:${y}px"></i><span class="tl2-e2 ${vis} l" style="left:calc(${x0}% - 12px);top:${y}px"><b>${esc(z.o.e[1])}</b> ${esc(z.o.e[2])}</span>`
+                 :`<i class="tl2-h ${vis}" style="left:${x}%;width:calc(${(x1-x).toFixed(2)}% + 8px);top:${y}px"></i><span class="tl2-e2 ${vis} r" style="left:calc(${x1}% + 12px);top:${y}px"><b>${esc(z.o.e[1])}</b> ${esc(z.o.e[2])}</span>`});
+     h=Math.max(h,16+(g.length-1)*21+16)});
+    return {out,h}};
+  const M=build(350,96,'vm'),D=build(640,150,'vd');
+  const evs=M.out+D.out,tks='';const rm=[0],rd=[0];const mx=()=>1;
+  const L=VLAB[v.id]||['',''];
+  return `<div class="tl2-z ${lg?'lgonly':'nolg'}"><div class="tl2-tr"><div class="tl2-ln"><i style="width:${X(fa)}%"></i></div><span class="tl2-end" style="left:12%">${fk<.12?'':`<em>${esc(L[0])}</em>`}</span><span class="tl2-end" style="left:88%">${fk>.88?'':`<em>${esc(L[1])}</em>`}</span><span class="tl2-m" style="left:${X(fa)}%;width:calc(${(X(fb)-X(fa)).toFixed(2)}% + 8px)"></span>${yr?`<span class="tl2-yr${fk<.22?' al':fk>.78?' ar':''}" style="left:${X(fk)}%">${esc(yr)}</span>`:''}</div><div class="tl2-evs2" style="--hm:${M.h}px;--hd:${D.h}px">${evs}</div></div>`};
+ document.querySelectorAll('article.chap .chead .cl').forEach(cl=>{const sec=cl.closest('section');if(!sec)return;const sl=sec.id.replace(/^v-/,'');const ch=CH[sl];if(!ch)return;
+  const ci=VS.findIndex(v=>v.id===ch.v);if(ci<0)return;const cur=VS[ci];
+  const segs=VS.map((v,i)=>`<span class="tl2-s${i===ci?' on':''}" style="--c:${v.c}" title="${esc((v.pro?'Prologo':'Volume '+v.n)+' · '+v.t+' · '+(VDATE[v.id]||v.a))}"><b>${v.pro?'0':v.n}</b><i></i></span>`).join('');
+  const g=.6,x1=(ci/N*100+g).toFixed(2),x2=((ci+1)/N*100-g).toFixed(2);
+  const nav=document.createElement('div');nav.className='tline tl2';nav.style.setProperty('--c',cur.c);nav.setAttribute('aria-label','Posizione nella storia');
+  nav.innerHTML=`<div class="tl2-ax">${segs}</div><div class="tl2-cone" style="--i:${ci}" aria-hidden="true"></div>${bar(cur,sl,false,sec.querySelector('.meta2 dd'))}${bar(cur,sl,true,sec.querySelector('.meta2 dd'))}`;
+  cl.appendChild(nav)})})();
+
+"""
+  s=s[:_i]+NEW+s[_j:];print('linea del tempo nuova')
+open(f,'w').write(s)
