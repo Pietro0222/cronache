@@ -43,3 +43,5 @@ if len(S['poly'])==6:
     for k,o in ((SK,S),(RK,R)):
         _,a,e=_get(k);s=s[:a]+_j.dumps(o,ensure_ascii=False,separators=(',',':'))+s[e:]
     open(f,'w').write(s);print('L33: Sith solo a destra, micro frammenti:',len(micro))
+# Legends in oro anche dove il verde era scritto direttamente (capitoli Legends, mappe, variabile --lg)
+s=open(f).read();n=s.count('#7ee0b5');s=s.replace('#7ee0b5','#e6b84a');open(f,'w').write(s);print('verde Legends sostituito:',n)

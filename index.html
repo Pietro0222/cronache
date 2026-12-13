@@ -297,7 +297,7 @@ dd .ix:after{content:' · ';color:var(--ink-dim)}
 body:not(.lg) dd .ix:not(.lgonly):not(:has(~ .ix:not(.lgonly))):after,body.lg dd .ix:last-of-type:after{content:''}
 /* Legends */
 body.lg .nolg{display:none!important}
-:root{--lg:#7ee0b5}
+:root{--lg:#e6b84a}
 body:not(.lg) .lgonly{display:none!important}
 .lgbtn{margin-left:14px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--ink-dim);font:500 11px/1 var(--f-d);letter-spacing:.2em;text-transform:uppercase;padding:7px 11px;cursor:pointer}
 .lgbtn:before{content:"";width:22px;height:12px;border-radius:6px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px var(--line);transition:.2s;background-image:radial-gradient(circle at 6px 6px,#9fb3c2 4px,transparent 4.5px)}
@@ -437,7 +437,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 .toc details.part>summary{font-weight:700!important;font-size:13px!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--ink-dim)}
 .toc .sec a{font-weight:600!important;font-size:14px!important;letter-spacing:.04em!important}
 .toc li a{font-size:15px!important;font-weight:500!important;letter-spacing:.02em!important}
-.toc li a data{font-weight:800;color:var(--c)}
+.toc li a data{font-weight:800;color:var(--c)}.toc li a data:after{content:'.'}
 .toc li a[aria-current]{color:#fff!important;background:color-mix(in srgb,var(--c) 18%,transparent)!important;box-shadow:inset 2px 0 0 var(--c)!important;border-color:transparent!important}
 .view .k{font-weight:700!important;font-size:13px!important;letter-spacing:.18em!important}
 .lab{font-weight:700!important;font-size:12px!important;letter-spacing:.18em!important}
@@ -491,6 +491,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 @media (max-width:699px){.pager{grid-template-columns:1fr;gap:10px}.pager a b{font-size:18px!important}}
 /* 6. copertina: colore dell'era sullo sfondo dei riquadri */
 .vc{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 3%,transparent) 70%)!important}
+.vc{border-color:color-mix(in srgb,var(--c) 45%,transparent)!important;border-left-color:var(--c)!important}
 /* date in un colore unico (argento), titoli di «Dove vederlo» e riquadri nel colore dell'era: l'oro resta solo alle Legends */
 .body .dt{color:#e8eef6!important;text-shadow:0 0 10px rgba(200,220,245,.25)}
 .yr,.meta2 dd a.yr{color:#e8eef6!important;border-bottom-color:rgba(232,238,246,.35)!important}
@@ -498,35 +499,90 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 .box{position:relative;padding:40px 22px 16px!important;border:1px solid color-mix(in srgb,var(--era) 35%,transparent)!important;border-left:2px solid var(--era)!important;border-radius:0!important;background:linear-gradient(90deg,color-mix(in srgb,var(--era) 10%,transparent),transparent 70%)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
 .box>.k{position:absolute!important;left:0;top:0;margin:0!important;padding:5px 26px 6px 14px!important;font:800 11px 'Saira Condensed',var(--f-d)!important;letter-spacing:.18em!important;color:#06101e!important;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%);text-transform:uppercase}
 .box h3{margin-top:0!important;font:700 21px 'Saira Condensed',var(--f-d)!important;text-transform:uppercase;letter-spacing:.02em!important;color:#fff!important}
-/* 9. riprendi la lettura */
-.resume{display:none;margin:26px auto 0;max-width:640px;text-align:left;padding:12px 18px;text-decoration:none;border:1px solid color-mix(in srgb,var(--c,#6fd9ff) 40%,transparent);border-left:2px solid var(--c,#6fd9ff);background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 12%,transparent),transparent 70%);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
-.resume.on{display:block}
-.resume i{display:block;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.18em;text-transform:uppercase;color:var(--c,#6fd9ff);font-style:normal}
-.resume b{display:block;margin-top:4px;font:700 20px 'Saira Condensed',var(--f-d);text-transform:uppercase;letter-spacing:.02em;color:#fff}
-.resume:hover{box-shadow:0 0 10px color-mix(in srgb,var(--c,#6fd9ff) 45%,transparent)}
+/* 9. riprendi la lettura: dentro il riquadro del volume in cui ci si è fermati */
+.vc .resume{display:flex;align-items:baseline;gap:8px;align-self:stretch;margin-top:4px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--c) 40%,transparent);cursor:pointer;min-width:0}
+.vc .resume i{flex:none;font:700 11px 'Saira Condensed',var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-style:normal}
+.vc .resume b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px 'Saira Condensed',var(--f-d);text-transform:uppercase;letter-spacing:.04em;color:#c9d6e5}
+.vc .resume:hover b,.vc .resume:focus-visible b{color:#fff;text-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}.vc .resume:focus-visible{outline:none}
+
+/* capitoli solo Legends: colore dell'era, con bollo L oro accanto al titolo e etichetta Legends in oro */
+.lgch .chead h1{color:var(--lg)!important;text-shadow:0 0 26px color-mix(in srgb,var(--lg) 45%,transparent)!important}
+.lgch .chead .k .lgw{color:var(--lg)}
+.lgch .chead .k{color:var(--era)!important}
 /* righe Data, Luogo e Lettura tolte (la data è nella linea del tempo, i luoghi sulla mappa); restano nel codice perché DATE le legge */
 .meta2{display:none!important}
+.rx .rxh{position:relative;border:1px solid rgba(111,217,255,.22);background:linear-gradient(180deg,rgba(111,217,255,.06),rgba(111,217,255,.015));padding:30px 22px 0;margin:6px 0 22px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.rx .rxh .tab{position:absolute;top:-1px;left:-1px;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#04101a;background:#6fd9ff;padding:4px 22px 5px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.rx .rxh h1{margin:6px 0 6px}.rx .rxh p.d{margin:0 0 16px;max-width:62ch;color:#9fb7c8}
+.rx .rxs{display:flex;align-items:center;gap:10px;height:40px;border:1px solid rgba(111,217,255,.28);background:rgba(2,10,18,.6);padding:0 12px;color:#6fd9ff}
+.rx .rxs input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e8eef6;font:16px inherit;font-family:inherit}
+.rx .rxs:focus-within{border-color:#6fd9ff;box-shadow:0 0 0 1px rgba(111,217,255,.25)}
+.rx .rxc{font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#7f98aa;white-space:nowrap}
+.rx .rxa{display:flex;flex-wrap:wrap;gap:2px;margin:12px -22px 0;padding:8px 22px;border-top:1px solid rgba(111,217,255,.14)}
+.rx .rxa a{min-width:26px;height:28px;display:grid;place-items:center;font:700 14px 'Saira Condensed',sans-serif;color:#cfe6f3;text-decoration:none;border:1px solid transparent}
+.rx .rxa a:hover{border-color:rgba(111,217,255,.4);color:#fff;background:rgba(111,217,255,.08)}
+.rx .rxa a.off{opacity:.25;pointer-events:none}
+.rx dl{display:block!important;columns:auto!important;margin:0}
+.rx .ix:before,.rx .ix:after{content:none!important;display:none!important}.rx dl>.rxg{border:0!important;padding:0!important;display:block!important}.rx dl>.rxg[hidden]{display:none!important}.rx .rxl,.rx .rxb{border:0!important;padding:0!important}.rx .rxg{scroll-margin-top:calc(var(--hh,58px) + 14px);margin:0 0 26px}
+.rx .rxl{display:flex;align-items:center;gap:14px;font:700 30px/1 'Saira Condensed',sans-serif;color:#6fd9ff;margin:0 0 10px;text-shadow:0 0 18px rgba(111,217,255,.35)}
+.rx .rxl:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(111,217,255,.35),transparent)}
+.rx .rxb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+@media(max-width:900px){.rx .rxb{grid-template-columns:1fr}}
+.rx .rxe{break-inside:avoid;padding:11px 0 12px;border-bottom:1px solid rgba(111,217,255,.1)}
+.rx .rxe[hidden]{display:none}
+body:not(.lg) .rx .rxe:not(:has(dd .ix:not(.lgonly))){display:none}
+.rx .rxe dt{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;color:#e8eef6;margin:0 0 6px}
+.rx .rxe dt .hmx{margin-left:auto;font:700 10.5px 'Saira Condensed',sans-serif;letter-spacing:.14em;color:#6fd9ff;border:1px solid rgba(111,217,255,.35);padding:3px 7px;text-decoration:none;white-space:nowrap}
+.rx .rxe dt .hmx:after{content:" ↗"}
+.rx .rxe dt .hmx:hover{background:rgba(111,217,255,.12);color:#fff}
+.rx .rxe dd{margin:0;display:flex;flex-direction:column;gap:3px}
+.rx .rxe dd .ix{display:block}
+.rx a.rxr{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:#a9c3d4;font-size:14px;line-height:1.35;padding:2px 0}
+.rx a.rxr b{flex:none;min-width:30px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:var(--c,#6fd9ff);text-align:center;border:1px solid color-mix(in srgb,var(--c,#6fd9ff) 45%,transparent);background:color-mix(in srgb,var(--c,#6fd9ff) 10%,transparent);padding:1px 4px}
+.rx a.rxr i{flex:none;font-style:normal;min-width:20px;text-align:right;font:600 13px 'Saira Condensed',sans-serif;color:#e8eef6}
+.rx a.rxr span{min-width:0}
+.rx a.rxr em{flex:none;font:800 10px/1 'Saira Condensed',sans-serif;font-style:normal;color:#04101a;background:var(--lg);border-radius:3px;padding:2px 4px 2px;align-self:center}
+.rx a.rxr:hover span{color:#fff}
+.rx .rxe dd{gap:4px!important}
+.rx a.rxr{align-items:center!important;gap:10px!important;padding:7px 14px 7px 12px!important;border:1px solid color-mix(in srgb,var(--c,#6fd9ff) 22%,transparent);border-left:3px solid var(--c,#6fd9ff);background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 11%,transparent),transparent 75%);color:#e8eef6!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.rx a.rxr b{border:0!important;background:none!important;min-width:30px!important;padding:0!important;text-align:left!important}
+.rx a.rxr i{color:#9fb7c8!important;min-width:18px!important}
+.rx a.rxr:after{content:"\203A";margin-left:auto;padding-left:8px;color:var(--c,#6fd9ff);font-size:18px;line-height:1;opacity:.6}
+.rx a.rxr:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 24%,transparent),color-mix(in srgb,var(--c,#6fd9ff) 5%,transparent));border-color:color-mix(in srgb,var(--c,#6fd9ff) 55%,transparent)}
+.rx a.rxr:hover:after{opacity:1}
+.rx a.rxr:focus-visible{outline:2px solid var(--c,#6fd9ff);outline-offset:2px}
+.rx .rxe{padding:16px 0 16px!important}
+.rx .rxe dt{font-size:20px!important;font-weight:700!important;letter-spacing:.01em;color:#fff!important;margin:0 0 9px!important;text-shadow:0 0 18px rgba(111,217,255,.28)}
+.rx a.rxr{font-size:13.5px!important;padding:5px 12px 5px 10px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 8%,transparent),transparent 70%)!important}
+.rx a.rxr:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 22%,transparent),color-mix(in srgb,var(--c,#6fd9ff) 4%,transparent))!important}
+.rx a.rxr span{color:#b8ccd9}.rx a.rxr:hover span{color:#fff}
+.rx a.rxr b{font-size:11px!important}
+@media(max-width:699px){.rx .rxe dt{font-size:18px!important}}
+
+header.top .menu:before{top:calc(50% - 6px)!important}
+header.top .menu,header.top .sxb,header.top .lgbtn,header.top .home{height:34px!important;box-sizing:border-box!important}header.top .menu,header.top .sxb{width:38px!important}header.top .home{display:flex!important;align-items:center;font-size:0!important;padding:0 12px!important}header.top .home:after{content:"← Cambusa";font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase}@media(max-width:1023px){header.top .home{display:none!important}}
+@media(min-width:1280px){header.top{gap:12px!important}header.top .crumb{display:none!important}header.top .sx{margin:0 0 0 auto!important;width:250px!important;height:34px!important;clip-path:none!important}header.top .lgbtn{margin:0!important;height:34px!important;box-sizing:border-box}}
 .cr .map{border-bottom-width:1px!important;border-bottom-style:solid!important;border-bottom-color:rgba(111,217,255,.24)!important}
 /* linea del tempo nell'intestazione: pulsanti come quelli della Timeline Canonica di cambusadelfalcon.it
    (riquadri arrotondati colorati dall'era, riempimento che avanza, era corrente con bordo luminoso) */
 .tline{margin-top:30px;max-width:660px}
 .tline .lab{margin-bottom:12px}
 .tl-bar{gap:5px;height:auto;align-items:stretch;padding:0}
-.tl-s{position:relative;flex:1 1 0;min-width:0;padding:7px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:skewX(-16deg);
-  border-radius:4px;border:1px solid color-mix(in srgb,var(--c) 26%,transparent);
+.tl-s{position:relative;flex:1 1 0;min-width:0;padding:7px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:none;
+  border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);border:1px solid color-mix(in srgb,var(--c) 26%,transparent);
   background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 4%,transparent));
   overflow:hidden;isolation:isolate;box-shadow:none;transition:border-color .2s ease,box-shadow .25s ease,transform .22s cubic-bezier(.3,.8,.3,1)}
-.tl-s i{position:absolute;z-index:0;inset:1px;width:auto;height:auto;border-radius:3px;opacity:1;box-shadow:none;
+.tl-s i{position:absolute;z-index:0;inset:1px;width:auto;height:auto;border-radius:0;opacity:1;box-shadow:none;
   background:linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 17%,transparent));
   transform:scaleX(calc(var(--fp,0)));transform-origin:left center}
-.tl-s b{position:relative;z-index:1;margin:0;transform:skewX(16deg);font:800 13px/1 'Saira Condensed',var(--f-d);letter-spacing:.04em;color:color-mix(in srgb,var(--c) 65%,#E2EAF4 35%);text-shadow:none}
+.tl-s b{position:relative;z-index:1;margin:0;transform:none;font:800 13px/1 'Saira Condensed',var(--f-d);letter-spacing:.04em;color:color-mix(in srgb,var(--c) 65%,#E2EAF4 35%);text-shadow:none}
 .tl-s:after{content:none;display:none;position:relative;z-index:1;width:60%;height:2px;border-radius:2px;background:var(--c);opacity:.55}
 .tl-s.done{border-color:color-mix(in srgb,var(--c) 62%,#DCE7F4 8%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 17%,transparent),0 0 8px color-mix(in srgb,var(--c) 13%,transparent)}
 .tl-s.on{border-color:color-mix(in srgb,var(--c) 88%,#fff 12%);background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 4%,transparent));
   box-shadow:0 0 10px color-mix(in srgb,var(--c) 54%,transparent),0 0 22px color-mix(in srgb,var(--c) 24%,transparent),inset 0 0 10px color-mix(in srgb,var(--c) 14%,transparent)}
 .tl-s.on b{color:#fff;font-size:14px}
 
-@media (hover:hover){.tl-s:hover{transform:skewX(-16deg) scale(1.06);z-index:2;border-color:color-mix(in srgb,var(--c) 62%,transparent)}.tl-s:hover b{color:#fff;text-shadow:0 0 12px var(--c)}}
+@media (hover:hover){.tl-s:hover{transform:scale(1.06);z-index:2;border-color:color-mix(in srgb,var(--c) 62%,transparent)}.tl-s:hover b{color:#fff;text-shadow:0 0 12px var(--c)}}
 .tl-m{display:none}
 .tl-cap a{color:var(--era);text-decoration:none}
 /* CARTA CHE SEGUE LA LETTURA (solo pc, da 1280 px): la carta dell'intestazione resta fissa a destra per tutto il capitolo
@@ -679,7 +735,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-origini" style="--era:#7ee0b5">
+<section class="view" id="v-origini" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -753,7 +809,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-notron" style="--era:#7ee0b5">
+<section class="view" id="v-notron" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -817,7 +873,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-architetti" style="--era:#7ee0b5">
+<section class="view" id="v-architetti" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -953,7 +1009,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-impero-infinito" style="--era:#7ee0b5">
+<section class="view" id="v-impero-infinito" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -1082,7 +1138,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
 </article>
 </section>
 
-<section class="view" id="v-primi-voli" style="--era:#7ee0b5">
+<section class="view" id="v-primi-voli" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -1143,7 +1199,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-xim" style="--era:#7ee0b5">
+<section class="view" id="v-xim" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -1424,7 +1480,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
     </div>
   </div>
 </article>
-</section><section class="view" id="v-scisma-tion" style="--era:#7ee0b5">
+</section><section class="view" id="v-scisma-tion" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -1749,7 +1805,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
     </div>
   </div>
 </article>
-</section><section class="view" id="v-alsakan" style="--era:#7ee0b5">
+</section><section class="view" id="v-alsakan" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -1809,7 +1865,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-cataclismi-hutt" style="--era:#7ee0b5">
+<section class="view" id="v-cataclismi-hutt" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -1874,7 +1930,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
     </div>
   </div>
 </article>
-</section><section class="view" id="v-pius-dea" style="--era:#7ee0b5">
+</section><section class="view" id="v-pius-dea" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -1936,7 +1992,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-tapani" style="--era:#7ee0b5">
+<section class="view" id="v-tapani" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -2435,7 +2491,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
     </div>
   </div>
 </article>
-</section><section class="view" id="v-restaurazione" style="--era:#7ee0b5">
+</section><section class="view" id="v-restaurazione" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -2498,7 +2554,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-guerre-mandaloriane" style="--era:#7ee0b5">
+<section class="view" id="v-guerre-mandaloriane" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -2559,7 +2615,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-guerra-civile-jedi" style="--era:#7ee0b5">
+<section class="view" id="v-guerra-civile-jedi" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -2620,7 +2676,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-purga-jedi" style="--era:#7ee0b5">
+<section class="view" id="v-purga-jedi" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -2803,7 +2859,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
     </div>
   </div>
 </article>
-</section><section class="view" id="v-grande-guerra" style="--era:#7ee0b5">
+</section><section class="view" id="v-grande-guerra" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -2874,7 +2930,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-pace-fredda" style="--era:#7ee0b5">
+<section class="view" id="v-pace-fredda" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -2938,7 +2994,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-guerra-galattica" style="--era:#7ee0b5">
+<section class="view" id="v-guerra-galattica" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -3002,7 +3058,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-impero-eterno" style="--era:#7ee0b5">
+<section class="view" id="v-impero-eterno" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -3065,7 +3121,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
   </div>
 </article>
 </section>
-<section class="view" id="v-terza-guerra" style="--era:#7ee0b5">
+<section class="view" id="v-terza-guerra" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -3197,7 +3253,7 @@ body.lg .lgbtn:before{background-color:color-mix(in srgb,var(--lg) 35%,transpare
     </div>
   </div>
 </article>
-</section><section class="view" id="v-nuove-guerre-sith" style="--era:#7ee0b5">
+</section><section class="view" id="v-nuove-guerre-sith" style="--era:#e6b84a">
 <article class="chap">
   <div class="chead">
     <div class="cl">
@@ -13605,20 +13661,20 @@ const MAPS={
  'via-stelle':{c:'devaron',col:'#9fb7d6',pts:['devaron','felucia','empress-teta','castell','coruscant'],lab:{},rt:['Linea Principale di Koros'],lv:0,ar:['gree','kwa'],lgm:{dots:RAKD,dl:'Mondi dell\'Impero Infinito',dc:'#e8d27a'}},
  'frontiera':{c:'taanab',col:'#8D79C6',pts:['taanab','aakaash','iktotch','boothi','bardotta','aubadas','ledalau','coruscant'],lab:{},hu:0,rt:['Rotta Commerciale Perlemiana','Via Hydiana'],lv:7,ar:['ev3_frontiera_0','ev3_frontiera_1','ev3_frontiera_2','ev3_frontiera_3','ev3_frontiera_4','ev3_frontiera_5','ev3_frontiera_6','ev3_frontiera_7','ev3_frontiera_8'],lgm:{pts:['taanab','aakaash','iktotch','boothi','bardotta','aubadas','ledalau','hapes','coruscant'],hu:0}},
  'grande-pace':{c:'naboo',col:'#8D79C6',pts:['naboo','takodana','kijimi','lola-sayu','eiram'],lab:{},hu:0,lv:7,ar:['ev3_grande-pace_0','ev3_grande-pace_1','ev3_grande-pace_2','ev3_grande-pace_3','ev3_grande-pace_4','ev3_grande-pace_5','ev3_grande-pace_6','ev3_grande-pace_7','ev3_grande-pace_8'],lgm:{pts:['naboo','takodana','kijimi','lola-sayu','eiram','tatooine'],hu:0}},
- 'terza-guerra':{c:'iokath',col:'#7ee0b5',pts:['iokath','corellia','dantooine','manaan','elom'],lab:{},hu:0,ar:['ev3_terza-guerra_0','ev3_terza-guerra_1','ev3_terza-guerra_2','ev3_terza-guerra_3','ev3_terza-guerra_4','ev3_terza-guerra_5','ev3_terza-guerra_6','ev3_terza-guerra_7'],lv:7,lgm:{hu:0}},
- 'impero-eterno':{c:'zakuul',col:'#7ee0b5',pts:['zakuul','odessen','moraband'],lab:{},hu:0,ar:['ev3_impero-eterno_0','ev3_impero-eterno_1','ev3_impero-eterno_2','ev3_impero-eterno_3','ev3_impero-eterno_4','ev3_impero-eterno_5','ev3_impero-eterno_6'],lv:7,lgm:{hu:0}},
- 'guerra-galattica':{c:'dromund-kaas',col:'#7ee0b5',pts:['dromund-kaas','makeb','rishi','yavin','ziost'],lab:{},hu:0,ar:['ev3_guerra-galattica_0','ev3_guerra-galattica_1','ev3_guerra-galattica_2','ev3_guerra-galattica_3','ev3_guerra-galattica_4','ev3_guerra-galattica_5','ev3_guerra-galattica_6','ev3_guerra-galattica_7'],lv:7,lgm:{hu:0}},
- 'pace-fredda':{c:'tython',col:'#7ee0b5',pts:['tython','dromund-kaas','coruscant','balmorra','ord-mantell','alderaan'],lab:{},hu:0,ar:['ev3_pace-fredda_0','ev3_pace-fredda_1','ev3_pace-fredda_2','ev3_pace-fredda_3','ev3_pace-fredda_4','ev3_pace-fredda_5','ev3_pace-fredda_6','ev3_pace-fredda_7'],lv:7,lgm:{hu:0}},
- 'grande-guerra':{c:'coruscant',col:'#7ee0b5',pts:['coruscant','moraband','alderaan','geonosis','dromund-kaas','rhen-var','bothawui','hoth'],lab:{},hu:0,ar:['ev3_grande-guerra_0','ev3_grande-guerra_1','ev3_grande-guerra_2','ev3_grande-guerra_3','ev3_grande-guerra_4','ev3_grande-guerra_5','ev3_grande-guerra_6'],rt:['Via Hydiana'],lv:7,lgm:{hu:0}},
- 'purga-jedi':{c:'telos',col:'#7ee0b5',pts:['telos','peragus','dantooine','onderon','malachor','katarr','dromund-kaas','nathema'],lab:{},hu:0,ar:['ev3_purga-jedi_0','ev3_purga-jedi_1','ev3_purga-jedi_2','ev3_purga-jedi_3','ev3_purga-jedi_4','ev3_purga-jedi_5','ev3_purga-jedi_6','ev3_purga-jedi_7'],lv:7,lgm:{hu:0}},
- 'guerra-civile-jedi':{c:'rakata-prime',col:'#7ee0b5',pts:['rakata-prime','taris','dantooine','manaan','kashyyyk','tatooine','moraband','telos'],lab:{},hu:0,ar:['ev3_guerra-civile-jedi_0','ev3_guerra-civile-jedi_1','ev3_guerra-civile-jedi_2','ev3_guerra-civile-jedi_3','ev3_guerra-civile-jedi_4','ev3_guerra-civile-jedi_5','ev3_guerra-civile-jedi_6'],rt:['Rotta Commerciale Perlemiana'],lv:7,lgm:{hu:0}},
- 'guerre-mandaloriane':{c:'malachor',col:'#7ee0b5',pts:['malachor','cathar','althir','taris','duro','onderon'],lab:{},hu:0,ar:['ev3_guerre-mandaloriane_0','ev3_guerre-mandaloriane_1','ev3_guerre-mandaloriane_2','ev3_guerre-mandaloriane_3','ev3_guerre-mandaloriane_4','ev3_guerre-mandaloriane_5','ev3_guerre-mandaloriane_6','ev3_guerre-mandaloriane_7'],lv:7,lgm:{hu:0}},
- 'restaurazione':{c:'argazda',col:'#7ee0b5',pts:['argazda','lorrd','moraband','kashyyyk'],lab:{},hu:0,ar:['ev3_restaurazione_0','ev3_restaurazione_1','ev3_restaurazione_2','ev3_restaurazione_3','ev3_restaurazione_4','ev3_restaurazione_5','ev3_restaurazione_6','ev3_restaurazione_7'],lv:7,lgm:{hu:0}},
- 'nuove-guerre-sith':{c:'moraband',col:'#7ee0b5',pts:['mandalore','tatooine','mizra','uba','malrev'],lab:{},ar:['ev3_nuove-guerre-sith_0','ev3_nuove-guerre-sith_1','ev3_nuove-guerre-sith_2','ev3_nuove-guerre-sith_3','ev3_nuove-guerre-sith_4','ev3_nuove-guerre-sith_5','ev3_nuove-guerre-sith_6','ev3_nuove-guerre-sith_7','ev3_nuove-guerre-sith_8','ev3_nuove-guerre-sith_9'],lv:7,lgm:{hu:0}},
- 'tapani':{c:'ryloth',col:'#7ee0b5',pts:['ryloth','procopia'],lab:{},ar:['ev3_tapani_0','ev3_tapani_1'],lv:5,hu:0,lgm:{hu:0}},
- 'pius-dea':{c:'coruscant',col:'#7ee0b5',pts:['coruscant','caamas','uquine','ord-mantell'],lab:{},ar:['ev3_pius-dea_0','ev3_pius-dea_1'],rt:['Ootmian Pabol'],lv:5,hu:0,lgm:{hu:0}},
- 'alsakan':{c:'alsakan',col:'#7ee0b5',pts:['alsakan','coruscant','murkhana'],lab:{},hu:0,ar:['ev3_alsakan_0','ev3_alsakan_1','ev3_alsakan_2','ev3_alsakan_3'],rt:['Rotta Corelliana'],lv:5,lgm:{hu:0}},
- 'scisma-tion':{c:'desevro',col:'#7ee0b5',pts:['desevro','lettow','coruscant','columus'],lab:{},hu:0,ar:['ev3_scisma-tion_0','ev3_scisma-tion_1','ev3_scisma-tion_2','ev3_scisma-tion_3'],rt:['Rotta Commerciale Perlemiana'],lv:5,lgm:{hu:0}},
+ 'terza-guerra':{c:'iokath',col:'#e6b84a',pts:['iokath','corellia','dantooine','manaan','elom'],lab:{},hu:0,ar:['ev3_terza-guerra_0','ev3_terza-guerra_1','ev3_terza-guerra_2','ev3_terza-guerra_3','ev3_terza-guerra_4','ev3_terza-guerra_5','ev3_terza-guerra_6','ev3_terza-guerra_7'],lv:7,lgm:{hu:0}},
+ 'impero-eterno':{c:'zakuul',col:'#e6b84a',pts:['zakuul','odessen','moraband'],lab:{},hu:0,ar:['ev3_impero-eterno_0','ev3_impero-eterno_1','ev3_impero-eterno_2','ev3_impero-eterno_3','ev3_impero-eterno_4','ev3_impero-eterno_5','ev3_impero-eterno_6'],lv:7,lgm:{hu:0}},
+ 'guerra-galattica':{c:'dromund-kaas',col:'#e6b84a',pts:['dromund-kaas','makeb','rishi','yavin','ziost'],lab:{},hu:0,ar:['ev3_guerra-galattica_0','ev3_guerra-galattica_1','ev3_guerra-galattica_2','ev3_guerra-galattica_3','ev3_guerra-galattica_4','ev3_guerra-galattica_5','ev3_guerra-galattica_6','ev3_guerra-galattica_7'],lv:7,lgm:{hu:0}},
+ 'pace-fredda':{c:'tython',col:'#e6b84a',pts:['tython','dromund-kaas','coruscant','balmorra','ord-mantell','alderaan'],lab:{},hu:0,ar:['ev3_pace-fredda_0','ev3_pace-fredda_1','ev3_pace-fredda_2','ev3_pace-fredda_3','ev3_pace-fredda_4','ev3_pace-fredda_5','ev3_pace-fredda_6','ev3_pace-fredda_7'],lv:7,lgm:{hu:0}},
+ 'grande-guerra':{c:'coruscant',col:'#e6b84a',pts:['coruscant','moraband','alderaan','geonosis','dromund-kaas','rhen-var','bothawui','hoth'],lab:{},hu:0,ar:['ev3_grande-guerra_0','ev3_grande-guerra_1','ev3_grande-guerra_2','ev3_grande-guerra_3','ev3_grande-guerra_4','ev3_grande-guerra_5','ev3_grande-guerra_6'],rt:['Via Hydiana'],lv:7,lgm:{hu:0}},
+ 'purga-jedi':{c:'telos',col:'#e6b84a',pts:['telos','peragus','dantooine','onderon','malachor','katarr','dromund-kaas','nathema'],lab:{},hu:0,ar:['ev3_purga-jedi_0','ev3_purga-jedi_1','ev3_purga-jedi_2','ev3_purga-jedi_3','ev3_purga-jedi_4','ev3_purga-jedi_5','ev3_purga-jedi_6','ev3_purga-jedi_7'],lv:7,lgm:{hu:0}},
+ 'guerra-civile-jedi':{c:'rakata-prime',col:'#e6b84a',pts:['rakata-prime','taris','dantooine','manaan','kashyyyk','tatooine','moraband','telos'],lab:{},hu:0,ar:['ev3_guerra-civile-jedi_0','ev3_guerra-civile-jedi_1','ev3_guerra-civile-jedi_2','ev3_guerra-civile-jedi_3','ev3_guerra-civile-jedi_4','ev3_guerra-civile-jedi_5','ev3_guerra-civile-jedi_6'],rt:['Rotta Commerciale Perlemiana'],lv:7,lgm:{hu:0}},
+ 'guerre-mandaloriane':{c:'malachor',col:'#e6b84a',pts:['malachor','cathar','althir','taris','duro','onderon'],lab:{},hu:0,ar:['ev3_guerre-mandaloriane_0','ev3_guerre-mandaloriane_1','ev3_guerre-mandaloriane_2','ev3_guerre-mandaloriane_3','ev3_guerre-mandaloriane_4','ev3_guerre-mandaloriane_5','ev3_guerre-mandaloriane_6','ev3_guerre-mandaloriane_7'],lv:7,lgm:{hu:0}},
+ 'restaurazione':{c:'argazda',col:'#e6b84a',pts:['argazda','lorrd','moraband','kashyyyk'],lab:{},hu:0,ar:['ev3_restaurazione_0','ev3_restaurazione_1','ev3_restaurazione_2','ev3_restaurazione_3','ev3_restaurazione_4','ev3_restaurazione_5','ev3_restaurazione_6','ev3_restaurazione_7'],lv:7,lgm:{hu:0}},
+ 'nuove-guerre-sith':{c:'moraband',col:'#e6b84a',pts:['mandalore','tatooine','mizra','uba','malrev'],lab:{},ar:['ev3_nuove-guerre-sith_0','ev3_nuove-guerre-sith_1','ev3_nuove-guerre-sith_2','ev3_nuove-guerre-sith_3','ev3_nuove-guerre-sith_4','ev3_nuove-guerre-sith_5','ev3_nuove-guerre-sith_6','ev3_nuove-guerre-sith_7','ev3_nuove-guerre-sith_8','ev3_nuove-guerre-sith_9'],lv:7,lgm:{hu:0}},
+ 'tapani':{c:'ryloth',col:'#e6b84a',pts:['ryloth','procopia'],lab:{},ar:['ev3_tapani_0','ev3_tapani_1'],lv:5,hu:0,lgm:{hu:0}},
+ 'pius-dea':{c:'coruscant',col:'#e6b84a',pts:['coruscant','caamas','uquine','ord-mantell'],lab:{},ar:['ev3_pius-dea_0','ev3_pius-dea_1'],rt:['Ootmian Pabol'],lv:5,hu:0,lgm:{hu:0}},
+ 'alsakan':{c:'alsakan',col:'#e6b84a',pts:['alsakan','coruscant','murkhana'],lab:{},hu:0,ar:['ev3_alsakan_0','ev3_alsakan_1','ev3_alsakan_2','ev3_alsakan_3'],rt:['Rotta Corelliana'],lv:5,lgm:{hu:0}},
+ 'scisma-tion':{c:'desevro',col:'#e6b84a',pts:['desevro','lettow','coruscant','columus'],lab:{},hu:0,ar:['ev3_scisma-tion_0','ev3_scisma-tion_1','ev3_scisma-tion_2','ev3_scisma-tion_3'],rt:['Rotta Commerciale Perlemiana'],lv:5,lgm:{hu:0}},
  'primo-tempio':{c:'ahch-to',col:"#8D79C6",pts:['ahch-to','tython'],lab:{'ahch-to':[18,8,'start']},lv:0,ar:['huttemp'],lgm:{pts:['ahch-to','tython'],hu:0}},
  'mondo-cristalli':{c:'ilum',col:"#8D79C6",pts:['ilum','metellos','ahch-to'],lab:{},hu:0,lv:0,ar:['huttemp'],lgm:{hu:0}},
  'mondi-fondatori':{c:'coruscant',col:"#8D79C6",pts:['coruscant','chandrila','alderaan','kuat','corellia','duro'],lab:{},hu:0,lv:2,ar:['ev3_mondi-fondatori_0','ev3_mondi-fondatori_1','ev3_mondi-fondatori_2','ev3_mondi-fondatori_3'],lgm:{pts:['coruscant','chandrila','alderaan','kuat','corellia','duro'],hu:0}},
@@ -13641,14 +13697,14 @@ const MAPS={
  'caduta-coruscant':{c:'coruscant',col:"#8D79C6",pts:['coruscant','ando','auratera'],lab:{},hu:0,lv:7,ar:['ev3_caduta-coruscant_0','ev3_caduta-coruscant_1','ev3_caduta-coruscant_2','ev3_caduta-coruscant_3','ev3_caduta-coruscant_4','ev3_caduta-coruscant_5','ev3_caduta-coruscant_6','ev3_caduta-coruscant_7'],lgm:{hu:0}},
  'ultimo-sith':{c:'ruusan',col:"#8D79C6",pts:['ruusan','moraband'],lab:{},hu:0,lv:7,ar:['ev3_ultimo-sith_0','ev3_ultimo-sith_1','ev3_ultimo-sith_2','ev3_ultimo-sith_3','ev3_ultimo-sith_4','ev3_ultimo-sith_5','ev3_ultimo-sith_6','ev3_ultimo-sith_7'],lgm:{pts:['ruusan','moraband','ambria','tython'],hu:0}},
  'rinascita':{c:'coruscant',col:"#8D79C6",pts:['coruscant','dwartii','ilum'],lab:{},hu:0,lv:7,ar:['ev3_rinascita_0','ev3_rinascita_1','ev3_rinascita_2','ev3_rinascita_3','ev3_rinascita_5','ev3_rinascita_6','ev3_rinascita_7'],lgm:{hu:0}},
- 'cataclismi-hutt':{c:'nal-hutta',col:'#7ee0b5',pts:['varl','nal-hutta','sleheyron','rodia','giju'],lab:{},ar:['ev3_cataclismi-hutt_0','ev3_cataclismi-hutt_1','ev3_cataclismi-hutt_2','ev3_cataclismi-hutt_3'],rt:['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana'],lv:5,hu:0,lgm:{hu:0}},
+ 'cataclismi-hutt':{c:'nal-hutta',col:'#e6b84a',pts:['varl','nal-hutta','sleheyron','rodia','giju'],lab:{},ar:['ev3_cataclismi-hutt_0','ev3_cataclismi-hutt_1','ev3_cataclismi-hutt_2','ev3_cataclismi-hutt_3'],rt:['Ootmian Pabol','Pabol Sleheyron','Rotta Corelliana','Rotta Commerciale Perlemiana'],lv:5,hu:0,lgm:{hu:0}},
  'forza-mondi':{c:'ilum',col:'#9fb7d6',pts:['ilum','dagobah','bravais','crul','abednedo'],lab:{},lv:0,lgm:{pts:['ilum','dagobah','bravais','crul','abednedo','yavin'],ar:[]}},
- origini:{c:'rafa',col:'#7ee0b5',pts:['rafa','columus','goroth','jerrilek','duro','dathomir','kashyyyk','moraband'],lab:{},lv:0,ar:['sharu','gree','kwa']},
- notron:{c:'coruscant',col:'#7ee0b5',pts:['coruscant'],lab:{},lv:0,lgm:{ar:['gree','kwa']}},
- architetti:{c:'corellia',col:'#7ee0b5',pts:['corellia','alderaan','alsakan','vultar','hapes','maw-cluster','dathomir'],lab:{},rt:['Rotta Commerciale Perlemiana'],lv:0,ar:['gree','kwa']},
- 'impero-infinito':{c:'rakata-prime',col:'#7ee0b5',pts:['rakata-prime','moraband','kashyyyk','coruscant','tatooine','dathomir','belsavis','manaan'],lab:{},lv:0,ar:['gree','kwa'],dots:RAKD,dl:'Mondi dell\'Impero Infinito',dc:'#e8d27a'},
- 'primi-voli':{c:'coruscant',col:'#7ee0b5',pts:['coruscant','duro','giju','ziost','kuat','alderaan','alsakan','metellos','tepasi','humbarine'],lab:{},rt:['Rotta Commerciale Perlemiana','Linea Principale di Koros'],lv:0,ar:['humancore','herglic','rakresti']},
- xim:{c:'argai',col:'#7ee0b5',pts:['argai','raxus-prime','sleheyron','vontor','coruscant','chandaar','desevro'],lab:{},lv:0,ar:['xim_f17180','huttemp','humancore','herglic','rakresti']},
+ origini:{c:'rafa',col:'#e6b84a',pts:['rafa','columus','goroth','jerrilek','duro','dathomir','kashyyyk','moraband'],lab:{},lv:0,ar:['sharu','gree','kwa']},
+ notron:{c:'coruscant',col:'#e6b84a',pts:['coruscant'],lab:{},lv:0,lgm:{ar:['gree','kwa']}},
+ architetti:{c:'corellia',col:'#e6b84a',pts:['corellia','alderaan','alsakan','vultar','hapes','maw-cluster','dathomir'],lab:{},rt:['Rotta Commerciale Perlemiana'],lv:0,ar:['gree','kwa']},
+ 'impero-infinito':{c:'rakata-prime',col:'#e6b84a',pts:['rakata-prime','moraband','kashyyyk','coruscant','tatooine','dathomir','belsavis','manaan'],lab:{},lv:0,ar:['gree','kwa'],dots:RAKD,dl:'Mondi dell\'Impero Infinito',dc:'#e8d27a'},
+ 'primi-voli':{c:'coruscant',col:'#e6b84a',pts:['coruscant','duro','giju','ziost','kuat','alderaan','alsakan','metellos','tepasi','humbarine'],lab:{},rt:['Rotta Commerciale Perlemiana','Linea Principale di Koros'],lv:0,ar:['humancore','herglic','rakresti']},
+ xim:{c:'argai',col:'#e6b84a',pts:['argai','raxus-prime','sleheyron','vontor','coruscant','chandaar','desevro'],lab:{},lv:0,ar:['xim_f17180','huttemp','humancore','herglic','rakresti']},
  'primi-viaggiatori':{c:'coruscant',col:'#9fb7d6',pts:['coruscant','dathomir','seatos','arcana','utapau','batuu','zeffo','bogano','kashyyyk','koboh'],lab:{},lv:0,ar:['gree','kwa']},
  o66:{ar:['ev3_ordine-66_0','ev3_ordine-66_1','ev3_ordine-66_2','ev3_ordine-66_3','ev3_ordine-66_4','ev3_ordine-66_5','ev3_ordine-66_6','ev3_ordine-66_7','ev3_ordine-66_8','ev3_ordine-66_9'],c:'coruscant',col:'#3B6FE0',pts:['coruscant','utapau','kashyyyk','felucia','mygeeto','saleucami','cato-neimoidia','kaller','bracca','ilum'],
   lab:{kaller:[-16,26,'end'],mygeeto:[14,-14,'start'],kashyyyk:[16,30,'start'],bracca:[16,-12,'start'],'cato-neimoidia':[16,28,'start'],coruscant:[-16,30,'end'],ilum:[-16,8,'end']}},
@@ -14361,15 +14417,70 @@ $('#menu').addEventListener('click',()=>{const o=document.body.classList.toggle(
  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}else if(e.key==='Escape')close()});
  document.addEventListener('click',e=>{if(r.classList.contains('on')&&!r.contains(e.target)&&!sx.contains(e.target)&&!sb.contains(e.target))close()});
 })();
-/* segnalibro: ultimo capitolo letto, solo nella memoria del browser di chi legge */
+/* segnalibro: ultimo capitolo letto, solo nella memoria del browser di chi legge; compare nel riquadro del suo volume */
 (()=>{const KEY='cronache-ultimo';const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};const put=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
- const front=document.querySelector('.front');let card=null;
- if(front){card=document.createElement('a');card.className='resume';front.appendChild(card)}
- const show=()=>{if(!card)return;const id=get();const sec=id&&document.getElementById('v-'+id);if(!sec||!sec.querySelector('.chap')){card.classList.remove('on');return}
-  const k=(sec.querySelector('.k')||{}).textContent||'';card.href='#'+id;card.style.setProperty('--c',getComputedStyle(sec).getPropertyValue('--era')||'#6fd9ff');
-  card.innerHTML='<i>Riprendi la lettura · '+k.replace(/\s+/g,' ').replace(/</g,'&lt;')+'</i><b>'+((sec.querySelector('h1')||{}).textContent||'').replace(/</g,'&lt;')+'</b>';card.classList.add('on')};
+ const show=()=>{document.querySelectorAll('.vc .resume').forEach(x=>x.remove());const id=get();const sec=id&&document.getElementById('v-'+id);if(!sec||!sec.querySelector('.chap'))return;
+  const tl=document.querySelector('#toc a[href="#'+id+'"]');const vol=tl&&tl.closest('details.vol');const va=vol&&vol.querySelector('.sec a[href^="#volume-"]');if(!va)return;
+  const card=document.querySelector('.vc[href="'+va.getAttribute('href')+'"]');if(!card)return;
+  const k=((sec.querySelector('.k')||{}).textContent||'').replace(/\s+/g,' ');const cap=(k.match(/Capitolo\s+\S+/)||[''])[0];
+  const r=document.createElement('span');r.className='resume';r.setAttribute('role','link');r.tabIndex=0;
+  r.innerHTML='<i>Riprendi'+(cap?' · '+cap.replace('Capitolo','cap.').replace(/</g,'&lt;'):'')+'</i><b>'+((sec.querySelector('h1')||{}).textContent||'').replace(/</g,'&lt;')+'</b>';
+  const go=e=>{e.preventDefault();e.stopPropagation();location.hash='#'+id};r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter')go(e)});card.appendChild(r)};
  const track=()=>{const id=location.hash.slice(1);const sec=id&&document.getElementById('v-'+id);if(sec&&sec.querySelector('.chap'))put(id);show()};
  addEventListener('hashchange',track);track();
+})();
+/* sommario: il punto dopo il numero è disegnato col colore del numero (data:after), qui si toglie quello di testo */
+(()=>{const t=document.getElementById('toc');if(!t)return;const fix=()=>t.querySelectorAll('li a data').forEach(d=>{const n=d.nextSibling;if(n&&n.nodeType===3&&/^\.\s/.test(n.textContent))n.textContent=n.textContent.replace(/^\.\s*/,' ')});fix();new MutationObserver(fix).observe(t,{childList:true,subtree:true,characterData:true})})();
+/* capitoli solo Legends: interfaccia nel colore dell'era del volume, con i segni Legends in oro */
+(()=>{const GOLD=/^#e6b84a$/i;document.querySelectorAll('section.view').forEach(sec=>{const e=(sec.style.getPropertyValue('--era')||'').trim();if(!GOLD.test(e)||!sec.querySelector('.chap'))return;
+ const a=document.querySelector('#toc a[href="#'+sec.id.slice(2)+'"]');const vol=a&&a.closest('details.vol');const c=vol&&vol.style.getPropertyValue('--c');if(!c)return;
+ sec.style.setProperty('--era',c.trim());sec.classList.add('lgch');const k=sec.querySelector('.chead .k');if(k)[...k.childNodes].forEach(n=>{if(n.nodeType===3&&/Legends/.test(n.textContent)){const sp=document.createElement('span');sp.innerHTML=n.textContent.replace(/Legends/,'<span class="lgw">Legends</span>');n.replaceWith(...sp.childNodes)}})})})();
+
+/* indici nomi e luoghi: registro d'archivio */
+(function(){
+ const ROM=['P','I','II','III','IV','V','VI','VII','VIII','IX'];
+ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ function build(){
+  const vc={};document.querySelectorAll('#toc details.vol').forEach((d,i)=>{const n=(d.querySelector('summary b')||{}).textContent;const c=d.style.getPropertyValue('--c');if(n&&c)vc[n.trim()]=c.trim()});
+  const ord={};let k=0;document.querySelectorAll('#toc a[href^="#"]').forEach(a=>{const s=a.getAttribute('href').slice(1);if(!(s in ord))ord[s]=k++});
+  [['nomi','Registro dei nomi','nomi'],['luoghi','Registro dei luoghi','luoghi']].forEach(([id,tab,w])=>{
+   const dl=document.getElementById(id);if(!dl||dl.dataset.rx)return;dl.dataset.rx=1;
+   const sec=dl.closest('section');sec.classList.add('rx');
+   const h1=sec.querySelector('h1'),d=sec.querySelector('p.d');
+   const head=document.createElement('div');head.className='rxh';
+   const ents=[...dl.children];
+   head.innerHTML='<span class="tab">Archivio Storico Galattico · '+tab+'</span><div class="rxt"></div><div class="rxs"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input type="search" placeholder="Filtra i '+w+'…" aria-label="Filtra i '+w+'"><span class="rxc"></span></div><nav class="rxa" aria-label="Lettere"></nav>';
+   const t=head.querySelector('.rxt');if(h1)t.appendChild(h1);if(d)t.appendChild(d);
+   dl.before(head);
+   const groups={};const order=[];
+   ents.forEach(div=>{
+    const dt=div.querySelector('dt'),dd=div.querySelector('dd');if(!dt||!dd)return;
+    const nm=dt.textContent.trim();let L=norm(nm).replace(/^[^a-z0-9]+/,'')[0]||'#';if(!/[a-z]/.test(L))L='#';L=L.toUpperCase();
+    div.className='rxe';div.dataset.n=norm(nm);
+    const hm=dd.querySelector('a.hmx');if(hm){hm.textContent='HOLOMAP';hm.title='Apri '+nm+' su HOLOMAP';dt.appendChild(hm)}
+    const ix=[...dd.querySelectorAll('.ix')];
+    ix.forEach(sp=>{const a=sp.querySelector('a');if(!a)return;const s=a.getAttribute('href').slice(1);sp.dataset.o=(s in ord)?ord[s]:9999;
+     const txt=a.textContent;const m=txt.match(/^(Prologo|Vol\.\s*([IVX]+))/);const v=m?(m[2]||'P'):'';
+     let ttl=(txt.split(' · ').slice(1).join(' · ')||txt).trim();const lg=/\(Legends\)\s*$/.test(ttl);ttl=ttl.replace(/\s*\(Legends\)\s*$/,'');
+     const cn=a.querySelector('data.cn');a.textContent='';a.className='rxr';
+     const b=document.createElement('b');b.textContent=v;if(vc[v]){b.style.setProperty('--c',vc[v]);a.style.setProperty('--c',vc[v])}
+     const i=document.createElement('i');if(cn)i.appendChild(cn);
+     const t2=document.createElement('span');t2.textContent=ttl;
+     a.append(b,i,t2);if(lg||sp.classList.contains('lgonly')){const l=document.createElement('em');l.textContent='L';l.title='Legends';a.appendChild(l)}});
+    ix.sort((x,y)=>x.dataset.o-y.dataset.o);dd.textContent='';ix.forEach(x=>dd.appendChild(x));
+    if(!groups[L]){groups[L]=[];order.push(L)}groups[L].push(div)});
+   dl.textContent='';
+   order.sort((a,b)=>a==='#'?-1:b==='#'?1:a.localeCompare(b));
+   const nav=head.querySelector('.rxa');
+   order.forEach(L=>{const g=document.createElement('div');g.className='rxg';g.id=id+'-'+(L==='#'?'0':L.toLowerCase());
+    const h=document.createElement('div');h.className='rxl';h.textContent=L;g.appendChild(h);
+    const box=document.createElement('div');box.className='rxb';groups[L].forEach(e=>box.appendChild(e));g.appendChild(box);dl.appendChild(g);
+    const a=document.createElement('a');a.href='#'+g.id;a.textContent=L;a.addEventListener('click',ev=>{ev.preventDefault();g.scrollIntoView({behavior:'smooth',block:'start'})});nav.appendChild(a)});
+   const inp=head.querySelector('input'),cnt=head.querySelector('.rxc');
+   const upd=()=>{const q=norm(inp.value.trim());let n=0;dl.querySelectorAll('.rxg').forEach(g=>{let gv=0;g.querySelectorAll('.rxe').forEach(e=>{const ok=!q||e.dataset.n.includes(q);e.hidden=!ok;if(ok&&e.querySelector('dd .ix:not(.lgonly)')||ok&&document.body.classList.contains('lg')){gv++;n++}});g.hidden=!gv;const a=nav.querySelector('a[href="#'+g.id+'"]');if(a)a.classList.toggle('off',!gv)});cnt.textContent=n.toLocaleString('it-IT')+' voci'};
+   inp.addEventListener('input',upd);new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});upd()});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(build,0));else setTimeout(build,0);
 })();
 </script>
 </body>
