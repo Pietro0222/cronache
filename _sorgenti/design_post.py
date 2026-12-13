@@ -116,6 +116,7 @@ CSS=r'''
 @media (max-width:699px){.lgp{margin-left:0!important;padding:40px 14px 12px!important}.lgp:before{left:14px}.lgp:after{left:44px}}
 /* righe Data, Luogo e Lettura tolte (la data è nella linea del tempo, i luoghi sulla mappa); restano nel codice perché DATE le legge */
 .meta2{display:none!important}
+.cr .map{border-bottom-width:1px!important;border-bottom-style:solid!important;border-bottom-color:rgba(111,217,255,.24)!important}
 /* linea del tempo nell'intestazione: pulsanti come quelli della Timeline Canonica di cambusadelfalcon.it
    (riquadri arrotondati colorati dall'era, riempimento che avanza, era corrente con bordo luminoso) */
 .tline{margin-top:30px;max-width:660px}
