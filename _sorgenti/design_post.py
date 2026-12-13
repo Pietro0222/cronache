@@ -111,9 +111,68 @@ CSS=r'''
 .lgp{position:relative;margin:26px 0 22px -16px!important;padding:42px 20px 14px 20px!important;border:1px solid color-mix(in srgb,var(--lg) 25%,transparent)!important;border-left:2px solid var(--lg)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);background:linear-gradient(90deg,color-mix(in srgb,var(--lg) 11%,transparent),transparent 60%);color:var(--ink)!important}
 .lgp:before{content:"L";position:absolute;left:20px;top:11px;width:22px;height:22px;display:grid;place-items:center;font:800 13px 'Saira Condensed',var(--f-d);color:#0b1a12;background:var(--lg);border-radius:4px}
 .lgp:after{content:"LEGENDS";position:absolute;left:50px;top:15px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.2em;color:var(--lg)}
-.lgi{color:inherit!important;background:color-mix(in srgb,var(--lg) 14%,transparent);border-radius:5px;padding:2px 5px;margin-left:.3em}
+.lgi{color:inherit!important;background:color-mix(in srgb,var(--lg) 14%,transparent);border-radius:5px;padding:2px 5px}
+.lgi.lb{margin-left:.3em}.lgi.la{margin-right:.3em}
 .lgi:before{content:"L";display:inline-block;margin-right:6px;width:14px;height:14px;line-height:14px;text-align:center;font:800 9px 'Saira Condensed',var(--f-d);color:#0b1a12;background:var(--lg);border-radius:3px;vertical-align:2px}
 @media (max-width:699px){.lgp{margin-left:0!important;padding:40px 14px 12px!important}.lgp:before{left:14px}.lgp:after{left:44px}}
+/* 1. caratteri armonizzati: Saira Condensed per sommario ed etichette; capitolo attivo nel colore del volume */
+.toc h3,.toc summary,.toc .sec a,.toc li a,.toc a,.view .k,.lab,.crumb,.crumb *,.home,.lgbtn,.tline .lab,.cap2 .lb{font-family:'Saira Condensed',var(--f-d)!important}
+.toc h3{font-weight:800!important;font-size:12px!important;letter-spacing:.2em!important}
+.toc details.vol>summary{font-weight:700!important;font-size:15px!important;letter-spacing:.06em!important;text-transform:uppercase}
+.toc details.part>summary{font-weight:700!important;font-size:13px!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--ink-dim)}
+.toc .sec a{font-weight:600!important;font-size:14px!important;letter-spacing:.04em!important}
+.toc li a{font-size:15px!important;font-weight:500!important;letter-spacing:.02em!important}
+.toc li a data{font-weight:800;color:var(--c)}
+.toc li a[aria-current]{color:#fff!important;background:color-mix(in srgb,var(--c) 18%,transparent)!important;box-shadow:inset 2px 0 0 var(--c)!important;border-color:transparent!important}
+.view .k{font-weight:700!important;font-size:13px!important;letter-spacing:.18em!important}
+.lab{font-weight:700!important;font-size:12px!important;letter-spacing:.18em!important}
+/* 2. «In questo capitolo» come scheda d'archivio */
+.cidx{position:relative;margin-top:22px;padding:14px 18px 10px;border:1px solid color-mix(in srgb,var(--era) 35%,transparent);border-left:2px solid var(--era);background:linear-gradient(90deg,color-mix(in srgb,var(--era) 10%,transparent),transparent 70%);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.cidx .lab{display:flex;justify-content:space-between;gap:10px;font:800 11px 'Saira Condensed',var(--f-d)!important;letter-spacing:.18em!important;color:var(--era)!important;text-transform:uppercase;padding-bottom:8px;margin-bottom:4px;border-bottom:1px dashed color-mix(in srgb,var(--era) 30%,transparent)}
+
+.cidx ol li{border:0!important}
+.cidx ol li a{font:500 16px var(--f-r)!important;padding:7px 0!important;border-bottom:1px solid rgba(148,178,206,.08)!important}
+.cidx ol li:last-child a{border-bottom:0!important}
+.cidx ol li a i{display:inline-grid!important;place-items:center;flex:none;width:24px;height:20px;margin-right:12px;font:800 12px 'Saira Condensed',var(--f-d)!important;font-style:normal;color:#06101e!important;background:var(--era);border-radius:3px}
+
+/* 4. registro delle fonti */
+.oob{position:relative;padding:44px 22px 18px!important;border:1px solid color-mix(in srgb,var(--era) 35%,transparent)!important;border-left:2px solid var(--era)!important;background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--era) 4%,transparent) 23px 24px),linear-gradient(180deg,color-mix(in srgb,var(--era) 10%,transparent),transparent)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.oob>.k{position:absolute!important;left:0;top:0;margin:0!important;padding:6px 26px 5px 14px!important;font:800 11px 'Saira Condensed',var(--f-d)!important;letter-spacing:.18em!important;color:#06101e!important;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%);text-transform:uppercase}
+.oob>.k:after{content:" · Registro delle fonti"}
+.oob h3{font:800 12px 'Saira Condensed',var(--f-d)!important;letter-spacing:.18em!important;text-transform:uppercase;color:var(--era)!important;padding-bottom:7px;border-bottom:1px dashed color-mix(in srgb,var(--era) 30%,transparent);margin:16px 0 10px!important}
+.oob .watch li{display:flex;align-items:center;gap:10px}
+.oob .watch li:before{content:"C";display:grid;place-items:center;width:18px;height:18px;flex:none;font:800 11px 'Saira Condensed',var(--f-d);color:#06101e;background:var(--era);border-radius:4px}
+.oob .watch li.lgonly:before{content:"L";background:var(--lg)}
+.oob .src,.oob .watch li,.oob .watch a,.oob .lgsrc{font-family:var(--f-r)!important}.oob .src{font-size:13.5px!important;color:#9fb0c3!important}.oob .watch a{font-size:15px!important}
+/* 5. note d'archivio */
+#notepop{border:1px solid color-mix(in srgb,var(--era) 45%,transparent)!important;border-left:2px solid var(--era)!important;border-radius:0!important;background:linear-gradient(90deg,color-mix(in srgb,var(--era) 14%,#060b14),#060b14 70%)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:34px 40px 14px 16px!important}
+#notepop:before{content:"Nota d'archivio";position:absolute;left:16px;top:11px;font:800 10.5px 'Saira Condensed',var(--f-d);letter-spacing:.18em;text-transform:uppercase;color:var(--era)}
+#notepop b{display:block;font:700 18px 'Saira Condensed',var(--f-d)!important;text-transform:uppercase;letter-spacing:.03em;color:#fff;margin-bottom:4px}
+/* 7. ricerca nell'archivio */
+.sx{display:flex;align-items:center;gap:8px;width:280px;height:34px;padding:0 10px;margin-left:auto;margin-right:12px;border:1px solid rgba(111,217,255,.28);background:rgba(10,16,27,.85);color:#7f92a6;cursor:text;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);font:500 14px var(--f-r)}
+.sx span{flex:1;text-align:left}.sx kbd{font:700 10.5px 'Saira Condensed',var(--f-d);letter-spacing:.1em;color:#7f92a6;border:1px solid rgba(111,217,255,.25);padding:1px 5px;border-radius:3px}
+.sx svg,.sxb svg{flex:none}
+.sxb{display:none;width:36px;height:36px;place-items:center;border:1px solid rgba(111,217,255,.3);background:none;cursor:pointer;padding:0}
+#sxr{display:none;position:fixed;z-index:90;top:54px;right:150px;width:480px;max-height:min(70vh,640px);overflow:auto;border:1px solid rgba(111,217,255,.3);border-left:2px solid #6fd9ff;background:#060b14;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:10px 0 12px}
+#sxr.on{display:block}
+#sxr input{display:block;width:calc(100% - 28px);margin:0 14px 6px;padding:9px 11px;border:1px solid rgba(111,217,255,.4);background:#0a111c;color:#fff;font:500 16px var(--f-r);outline:none;border-radius:0}
+#sxr h4{margin:12px 14px 4px;font:800 10.5px 'Saira Condensed',var(--f-d);letter-spacing:.18em;text-transform:uppercase;color:#6fd9ff}
+#sxr a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 14px;text-decoration:none}
+#sxr a b{font:500 15px var(--f-r);color:#e2eaf4}#sxr mark{background:rgba(111,217,255,.22);color:#fff;border-radius:2px}
+#sxr a em{font:600 12px 'Saira Condensed',var(--f-d);color:#7f92a6;font-style:normal;letter-spacing:.06em;white-space:nowrap}
+#sxr a small{grid-column:1/-1;font:400 13px/1.45 var(--f-r);color:#8B9EB2}
+#sxr a.on,#sxr a:hover{background:color-mix(in srgb,#3B6FE0 18%,transparent);box-shadow:inset 3px 0 0 #3B6FE0}
+#sxr .no{margin:10px 14px;font:400 14px var(--f-r);color:#8B9EB2}
+#sxr .ft{margin:8px 14px 0;padding-top:8px;border-top:1px dashed rgba(111,217,255,.2);font:600 11px 'Saira Condensed',var(--f-d);letter-spacing:.12em;color:#6f8399;text-transform:uppercase}
+@media (max-width:1279px){header.top{grid-template-columns:auto auto minmax(0,1fr) auto auto!important;column-gap:10px!important}header.top>*{grid-row:1!important}header.top .menu{grid-column:1!important}header.top .home{grid-column:2!important}header.top .brand{grid-column:3!important}.sx{display:none!important}.sxb{display:grid;grid-column:4!important}header.top .lgbtn{grid-column:5!important}#sxr{left:0;right:0;width:auto;top:var(--hh,56px);bottom:0;max-height:none;border-left:0;border-right:0}#sxr .ft{display:none}}
+@media (max-width:699px){header.top .brand{font-size:12px!important;letter-spacing:.06em!important}header.top{column-gap:8px!important;padding-left:14px!important;padding-right:14px!important}}
+@media (max-width:1023px){header.top{grid-template-columns:auto minmax(0,1fr) auto auto!important}header.top .brand{grid-column:2!important}.sxb{grid-column:3!important}header.top .lgbtn{grid-column:4!important}}
+/* 9. riprendi la lettura */
+.resume{display:none;margin:26px auto 0;max-width:640px;text-align:left;padding:12px 18px;text-decoration:none;border:1px solid color-mix(in srgb,var(--c,#6fd9ff) 40%,transparent);border-left:2px solid var(--c,#6fd9ff);background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 12%,transparent),transparent 70%);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.resume.on{display:block}
+.resume i{display:block;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.18em;text-transform:uppercase;color:var(--c,#6fd9ff);font-style:normal}
+.resume b{display:block;margin-top:4px;font:700 20px 'Saira Condensed',var(--f-d);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.resume:hover{box-shadow:0 0 10px color-mix(in srgb,var(--c,#6fd9ff) 45%,transparent)}
 /* righe Data, Luogo e Lettura tolte (la data è nella linea del tempo, i luoghi sulla mappa); restano nel codice perché DATE le legge */
 .meta2{display:none!important}
 .cr .map{border-bottom-width:1px!important;border-bottom-style:solid!important;border-bottom-color:rgba(111,217,255,.24)!important}
@@ -205,6 +264,11 @@ JS=r'''
  document.querySelectorAll('.tline').forEach(t=>{const sg=[...t.querySelectorAll('.tl-s')];const k=sg.findIndex(a=>a.classList.contains('on'));const m=t.querySelector('.tl-m');const p=m?parseFloat(m.style.left)||50:50;
   sg.forEach((a,i)=>{a.style.setProperty('--fp',i<k?1:i===k?(p/100).toFixed(3):0);a.classList.toggle('done',i<k)})});
 
+ /* frasi Legends: spazio prima solo se c'è testo prima, spazio dopo solo se c'è testo dopo */
+ document.querySelectorAll('.lgi').forEach(e=>{const fw=n=>{while(n&&n.nodeType!==3)n=n.firstChild;return n},lw=n=>{while(n&&n.nodeType!==3)n=n.lastChild;return n};
+  let a=fw(e.firstChild);if(a&&/^\s/.test(a.textContent)){a.textContent=a.textContent.replace(/^\s+/,'');e.before(' ')}
+  let z=lw(e.lastChild);if(z&&/\s$/.test(z.textContent)){z.textContent=z.textContent.replace(/\s+$/,'');e.after(' ')}});
+ document.querySelectorAll('.lgi').forEach(e=>{const t=(n,d)=>{while(n){if((n.textContent||'').trim())return true;n=n[d]}return false};if(t(e.previousSibling,'previousSibling'))e.classList.add('lb');if(t(e.nextSibling,'nextSibling'))e.classList.add('la')});
  /* pagina di volume: nastro delle parti e linea del tempo verticale con la data di ogni capitolo */
  const DATE={};document.querySelectorAll('section.view').forEach(sec=>{const dd=sec.querySelector('.meta2 dd');if(dd)DATE[sec.id.slice(2)]=dd.textContent.trim()});
  const volFix=()=>{const v=document.getElementById('v-volume');if(!v)return;const ps=v.querySelector('.parts');if(!ps||ps.classList.contains('vt'))return;
@@ -303,6 +367,19 @@ s=s.replace('</head>','<style id="d2">'+CSS+'</style>\n</head>',1)
 import json as _j
 _jb=s.index('const PL={');_bl=s[_jb:s.index('};',_jb)]
 _plc={(a or b):[n,float(x),float(y)] for a,b,n,x,y in re.findall(r"(?:'([a-z0-9-]+)'|\b([a-z][a-z0-9]*)):\[\"([^\"]+)\",(-?[\d.]+),(-?[\d.]+)",_bl)}
-k=s.rindex('</body>');s=s[:k]+'<script id="d2js">const PLC='+_j.dumps(_plc,ensure_ascii=False)+';'+JS+'</script>\n'+s[k:]
+_ni=s.index('const NOTE=');_ne=s.index('\n};',_ni)
+_nidx=[]
+for _ch,_body in re.findall(r"'([a-z0-9-]+)':\{(.*?)\}(?=,\s*\n|\s*$)",s[_ni:_ne],re.S):
+    for _nm,_df in re.findall(r'"[^"]+":\s*\["((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\]',_body):
+        _nidx.append([_nm,_df,_ch])
+_seen=set();_NI=[]
+for n in _nidx:
+    if n[0] in _seen: continue
+    _seen.add(n[0]);_NI.append(n)
+_CT={}
+for _id,_t in re.findall(r'<section class="view[^"]*" id="v-([^"]+)"[^>]*>.*?<h1>(.*?)</h1>',s,re.S): _CT[_id]=re.sub('<[^>]+>','',_t)
+for n in _NI: n.append(_CT.get(n[2],''))
+JS2=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'design_js2.txt')).read()
+k=s.rindex('</body>');s=s[:k]+'<script id="d2js">const PLC='+_j.dumps(_plc,ensure_ascii=False)+';const NIDX='+_j.dumps(_NI,ensure_ascii=False)+';'+JS+JS2+'</script>\n'+s[k:]
 s=s.replace('family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap','family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Condensed:wght@600;700;800&display=swap') if 'Chakra+Petch' not in s else s
 open(F,'w').write(s);print('grafica 2 applicata')
