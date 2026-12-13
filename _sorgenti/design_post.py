@@ -1,0 +1,307 @@
+# Grafica rinnovata di Cronache della Galassia (Pietro, 13 dicembre 2026): stesso archivio olografico, più leggibile e d'impatto.
+# Si applica alla fine, dopo ritocchi_post.py: python3 design_post.py [index]
+import sys,re
+F=sys.argv[1] if len(sys.argv)>1 else '/home/claude/cronache/index.html'
+s=open(F).read()
+s=re.sub(r'<style id="d2">.*?</style>\n?','',s,flags=re.S);s=re.sub(r'<script id="d2js">.*?</script>\n?','',s,flags=re.S)
+CSS=r'''
+:root{--f-r:'Chakra Petch','IBM Plex Sans',system-ui,sans-serif}
+.body p,.cl .pres,.lead,.nfb p,.lgb p,.box p,.front p.d,.vc .s{font-family:var(--f-r)}
+.body p{line-height:1.8;font-size:17.5px;max-width:60ch}
+/* barra in alto: pulsanti su una riga */
+.home,.lgbtn{white-space:nowrap;display:inline-flex;align-items:center}
+.lgbtn{flex:none}
+.brand{white-space:nowrap;flex:none}
+.crumb{display:block!important;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.crumb span{display:inline}
+@media (max-width:1279px){.crumb{display:none!important}}
+/* carta dell'intestazione: punti dimezzati, nomi più piccoli del 20% */
+.map svg a .pin{r:2.3}
+.map svg a:hover .pin{r:3.5}
+.map svg a text{font-size:10.4px!important;stroke-width:3.5px!important}
+/* frontespizio: volumi in griglia 3x3 da tablet in su */
+@media (min-width:700px){.vols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* GRAFICA 2 — stesso archivio olografico; ritocchi di navigazione e leggibilità (Pietro, 13 dicembre 2026). */
+#prog{position:fixed;left:0;top:0;height:2px;width:0;z-index:30;background:var(--era,#6fd9ff);box-shadow:0 0 10px var(--era,#6fd9ff);transition:width .1s linear}
+.toc .vol:not([open])>summary{color:var(--ink-dim)}
+.toc .vol[open]{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.body h3{font:600 18px/1.3 var(--f-d);color:#eafaff;margin:30px 0 10px}
+.pager a{padding:16px 18px;background:rgba(6,18,28,.55)}
+.pager b{font:600 17px/1.3 var(--f-d)}
+@media (max-width:900px){
+  .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+  .menu{font:0/0 a;width:40px;height:36px;padding:0;position:relative;border:1px solid var(--line)}
+  .menu:before{content:"";position:absolute;left:11px;right:11px;top:12px;height:2px;background:var(--ink);box-shadow:0 5px var(--ink),0 10px var(--ink)}
+  .brand{font-size:14px;letter-spacing:.08em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lgbtn{margin-left:0;padding:7px 9px}
+}
+@media (max-width:560px){.lgbtn{font-size:0;gap:0;padding:0;width:48px;height:36px;justify-content:center;overflow:visible}.lgbtn:before{flex:none}}
+/* DISPOSIZIONE PER DISPOSITIVO (Pietro, 13 dicembre 2026)
+   pc >=1280: sommario fisso, testo, note a margine · tablet orizzontale 1024-1279: sommario a scomparsa, note a margine
+   tablet verticale 700-1023: sommario a scomparsa, intestazione su due colonne, note a richiesta · telefono <700: una colonna, note a richiesta */
+@media (max-width:1279px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);z-index:40;background:#040a12;transform:translateX(-102%);transition:transform .25s;height:auto;padding-top:70px}
+  body.open nav.toc{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.6)}
+  body.open .shell{z-index:41}
+  body.open main{opacity:.45;transition:opacity .2s}
+  .top{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px;z-index:45;align-items:center}
+  .brand{white-space:nowrap}
+  .menu{display:inline-block;font:0/0 a;width:40px;height:36px;padding:0;position:relative;border:1px solid var(--line)}
+  .menu:before{content:"";position:absolute;left:11px;right:11px;top:12px;height:2px;background:var(--ink);box-shadow:0 5px var(--ink),0 10px var(--ink)}
+  .crumb{display:flex;min-width:0;overflow:hidden;white-space:nowrap;flex-wrap:nowrap}
+  .lgbtn{margin-left:0}
+  main{padding:34px clamp(20px,4vw,56px) 80px}
+  .chap{max-width:none}
+}
+@media (max-width:1023px){
+  .home{display:none}
+  .top{grid-template-columns:auto minmax(0,1fr) auto}
+  .brand{text-align:center}
+  .chead{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px}
+  .cr .map,.cr .meta2{max-width:none;width:100%}
+}
+@media (max-width:699px){
+  .chead{grid-template-columns:minmax(0,1fr);gap:22px}
+  .cr{max-width:460px;width:100%;margin:0 auto}
+  .cr .map{max-width:none;margin:0}
+  .chead h1{font-size:clamp(32px,9vw,44px)}
+  .cl .pres{font-size:17px}
+  .body p{font-size:17px;line-height:1.75}
+  .pager{grid-template-columns:1fr}
+  .vols{grid-template-columns:1fr}
+}
+/* nota a richiesta (tablet verticale e telefono) */
+#notepop{position:fixed;left:50%;bottom:16px;transform:translate(-50%,calc(100% + 30px));width:min(560px,calc(100vw - 24px));z-index:50;padding:16px 46px 18px 18px;background:#06121c;border:1px solid var(--line);border-left:3px solid var(--era,#6fd9ff);box-shadow:0 18px 50px rgba(0,0,0,.6);font:15px/1.55 var(--f-t);color:var(--ink);transition:transform .22s ease}
+#notepop.on{transform:translate(-50%,0)}
+#notepop b{display:block;font:600 16px/1.3 var(--f-d);color:#eafaff;margin-bottom:4px}
+#notepop button{position:absolute;right:8px;top:8px;width:32px;height:32px;font:400 22px/1 var(--f-d);color:var(--ink-dim)}
+/* note: sempre a richiesta, nessuna colonna a lato; i termini spiegati si riconoscono dal colore, senza sottolineatura */
+.body{padding-right:0}
+.body .note{display:none!important}
+.nm,.nm:hover{border-bottom:0!important;text-decoration:none!important;cursor:pointer;color:#f2fbff;font-weight:500;padding-bottom:1px;background:linear-gradient(color-mix(in srgb,var(--era) 55%,transparent),color-mix(in srgb,var(--era) 55%,transparent)) bottom/100% 1px no-repeat;box-shadow:0 6px 6px -7px color-mix(in srgb,var(--era) 60%,transparent);transition:box-shadow .2s,background-color .2s}
+.nm:hover,.nm.act{background-image:linear-gradient(var(--era),var(--era));box-shadow:0 7px 8px -7px var(--era)}
+@media (min-width:1024px){
+  #notepop{position:absolute;left:0;bottom:auto;top:0;transform:none;width:320px;opacity:0;visibility:hidden;transition:opacity .15s;padding:14px 40px 14px 16px;font-size:14px}
+  #notepop.on{transform:none;opacity:1;visibility:visible}
+}
+/* pagina di volume: fascicoli dell'Archivio Storico Galattico, uno per parte */
+#v-volume .vband,#v-volume .parts.vt{display:none!important}
+.dz{--l:color-mix(in srgb,var(--era) 40%,transparent);margin:30px 0 0;max-width:1060px}
+.dz .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 10px;margin-bottom:22px;border-bottom:1px solid var(--l);font:700 11.5px 'Saira Condensed',var(--f-d);letter-spacing:.16em;color:color-mix(in srgb,var(--era) 70%,#cfe);text-transform:uppercase}
+.dz .hd u{text-decoration:none;font:400 12px 'AurebeshCanon',sans-serif;letter-spacing:.08em;opacity:.55;white-space:nowrap}
+.dz .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
+.dz .w{position:relative;margin-top:14px;display:flex;flex-direction:column}
+.dz .w .tab{position:absolute;left:0;top:-24px;z-index:2;padding:5px 22px 4px 12px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:#06101e;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)}
+.dz a{position:relative;display:flex;flex-direction:column;flex:1;padding:18px 20px 16px;text-decoration:none;color:inherit;border:1px solid var(--l);
+ background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--era) 5%,transparent) 23px 24px),linear-gradient(180deg,color-mix(in srgb,var(--era) 13%,transparent),color-mix(in srgb,var(--era) 3%,transparent));
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);transition:border-color .2s,box-shadow .25s,filter .25s}
+.dz a .cd{display:flex;justify-content:space-between;gap:8px;font:600 10.5px 'Saira Condensed',var(--f-d);letter-spacing:.14em;color:#6f8399;text-transform:uppercase;padding-bottom:9px;margin-bottom:12px;border-bottom:1px dashed color-mix(in srgb,var(--era) 30%,transparent)}
+.dz a .cd b{color:var(--era);font-weight:700}
+.dz .t{font:700 23px/1.1 'Saira Condensed',var(--f-d);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.dz .au{font:400 11px 'AurebeshCanon',sans-serif;text-transform:uppercase;color:var(--era);opacity:.5;margin:5px 0 8px;letter-spacing:.05em;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.dz .s{font:600 13px 'Saira Condensed',var(--f-d);color:#8B9EB2;letter-spacing:.06em}
+.dz p{margin:10px 0 14px;font:400 14px/1.6 var(--f-r,'Chakra Petch');color:#C9D6E5;max-width:none}
+.dz .go{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--era) 18%,transparent);font:700 11.5px 'Saira Condensed',var(--f-d);letter-spacing:.14em;color:var(--era);text-transform:uppercase}
+.dz .go i{font-style:normal;font-weight:600;color:#6f8399;letter-spacing:.1em}
+.dz a:hover,.dz a:focus-visible{border-color:color-mix(in srgb,var(--era) 88%,#fff 12%);box-shadow:inset 0 0 14px color-mix(in srgb,var(--era) 18%,transparent);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--era) 45%,transparent));outline:none}
+@media (max-width:1100px){.dz .gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:699px){.dz .gr{grid-template-columns:1fr}.dz .hd u{display:none}}
+/* Legends: paragrafi in riquadro con intestazione «L · LEGENDS» e riga laterale; frasi evidenziate con bollo L */
+.lgp{position:relative;margin:26px 0 22px -16px!important;padding:42px 20px 14px 20px!important;border:1px solid color-mix(in srgb,var(--lg) 25%,transparent)!important;border-left:2px solid var(--lg)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);background:linear-gradient(90deg,color-mix(in srgb,var(--lg) 11%,transparent),transparent 60%);color:var(--ink)!important}
+.lgp:before{content:"L";position:absolute;left:20px;top:11px;width:22px;height:22px;display:grid;place-items:center;font:800 13px 'Saira Condensed',var(--f-d);color:#0b1a12;background:var(--lg);border-radius:4px}
+.lgp:after{content:"LEGENDS";position:absolute;left:50px;top:15px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.2em;color:var(--lg)}
+.lgi{color:inherit!important;background:color-mix(in srgb,var(--lg) 14%,transparent);border-radius:5px;padding:2px 5px;margin-left:.3em}
+.lgi:before{content:"L";display:inline-block;margin-right:6px;width:14px;height:14px;line-height:14px;text-align:center;font:800 9px 'Saira Condensed',var(--f-d);color:#0b1a12;background:var(--lg);border-radius:3px;vertical-align:2px}
+@media (max-width:699px){.lgp{margin-left:0!important;padding:40px 14px 12px!important}.lgp:before{left:14px}.lgp:after{left:44px}}
+/* righe Data, Luogo e Lettura tolte (la data è nella linea del tempo, i luoghi sulla mappa); restano nel codice perché DATE le legge */
+.meta2{display:none!important}
+/* linea del tempo nell'intestazione: pulsanti come quelli della Timeline Canonica di cambusadelfalcon.it
+   (riquadri arrotondati colorati dall'era, riempimento che avanza, era corrente con bordo luminoso) */
+.tline{margin-top:30px;max-width:660px}
+.tline .lab{margin-bottom:12px}
+.tl-bar{gap:5px;height:auto;align-items:stretch;padding:0}
+.tl-s{position:relative;flex:1 1 0;min-width:0;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:skewX(-16deg);
+  border-radius:4px;border:1px solid color-mix(in srgb,var(--c) 26%,transparent);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 4%,transparent));
+  overflow:hidden;isolation:isolate;box-shadow:none;transition:border-color .2s ease,box-shadow .25s ease,transform .22s cubic-bezier(.3,.8,.3,1)}
+.tl-s i{position:absolute;z-index:0;inset:1px;width:auto;height:auto;border-radius:3px;opacity:1;box-shadow:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 17%,transparent));
+  transform:scaleX(calc(var(--fp,0)));transform-origin:left center}
+.tl-s b{position:relative;z-index:1;margin:0;transform:skewX(16deg);font:800 13px/1 'Saira Condensed',var(--f-d);letter-spacing:.04em;color:color-mix(in srgb,var(--c) 65%,#E2EAF4 35%);text-shadow:none}
+.tl-s:after{content:none;display:none;position:relative;z-index:1;width:60%;height:2px;border-radius:2px;background:var(--c);opacity:.55}
+.tl-s.done{border-color:color-mix(in srgb,var(--c) 62%,#DCE7F4 8%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 17%,transparent),0 0 8px color-mix(in srgb,var(--c) 13%,transparent)}
+.tl-s.on{border-color:color-mix(in srgb,var(--c) 88%,#fff 12%);background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 4%,transparent));
+  box-shadow:0 0 10px color-mix(in srgb,var(--c) 54%,transparent),0 0 22px color-mix(in srgb,var(--c) 24%,transparent),inset 0 0 10px color-mix(in srgb,var(--c) 14%,transparent)}
+.tl-s.on b{color:#fff;font-size:14px}
+
+@media (hover:hover){.tl-s:hover{transform:skewX(-16deg) scale(1.06);z-index:2;border-color:color-mix(in srgb,var(--c) 62%,transparent)}.tl-s:hover b{color:#fff;text-shadow:0 0 12px var(--c)}}
+.tl-m{display:none}
+.tl-cap a{color:var(--era);text-decoration:none}
+/* CARTA CHE SEGUE LA LETTURA (solo pc, da 1280 px): la carta dell'intestazione resta fissa a destra per tutto il capitolo
+   e mostra i nomi dei luoghi del paragrafo in lettura; legenda e dati si ritirano quando si entra nel testo */
+@media (min-width:1280px){
+  .chap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,34%,400px);column-gap:44px}
+  .chead{display:contents}
+  .chead>.cl{grid-column:1;grid-row:1;padding-bottom:34px;border-bottom:1px solid var(--line)}
+  .chead>.cr{grid-column:2;grid-row:1 / span 2;align-self:start;position:sticky;top:72px;max-width:none;max-height:calc(100vh - 84px);overflow-y:auto;scrollbar-width:thin}
+  .chap>.body{grid-column:1;grid-row:2;padding-right:0}
+  .cr .map svg a{display:none}
+  .cr .rp circle{fill:var(--era);stroke:#03070d;stroke-width:1.2}
+  .cr .rp text{fill:#eafaff;font:600 12px var(--f-d);letter-spacing:.02em;paint-order:stroke;stroke:#03070d;stroke-width:4px}
+  .cr .rd circle{fill:#d9f3ff;opacity:.4}
+  .cr .rp circle.old{fill:color-mix(in srgb,var(--era) 55%,#8aa3b2);opacity:.8}
+  .cr .rp text.old{fill:#9fb7c4;font-size:10.4px}
+  .cr .cap2 .pv{display:block;margin-top:6px;font:12.5px/1.4 var(--f-t);letter-spacing:0;text-transform:none;color:var(--ink-dim)}
+  .cr .cap2{padding:10px 14px 12px;border-top:1px solid var(--line);font:500 11px/1.4 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+  .cr .cap2 b{display:block;margin-top:4px;font:600 15px/1.35 var(--f-d);letter-spacing:.02em;text-transform:none;color:var(--ink)}
+  .cr .map .leg,.cr .meta2{transition:opacity .2s}
+  .pl.hot{color:#eafaff;text-shadow:0 0 8px var(--holo)}
+}
+@media (max-width:1279px){.cr .cap2,.cr .map svg .rp,.cr .map svg .rd{display:none}}
+/* PAGINA DI VOLUME: nastro obliquo delle parti in alto (largo quanto i capitoli) e sotto le parti come tappe di una linea del tempo verticale */
+.vband{display:flex;gap:8px;margin:34px 0 8px;max-width:960px;padding:0 10px}
+.vband a{flex:var(--w) 1 0;min-width:0;padding:10px 12px 10px;text-decoration:none;border-radius:4px;transform:skewX(-16deg);border:1px solid color-mix(in srgb,var(--era) 26%,transparent);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--era) 15%,transparent),color-mix(in srgb,var(--era) 4%,transparent));display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;transition:border-color .2s,box-shadow .25s,transform .22s}
+.vband a>*{transform:skewX(16deg)}
+.vband a b{font:800 12px/1 'Saira Condensed',var(--f-d);letter-spacing:.06em;text-transform:uppercase;color:var(--era)}
+.vband a span{font:700 12.5px/1.25 'Saira Condensed',var(--f-d);text-transform:uppercase;letter-spacing:.02em;color:color-mix(in srgb,var(--era) 65%,#E2EAF4 35%);white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vband a:after{display:none;content:"";width:50%;height:2px;border-radius:2px;background:var(--era);opacity:.55}
+.vband a:hover,.vband a.on{transform:skewX(-16deg) scale(1.04);border-color:color-mix(in srgb,var(--era) 88%,#fff 12%);box-shadow:0 0 10px color-mix(in srgb,var(--era) 54%,transparent),0 0 22px color-mix(in srgb,var(--era) 24%,transparent)}
+.vband a:hover span,.vband a.on span{color:#fff}
+.parts.vt{position:relative;display:block;max-width:960px;margin-top:30px;padding-left:150px}
+.parts.vt:before{content:"";position:absolute;left:129px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--era),color-mix(in srgb,var(--era) 25%,transparent))}
+.parts.vt .pt{position:relative;clip-path:none;background:none;border:0;padding:0 0 30px;scroll-margin-top:90px}
+.parts.vt .pt:before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;transform:rotate(45deg);background:#03070d;border:2px solid var(--era);box-shadow:0 0 6px color-mix(in srgb,var(--era) 70%,transparent)}
+.parts.vt .pt .span{position:absolute;left:-150px;top:3px;width:104px;margin:0;text-align:right;font:500 12px/1.35 var(--f-m);color:var(--ink-dim)}
+.parts.vt .pt h2{font:600 19px/1.25 var(--f-d);letter-spacing:.03em}
+.parts.vt .pt h2 small{display:inline;margin:0 10px 0 0;font:500 11px var(--f-m);letter-spacing:.14em;color:var(--era)}
+.parts.vt .pt ol{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);max-width:620px;gap:0;background:none;border:0}
+.parts.vt .pt li{background:none;padding:6px 0;border-bottom:1px solid rgba(111,217,255,.1);gap:10px}
+.parts.vt .pt li i{width:1.8em;font:600 12.5px/1 var(--f-d)}
+.parts.vt .pt li a{color:var(--ink);font:500 15px/1.35 var(--f-r,var(--f-t))}
+.parts.vt .pt li a:hover{color:var(--holo);text-decoration:none}
+.parts.vt .pt li em{margin-left:auto;font:11.5px var(--f-m);color:var(--ink-dim);white-space:nowrap}
+.vtabs .parts.vt{padding-left:0}.vtabs .parts.vt:before{display:none}.vtabs .parts.vt .pt{display:none;border-left:2px solid var(--era);padding:2px 0 6px 18px}.vtabs .parts.vt .pt.on{display:block}
+.vtabs .parts.vt .pt:before{display:none}.vtabs .parts.vt .pt .span{position:static;width:auto;text-align:left;margin:4px 0 0}
+@media (max-width:899px){.vband{display:none}.parts.vt{padding-left:30px}.parts.vt:before{left:9px}.parts.vt .pt .span{position:static;width:auto;text-align:left;margin-bottom:4px}.parts.vt .pt:before{left:-27px}.parts.vt .pt ol{grid-template-columns:1fr}}
+
+'''
+JS=r'''
+(()=>{
+ /* barra di avanzamento della lettura */
+ const pr=document.createElement('div');pr.id='prog';document.body.appendChild(pr);
+ const upd=()=>{const v=document.querySelector('.view.on article.chap');if(!v){pr.style.width='0';return}
+  const r=v.getBoundingClientRect(),h=r.height-innerHeight;pr.style.width=(h>0?Math.min(1,Math.max(0,-r.top/h))*100:0)+'%';
+  pr.style.setProperty('--era',getComputedStyle(v.closest('section')).getPropertyValue('--era'))};
+ addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,60));
+ /* sommario: aperto solo il volume corrente */
+ const toc=()=>{const cur=document.querySelector('.toc a[aria-current]');const vols=document.querySelectorAll('.toc details.vol');
+  if(!cur){vols.forEach(d=>d.open=false);return}const mine=cur.closest('details.vol');vols.forEach(d=>{if(d!==mine)d.open=false});if(mine){mine.open=true;cur.scrollIntoView({block:'nearest'})}};
+ addEventListener('hashchange',()=>setTimeout(toc,30));setTimeout(toc,120);
+
+ /* riempimento della linea del tempo: ere passate piene, era corrente fino al capitolo */
+ document.querySelectorAll('.tline').forEach(t=>{const sg=[...t.querySelectorAll('.tl-s')];const k=sg.findIndex(a=>a.classList.contains('on'));const m=t.querySelector('.tl-m');const p=m?parseFloat(m.style.left)||50:50;
+  sg.forEach((a,i)=>{a.style.setProperty('--fp',i<k?1:i===k?(p/100).toFixed(3):0);a.classList.toggle('done',i<k)})});
+
+ /* pagina di volume: nastro delle parti e linea del tempo verticale con la data di ogni capitolo */
+ const DATE={};document.querySelectorAll('section.view').forEach(sec=>{const dd=sec.querySelector('.meta2 dd');if(dd)DATE[sec.id.slice(2)]=dd.textContent.trim()});
+ const volFix=()=>{const v=document.getElementById('v-volume');if(!v)return;const ps=v.querySelector('.parts');if(!ps||ps.classList.contains('vt'))return;
+  ps.classList.add('vt');const pts=[...ps.querySelectorAll('.pt')];
+  pts.forEach((p,i)=>{p.id='vpart-'+(i+1);p.querySelectorAll('li').forEach(li=>{const a=li.querySelector('a');if(!a||li.querySelector('em'))return;const d=DATE[(a.getAttribute('href')||'').slice(1)];if(d){const e=document.createElement('em');e.textContent=d;li.appendChild(e)}})});
+  const band=document.createElement('nav');band.className='vband';band.setAttribute('aria-label','Parti del volume');
+  band.innerHTML=pts.map((p,i)=>{const n=p.querySelectorAll('li').length||1;const sm=p.querySelector('h2 small');const t=p.querySelector('h2').textContent.replace(sm?sm.textContent:'','');return `<a href="#vpart-${i+1}" style="--w:${Math.max(4,n)}"><b>${sm?sm.textContent:''}</b><span>${t}</span></a>`}).join('');
+  band.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})});
+  ps.parentNode.insertBefore(band,ps);
+  const DOSS={"prologo": [["Prima di ogni cronaca: la Forza, i mondi che rese sacri e i popoli antichi nati e scomparsi molto prima della Repubblica, mentre i primi esploratori aprivano le vie fra le stelle.", "Gli Architetti plasmano interi sistemi, l'Impero Infinito dei Rakata domina la galassia per millenni e Xim il Despota sfida gli Hutt."]], "vecchia": [["Su Ahch-To nasce l'Ordine Jedi e su Ilum trova i cristalli delle sue spade: le fondamenta di un'istituzione che veglierà sulla galassia per venticinque millenni.", ""], ["Ventidue mondi si uniscono e nasce la Repubblica Galattica. Le grandi rotte la portano fuori dal Nucleo, e le guerre contro schiavisti e sette le insegnano a imporre la propria legge.", "Tion, Alsakan, i Cataclismi Hutt e le crociate di Pius Dea ne mettono alla prova la sopravvivenza."], ["Mandalore forgia i suoi guerrieri, nelle Regioni Ignote nasce l'Ascendenza Chiss e dallo scisma di un Jedi rinnegato nascono i Sith. Per millenni i due ordini si combatteranno.", "Revan, le Guerre Mandaloriane e la Purga dei Jedi portano l'Ordine sull'orlo della fine."], ["Su Naboo coloni umani e Gungan imparano a convivere, la Via Hydiana attraversa la galassia da un capo all'altro e i mondi di frontiera si riempiono di coloni e culti.", "Torna l'Impero Sith, Zakuul conquista entrambe le potenze e un millennio di Nuove Guerre Sith spinge la Repubblica verso il Nucleo."], ["I Mandaloriani saccheggiano il Tempio, Coruscant cade e viene ripresa, Darth Bane salva i Sith con la Regola dei Due. Poi cinque secoli di pace preparano l'Alta Repubblica.", ""]], "alta": [["Al suo apogeo la Repubblica guarda all'Orlo Esterno: esploratori, cercatori di rotte e i primi Jedi di frontiera, mentre su Eiram ed E'ronoh una guerra antica aspetta la pace.", ""], ["Nel 382 BBY un culto di Dalna trasforma la pace di Jedha in una battaglia e attira i Jedi nella Notte del Dolore. Dalle sue ceneri nasceranno i Nihil.", ""], ["I Nihil crescono come predoni ai margini della galassia grazie alle Vie della famiglia Ro, mentre la Cancelliera Soh sogna di unire la galassia con le Grandi Opere.", ""], ["Il Grande Disastro, la Fiera di Valo, la caduta di Starlight: in due anni Marchion Ro porta la guerra nel cuore della Repubblica e spezza la fiducia di un'epoca.", ""], ["Dieci settori chiusi dietro un muro di tempeste, i Jedi richiamati a Coruscant, una piaga antica che riaffiora. Fino alla battaglia di Eriadu, che chiude l'epoca dei Nihil.", ""], ["La Repubblica ricostruisce, ma ha perso lo slancio. L'Ordine si chiude nel Tempio, tace su quanto accaduto a Brendok, e nel Senato cresce chi vuole controllarlo.", ""]], "caduta": [["Un secolo di pace apparente: il Senato si inceppa nella burocrazia, i Jedi vegliano su una galassia che non li ascolta più, e nell'ombra Palpatine costruisce la sua carriera.", ""], ["Il blocco di Naboo porta i Sith allo scoperto dopo mille anni. Un ragazzo di Tatooine entra nel Tempio e un senatore diventa Cancelliere.", ""], ["Migliaia di sistemi lasciano la Repubblica sotto la guida di Dooku. Su Kamino si scopre un esercito di cloni, su Geonosis scoppia la guerra.", ""], ["Tre anni di guerra su mille fronti: i Jedi diventano generali, la Repubblica si militarizza e il Cancelliere accumula poteri d'emergenza.", ""], ["Grievous cade, il Cancelliere si rivela Sith, l'Ordine 66 stermina i Jedi. La Repubblica diventa Impero in una sola notte.", ""]], "impero": [["Nei giorni dopo l'Ordine 66 la Repubblica è diventata Impero. Vader impara a servire il suo maestro, pochi Jedi sopravvivono nascondendosi e la città dei cloni su Kamino viene cancellata.", ""], ["L'Imperatore mostra il prezzo della disobbedienza su Antar e Mon Cala. Mentre i futuri capi della ribellione cercano la loro strada, a Tantiss e nel progetto Stardust prendono forma i segreti del regime.", ""], ["Thrawn entra nella marina imperiale, su Ryloth si tenta di uccidere l'Imperatore, Vader si prende Mustafar. Un padawan sopravvissuto parte alla ricerca di un olocron con i nomi dei bambini sensibili alla Forza.", ""], ["Mentre Vader costruisce la sua fortezza su Mustafar, ai margini dell'Impero crescono i protagonisti di domani: Han Solo nei bassifondi di Corellia, Jyn Erso con Saw Gerrera, Kanan Jarrus su Gorse.", ""], ["L'Impero sembra eterno. Obi-Wan lascia Tatooine per salvare Leia, Cal Kestis cerca un rifugio per i perseguitati e il regime stringe la galassia con propaganda, leggi e paura.", ""], ["Su Ferrix un pianeta intero insorge al funerale di una donna, su Lothal un orfano si unisce a una piccola cellula ribelle. La resistenza all'Impero comincia dal basso.", ""], ["Le cellule ribelli si moltiplicano e l'Impero le insegue, da Lothal a Malachor. A sedici anni Leia scopre che i suoi genitori guidano la ribellione e decide di farne parte.", ""], ["Il massacro di Ghorman spinge Mon Mothma a denunciare l'Imperatore in Senato e a fuggire. Le cellule si uniscono nell'Alleanza Ribelle, e Thrawn ne scova una base ad Atollon.", ""], ["Lothal si libera, Luthen Rael cade e l'Alleanza scopre l'esistenza della Morte Nera. Su Scarif un gruppo di volontari ruba i progetti dell'arma e non torna indietro.", ""]], "ribellione": [["I progetti rubati arrivano su Tatooine e cambiano la vita di un ragazzo di campagna. Su Yavin trenta caccia distruggono l'arma che doveva rendere l'Impero invincibile.", ""], ["L'Alleanza abbandona Yavin e soccorre i superstiti di Alderaan, mentre l'Impero crea la Squadra Inferno per vendicarsi. Contrabbandieri e canaglie restano in bilico fra le due parti.", ""], ["Vader scopre che il pilota di Yavin è suo figlio e comincia a cercarlo. Luke impara da solo la via dei Jedi, da Cymoon a Nar Shaddaa a Vrogas Vas.", ""], ["Una nave rubata, un'archeologa senza scrupoli, una prigione infestata e le rovine di Jedha: la ribellione combatte mille piccole guerre mentre l'Impero stringe la caccia.", ""], ["Il tradimento di Mako-Ta costa all'Alleanza i suoi capi e gran parte della flotta. Leia cerca vendetta, e la ribellione deve ricominciare quasi da capo.", ""], ["Dispersa dopo la sconfitta, l'Alleanza cerca un nuovo rifugio, mentre migliaia di droidi sonda imperiali la cercano in ogni angolo della galassia.", ""], ["Hoth cade, Luke trova Yoda su Dagobah e Han viene congelato nella carbonite. Nella Città delle Nuvole Luke scopre chi è suo padre.", ""], ["Con Han nelle mani dei cacciatori di taglie, tutta la malavita se ne contende il corpo. Vader indaga sul proprio passato e l'Alba Cremisi di Qi'ra sfida apertamente i Sith.", ""], ["Luke libera Han dal palazzo di Jabba e torna da Yoda. Su Endor la ribellione cade nella trappola dell'Imperatore, e nella sala del trono Anakin Skywalker ritorna.", ""], ["Morto l'Imperatore, l'Alleanza diventa Nuova Repubblica, ma l'Impero non si arrende: l'Operazione Cenere devasta interi pianeti e la Grande Purga cancella Mandalore.", ""], ["La Nuova Repubblica passa all'offensiva, libera Kashyyyk e avanza verso il Nucleo. Su Jakku si combatte l'ultima battaglia, e l'Impero firma la resa.", ""]], "nuova": [["Con il Concordato Galattico la guerra finisce e la Nuova Repubblica smobilita la flotta. Ai margini, resti imperiali, pirati e vecchi congegni mettono alla prova la pace.", ""], ["Un cacciatore di taglie mandaloriano deve consegnare un bambino all'Impero e invece lo protegge. La sua ricerca dei Jedi lo porta fino a Luke Skywalker.", ""], ["Boba Fett prende il trono di Jabba, e il Mandaloriano aiuta Bo-Katan a riunire i clan e a riprendersi Mandalore, mentre i resti dell'Impero preparano il ritorno di Thrawn.", ""], ["Ahsoka e Sabine inseguono gli alleati di Thrawn fino a un'altra galassia, e quattro ragazzi di un mondo isolato si perdono fra le stelle. La galassia è più grande di quanto la Repubblica creda.", ""], ["Luke fonda un nuovo Ordine Jedi e addestra il nipote Ben, il più dotato dei suoi allievi. Poe Dameron, a sedici anni, impara a volare con i trafficanti di spezia.", ""], ["L'Imperatore è morto, ma qualcosa di lui sopravvive. Nelle Regioni Ignote i superstiti dell'Impero costruiscono in segreto il Primo Ordine.", ""], ["Un segreto rivelato in Senato distrugge la carriera di Leia; una notte Luke accende la spada sopra il nipote addormentato. Il tempio brucia e nasce Kylo Ren.", ""], ["Il Primo Ordine esce allo scoperto e la Repubblica finge di non vedere. Leia guida la Resistenza, e i migliori piloti della flotta cominciano a raggiungerla.", ""], ["Lo Squadrone Nero cerca Lor San Tekka e la mappa per arrivare a Luke, mentre le spie della Resistenza raccolgono prove che il Senato non ascolta. Il Primo Ordine ha finito la sua arma.", ""]], "ordine": [["Una mappa nascosta in un droide riunisce una rigattiera, un assaltatore disertore e due vecchi contrabbandieri. La base Starkiller cancella il governo della Repubblica, e la Resistenza la distrugge.", ""], ["La Resistenza fugge col carburante contato, Rey cerca di riportare Luke e Kylo Ren uccide il suo maestro. Su Crait l'ultimo Jedi compare per salvare i superstiti.", ""], ["Pochi superstiti su una sola nave: Leia ricomincia da capo cercando alleati, mentre Kylo Ren, nuovo Leader Supremo, punisce chi aiuta la Resistenza.", ""], ["La voce di Palpatine torna dopo trent'anni. Rey scopre di essere sua nipote, e su Exegol la galassia insorge contro l'ultima flotta dei Sith.", ""]], "jedi": [["La guerra è finita, ma i resti del Primo Ordine nascondono ancora bambini addestrati a combattere. Rey, ultima erede dei Jedi, comincia a ricostruire l'Ordine.", ""]]}
+;
+  const key=(location.hash.match(/^#volume-(.+)/)||[])[1];const ds=DOSS[key]||[];
+  const sec=(v.querySelector('.k')||{}).textContent||'';const rn=key=='prologo'?'P':((sec.match(/Volume\s+([IVX]+)/)||[])[1]||'');
+  const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+  const cnt=p=>{const L=[...p.querySelectorAll('li')];const c=L.filter(l=>!l.classList.contains('lgonly')).length;return c===L.length?`${c} registrazioni`:`<span class="nolg">${c} registrazioni</span><span class="lgonly">${L.length} registrazioni</span>`};
+  const dz=document.createElement('section');dz.className='dz';dz.setAttribute('aria-label','Parti del volume');
+  dz.innerHTML=`<div class="hd"><span>Archivio Storico Galattico · Sezione ${rn} · ${pts.length} ${pts.length==1?'fascicolo':'fascicoli'}</span><u>Archivio Storico Galattico</u></div><div class="gr">`+pts.map((p,i)=>{const sm=p.querySelector('h2 small');const t=p.querySelector('h2').textContent.replace(sm?sm.textContent:'','').trim();const sp=(p.querySelector('.span')||{}).textContent||'';const d=ds[i]||['',''];
+   return `<div class="w"><span class="tab">Fascicolo ${pts.length==1&&key=='prologo'?'unico':R[i]}</span><a href="#vpart-${i+1}" data-p="${i}"><div class="cd"><span>Rif. <b>ASG-${rn}.${String(i+1).padStart(2,'0')}</b></span><span>${cnt(p)}</span></div><div class="t">${t}</div><div class="au" aria-hidden="true">${t}</div><div class="s">${sp}</div><p>${d[0]}${d[1]?` <span class="lgonly">${d[1]}</span>`:''}</p><div class="go"><span>Consulta</span><i>Accesso libero</i></div></a></div>`}).join('')+`</div>`;
+  dz.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a)return;e.preventDefault();const p=pts[+a.dataset.p];const f=[...p.querySelectorAll('li a')].find(x=>x.offsetParent!==null||!x.closest('.lgonly'));const first=[...p.querySelectorAll('li')].find(l=>getComputedStyle(l).display!=='none');const ln=(first||p).querySelector('a');if(ln)location.hash=ln.getAttribute('href')});
+  ps.parentNode.insertBefore(dz,ps);};
+ const vv=document.getElementById('v-volume');if(vv)new MutationObserver(()=>volFix()).observe(vv,{childList:true});volFix();
+ /* note a richiesta sotto i 1024 px */
+ const pop=document.createElement('div');pop.id='notepop';pop.setAttribute('role','dialog');pop.setAttribute('aria-live','polite');pop.innerHTML='<div></div><button aria-label="Chiudi la nota">×</button>';document.body.appendChild(pop);
+ const close=()=>{pop.classList.remove('on');document.querySelectorAll('.nm.act').forEach(x=>x.classList.remove('act'))};pop.querySelector('button').onclick=close;
+ const open=nm=>{const n=document.getElementById(nm.getAttribute('aria-describedby')||'');if(!n)return;pop.firstChild.innerHTML=n.innerHTML;
+  pop.style.setProperty('--era',getComputedStyle(nm.closest('section')).getPropertyValue('--era'));
+  document.querySelectorAll('.nm.act').forEach(x=>x.classList.remove('act'));nm.classList.add('act');
+  if(innerWidth>=1024){const r=nm.getBoundingClientRect();const w=320;let x=r.left+scrollX;x=Math.min(x,scrollX+innerWidth-w-16);
+   let y=r.bottom+scrollY+8;pop.style.left=x+'px';pop.style.top=y+'px';pop.classList.add('on');
+   const ph=pop.offsetHeight;if(r.bottom+ph+16>innerHeight)pop.style.top=(r.top+scrollY-ph-8)+'px'}
+  else{pop.style.left='';pop.style.top='';pop.classList.add('on')}};
+ document.addEventListener('click',e=>{const nm=e.target.closest('.nm');if(nm){open(nm);e.stopPropagation()}else if(!e.target.closest('#notepop'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('nm'))open(e.target)});
+ addEventListener('hashchange',close);addEventListener('resize',close);addEventListener('scroll',()=>{if(pop.classList.contains('on')&&!pop.dataset.t){pop.dataset.t=1;setTimeout(()=>{delete pop.dataset.t},400)}},{passive:true});
+
+
+ /* etichette delle carte senza sovrapposizioni: per ogni luogo si prova a destra, a sinistra, sopra, sotto e in diagonale;
+    se non c'è posto il nome si nasconde (resta il punto, con il nome al passaggio del mouse) */
+ const declutter=(svg,items)=>{const boxes=[];const pad=1.5;
+  const ov=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  items.forEach(it=>boxes.push([it.x-it.r-1,it.y-it.r-1,it.x+it.r+1,it.y+it.r+1]));
+  const opts=[[1,0,'start'],[-1,0,'end'],[0,-1,'middle'],[0,1,'middle'],[1,-1,'start'],[1,1,'start'],[-1,-1,'end'],[-1,1,'end']];
+  items.forEach(it=>{const t=it.t;t.style.display='';const bb=t.getBBox();const w=bb.width,h=bb.height,g=it.r+3;
+   for(const [dx,dy,an] of opts){const x=it.x+dx*g,y=it.y+(dy===0?h*.32:dy<0?-g-h*.18:g+h*.78);
+    const x0=an==='start'?x:an==='end'?x-w:x-w/2;const box=[x0-pad,y-h*.8-pad,x0+w+pad,y+h*.2+pad];
+    const mine=[it.x-it.r-1,it.y-it.r-1,it.x+it.r+1,it.y+it.r+1];
+    if(!boxes.some(b=>ov(b,box)&&!(b[0]===mine[0]&&b[1]===mine[1]))){t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',an);boxes.push(box);return}}
+   t.style.display='none'})};
+ const fixMap=svg=>{if(!svg||!svg.querySelector('a text'))return;const its=[...svg.querySelectorAll('a')].map(a=>{const c=a.querySelector('circle'),t=a.querySelector('text');if(!c||!t)return null;
+   return{x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+(getComputedStyle(c).r||'').replace('px','')||+c.getAttribute('r')||3,t,main:c.getAttribute('fill')!=='#d9f3ff'}}).filter(Boolean);
+  its.sort((a,b)=>b.main-a.main);declutter(svg,its)};
+ const fixAll=()=>document.querySelectorAll('.view.on .map svg').forEach(fixMap);
+ addEventListener('hashchange',()=>{setTimeout(fixAll,350);setTimeout(fixAll,1100)});addEventListener('resize',()=>setTimeout(fixAll,200));setTimeout(fixAll,700);setTimeout(fixAll,1800);
+ /* la carta dell'intestazione segue la lettura e mostra i luoghi del paragrafo */
+ const railOn=()=>innerWidth>=1280;
+ const fit=svg=>{const ps=[...svg.querySelectorAll('a')].map(a=>{const id=(a.getAttribute('href')||'').split('#')[1]?.split('/')[0];const c=a.querySelector('circle');return id&&PLC[id]&&c?[PLC[id][1],PLC[id][2],+c.getAttribute('cx'),+c.getAttribute('cy')]:null}).filter(Boolean);
+  if(ps.length<2)return null;const a=ps[0],b=ps.find(p=>Math.abs(p[0]-a[0])>5)||ps[1];const k=(b[2]-a[2])/((b[0]-a[0])||1);return{k,ox:a[2]-a[0]*k,oy:a[3]-a[1]*k}};
+ const NS='http://www.w3.org/2000/svg';
+ const esc2=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const NAMES=Object.entries(PLC).filter(([id,v])=>v[0].length>3).map(([id,v])=>[id,new RegExp('(^|[^\\p{L}])'+esc2(v[0])+'($|[^\\p{L}])','u')]);
+ const build=sec=>{const b=sec.querySelector('.body'),sv=sec.querySelector('.cr .map svg');if(!b||!sv||!sv.querySelector('path'))return null;
+  if(sv._show)return sv;const T=fit(sv)||{k:.3638,ox:-280.1,oy:-331.4};
+  const gd=document.createElementNS(NS,'g'),gp=document.createElementNS(NS,'g');gd.setAttribute('class','rd');gp.setAttribute('class','rp');sv.appendChild(gd);sv.appendChild(gp);
+  const cap=document.createElement('div');cap.className='cap2';sv.closest('.map').insertBefore(cap,sv.nextSibling);
+  const all=[...new Set([...b.querySelectorAll('.pl')].map(a=>a.dataset.p))].filter(id=>PLC[id]);
+  all.forEach(id=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',PLC[id][1]*T.k+T.ox);c.setAttribute('cy',PLC[id][2]*T.k+T.oy);c.setAttribute('r',1.5);gd.appendChild(c)});
+  sv._show=(ids,prev=[])=>{gp.innerHTML='';const names=[],pn=[],boxes=[];
+   const hit=b=>boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
+   const put=(id,cur)=>{const x=PLC[id][1]*T.k+T.ox,y=PLC[id][2]*T.k+T.oy;
+    const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',cur?3:2.25);if(!cur)c.setAttribute('class','old');
+    const w=PLC[id][0].length*(cur?6.9:5.9)+3,right=x<150;const bx=right?[x+6,y-7,x+6+w,y+6]:[x-6-w,y-7,x-6,y+6];
+    gp.appendChild(c);if(hit(bx)&&!cur)return;boxes.push(bx);
+    const t=document.createElementNS(NS,'text');t.setAttribute('x',right?x+(cur?7:6):x-(cur?7:6));t.setAttribute('y',y+4);t.setAttribute('text-anchor',right?'start':'end');if(!cur)t.setAttribute('class','old');t.textContent=PLC[id][0];gp.appendChild(t)};
+   const cur=ids.filter(id=>PLC[id]),old=prev.filter(id=>PLC[id]&&!ids.includes(id));const its=[];
+   const mk=(id,isCur)=>{const x=PLC[id][1]*T.k+T.ox,y=PLC[id][2]*T.k+T.oy;const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',isCur?3:2.25);if(!isCur)c.setAttribute('class','old');gp.appendChild(c);
+    const t=document.createElementNS(NS,'text');if(!isCur)t.setAttribute('class','old');t.textContent=PLC[id][0];gp.appendChild(t);its.push({x,y,r:isCur?3:2.25,t})};
+   cur.forEach(id=>{mk(id,true);names.push(PLC[id][0])});old.forEach(id=>{mk(id,false);pn.push(PLC[id][0])});
+   declutter(sv,its);
+   cap.innerHTML=(names.length?'Luoghi del paragrafo<b>'+names.join(', ')+'</b>':'Luoghi del capitolo<b>'+all.map(id=>PLC[id][0]).slice(0,8).join(', ')+'</b>')};
+  sv._show([]);return sv};
+ let last=null;
+ const spy=()=>{if(!railOn())return;const sec=document.querySelector('.view.on');if(!sec)return;const ar=sec.querySelector('article.chap');if(!ar)return;
+  const sv=build(sec);if(!sv)return;const b=sec.querySelector('.body');
+  ar.classList.toggle('reading',b.getBoundingClientRect().top<innerHeight*.35);
+  let best=null;for(const p of b.querySelectorAll(':scope > p, .nf p')){if(!p.offsetParent)continue;const q=p.getBoundingClientRect();if(q.bottom>innerHeight*.3&&q.top<innerHeight*.75){best=p;break}}
+  const pids=p=>{const t=p.textContent;const s=new Set([...p.querySelectorAll('.pl')].map(a=>a.dataset.p));
+   for(const [id,v] of NAMES){if(!s.has(id)&&v.test(t))s.add(id)}return [...s]};
+  let ids=best?pids(best):[];
+  if(best&&!ids.length){let n=best;while(n&&!ids.length){n=n.previousElementSibling;if(!n||n.tagName==='H2')break;ids=pids(n)}}const key=sec.id+'|'+ids.join();
+  const prev=[];if(best){for(const p of b.querySelectorAll(':scope > p, .nf p')){if(p===best)break;if(p.offsetParent)pids(p).forEach(id=>{if(!prev.includes(id))prev.push(id)})}prev.reverse()}
+  if(key===last)return;last=key;sec.querySelectorAll('.pl.hot').forEach(a=>a.classList.remove('hot'));if(best)best.querySelectorAll('.pl').forEach(a=>a.classList.add('hot'));sv._show(ids,prev)};
+ addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});addEventListener('resize',()=>{last=null;spy()});addEventListener('hashchange',()=>{last=null;setTimeout(spy,400);setTimeout(spy,1200)});setTimeout(spy,800);setTimeout(spy,2000);
+})();
+'''
+s=s.replace('</head>','<style id="d2">'+CSS+'</style>\n</head>',1)
+import json as _j
+_jb=s.index('const PL={');_bl=s[_jb:s.index('};',_jb)]
+_plc={(a or b):[n,float(x),float(y)] for a,b,n,x,y in re.findall(r"(?:'([a-z0-9-]+)'|\b([a-z][a-z0-9]*)):\[\"([^\"]+)\",(-?[\d.]+),(-?[\d.]+)",_bl)}
+k=s.rindex('</body>');s=s[:k]+'<script id="d2js">const PLC='+_j.dumps(_plc,ensure_ascii=False)+';'+JS+'</script>\n'+s[k:]
+s=s.replace('family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap','family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Condensed:wght@600;700;800&display=swap') if 'Chakra+Petch' not in s else s
+open(F,'w').write(s);print('grafica 2 applicata')
