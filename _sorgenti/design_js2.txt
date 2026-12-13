@@ -123,3 +123,15 @@
  const run=()=>{document.querySelectorAll('svg').forEach(s=>{try{proc(s)}catch(e){}});leg()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,60));else setTimeout(run,60);
 })();
+
+/* spazi attorno alle frasi Legends: margine solo dove manca davvero uno spazio nel testo visibile (le parti .nolg sono nascoste con Legends acceso) */
+(function(){
+ const run=()=>{document.querySelectorAll('.lgi').forEach(e=>{
+  e.classList.remove('lb','la');
+  const vis=(n,d)=>{let s='';while(n){if(!(n.nodeType===1&&n.classList.contains('nolg'))){s=n.textContent||'';if(s.length)return s}n=n[d]}return null};
+  const p=vis(e.previousSibling,'previousSibling'),q=vis(e.nextSibling,'nextSibling');
+  if(p!==null&&p.trim()&&!/\s$/.test(p))e.classList.add('lb');
+  if(q!==null&&q.trim()&&!/^[\s.,;:!?»)\]]/.test(q))e.classList.add('la');
+ })};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,80));else setTimeout(run,80);
+})();

@@ -73,3 +73,40 @@ a="\n architetti:{"
 if "\n 'madre-antichi':{c:" not in s and a in s:
   s=s.replace(a,"\n 'madre-antichi':{c:'maw-cluster',col:'#e6b84a',pts:['maw-cluster','alderaan','corellia'],lab:{},lv:0,ar:['gree','kwa']},"+a,1);print('carta madre-antichi aggiunta')
 open(f,'w').write(s)
+
+# 13 dicembre, sera: aree continue Prologo/Vol I (solo aggiunte o tolte, forme invariate)
+s=open(f).read()
+def addar(cid,keys,extra=''):
+    global s
+    m=re.search(r"(\n '?"+re.escape(cid)+r"'?:\{(?:nc:1,)?c:'[^\n]*?\bar:\[)([^\]]*)(\])",s)
+    if not m: print('!! carta non trovata',cid);return
+    cur=m.group(2);add=''.join(f",'{k}'" for k in keys if f"'{k}'" not in cur)
+    s=s[:m.start(3)]+add+m.group(3)+(extra if extra and 'dots:' not in m.group(0) else '')+s[m.end(3):]
+addar('tempesta-forza',['herglic'],",dots:RAKD,dl:'Mondi dell\\'Impero Infinito',dc:'#e8d27a'")
+addar('primi-voli',['huttemp'])
+for c in ['primo-tempio','mondo-cristalli']: addar(c,['humancore','herglic','rakresti','ev3_mondi-fondatori_2'])
+for c in ['mondi-fondatori','scisma-tion','iperspazio','mondi-forza','ordu-aspectu','schiavisti','grande-manifesto','alsakan','cataclismi-hutt']: addar(c,['herglic'])
+open(f,'w').write(s);print('aree continue applicate')
+
+# continuità Prologo → Vol I (13 dicembre, sera)
+s=open(f).read()
+# 25.800 BBY: gli Hutt sono ancora sudditi dei Rakata (cap. Xim), niente Impero Hutt
+s=s.replace("'tempesta-forza':{c:'tython',col:\"#8D79C6\",pts:['tython'],lab:{'ahch-to':[18,8,'start']},lv:0,ar:['huttemp','herglic']","'tempesta-forza':{c:'tython',col:\"#8D79C6\",pts:['tython'],lab:{'ahch-to':[18,8,'start']},lv:0,ar:['herglic']")
+# La via delle stelle (c. 30.000-27.000 BBY): Rakata al culmine, Herglic già in viaggio, Kwa ormai decaduti
+a="'via-stelle':{c:'devaron',col:'#9fb7d6',pts:['devaron','felucia','empress-teta','castell','coruscant'],lab:{},rt:['Linea Principale di Koros'],lv:0,ar:['gree','kwa'],lgm:{dots:RAKD,dl:'Mondi dell\\'Impero Infinito',dc:'#e8d27a'}}"
+b="'via-stelle':{c:'devaron',col:'#9fb7d6',pts:['devaron','felucia','empress-teta','castell','coruscant'],lab:{},rt:['Linea Principale di Koros'],lv:0,ar:['gree','herglic'],dots:RAKD,dl:'Mondi dell\\'Impero Infinito',dc:'#e8d27a'}"
+print('via-stelle:',s.count(a));s=s.replace(a,b)
+open(f,'w').write(s)
+
+# La tempesta della Forza spostata nel Prologo dopo La via delle stelle: carta coerente con la sequenza
+s=open(f).read()
+_m=re.search(r"\n 'tempesta-forza':\{c:[^\n]*",s)
+if _m:
+  s=s[:_m.start()]+"\n 'tempesta-forza':{c:'tython',col:'#e6b84a',pts:['tython'],lab:{},lv:0,ar:['gree','herglic'],dots:RAKD,dl:'Mondi dell\\'Impero Infinito',dc:'#e8d27a'},"+s[_m.end():];print('carta tempesta-forza riscritta')
+open(f,'w').write(s)
+
+# didascalia «Nella storia»: data del capitolo senza doppioni canon/Legends
+s=open(f).read()
+a="const dt=dd?dd.textContent.trim():''"
+b="const dt=dd?(()=>{const c=dd.cloneNode(true);c.querySelectorAll(document.body.classList.contains('lg')?'.nolg':'.lgonly').forEach(x=>x.remove());return c.textContent.trim()})():''"
+print('data didascalia:',s.count(a));s=s.replace(a,b);open(f,'w').write(s)

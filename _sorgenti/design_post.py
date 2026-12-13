@@ -455,6 +455,16 @@ JS=r'''
 })();
 '''
 s=re.sub(r'(<nav class="toc".*?</nav>)',lambda m:m.group(1).replace('</data>. ','</data> '),s,count=1,flags=re.S)
+CSS+="""
+/* testo giustificato e blocchi a filo con la colonna (desktop e telefono) */
+.chap .body .lgp{margin-left:0!important;margin-right:0!important;max-width:none!important;width:100%;box-sizing:border-box}
+.chap .body .lgi{margin-left:0;margin-right:0;padding:2px 3px}
+.chap .body .lgi.lb{margin-left:.3em}.chap .body .lgi.la{margin-right:.3em}
+.chap .body p,.chap .pres{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 2}
+.chap .body p.src,.chap .body .pager,.chap .body .pager *{text-align:left;hyphens:manual}
+.chap .pres,.chap .body .box,.chap .body .pager,.chap .body .oob,.chap .body blockquote.pq{max-width:none;margin-left:0;margin-right:0;box-sizing:border-box;width:100%}
+
+"""
 s=s.replace('</head>','<style id="d2">'+CSS+'</style>\n</head>',1)
 import json as _j
 _jb=s.index('const PL={');_bl=s[_jb:s.index('};',_jb)]
