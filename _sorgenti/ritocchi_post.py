@@ -219,7 +219,7 @@ def span(a,b): return IDS[IDS.index(a):IDS.index(b)+1]
 V3PRE=span('caduta-ragazzi-tempio','caduta-separatisti'); V3CW=span('caduta-kamino','ordine-66')
 V4=span('caduta-nuovo-ordine','ribellione-jakku'); V6=span('nuova-concordato','ordine-hosnian'); V8=span('ordine-starkiller','ordine-exegol')
 CORP={'name':'Settore Corporativo','col':'#d9a441'}
-AUTO={'name':"Regioni autonome dell'Impero",'col':'#f2a0a4'}
+AUTO={'name':"Regioni autonome dell'Impero",'col':'#f2a0a4','note':"Legends: Spazio Bothan (stato cliente), Tapani (autonomia delle casate nobiliari), Egemonia di Tion (indipendenza nominale), Senex e Juvex (presenza imperiale simbolica)"}
 BOTHAN=sector('Bothan')
 # Hapes e Centralità anche nel canon: dove c'erano solo nella lista Legends, vanno anche in quella base
 for ch in IDS:
@@ -295,7 +295,7 @@ edit_areas('alta-fine-eta',_aderisci_frontiera)
 # Hapes e Centralità: indipendenti in tutte le epoche successive
 for ch in ALL3+V4+V6+V8:
     add_area(ch,'hapes_'+ch,geo(A['hapes']['poly']),A['hapes'])
-    add_area(ch,'centr_'+ch,geo(A['centr']['poly']),A['centr'])
+    add_area(ch,'centr_'+ch,geo(A['centr']['poly']),dict(A['centr'],note="Legends: alleata dell'Impero ma di fatto indipendente, sotto Rokur Gepta") if ch in V4 else A['centr'])
 # Spazio mandaloriano indipendente prima delle Guerre dei Cloni (nelle Guerre dei Cloni sta nel Consiglio dei Sistemi Neutrali)
 for ch in V3PRE: add_area(ch,'mandsp_'+ch,geo(A['mandsp']['poly']),A['mandsp'])
 # Spazio Bothan neutrale (tutto il settore) dal Trattato di Coruscant alla fine delle Guerre dei Cloni
@@ -303,7 +303,8 @@ for ch in ALL3: neutral([ch],['bothawui'])
 # Bardotta neutrale fino alla fine delle Guerre dei Cloni
 for ch in ALL3: neutral([ch],['bardotta'])
 # sotto l'Impero: Spazio Bothan, Tapani, Egemonia di Tion (indipendenza nominale), Senex e Juvex (presenza simbolica)
-AUTOG=unary_union([BOTHAN,sector('Tapani'),sector('Egemonia di Tion','Allied Tion'),sector('Senex','Juvex')])
+# Legends: Spazio Bothan stato cliente, Tapani autonomo, Egemonia di Tion ridotta con indipendenza nominale, Senex e Juvex con presenza imperiale simbolica (Pietro, 13 dicembre 2026)
+AUTOG=unary_union([BOTHAN,sector('Tapani'),sector('Egemonia di Tion'),sector('Senex','Juvex')])
 for ch in V4: add_area(ch,'auto_'+ch,AUTOG,AUTO)
 # Senex e Juvex non entrano mai nella Nuova Repubblica: indipendenti
 for ch in V6: add_area(ch,'senex_'+ch,sector('Senex','Juvex'),{'name':'Settori di Senex e Juvex','col':'#b7a6d9'})
