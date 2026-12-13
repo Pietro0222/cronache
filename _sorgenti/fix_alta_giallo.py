@@ -7,3 +7,39 @@ s,n=pat.subn(r'\1#ffd21f"',s);open(f,'w').write(s);print('aree Vol II ricolorate
 s=open(f).read()
 s=s.replace('"Zona mista Repubblica/Hutt"','"Zona d\'influenza hutt"').replace('"Zona mista Impero/Hutt"','"Zona d\'influenza hutt"')
 open(f,'w').write(s);print('zone miste rinominate')
+# Vol I cap. L33 «Le Nuove Guerre Sith»: rosso solo il blocco Sith di destra; gli altri due tornano alla Repubblica (viola);
+# il frammento viola chiuso nel blocco di destra passa ai Sith (richiesta di Pietro, 13 dicembre)
+import json as _j
+from shapely.geometry import Polygon as _P,MultiPolygon as _MP
+from shapely.ops import unary_union as _U
+s=open(f).read()
+def _get(k):
+    key=f'"{k}":';i=s.index(key);o,e=_j.JSONDecoder().raw_decode(s,i+len(key));return o,i+len(key),e
+def _eo(rings):
+    g=None
+    for r in rings:
+        p=_P(r).buffer(0)
+        g=p if g is None else g.symmetric_difference(p)
+    return g
+def _rings(g):
+    out=[]
+    for p in (g.geoms if hasattr(g,'geoms') else [g]):
+        if p.area<5: continue
+        out.append([[round(x,1),round(y,1)] for x,y in p.exterior.coords])
+        for h in p.interiors:
+            if _P(h).area>5: out.append([[round(x,1),round(y,1)] for x,y in h.coords])
+    return out
+SK,RK='ev3_nuove-guerre-sith_0','ev3_nuove-guerre-sith_3'
+S,_,_=_get(SK);R,_,_=_get(RK)
+if len(S['poly'])==6:
+    sp=[_P(r).buffer(0) for r in S['poly']]
+    dx=[p for p in sp if p.bounds[0]>1030]                 # blocco di destra (S0, S1)
+    sx=[p for p in sp if p.bounds[0]<=1030]                # blocchi centrale e sinistro
+    rep=_eo(R['poly'])
+    micro=[_P(r).buffer(0) for r in R["poly"] if _P(r).area<400 and _P(r).distance(_U(dx))<1]
+    sith=_U(dx+micro).buffer(.8).buffer(-.8)
+    rep=_U([rep]+[_P(p.exterior) for p in sx]).buffer(.8).buffer(-.8).difference(sith)
+    S['poly']=_rings(sith);R['poly']=_rings(rep)
+    for k,o in ((SK,S),(RK,R)):
+        _,a,e=_get(k);s=s[:a]+_j.dumps(o,ensure_ascii=False,separators=(',',':'))+s[e:]
+    open(f,'w').write(s);print('L33: Sith solo a destra, micro frammenti:',len(micro))
