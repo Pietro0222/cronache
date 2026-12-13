@@ -479,4 +479,8 @@ _np=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'nomi_post.js')
 _k="$('#nomi').innerHTML="
 assert s.count(_k)==1
 s=s.replace(_k,_np+_k)
+_lp=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'luoghi_post.js')).read()
+_k2="$('#luoghi').innerHTML="
+assert s.count(_k2)==1
+s=s.replace(_k2,_lp+_k2)
 open(F,'w').write(s);print('grafica 2 applicata')

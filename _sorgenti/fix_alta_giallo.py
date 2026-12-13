@@ -49,3 +49,27 @@ if len(S['poly'])==6:
     open(f,'w').write(s);print('L33: Sith solo a destra, micro frammenti:',len(micro))
 # Legends in oro anche dove il verde era scritto direttamente (capitoli Legends, mappe, variabile --lg)
 s=open(f).read();n=s.count('#7ee0b5');s=s.replace('#7ee0b5','#e6b84a');open(f,'w').write(s);print('verde Legends sostituito:',n)
+# «Pace Fredda» si chiama ovunque «Guerra Fredda» (richiesta di Pietro, 13 dicembre)
+s=open(f).read();n=s.count('La Pace Fredda');s=s.replace('La Pace Fredda','La Guerra Fredda');open(f,'w').write(s);print('Pace Fredda rinominata:',n)
+# Vol VI: «Il figlio di Jabba» (circa 14 ABY) spostato dopo «Oltre la barriera»: prende la carta di quel momento,
+# cioè le aree del capitolo precedente nell'ordine (niente più signore della guerra Harrsk), con i propri luoghi
+s=open(f).read()
+_m=re.search(r"(\n 'nuova-hutt':\{c:'[^']*',col:'[^']*',pts:\[[^\]]*\],lab:\{[^}]*\},lv:\d+,ar:\[)([^\]]*)(\])",s)
+_a=re.search(r"\n 'nuova-at-attin':\{c:'[^']*',col:'[^']*',pts:\[[^\]]*\],lab:\{[^}]*\},lv:\d+,ar:\[([^\]]*)\]",s)
+if _m and _a: s=s[:_m.start(2)]+_a.group(1)+s[_m.end(2):];open(f,'w').write(s);print('carta di nuova-hutt allineata a nuova-at-attin')
+# Carte: i confini delle regioni sotto le aree sempre tutti attivi, anche l'Orlo Esterno (richiesta di Pietro, 13 dicembre)
+s=open(f).read();_a="REGC.filter(x=>x[0]=='hutt'?false:x[1]<=lv)";n=s.count(_a);s=s.replace(_a,"REGC.filter(x=>x[0]!=='hutt')");open(f,'w').write(s);print('regioni sempre attive:',n)
+
+# 13 dicembre, sera: richieste di Pietro
+s=open(f).read()
+# timeline: 0 al posto della P per il Prologo
+a="${v.pro?'P':v.n}";print('timeline 0:',s.count(a));s=s.replace(a,"${v.pro?'0':v.n}")
+# capitolo 1 (La Forza e i mondi): regioni non colorate
+a="'forza-mondi':{c:'ilum',";print('cap1 nc:',s.count(a));s=s.replace(a,"'forza-mondi':{nc:1,c:'ilum',",1)
+for x in ["fill-opacity=\"${(M.ar||[]).length?0:.13}\"","stroke=\"${(M.ar||[]).length?'#9fb0c8':c}\"","stroke-opacity=\"${(M.ar||[]).length?.22:.55}\""]:
+  y=x.replace('(M.ar||[]).length','((M.ar||[]).length||M.nc)');print('nc',s.count(x));s=s.replace(x,y)
+# carta per La Madre e gli Antichi (Legends): Killik di Alderaan, Centerpoint nel sistema corelliano, il Maw; Gree e Kwa
+a="\n architetti:{"
+if "\n 'madre-antichi':{c:" not in s and a in s:
+  s=s.replace(a,"\n 'madre-antichi':{c:'maw-cluster',col:'#e6b84a',pts:['maw-cluster','alderaan','corellia'],lab:{},lv:0,ar:['gree','kwa']},"+a,1);print('carta madre-antichi aggiunta')
+open(f,'w').write(s)
