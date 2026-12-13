@@ -1,3 +1,4 @@
+import os
 # Grafica rinnovata di Cronache della Galassia (Pietro, 13 dicembre 2026): stesso archivio olografico, più leggibile e d'impatto.
 # Si applica alla fine, dopo ritocchi_post.py: python3 design_post.py [index]
 import sys,re
@@ -92,7 +93,7 @@ CSS=r'''
 .dz .hd u{text-decoration:none;font:400 12px 'AurebeshCanon',sans-serif;letter-spacing:.08em;opacity:.55;white-space:nowrap}
 .dz .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
 .dz .w{position:relative;margin-top:14px;display:flex;flex-direction:column}
-.dz .w .tab{position:absolute;left:0;top:-24px;z-index:2;padding:4px 22px 5px 12px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:#06101e;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)}
+.dz .w .tab{position:absolute;left:0;top:auto;bottom:calc(100% - 1px);z-index:2;padding:4px 22px 5px 12px;font:800 11px 'Saira Condensed',var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:#06101e;background:var(--era);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)}
 .dz a{position:relative;display:flex;flex-direction:column;flex:1;padding:18px 20px 16px;text-decoration:none;color:inherit;border:1px solid var(--l);
  background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--era) 5%,transparent) 23px 24px),linear-gradient(180deg,color-mix(in srgb,var(--era) 13%,transparent),color-mix(in srgb,var(--era) 3%,transparent));
  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);transition:border-color .2s,box-shadow .25s,filter .25s}
@@ -238,6 +239,8 @@ body:not(.lg) .rx .rxe:not(:has(dd .ix:not(.lgonly))){display:none}
 .rx a.rxr:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 24%,transparent),color-mix(in srgb,var(--c,#6fd9ff) 5%,transparent));border-color:color-mix(in srgb,var(--c,#6fd9ff) 55%,transparent)}
 .rx a.rxr:hover:after{opacity:1}
 .rx a.rxr:focus-visible{outline:2px solid var(--c,#6fd9ff);outline-offset:2px}
+.pager>span{text-transform:uppercase;letter-spacing:.16em;font:700 12px 'Saira Condensed',Oxanium,sans-serif!important;color:#9fb7d6!important}
+.pager>span b{text-transform:uppercase;letter-spacing:.02em;font:700 20px 'Saira Condensed',Oxanium,sans-serif!important;color:#fff!important}
 .rx .rxe{padding:16px 0 16px!important}
 .rx .rxe dt{font-size:20px!important;font-weight:700!important;letter-spacing:.01em;color:#fff!important;margin:0 0 9px!important;text-shadow:0 0 18px rgba(111,217,255,.28)}
 .rx a.rxr{font-size:13.5px!important;padding:5px 12px 5px 10px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--c,#6fd9ff) 8%,transparent),transparent 70%)!important}
@@ -245,6 +248,20 @@ body:not(.lg) .rx .rxe:not(:has(dd .ix:not(.lgonly))){display:none}
 .rx a.rxr span{color:#b8ccd9}.rx a.rxr:hover span{color:#fff}
 .rx a.rxr b{font-size:11px!important}
 @media(max-width:699px){.rx .rxe dt{font-size:18px!important}}
+.rx .rxb{align-items:start}
+.rx .rxe{padding:0!important}
+.rx .rxe dt{margin:0!important;gap:8px!important}
+.rx .rxn{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer;padding:13px 4px 13px 0;font:inherit;color:inherit}
+.rx .rxn:focus-visible{outline:2px solid #6fd9ff;outline-offset:2px}
+.rx .rxn:after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #6fd9ff;border-bottom:2px solid #6fd9ff;transform:rotate(45deg) translate(-2px,-2px);transition:transform .18s;opacity:.75}
+.rx .rxe.open .rxn:after{transform:rotate(-135deg) translate(-2px,-2px)}
+.rx .rxn:hover{color:#6fd9ff}
+.rx .rxm{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;text-shadow:none}
+.rx .rxm b{font:700 10.5px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:var(--c,#6fd9ff);border:1px solid color-mix(in srgb,var(--c,#6fd9ff) 45%,transparent);background:color-mix(in srgb,var(--c,#6fd9ff) 10%,transparent);padding:1px 5px;line-height:1.3}
+.rx .rxm i{font:600 12px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.06em;color:#7f98aa;margin-left:6px;white-space:nowrap}
+.rx .rxe dd{display:none!important;padding:0 0 14px}
+.rx .rxe.open dd{display:flex!important}
+@media(max-width:699px){.rx .rxm b{display:none}}
 
 header.top .menu:before{top:calc(50% - 6px)!important}
 header.top .menu,header.top .sxb,header.top .lgbtn,header.top .home{height:34px!important;box-sizing:border-box!important}header.top .menu,header.top .sxb{width:38px!important}header.top .home{display:flex!important;align-items:center;font-size:0!important;padding:0 12px!important}header.top .home:after{content:"← Cambusa";font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase}@media(max-width:1023px){header.top .home{display:none!important}}
@@ -457,4 +474,9 @@ for n in _NI: n.append(_CT.get(n[2],''))
 JS2=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'design_js2.txt')).read()
 k=s.rindex('</body>');s=s[:k]+'<script id="d2js">const PLC='+_j.dumps(_plc,ensure_ascii=False)+';const NIDX='+_j.dumps(_NI,ensure_ascii=False)+';'+JS+JS2+'</script>\n'+s[k:]
 s=s.replace('family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap','family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;1,400&family=Saira+Condensed:wght@600;700;800&display=swap') if 'Chakra+Petch' not in s else s
+s=s.replace('Le parti in verde si basano','Le parti in oro si basano')
+_np=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'nomi_post.js')).read()
+_k="$('#nomi').innerHTML="
+assert s.count(_k)==1
+s=s.replace(_k,_np+_k)
 open(F,'w').write(s);print('grafica 2 applicata')
