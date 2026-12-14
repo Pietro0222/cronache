@@ -490,3 +490,8 @@ _lk=sorted(set(re.findall(r'"([A-Za-z0-9_-]+)":\{"name":"(?:'+'|'.join(re.escape
 s=s.replace("const LGA=new Set([","const LGA=new Set(["+','.join(f"'{k}'" for k in _lk)+",",1)
 print('legenda gialla vol I',len(_lk))
 open(f,'w').write(s)
+
+# Volume II, cap. 11 «La guerra dei Drengir»: stessa carta del cap. 10 «Il faro e le piante» (punti propri)
+s=open(f).read()
+_setar('guerra-drengir',_arkeys('alta-starlight-drengir'));print('guerra-drengir = carta alta-starlight-drengir')
+open(f,'w').write(s)
