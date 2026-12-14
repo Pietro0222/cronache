@@ -65,7 +65,10 @@ s=open(f).read()
 # timeline: 0 al posto della P per il Prologo
 a="${v.pro?'P':v.n}";print('timeline 0:',s.count(a));s=s.replace(a,"${v.pro?'0':v.n}")
 # capitolo 1 (La Forza e i mondi): regioni non colorate
-a="'forza-mondi':{c:'ilum',";print('cap1 nc:',s.count(a));s=s.replace(a,"'forza-mondi':{nc:1,c:'ilum',",1)
+a="'forza-mondi':{c:'ilum',";print('cap1 regioni:',s.count(a));s=s.replace(a,"'forza-mondi':{rgl:1,c:'ilum',",1)
+# capitolo 1: regioni colorate con le etichette colorate in legenda (solo qui)
+a="const leg=[...DL.map(";print('legenda regioni:',s.count(a))
+s=s.replace(a,"const RGN={deep:'Nucleo Profondo',core:'Mondi del Nucleo',col:'Colonie',inn:'Orlo Interno',exp:'Regione d\\'Espansione',mid:'Orlo Intermedio',outer:'Orlo Esterno'};const leg=[...(M.rgl?[...REGC].reverse().filter(x=>RGN[x[0]]).map(([k,,c])=>`<li style=\"color:${c}\"><i style=\"background:${c};opacity:.6;border:1px solid ${c}\"></i>${RGN[k]}</li>`):[]),...DL.map(",1)
 for x in ["fill-opacity=\"${(M.ar||[]).length?0:.13}\"","stroke=\"${(M.ar||[]).length?'#9fb0c8':c}\"","stroke-opacity=\"${(M.ar||[]).length?.22:.55}\""]:
   y=x.replace('(M.ar||[]).length','((M.ar||[]).length||M.nc)');print('nc',s.count(x));s=s.replace(x,y)
 # carta per La Madre e gli Antichi (Legends): Killik di Alderaan, Centerpoint nel sistema corelliano, il Maw; Gree e Kwa
