@@ -189,3 +189,38 @@ _i=s.index('const AREAS={')+len('const AREAS={')
 s=s[:_i]+'"zygrif":'+_j.dumps({'name':'Zygerria dopo la sconfitta','note':"dopo la guerra con la Repubblica il governo zygerriano resta confinato sul suo mondo d'origine (settore Chorlian di HOLOMAP)",'col':'#e0607a','poly':_ZS['grande-manifesto']},ensure_ascii=False,separators=(',',':'))+','+s[_i:]
 addar('grande-manifesto',['zygrif'])
 open(f,'w').write(s)
+
+# Thisspias: Monarchia del Sangue (settore Farstey) dalle Grandi rotte agli Schiavisti; dal Grande Manifesto (20.019 BBY, adesione) il settore è della Repubblica
+from shapely.geometry import Polygon as _Pg
+from shapely.ops import unary_union as _uu
+_F=_j.load(open('/home/claude/build/farstey.json'))
+_i=s.index('const AREAS={')+len('const AREAS={')
+s=s[:_i]+'"thisblood":'+_j.dumps({'name':'Monarchia del Sangue di Thisspias','note':"settore Farstey di HOLOMAP, che contiene Thisspias; la monarchia governava il pianeta prima della sua adesione alla Repubblica",'col':'#d9973a','poly':_F},ensure_ascii=False,separators=(',',':'))+','+s[_i:]
+for _c in ['iperspazio','mondi-forza','ordu-aspectu','schiavisti']:
+  addar(_c,['thisblood'])
+_FG=_uu([_Pg(r).buffer(0) for r in _j.load(open('/home/claude/build/farstey_rep.json'))])  # Farstey e Prackla: Thisspias si collega alla Repubblica dentro la Regione d'Espansione
+for _c in ['grande-manifesto','alsakan','cataclismi-hutt','pius-dea','tapani']:
+  for _m in list(re.finditer(r'"(ev3_'+re.escape(_c)+r'_\d+)":\{"name":"Repubblica Galattica[^"]*"',s)):
+    _st=_m.start()+len(_m.group(1))+3;_o,_end=_dec.raw_decode(s[_st:])
+    _P=_o['poly'];_P=_j.loads(_P) if isinstance(_P,str) else _P
+    _rings=_P if _P and isinstance(_P[0][0],list) else [_P]
+    _u=_uu([_Pg(r).buffer(0) for r in _rings if len(r)>2]+[_FG]);_u=_u.union(_u.buffer(3).buffer(-3).intersection(_FG.buffer(10)))
+    _gs=_u.geoms if hasattr(_u,'geoms') else [_u]
+    _o['poly']=[[[round(x,1),round(y,1)] for x,y in r.coords] for p in _gs if p.area>1 for r in [p.exterior,*p.interiors]]
+    s=s[:_st]+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+s[_st+_end:];print('farstey rep',_c,_m.group(1))
+open(f,'w').write(s)
+
+# Batuu: crocevia commerciale prima dell'iperspazio (settore Trilon), solo nel capitolo che lo racconta
+_i=s.index('const AREAS={')+len('const AREAS={')
+s=s[:_i]+'"batuuspot":'+_j.dumps({'name':"Batuu, crocevia prima dell'iperspazio",'note':"settore Trilon di HOLOMAP, che contiene Batuu",'col':'#4fc3c9','poly':_j.load(open('/home/claude/build/trilon.json'))},ensure_ascii=False,separators=(',',':'))+','+s[_i:]
+for _c in ['primi-viaggiatori','architetti','madre-antichi','via-stelle','tempesta-forza','primi-voli','xim','primo-tempio','mondo-cristalli','mondi-fondatori','scisma-tion','iperspazio']: addar(_c,['batuuspot'])  # Batuu crocevia fino all'apertura delle grandi rotte, che lo tagliano fuori
+open(f,'w').write(s)
+
+# La Tribù Perduta: via l'isola di Repubblica a Koba/Riflor/Toledian (settori Narrant e Corbett), senza riscontro nel testo
+_k='r16qeldroma_f94f64_m_p7f99d';_st=s.index('"'+_k+'":{')+len(_k)+3;_o,_end=_dec.raw_decode(s[_st:])
+_P=_o['poly'];_P=_j.loads(_P) if isinstance(_P,str) else _P
+_n=len(_P);_P=[r for r in _P if not (len(r)>2 and _Pg(r).buffer(0).contains(_Pg([[656,1236.5],[656.5,1236.5],[656.5,1237],[656,1237]])) )]
+_P=[r for r in _P if not (min(x for x,y in r)>640 and max(x for x,y in r)<670 and min(y for x,y in r)>1220 and max(y for x,y in r)<1250)]
+print('tribu-perduta isola tolta',_n-len(_P));_o['poly']=_P
+s=s[:_st]+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+s[_st+_end:]
+open(f,'w').write(s)
