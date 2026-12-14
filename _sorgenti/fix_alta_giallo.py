@@ -133,18 +133,18 @@ if _i>0 and _j>_i:
   nuova:[['nuova-concordato','5 ABY','Concordato galattico'],['nuova-legami','28 ABY','Leia fonda la Resistenza'],['nuova-kylo-ren','28 ABY','Distruzione del tempio di Luke'],['nuova-guerra-fredda','29 ABY','Il Primo Ordine si riarma']],
   ordine:[['ordine-starkiller','34 ABY','Distruzione della Repubblica'],['ordine-crait','34 ABY','Battaglia di Crait'],['ordine-exegol','35 ABY','Battaglia di Exegol: fine dei Sith']],jedi:[]};
  const chs=(v,lg)=>{const a=[];(v.parts||[]).forEach(p=>(p.ch||[]).forEach(c=>{if(c[2]&&(lg||!c[3]))a.push(c)}));return a};
- const SPAN={prologo:[-100000,-25000],vecchia:[-25000,-501],alta:[-500,-100],caduta:[-100,-19],impero:[-19,0],ribellione:[0,5],nuova:[5,34],ordine:[34,35],jedi:[35,36]};
- const VLAB={prologo:['100.000 BBY','25.000 BBY'],vecchia:['25.000 BBY','501 BBY'],alta:['500 BBY','100 BBY'],caduta:['100 BBY','19 BBY'],impero:['19 BBY','0 BBY'],ribellione:['0 BBY','5 ABY'],nuova:['5 ABY','34 ABY'],ordine:['34 ABY','35 ABY'],jedi:['35 ABY','']};
- const yrs=t=>{t=(t||'').replace(/(\d)\.(\d{3})/g,'$1$2');const out=[];const re=/(\d+)\s*(BBY|ABY)?/g;let m,pend=[];while((m=re.exec(t))){pend.push(+m[1]);if(m[2]){pend.forEach(n=>out.push(m[2]==='BBY'?-n:n));pend=[]}}
+ const SPAN={prologo:[-13000000000,-25000],vecchia:[-25000,-501],alta:[-500,-100],caduta:[-100,-19],impero:[-19,0],ribellione:[0,5],nuova:[5,34],ordine:[34,35],jedi:[35,36]};
+ const VLAB={prologo:['13 miliardi BBY','25.000 BBY'],vecchia:['25.000 BBY','501 BBY'],alta:['500 BBY','100 BBY'],caduta:['100 BBY','19 BBY'],impero:['19 BBY','0 BBY'],ribellione:['0 BBY','5 ABY'],nuova:['5 ABY','34 ABY'],ordine:['34 ABY','35 ABY'],jedi:['35 ABY','']};
+ const yrs=t=>{t=(t||'').replace(/(\d)\.(\d{3})/g,'$1$2').replace(/(\d+)\s*miliard[io]/g,(m,a)=>String(a*1e9)).replace(/(\d+)\s*milion[ei]/g,(m,a)=>String(a*1e6));const out=[];const re=/(\d+)\s*(BBY|ABY)?/g;let m,pend=[];while((m=re.exec(t))){pend.push(+m[1]);if(m[2]){pend.forEach(n=>out.push(m[2]==='BBY'?-n:n));pend=[]}}
   if(pend.length){const era=/ABY/.test(t)?1:-1;pend.forEach(n=>out.push(era*n))}return out};
  const mid=t=>{const y=yrs(t);return y.length?(Math.min(...y)+Math.max(...y))/2:null};
  const dtxt=(id,lg)=>{const sc=document.getElementById('v-'+id);const d=sc&&sc.querySelector('.meta2 dd');if(!d)return '';const c=d.cloneNode(true);c.querySelectorAll(lg?'.nolg':'.lgonly').forEach(z=>z.remove());return c.textContent.trim()};
  const bar=(v,sl,lg,dd)=>{const a=chs(v,lg);const k=a.findIndex(c=>c[2]===sl);if(k<0)return '';const sp=SPAN[v.id]||[0,1];
-  const fy=y=>Math.max(0,Math.min(1,(y-sp[0])/(sp[1]-sp[0])));const X=f=>(12+76*f).toFixed(2);
+  const fy=v.id==='prologo'?(y=>{const a=Math.max(25000,-y);if(a>=1e6)return Math.max(0,Math.min(1/3,(Math.log10(13e9)-Math.log10(a))/(Math.log10(13e9)-6)/3));if(a>=1e5)return 1/3+(6-Math.log10(a))/3;return 2/3+(1e5-a)/(1e5-25000)/3}):(y=>Math.max(0,Math.min(1,(y-sp[0])/(sp[1]-sp[0]))));const X=f=>(12+76*f).toFixed(2);
   const ys=a.map(c=>mid(dtxt(c[2],lg)));
   for(let i=0;i<ys.length;i++)if(ys[i]===null||ys[i]<sp[0]-1||ys[i]>sp[1]+1){let p=i-1;while(p>=0&&ys[p]===null)p--;let q=i+1;while(q<ys.length&&(ys[q]===null))q++;const yp=p>=0?ys[p]:sp[0],yq=q<ys.length?ys[q]:sp[1];ys[i]=ys[i]===null?(yp+yq)/2:Math.max(sp[0],Math.min(sp[1],ys[i]))}
-  const fk=fy(ys[k]);const yk=yrs(dtxt(sl,lg));const fa=yk.length?fy(Math.min(...yk)):fk,fb=yk.length?fy(Math.max(...yk)):fk;
-  const yr=dtxt(sl,lg);
+  let fk=fy(ys[k]);const yk=yrs(dtxt(sl,lg));let fa=yk.length?fy(Math.min(...yk)):fk,fb=yk.length?fy(Math.max(...yk)):fk;
+  let yr=dtxt(sl,lg);if(v.id==='prologo'&&!yk.length){fa=0;fb=1/3;fk=1/6;yr=''}
   const E=(EV[v.id]||[]).map(e=>({e,f:fy(mid(e[1])),on:e[0]===sl}));
   const build=(W,mw,vis)=>{const ev=E.filter(o=>!o.on).map(o=>({o,f:o.f,px:(.12+.76*o.f)*W,w:Math.max(o.e[1].length*7,Math.min(mw,o.e[2].length*6.4))})).sort((p,q)=>p.f-q.f);
     const cl=[];ev.forEach(z=>{const g=cl[cl.length-1];if(g){const p=g[g.length-1];if(z.px-z.w/2<p.px+p.w/2+10){g.push(z);return}}cl.push([z])});
@@ -159,15 +159,18 @@ if _i>0 and _j>_i:
     return {out,h}};
   const M=build(350,96,'vm'),D=build(640,150,'vd');
   const evs=M.out+D.out,tks='';const rm=[0],rd=[0];const mx=()=>1;
-  const L=VLAB[v.id]||['',''];
-  return `<div class="tl2-z ${lg?'lgonly':'nolg'}"><div class="tl2-tr"><div class="tl2-ln"><i style="width:${X(fa)}%"></i></div><span class="tl2-end" style="left:12%">${fk<.12?'':`<em>${esc(L[0])}</em>`}</span><span class="tl2-end" style="left:88%">${fk>.88?'':`<em>${esc(L[1])}</em>`}</span><span class="tl2-m" style="left:${X(fa)}%;width:calc(${(X(fb)-X(fa)).toFixed(2)}% + 8px)"></span>${yr?`<span class="tl2-yr${fk<.22?' al':fk>.78?' ar':''}" style="left:${X(fk)}%">${esc(yr)}</span>`:''}</div><div class="tl2-evs2" style="--hm:${M.h}px;--hd:${D.h}px">${evs}</div></div>`};
+  const L=VLAB[v.id]||['',''];const BK=f=>v.id==='prologo'&&fb>fa+.01&&(Math.abs(f-1/3)<.004||Math.abs(f-2/3)<.004);
+  return `<div class="tl2-z ${lg?'lgonly':'nolg'}"><div class="tl2-tr"><div class="tl2-ln"><i style="width:${X(fa)}%"></i></div><span class="tl2-end${fa<.01?' hid':''}" style="left:12%">${fk<.12?'':`<em>${esc(L[0])}</em>`}</span><span class="tl2-end${fb>.99?' hid':''}" style="left:88%">${fk>.88?'':`<em>${esc(L[1])}</em>`}</span>${v.id==='prologo'?[[1/3,'1 milione BBY'],[2/3,'100.000 BBY']].map(([f,t])=>`<span class="tl2-brk${f>fa+.004&&f<fb-.004?' on':''}" style="left:${X(f)}%"><b></b>${Math.abs(fk-f)<.08?'':`<em>${t}</em>`}</span>`).join(''):''}<span class="tl2-m" style="left:calc(${X(fa)}% + ${BK(fa)?8:0}px);width:calc(${(X(fb)-X(fa)).toFixed(2)}% + ${8-(BK(fa)?8:0)-(BK(fb)?8:0)}px)"></span>${yr?`<span class="tl2-yr${fk<.22?' al':fk>.78?' ar':''}" style="left:${X(fk)}%">${esc(yr)}</span>`:''}</div><div class="tl2-evs2" style="--hm:${M.h}px;--hd:${D.h}px">${evs}</div></div>`};
  document.querySelectorAll('article.chap .chead .cl').forEach(cl=>{const sec=cl.closest('section');if(!sec)return;const sl=sec.id.replace(/^v-/,'');const ch=CH[sl];if(!ch)return;
   const ci=VS.findIndex(v=>v.id===ch.v);if(ci<0)return;const cur=VS[ci];
   const segs=VS.map((v,i)=>`<span class="tl2-s${i===ci?' on':''}" style="--c:${v.c}" title="${esc((v.pro?'Prologo':'Volume '+v.n)+' · '+v.t+' · '+(VDATE[v.id]||v.a))}"><b>${v.pro?'0':v.n}</b><i></i></span>`).join('');
   const g=.6,x1=(ci/N*100+g).toFixed(2),x2=((ci+1)/N*100-g).toFixed(2);
   const nav=document.createElement('div');nav.className='tline tl2';nav.style.setProperty('--c',cur.c);nav.setAttribute('aria-label','Posizione nella storia');
   nav.innerHTML=`<div class="tl2-ax">${segs}</div><div class="tl2-cone" style="--i:${ci}" aria-hidden="true"></div>${bar(cur,sl,false,sec.querySelector('.meta2 dd'))}${bar(cur,sl,true,sec.querySelector('.meta2 dd'))}`;
-  cl.appendChild(nav)})})();
+  cl.appendChild(nav)});
+ /* date centrate sul periodo: si spostano solo quel tanto che serve per non uscire dalla linea */
+ const fitYr=()=>document.querySelectorAll('.tl2-yr').forEach(e=>{e.classList.remove('al','ar');e.style.setProperty('--dx','0px');const box=e.closest('.tl2');if(!box||!e.offsetWidth)return;const B=box.getBoundingClientRect(),R=e.getBoundingClientRect();let dx=0;if(R.left<B.left+2)dx=B.left+2-R.left;else if(R.right>B.right-2)dx=B.right-2-R.right;e.style.setProperty('--dx',dx.toFixed(1)+'px')});
+ fitYr();addEventListener('resize',fitYr);addEventListener('hashchange',()=>{setTimeout(fitYr,80);setTimeout(fitYr,700)});addEventListener('scroll',()=>{clearTimeout(fitYr.t);fitYr.t=setTimeout(fitYr,120)},{passive:true});document.addEventListener('click',()=>setTimeout(fitYr,60));setTimeout(fitYr,400)})();
 
 """
   s=s[:_i]+NEW+s[_j:];print('linea del tempo nuova')
@@ -223,4 +226,108 @@ _n=len(_P);_P=[r for r in _P if not (len(r)>2 and _Pg(r).buffer(0).contains(_Pg(
 _P=[r for r in _P if not (min(x for x,y in r)>640 and max(x for x,y in r)<670 and min(y for x,y in r)>1220 and max(y for x,y in r)<1250)]
 print('tribu-perduta isola tolta',_n-len(_P));_o['poly']=_P
 s=s[:_st]+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+s[_st+_end:]
+open(f,'w').write(s)
+
+# Dopo l'Ordine 66: niente più «zone senza legge» (diventano Impero); l'ex Confederazione in resa si riduce poco a poco
+# (settori ancora separatisti nella carta di fan di riferimento, solo dentro gli ex territori separatisti) fino a sparire nello Spazio Selvaggio
+_H=_j.load(open('/home/claude/build/separatisti_hold.json'))
+_core=_j.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+_SG={x['id']:_uu([_Pg(p[0]).buffer(0) for p in x['parts'] if len(p[0])>2]) for x in _core['coreSectors'] if x['parts'] and x['parts'][0]}
+def _get(k):
+  _st=s.index('"'+k+'":{')+len(k)+3;_o,_end=_dec.raw_decode(s[_st:]);return _st,_end,_o
+def _geo(o):
+  P=o['poly'];P=_j.loads(P) if isinstance(P,str) else P;R=P if P and isinstance(P[0][0],list) else [P]
+  from shapely.geometry import MultiPolygon as _MP
+  g=None
+  for r in R:
+    if len(r)<3: continue
+    q=_Pg(r).buffer(0);g=q if g is None else g.symmetric_difference(q)
+  return g
+def _rings(g):
+  gs=g.geoms if hasattr(g,'geoms') else [g]
+  return [[[round(x,1),round(y,1)] for x,y in r.coords] for p in gs if p.area>1 for r in [p.exterior,*p.interiors]]
+def _put(k,o):
+  global s
+  _st,_end,_=_get(k);s=s[:_st]+_j.dumps(o,ensure_ascii=False,separators=(',',':'))+s[_st+_end:]
+_,_,_EXo=_get('ev3_caduta-nuovo-ordine_5');_EXG=_geo(_EXo).union(_geo(_get('ev3_ordine-66_0')[2])).buffer(0)
+def _arkeys(cid):
+  m=re.search(r"\n '?"+re.escape(cid)+r"'?:\{(?:nc:1,|rgl:1,)?c:'[^\n]*",s);return re.findall(r"'([^']+)'",re.search(r"\bar:\[([^\]]*)\]",m.group(0)).group(1))
+def _setar(cid,keys):
+  global s
+  m=re.search(r"(\n '?"+re.escape(cid)+r"'?:\{(?:nc:1,|rgl:1,)?c:'[^\n]*?\bar:\[)([^\]]*)(\])",s)
+  s=s[:m.start(2)]+','.join(f"'{k}'" for k in keys)+s[m.end(2):]
+_taken={'jospro','phelleem'}
+_ST={'H19':set(_H['H19']),'H19b':set(_H['H19'])-_taken,'H18':set(_H['H18'])-_taken,'H17':set(_H['H17'])}
+_SEQ=[('caduta-nuovo-ordine',None),('caduta-cloni-difettosi','H19'),('caduta-signore-oscuro','H19'),('caduta-sopravvissuti','H19b'),('caduta-kamino-perduta','H19b'),('impero-maschera','H18'),('impero-mon-cala','H18'),('impero-mercenari','H18'),('impero-tantiss','H18'),('impero-raada','H18'),('impero-stardust','H17'),('impero-sottomondo','H17')]
+_made=set();_fixedemp=set()
+for _c,_st_ in _SEQ:
+  ks=_arkeys(_c);names={k:_get(k)[2]['name'] for k in ks if '"'+k+'":{' in s}
+  zone=[k for k in ks if names.get(k,'').startswith('Zone senza legge')]
+  emp=[k for k in ks if names.get(k,'')=='Impero Galattico']
+  if zone and emp and emp[0] not in _fixedemp:
+    eo=_get(emp[0])[2];g=_geo(eo)
+    for z in zone: g=g.union(_geo(_get(z)[2]))
+    g=g.buffer(0.4).buffer(-0.4);eo['poly']=_rings(g);_put(emp[0],eo);_fixedemp.add(emp[0])
+  ks=[k for k in ks if k not in zone]
+  if _st_:
+    key='excis_'+_st_
+    if key not in _made:
+      g=_uu([_SG[x] for x in _ST[_st_] if x in _SG]).buffer(0.6).buffer(-0.6).intersection(_EXG)
+      o=dict(_EXo);o['poly']=_rings(g)
+      _i=s.index('const AREAS={')+len('const AREAS={');s=s[:_i]+'"'+key+'":'+_j.dumps(o,ensure_ascii=False,separators=(',',':'))+','+s[_i:];_made.add(key)
+    ks=ks+[key]
+  _setar(_c,ks);print('separatisti',_c,_st_,len(zone))
+open(f,'w').write(s)
+
+# Prologo: Batuu anche nell'Impero Infinito; luoghi citati nel testo aggiunti alle carte; in legenda, con Legends spento, le aree Legends in giallo
+addar('impero-infinito',['batuuspot'])
+_NP=_j.load(open('/home/claude/build/pl_prologo.json'))
+_i=s.index('const PL={')+len('const PL={')
+_have=set(re.findall(r"'([a-z0-9\-]+)':\[\"",s[_i:s.index('};',_i)]))
+s=s[:_i]+''.join(f"'{k}':[{_j.dumps(v[0])},{v[1]},{v[2]},'hr']," for k,v in _NP.items() if k not in _have)+s[_i:]
+def _addpts(cid,ids,lgonly=()):
+  global s
+  m=re.search(r"\n '?"+re.escape(cid)+r"'?:\{(?:nc:1,|rgl:1,)?c:'[^\n]*",s);l=m.group(0)
+  base=re.findall(r"'([^']+)'",re.search(r"\bpts:\[([^\]]*)\]",l).group(1))
+  nb=base+[x for x in ids if x not in base]
+  l2=re.sub(r"\bpts:\[[^\]]*\]","pts:["+','.join(f"'{x}'" for x in nb)+"]",l,count=1)
+  lm=re.search(r"lgm:\{[^\n]*?\bpts:\[([^\]]*)\]",l2)
+  if lm:
+    lp=re.findall(r"'([^']+)'",lm.group(1));lp=lp+[x for x in list(ids)+list(lgonly) if x not in lp]
+    l2=l2[:lm.start(1)]+','.join(f"'{x}'" for x in lp)+l2[lm.end(1):]
+  elif lgonly:
+    lp=nb+[x for x in lgonly if x not in nb]
+    if 'lgm:{' in l2: l2=l2.replace('lgm:{',"lgm:{pts:["+','.join(f"'{x}'" for x in lp)+"],",1)
+    else: l2=re.sub(r"\}\s*,?\s*$","",l2.rstrip())+",lgm:{pts:["+','.join(f"'{x}'" for x in lp)+"]}},"
+  s=s.replace(l,l2,1);print('luoghi',cid,len(nb)-len(base),len(lgonly))
+_addpts('forza-mondi',['atollon','hoth','jedha','lothal','moraband','yavin'])
+_addpts('origini',['iktotch','tython','aargau','coruscant','vinsoth'])
+_addpts('notron',['mandalore','roon'])
+_addpts('primi-viaggiatori',['ontotho'])
+_addpts('architetti',['kessel','coruscant','ciratu','diatia-major','penegelen','ianane'])
+_addpts('madre-antichi',['coruscant','dathomir','caulus-tertius','shatuun'])
+_addpts('impero-infinito',['dantooine','malachor','ziost','corellia','duro','tund'])
+_addpts('via-stelle',['jerrilek','corellia'],lgonly=['benetage','foerost','kaikielius','kuar'])
+_addpts('primi-voli',['anaxes','malachor','balmorra','corellia','neimoidia','tion','tund','byblos','commenor','loronar','new-plympto','rendili','roche','kintan','ginn-jump'])
+_addpts('xim',['tion','varl','coruscant','felucia','amarin','dellalt','galidraan','jaminere','jhantoria','kanaver','livien','nuswatta'])
+_a="filter(k=>AREAS[k]).map(k=>`<li><i style="
+print('legenda gialla',s.count(_a))
+s=s.replace(_a,"filter(k=>AREAS[k]).map(k=>`<li${!LG()&&LGA.has(k)?' style=\"color:var(--lg)\"':''}><i style=",1)
+_a="DL.map(x=>`<li><i style="
+print('legenda gialla punti',s.count(_a))
+s=s.replace(_a,"DL.map(x=>`<li${!LG()&&/Impero Infinito/.test(x[1])?' style=\"color:var(--lg)\"':''}><i style=",1)
+s=s.replace("const RGN={","const LGA=new Set(['gree','kwa','herglic','rakresti','huttemp','xim','xim_f17180','sharu']);const RGN={",1)
+open(f,'w').write(s)
+
+# linea del tempo: date agli estremi un po' più in alto; tacche di interruzione sulla scala del Prologo
+_css=""".tl2-end em{bottom:19px!important}
+.tl2-brk{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none}
+.tl2-brk b{display:block;width:5px;height:13px;background:var(--void);border:solid color-mix(in srgb,var(--c) 70%,#fff);border-width:0 1.5px;transform:skewX(-24deg)}
+.tl2-brk.on b{border-color:#e8eef6;box-shadow:-3px 0 6px -2px var(--c),3px 0 6px -2px var(--c)}
+.tl2-end.hid{background:transparent!important}
+.tl2-yr,.tl2-yr.al,.tl2-yr.ar{transform:translateX(calc(-50% + var(--dx,0px)))!important}
+.tl2-yr:after,.tl2-yr.al:after,.tl2-yr.ar:after{left:calc(50% - var(--dx,0px))!important;right:auto!important}
+.tl2-brk em{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);font:500 10px/1 var(--f-m);font-style:normal;letter-spacing:.08em;color:var(--ink-dim);white-space:nowrap}
+@media (max-width:640px){.tl2-brk em{font-size:9px}}"""
+s=s.replace('</head>','<style>'+_css+'</style></head>',1)
 open(f,'w').write(s)
