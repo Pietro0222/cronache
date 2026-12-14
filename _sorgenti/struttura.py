@@ -22,7 +22,7 @@ def insert(after,new,f,date,watch):
     x=open(f).read()
     g=lambda t:re.search(f'<{t}>(.*?)</{t}>',x,re.S).group(1)
     title=re.search(r'titolo: ([^>]*?) -->',x).group(1).strip()
-    luoghi=[a.strip() for a in re.search(r'luoghi: ([^>]*?) -->',x).group(1).split(',')]
+    luoghi=[a.strip() for a in re.search(r'luoghi:\s*([^>]*?)\s*-->',x).group(1).split(',')]
     pres,testo,fonti,note=g('pres'),g('testo'),g('fonti'),json.loads(g('note'))
     # dizionario dei capitoli
     m=re.search(r"\n '"+re.escape(after)+r"':\{v:'([^']+)',p:'([^']*)',n:(\d+),t:[^\n]*\},",s)
@@ -87,9 +87,112 @@ def insert(after,new,f,date,watch):
     i=s.find(f"\n '{after}':[[")
     s=s[:i]+f"\n '{new}':{json.dumps(watch,ensure_ascii=False)},"+s[i:]
 
+
+def insertlg(after,new,f,date,watch):
+    """Inserisce un capitolo interamente Legends dopo 'after' (canon o Legends), senza cambiare la numerazione canon."""
+    global s
+    x=open(f).read()
+    x=re.sub(r'<p class="lgonly lgp( first)?">',lambda m:'<p class="first">' if m.group(1) else '<p>',x)
+    x=x.replace(' class="lgonly lgp"','')
+    g=lambda t:re.search(f'<{t}>(.*?)</{t}>',x,re.S).group(1)
+    title=re.search(r'titolo: ([^>]*?) -->',x).group(1).strip()
+    luoghi=[a.strip() for a in re.search(r'luoghi:\s*([^>]*?)\s*-->',x).group(1).split(',') if a.strip()]
+    pres,testo,fonti,note=g('pres'),g('testo'),g('fonti'),json.loads(g('note'))
+    tq=json.dumps(title,ensure_ascii=False) if "'" in title else "'"+title+"'"
+    m=re.search(r"\n '"+re.escape(after)+r"':\{v:'([^']+)',p:'([^']*)',n:([^,]+),t:[^\n]*\},",s)
+    v,p=m.group(1),m.group(2)
+    s=s[:m.end()]+f"\n '{new}':{{v:'{v}',p:'{p}',n:'L',t:{tq},lg:1}},"+s[m.end():]
+    # sommario: subito dopo 'after'
+    a=s.index(f"'{after}'",s.index('const VOLS='))
+    e=s.index(']',a)
+    s=s[:e+1]+f",['L',{tq},'{new}',1]"+s[e+1:]
+    # sezione: copia di 'after'
+    k=s.index(f'<section class="view" id="v-{after}"');ke=s.index('</section>',k)+len('</section>')
+    sec=s[k:ke]
+    pg=re.search(r'<div class="pager">.*?</div>',sec,re.S)
+    lgafter=re.search(r"\n '"+re.escape(after)+r"':\{[^\n]*lg:1",s) is not None
+    ns=sec.replace(f'id="v-{after}"',f'id="v-{new}"')
+    for a_ in ('data-map','data-ch','data-watch'): ns=ns.replace(f'{a_}="{after}"',f'{a_}="{new}"')
+    ns=re.sub(r'style="--era:[^"]*"','style="--era:#7ee0b5"',ns,count=1)
+    ns=re.sub(r'(<div class="k">.*?Capitolo )<data class="cn" data-s="'+re.escape(after)+r'">[^<]*</data>(?: · Legends)?(</div>)',lambda mm:mm.group(1)+f'<data class="cn" data-s="{new}">L</data> · Legends'+mm.group(2),ns,count=1)
+    ns=re.sub(r'<h1>.*?</h1>',f'<h1>{title}</h1>',ns,count=1)
+    ns=re.sub(r'<div class="aur">.*?</div>',f'<div class="aur">{title}</div>',ns,count=1)
+    ns=re.sub(r'<p class="pres">.*?</p>',lambda mm:f'<p class="pres">{pres}</p>',ns,count=1,flags=re.S)
+    ns=re.sub(r'(<dt>Data</dt><dd><a class="yr"[^>]*>)[^<]*(</a>)',lambda mm:mm.group(1)+date+mm.group(2),ns,count=1)
+    ns=re.sub(r'(<div class="body" data-ch="[^"]+">)(.*?)(\n\s*<div class="oob">)',lambda mm:mm.group(1)+testo.rstrip()+'\n'+mm.group(3),ns,count=1,flags=re.S)
+    ns=re.sub(r'(<h3>Fonte</h3>)(.*?)(</div>\s*<div class="pager">)',lambda mm:mm.group(1)+fonti.strip()+'\n    '+mm.group(3),ns,count=1,flags=re.S)
+    if '<h3>Fonte</h3>' not in ns: pass
+    _j=s.index('const PL={');_blk=s[_j:s.index('};',_j)];_nm=[]
+    for l in luoghi:
+        mm=re.search(r"(?:'"+re.escape(l)+r"'|\b"+re.escape(l)+r"):\[\"([^\"]+)\"",_blk)
+        if mm: _nm.append(mm.group(1))
+    if _nm: ns=re.sub(r'(<dt>Luogo</dt><dd>)[^<]*(</dd>)',lambda mm:mm.group(1)+', '.join(_nm[:4])+mm.group(2),ns,count=1)
+    L=lambda cid,t,cls: f'<a{(" class=\""+cls+"\"") if cls else ""} href="#{cid}">Capitolo <data class="cn" data-s="{cid}">L</data> · Legends<b>{t}</b></a>'
+    C=lambda cid,t,cls: f'<a{(" class=\""+cls+"\"") if cls else ""} href="#{cid}">Capitolo <data class="cn" data-s="{cid}"></data><b>{t}</b></a>'
+    at=re.search(r"<h1>(.*?)</h1>",sec).group(1)
+    pgt=pg.group(0)
+    if lgafter:
+        nx=re.search(r'<a class="nx" href="#([a-z0-9-]+)">.*?</a>',pgt,re.S)
+        nxt_html=nx.group(0) if nx else ''
+        newpager='<div class="pager">\n      '+L(after,at,'')+'\n      '+nxt_html+'\n    </div>'
+        sec2=sec.replace(nxt_html,L(new,title,'nx'),1) if nx else sec.replace('</div>\n  </div>',L(new,title,'nx')+'</div>\n  </div>',0)
+        tgt=nx.group(1) if nx else None
+    else:
+        lgn=re.search(r'<a class="nx lgonly" href="#([a-z0-9-]+)">.*?</a>',pgt,re.S)
+        cn=re.search(r'<a class="nx(?: nolg)?" href="#([a-z0-9-]+)">.*?</a>',pgt,re.S)
+        if lgn:
+            nxt_html=lgn.group(0).replace('class="nx lgonly"','class="nx"');tgt=lgn.group(1)
+            sec2=sec.replace(lgn.group(0),L(new,title,'nx lgonly'),1)
+        else:
+            nxt_html=cn.group(0).replace('class="nx nolg"','class="nx"') if cn else '';tgt=cn.group(1) if cn else None
+            sec2=sec.replace(cn.group(0),cn.group(0).replace('class="nx"','class="nx nolg"',1)+'\n      '+L(new,title,'nx lgonly'),1) if cn else sec
+        newpager='<div class="pager">\n      '+C(after,at,'')+'\n      '+nxt_html+'\n    </div>'
+    ns=re.sub(r'<div class="pager">.*?</div>',lambda mm:newpager,ns,count=1,flags=re.S)
+    s=s[:k]+sec2+'\n\n'+ns+s[ke:]
+    # il capitolo successivo punta indietro al nuovo
+    if tgt:
+        k2=s.index(f'<section class="view" id="v-{tgt}"');ke2=s.index('</section>',k2);sec3=s[k2:ke2]
+        lgt=re.search(r"\n '"+re.escape(tgt)+r"':\{[^\n]*lg:1",s) is not None
+        if lgt:
+            sec3=re.sub(r'<a href="#'+re.escape(after)+r'">.*?</a>',L(new,title,''),sec3,count=1,flags=re.S)
+        else:
+            if re.search(r'<a class="lgonly" href="#'+re.escape(after)+r'">',sec3):
+                sec3=re.sub(r'<a class="lgonly" href="#'+re.escape(after)+r'">.*?</a>',L(new,title,'lgonly'),sec3,count=1,flags=re.S)
+            elif re.search(r'<a class="nolg" href="#'+re.escape(after)+r'">',sec3) and not lgafter:
+                sec3=re.sub(r'(<a class="nolg" href="#'+re.escape(after)+r'">.*?</a>)',lambda mm:mm.group(1)+'\n      '+L(new,title,'lgonly'),sec3,count=1,flags=re.S)
+            else:
+                sec3=re.sub(r'<a href="#'+re.escape(after)+r'">(.*?)</a>',lambda mm:'<a class="nolg" href="#'+after+'">'+mm.group(1)+'</a>\n      '+L(new,title,'lgonly'),sec3,count=1,flags=re.S)
+        s=s[:k2]+sec3+s[ke2:]
+    # carta, note e watch come insert
+    mm=re.search(r"\n '"+re.escape(after)+r"':\{c:'[^']*'[^\n]*",s)
+    nseg=mm.group(0).replace(f"'{after}':",f"'{new}':",1) if mm else None
+    if nseg and luoghi:
+        nseg=re.sub(r"c:'[^']*'",f"c:'{luoghi[0]}'",nseg,count=1)
+        nseg=re.sub(r"pts:\[[^\]]*\]","pts:["+','.join(f"'{l}'" for l in luoghi)+"]",nseg,count=1)
+    if nseg: s=s[:mm.end()]+nseg+s[mm.end():]
+    j=s.index('const NOTE={')+len('const NOTE={')
+    s=s[:j]+f"\n '{new}':{json.dumps(note,ensure_ascii=False)},"+s[j:]
+    i=s.find(f"\n '{after}':[[")
+    if i>=0: s=s[:i]+f"\n '{new}':{json.dumps(watch,ensure_ascii=False)},"+s[i:]
+
+def relabel_lg():
+    """Numeri L<n>.<k> dei capitoli Legends, nell'ordine del sommario."""
+    global s
+    a=s.index('const VOLS=');b=s.index('\n];',a) if '\n];' in s[a:] else a+300000
+    blk=s[a:b]
+    for vm in re.finditer(r"\{id:'([^']+)'",blk):
+        vb=vm.start();ve=blk.find("{id:'",vb+5);ve=ve if ve>0 else len(blk)
+        last=0;cnt=0
+        for em in re.finditer(r"\[(\d+|'L'),(?:\"[^\"]*\"|'(?:[^'\\]|\\.)*'),'([a-z0-9-]+)'(,1)?\]",blk[vb:ve]):
+            if em.group(1)!="'L'": last=int(em.group(1));cnt=0;continue
+            cnt+=1;lab=f"L{last}.{cnt}";cid=em.group(2)
+            s=re.sub(r"(\n '"+re.escape(cid)+r"':\{v:'[^']+',p:'[^']*',n:)'[^']*'",lambda q:q.group(1)+f"'{lab}'",s,count=1)
+            s=re.sub(r'(<div class="k">[^\n]*?<data class="cn" data-s="'+re.escape(cid)+r'">)L[0-9.]*(</data> · Legends</div>)',lambda q:q.group(1)+lab+q.group(2),s,count=1)
+
 for op in json.load(open('/home/claude/rev/struttura.json')):
     if op[0]=='rename': rename(op[1],op[2])
     elif op[0]=='insert': insert(*op[1:])
+    elif op[0]=='insertlg': insertlg(*op[1:]);relabel_lg()
     elif op[0]=='mapdrop':
         pid=op[1]
         def _f(m):
@@ -118,15 +221,15 @@ def _parse_vol(v):
     a,b=_volblock(v);blk=s[a:b]
     parts=[]
     for pm in re.finditer(r"\{n:'([^']*)',t:((?:\"[^\"]*\"|'(?:[^'\\]|\\.)*')),a:'([^']*)',ch:\[(.*?)\]\]\}",blk):
-        chs=re.findall(r"\[(\d+),((?:\"[^\"]*\"|'(?:[^'\\]|\\.)*')),'([a-z0-9-]+)'\]",pm.group(4)+']')
-        parts.append({'t':pm.group(2),'a':pm.group(3),'ch':[(c[2],c[1]) for c in chs]})
+        chs=re.findall(r"\[(\d+|'L'),((?:\"[^\"]*\"|'(?:[^'\\]|\\.)*')),'([a-z0-9-]+)'(,1)?\]",pm.group(4)+']')
+        parts.append({'t':pm.group(2),'a':pm.group(3),'ch':[(c[2],c[1]) if c[0]!="'L'" else (c[2],c[1],'L') for c in chs]})
     head=re.match(r"\{id:'[^']+',n:'([^']+)',t:(?:\"[^\"]*\"|'(?:[^'\\]|\\.)*'),a:'[^']*',c:'([^']+)'",blk)
     return parts,head.group(1),head.group(2)
 def _write_vol(v,parts):
     global s
     a,b=_volblock(v);blk=s[a:b]
     i=blk.index('parts:[')+len('parts:[')
-    body=',\n'.join("  {n:'"+ROM[k+1]+"',t:"+p['t']+",a:'"+p['a']+"',ch:["+','.join(f"[{0},{t},'{c}']" for c,t in p['ch'])+"]}" for k,p in enumerate(parts))
+    body=',\n'.join("  {n:'"+ROM[k+1]+"',t:"+p['t']+",a:'"+p['a']+"',ch:["+','.join((f"[0,{x[1]},'{x[0]}']" if len(x)==2 else f"['L',{x[1]},'{x[0]}',1]") for x in p['ch'])+"]}" for k,p in enumerate(parts))
     j=blk.rindex(']}')
     s=s[:a]+blk[:i]+'\n'+body+blk[j:]+s[b:]
 def _sec(ch):
@@ -139,8 +242,9 @@ def riallinea(vols):
     for v in vols:
         parts,VN,col=_parse_vol(v);n=0
         for pi,p in enumerate(parts):
-            for c,t in p['ch']:
-                n+=1;info[c]=(v,VN,ROM[pi+1],n,col)
+            for x in p['ch']:
+                if len(x)>2: continue
+                c,t=x[0],x[1];n+=1;info[c]=(v,VN,ROM[pi+1],n,col)
         # numeri nel sommario
         a,b=_volblock(v);blk=s[a:b]
         cnt=iter(range(1,10000))

@@ -95,5 +95,114 @@
     "romanzo, inedito in Italia"
    ]
   ]
+ ],
+ [
+  "rename",
+  "pace-fredda",
+  "La Guerra Fredda"
+ ],
+ [
+  "insertlg",
+  "architetti",
+  "madre-antichi",
+  "vol0_prologo/nuovi/dopo-architetti__madre-antichi.html",
+  "prima del 100.000 BBY",
+  []
+ ],
+ [
+  "insertlg",
+  "via-stelle",
+  "tempesta-forza",
+  "vol1/nuovi/dopo-primo-tempio__tempesta-forza.html",
+  "25.805-25.783 BBY",
+  []
+ ],
+ [
+  "insertlg",
+  "tempio-coruscant",
+  "tribu-perduta",
+  "vol1/nuovi/dopo-tempio-coruscant__tribu-perduta.html",
+  "5000-2975 BBY",
+  []
+ ],
+ [
+  "insertlg",
+  "ultimo-sith",
+  "regola-due",
+  "vol1/nuovi/dopo-ultimo-sith__regola-due.html",
+  "980-533 BBY",
+  []
+ ],
+ [
+  "insert",
+  "alta-starlight-drengir",
+  "guerra-drengir",
+  "vol2/nuovi/dopo-alta-starlight-drengir__guerra-drengir.html",
+  "232-231 BBY",
+  []
+ ],
+ [
+  "insertlg",
+  "caduta-tyranus",
+  "caduta-padawan-prescelto",
+  "vol3/nuovi/dopo-caduta-tyranus__padawan-prescelto.html",
+  "27 – 23 BBY",
+  []
+ ],
+ [
+  "insert",
+  "caduta-verso-mandalore",
+  "caduta-assedi-orlo",
+  "vol3/nuovi/dopo-caduta-verso-mandalore__assedi-orlo-esterno.html",
+  "19 BBY",
+  []
+ ],
+ [
+  "insert",
+  "impero-spazio-selvaggio",
+  "impero-ascendenza",
+  "vol4/nuovi/dopo-impero-spazio-selvaggio__ascendenza-chiss.html",
+  "19-18 BBY circa",
+  []
+ ],
+ [
+  "insert",
+  "impero-ferrix",
+  "impero-narkina",
+  "vol4/nuovi/dopo-impero-ferrix__narkina-5.html",
+  "5 BBY",
+  []
+ ],
+ [
+  "insert",
+  "ribellione-hoth",
+  "ribellione-twilight",
+  "vol5/nuovi/dopo-ribellione-hoth__compagnia-twilight.html",
+  "2-3 ABY",
+  []
+ ],
+ [
+  "insertlg",
+  "ribellione-dopo-endor",
+  "ribellione-bakura",
+  "vol5/nuovi/dopo-ribellione-dopo-endor__tregua-bakura.html",
+  "4 ABY",
+  []
+ ],
+ [
+  "insert",
+  "nuova-thrawn",
+  "nuova-peridea",
+  "vol6/nuovi/dopo-nuova-thrawn__peridea.html",
+  "9 ABY",
+  []
+ ],
+ [
+  "insert",
+  "nuova-squadrone-nero",
+  "nuova-colossus-castilon",
+  "vol6/nuovi/dopo-nuova-squadrone-nero__colossus.html",
+  "34 ABY",
+  []
  ]
 ]

@@ -219,14 +219,7 @@ s=s[:_i]+'"batuuspot":'+_j.dumps({'name':"Batuu, crocevia prima dell'iperspazio"
 for _c in ['primi-viaggiatori','architetti','madre-antichi','via-stelle','tempesta-forza','primi-voli','xim','primo-tempio','mondo-cristalli','mondi-fondatori','scisma-tion','iperspazio']: addar(_c,['batuuspot'])  # Batuu crocevia fino all'apertura delle grandi rotte, che lo tagliano fuori
 open(f,'w').write(s)
 
-# La Tribù Perduta: via l'isola di Repubblica a Koba/Riflor/Toledian (settori Narrant e Corbett), senza riscontro nel testo
-_k='r16qeldroma_f94f64_m_p7f99d';_st=s.index('"'+_k+'":{')+len(_k)+3;_o,_end=_dec.raw_decode(s[_st:])
-_P=_o['poly'];_P=_j.loads(_P) if isinstance(_P,str) else _P
-_n=len(_P);_P=[r for r in _P if not (len(r)>2 and _Pg(r).buffer(0).contains(_Pg([[656,1236.5],[656.5,1236.5],[656.5,1237],[656,1237]])) )]
-_P=[r for r in _P if not (min(x for x,y in r)>640 and max(x for x,y in r)<670 and min(y for x,y in r)>1220 and max(y for x,y in r)<1250)]
-print('tribu-perduta isola tolta',_n-len(_P));_o['poly']=_P
-s=s[:_st]+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+s[_st+_end:]
-open(f,'w').write(s)
+# (La Tribù Perduta ora usa la carta del capitolo 18: l'isola di Repubblica a Koba/Riflor/Toledian non c'è più)
 
 # Dopo l'Ordine 66: niente più «zone senza legge» (diventano Impero); l'ex Confederazione in resa si riduce poco a poco
 # (settori ancora separatisti nella carta di fan di riferimento, solo dentro gli ex territori separatisti) fino a sparire nello Spazio Selvaggio
@@ -330,4 +323,120 @@ _css=""".tl2-end em{bottom:19px!important}
 .tl2-brk em{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);font:500 10px/1 var(--f-m);font-style:normal;letter-spacing:.08em;color:var(--ink-dim);white-space:nowrap}
 @media (max-width:640px){.tl2-brk em{font-size:9px}}"""
 s=s.replace('</head>','<style>'+_css+'</style></head>',1)
+open(f,'w').write(s)
+
+# Spazio Sith dai Cent'anni di Oscurità alla Restaurazione (Legends acceso): espansione col Tempio di Coruscant, poi ritiro fino al solo Korriban
+_SQ=_j.load(open('/home/claude/build/sith_seq.json'))
+_SIT={'tempio-coruscant':'S160','qel-droma':'S125','guerre-jedi-sith':'S21'}  # nella Restaurazione resta l'area originale dei mondi sith, come nelle Guerre mandaloriane
+def _maplines(cid):
+  m=re.search(r"\n '?"+re.escape(cid)+r"'?:\{(?:nc:1,|rgl:1,)?c:'[^\n]*",s);return m
+_kro=[k for k in _arkeys('qel-droma') if any(w in _get(k)[2]['name'] for w in ('Krath','Onderon'))]
+for _c,_st in _SIT.items():
+  ks=_arkeys(_c)
+  sk=[k for k in ks if 'Sith' in _get(k)[2]['name'] and 'Onderon' not in _get(k)[2]['name']]
+  base=_get(sk[0])[2] if sk else _get('sithemp_p7f99d')[2]
+  key='sithseq_'+_c
+  g=_uu([_SG[x] for x in _SQ[_st] if x in _SG]).buffer(3).buffer(-3)
+  if _c=='tempio-coruscant':
+    # conquista fino a Coruscant: corridoio continuo dal blocco nord alla capitale, vuoti riempiti dentro l'Orlo Esterno, Spazio Hutt escluso
+    from shapely.geometry import Point as _Pt,LineString as _LS
+    from shapely.ops import nearest_points as _np
+    _ri=s.index('const REG=')+len('const REG=');_REG,_=_dec.raw_decode(s[_ri:]);_OR=_Pg(_REG['outer']).buffer(0)
+    _cor=_Pt(771.84,826.62);_blk=max((g.geoms if hasattr(g,'geoms') else [g]),key=lambda q:q.area)
+    _d=_blk.distance(_cor);_cor_g=_blk.intersection(_cor.buffer(_d+70)).union(_cor.buffer(16)).convex_hull
+    g=g.union(_cor_g).buffer(30).buffer(-30).intersection(_OR)
+    from shapely.geometry import box as _box
+    _rep=_uu([_geo(_get(_k)[2]) for _k in _arkeys(_c) if _get(_k)[2]['name'].startswith('Repubblica')]);_fill=g.union(_rep).buffer(45).buffer(-45).intersection(_OR).difference(_rep)
+    for _k in _arkeys(_c):
+      if _k.startswith('sithseq') or 'Sith' in _get(_k)[2]['name']: continue
+      _fill=_fill.difference(_geo(_get(_k)[2]).buffer(0.3))
+    _fill=_uu([q for q in (_fill.geoms if hasattr(_fill,'geoms') else [_fill]) if q.area>30 and q.distance(g)<3])
+    g=g.union(_fill).buffer(1).buffer(-1)
+    for _k in _arkeys(_c):
+      if 'utt' in _get(_k)[2]['name']: g=g.difference(_geo(_get(_k)[2]).buffer(0.5))
+    g=g.buffer(0)
+  from shapely.geometry import Polygon as _P2
+  g=_uu([_P2(q.exterior,[r for r in q.interiors if _P2(r).area>400]) for q in (g.geoms if hasattr(g,'geoms') else [g])])
+  o=dict(base);o['poly']=_rings(g);o['note']="ricostruzione: confini da una carta di fan (canon) adattati alla storia Legends del sito"
+  _i=s.index('const AREAS={')+len('const AREAS={');s=s[:_i]+'"'+key+'":'+_j.dumps(o,ensure_ascii=False,separators=(',',':'))+','+s[_i:]
+  nk=[k for k in ks if k not in sk]+[key]
+  if _c=='tribu-perduta': nk+= [k for k in _kro if k not in nk]
+  _setar(_c,nk)
+  m=_maplines(_c);l=m.group(0);lg=re.search(r"lgm:\{[^\n]*?\bar:\[([^\]]*)\]",l)
+  if lg:
+    lk=re.findall(r"'([^']+)'",lg.group(1));lk=[k for k in lk if k not in sk]+[key]+([k for k in _kro if k not in lk] if _c=='tribu-perduta' else [])
+    l2=l[:lg.start(1)]+','.join(f"'{k}'" for k in lk)+l[lg.end(1):];s=s.replace(l,l2,1)
+  print('sith',_c,_st,len(_SQ[_st]),sk)
+open(f,'w').write(s)
+
+# Capitolo 18 (Il Tempio di Coruscant): conquista Sith disegnata a mano da Pietro (editor, 14/12).
+# Dentro la Regione di Espansione e le regioni interne prende solo spazio della Repubblica; mai oltre il bordo esterno dell'Orlo Esterno.
+s=open(f).read()
+_ri=s.index('const REG=')+len('const REG=');_REG,_=_dec.raw_decode(s[_ri:])
+_OR=_Pg(_REG['outer']).buffer(0);_IN=_Pg(_REG['exp']).buffer(0)
+_D=_uu([_Pg(p[0],p[1:]).buffer(0) for p in _j.load(open('/home/claude/build/sith18_disegno.json'))]).buffer(1.5).buffer(-1.5)
+_c='tempio-coruscant';_key='sithseq_'+_c
+_rep=_uu([_geo(_get(_k)[2]) for _k in _arkeys(_c) if _get(_k)[2]['name'].startswith('Repubblica')]).buffer(0)
+_g=_D.intersection(_IN).intersection(_rep).union(_D.difference(_IN)).intersection(_OR).buffer(-2.5).buffer(2.5).intersection(_D).buffer(0.5).buffer(-0.5)  # via le punte sottili lasciate dal ritaglio
+for _k in _arkeys(_c):
+  if 'mandalorian' in _get(_k)[2]['name']: _g=_g.difference(_geo(_get(_k)[2]).buffer(0.3))  # i Mandaloriani non vengono conquistati
+from shapely.geometry import Polygon as _P2
+_g=_uu([_P2(q.exterior,[r for r in q.interiors if _P2(r).area>40]) for q in (_g.geoms if hasattr(_g,'geoms') else [_g]) if q.area>25])
+from shapely.geometry import box as _bx
+_g=_g.union(_rep.intersection(_bx(1175,680,1260,716))).buffer(0.3).buffer(-0.3)  # il pezzetto di Repubblica sopra lo Spazio Hutt passa ai Sith
+_o=_get(_key)[2];_o['poly']=_rings(_g);_put(_key,_o)
+for _k in _arkeys(_c):
+  if _k==_key: continue
+  _ok=_get(_k)[2];_gk=_geo(_ok)
+  if _gk is None or not _gk.intersects(_g): continue
+  if 'utt' in _ok['name']: print('ATTENZIONE: Sith su spazio Hutt',round(_gk.intersection(_g).area))
+  _ok=dict(_ok);_ok['poly']=_rings(_gk.difference(_g).buffer(0));_put(_k,_ok)
+print('sith18 disegnato',round(_g.area))
+open(f,'w').write(s)
+
+# Capitolo 19 (Qel-Droma): come il 18, ma la Repubblica si riprende i suoi territori fino alla Regione di Espansione compresa
+s=open(f).read()
+_ri=s.index('const REG=')+len('const REG=');_REG,_=_dec.raw_decode(s[_ri:]);_IN=_Pg(_REG['exp']).buffer(0)
+_S18=_geo(_get('sithseq_tempio-coruscant')[2]);_R18=_geo(_get('ev3_tempio-coruscant_2')[2])
+_c='qel-droma';_oth=_uu([_geo(_get(_k)[2]) for _k in _arkeys(_c) if any(w in _get(_k)[2]['name'] for w in ('Krath','Onderon'))]).buffer(0.3)
+_s19=_S18.difference(_IN).buffer(0.3).buffer(-0.3);_s19=_uu([q for q in (_s19.geoms if hasattr(_s19,'geoms') else [_s19]) if q.area>25])
+_r19=_R18.union(_S18.intersection(_IN)).buffer(0.3).buffer(-0.3).difference(_s19).difference(_oth)
+for _k,_g in (('sithseq_qel-droma',_s19),('ev3_qel-droma_2',_r19)):
+  _o=dict(_get(_k)[2]);_o['poly']=_rings(_g);_put(_k,_o)
+print('qel-droma da cap 18',round(_s19.area),round(_r19.area))
+open(f,'w').write(s)
+
+# La Tribù Perduta (L, subito dopo il capitolo 18): la galassia non cambia, stessa carta del 18
+s=open(f).read()
+_k18=_arkeys('tempio-coruscant');_setar('tribu-perduta',_k18)
+m=_maplines('tribu-perduta');l=m.group(0);lg=re.search(r"lgm:\{[^\n]*?\bar:\[([^\]]*)\]",l)
+if lg: s=s.replace(l,l[:lg.start(1)]+','.join(f"'{k}'" for k in _k18)+l[lg.end(1):],1)
+print('tribu-perduta = carta 18',_arkeys('tribu-perduta'))
+open(f,'w').write(s)
+
+# Capitolo 21 (Guerre dei Jedi e dei Sith): Krath e Onderon dentro lo Spazio Sith, con tutto il settore di Onderon (Japrael)
+s=open(f).read()
+_c='guerre-jedi-sith';_key='sithseq_'+_c;_ks=_arkeys(_c)
+_kk=[k for k in _ks if any(w in _get(k)[2]['name'] for w in ('Krath','Onderon'))]
+_g=_uu([_geo(_get(_key)[2])]+[_geo(_get(k)[2]) for k in _kk]+[_SG['japrael']]).buffer(0.5).buffer(-0.5)
+# i pezzetti di Repubblica incastrati nel bordo nord dello Spazio Sith passano ai Sith
+for _k in _ks:
+  if _get(_k)[2]['name'].startswith('Repubblica'):
+    _rg=_geo(_get(_k)[2]);_g=_uu([_g]+[q for q in (_rg.geoms if hasattr(_rg,'geoms') else [_rg]) if q.area<3000 and q.distance(_g)<0.5]).buffer(0.5).buffer(-0.5)
+_o=dict(_get(_key)[2]);_o['poly']=_rings(_g);_put(_key,_o)
+for _k in _ks:
+  if _k==_key or _k in _kk: continue
+  _ok=_get(_k)[2];_gk=_geo(_ok)
+  if _gk is None or not _gk.intersects(_g): continue
+  _ok=dict(_ok);_ok['poly']=_rings(_gk.difference(_g).buffer(0));_put(_k,_ok)
+for _k in _ks:
+  if _get(_k)[2]['name'].startswith('Repubblica'):
+    _rg=_geo(_get(_k)[2]);_pz=[q for q in (_rg.geoms if hasattr(_rg,'geoms') else [_rg]) if q.area<3000 and q.distance(_g)<0.5]
+    if _pz:
+      _g=_uu([_g]+_pz).buffer(0.5).buffer(-0.5);_o=dict(_get(_key)[2]);_o['poly']=_rings(_g);_put(_key,_o)
+      _ok=dict(_get(_k)[2]);_ok['poly']=_rings(_rg.difference(_g.buffer(0.3)).buffer(0));_put(_k,_ok);print('cap 21 pezzetti di Repubblica ai Sith',len(_pz))
+_setar(_c,[k for k in _ks if k not in _kk])
+m=_maplines(_c);l=m.group(0);lg=re.search(r"lgm:\{[^\n]*?\bar:\[([^\]]*)\]",l)
+if lg: s=s.replace(l,l[:lg.start(1)]+','.join(f"'{k}'" for k in re.findall(r"'([^']+)'",lg.group(1)) if k not in _kk)+l[lg.end(1):],1)
+print('cap 21 krath/onderon nello spazio sith',_kk)
 open(f,'w').write(s)
