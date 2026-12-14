@@ -169,3 +169,20 @@ if _i>0 and _j>_i:
 """
   s=s[:_i]+NEW+s[_j:];print('linea del tempo nuova')
 open(f,'w').write(s)
+
+# Impero zygerriano: cresce a cerchi intorno a Zygerria dai Mondi fondatori all'Ordu Aspectu, apice negli Schiavisti, poi resta solo Zygerria nel Grande Manifesto
+import json as _j
+_ZS=_j.load(open('/home/claude/build/zyg_stadi.json'))
+_ZN={'mondi-fondatori':'Impero Schiavista Zygerriano','scisma-tion':'Impero Schiavista Zygerriano','iperspazio':'Impero Schiavista Zygerriano in espansione','mondi-forza':'Impero Schiavista Zygerriano in espansione','ordu-aspectu':'Impero Schiavista Zygerriano al suo apice','schiavisti':'Impero Schiavista Zygerriano al suo apice'}
+_ZNOTE="ricostruzione: le fonti dicono che l'impero si estendeva su innumerevoli settori senza indicarne i confini; crescita a cerchi intorno al settore Chorlian (Zygerria) e forma massima da una carta di fan, fuori dai confini della Repubblica"
+_dec=_j.JSONDecoder()
+for _cid,_poly in _ZS.items():
+  if _cid=='grande-manifesto': continue
+  for _m in list(re.finditer(r'"(ev3_'+re.escape(_cid)+r'_\d+)":\{"name":"Impero Schiavista Zygerriano[^"]*"',s)):
+    _st=_m.start()+len(_m.group(1))+3;_o,_end=_dec.raw_decode(s[_st:])
+    _o['name']=_ZN[_cid];_o['note']=_ZNOTE;_o['poly']=_poly
+    s=s[:_st]+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+s[_st+_end:];print('zyg',_cid)
+_i=s.index('const AREAS={')+len('const AREAS={')
+s=s[:_i]+'"zygrif":'+_j.dumps({'name':'Zygerria dopo la sconfitta','note':"dopo la guerra con la Repubblica il governo zygerriano resta confinato sul suo mondo d'origine (settore Chorlian di HOLOMAP)",'col':'#e0607a','poly':_ZS['grande-manifesto']},ensure_ascii=False,separators=(',',':'))+','+s[_i:]
+addar('grande-manifesto',['zygrif'])
+open(f,'w').write(s)
