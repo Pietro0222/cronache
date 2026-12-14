@@ -274,7 +274,7 @@ open(f,'w').write(s)
 
 # Prologo: Batuu anche nell'Impero Infinito; luoghi citati nel testo aggiunti alle carte; in legenda, con Legends spento, le aree Legends in giallo
 addar('impero-infinito',['batuuspot'])
-_NP=_j.load(open('/home/claude/build/pl_prologo.json'))
+_NP=_j.load(open('/home/claude/build/pl_prologo.json'));_NP.update(_j.load(open('/home/claude/build/pl_vol1.json')))
 _i=s.index('const PL={')+len('const PL={')
 _have=set(re.findall(r"'([a-z0-9\-]+)':\[\"",s[_i:s.index('};',_i)]))
 s=s[:_i]+''.join(f"'{k}':[{_j.dumps(v[0])},{v[1]},{v[2]},'hr']," for k,v in _NP.items() if k not in _have)+s[_i:]
@@ -439,4 +439,54 @@ _setar(_c,[k for k in _ks if k not in _kk])
 m=_maplines(_c);l=m.group(0);lg=re.search(r"lgm:\{[^\n]*?\bar:\[([^\]]*)\]",l)
 if lg: s=s.replace(l,l[:lg.start(1)]+','.join(f"'{k}'" for k in re.findall(r"'([^']+)'",lg.group(1)) if k not in _kk)+l[lg.end(1):],1)
 print('cap 21 krath/onderon nello spazio sith',_kk)
+open(f,'w').write(s)
+
+# Dopo la Grande Guerra Sith non c'è più uno stato sith: via lo spazio Sith della Caldera Stigia in Restaurazione, Purga dei Jedi e Naboo;
+# nelle Guerre Mandaloriane quella zona va alle conquiste mandaloriane (come nell'Essential Atlas)
+s=open(f).read()
+def _drop(c,keys):
+  _setar(c,[k for k in _arkeys(c) if k not in keys])
+  global s
+  m=_maplines(c);l=m.group(0);lg=re.search(r"lgm:\{[^\n]*?\bar:\[([^\]]*)\]",l)
+  if lg: s=s.replace(l,l[:lg.start(1)]+','.join(f"'{k}'" for k in re.findall(r"'([^']+)'",lg.group(1)) if k not in keys)+l[lg.end(1):],1)
+for _c in ('restaurazione','purga-jedi','naboo'):
+  _sk=[k for k in _arkeys(_c) if _get(k)[2]['name']=='Spazio Sith'];_drop(_c,_sk);print('via spazio sith',_c,_sk)
+_c='guerre-mandaloriane';_sk=[k for k in _arkeys(_c) if _get(k)[2]['name']=='Spazio Sith']
+_mk=[k for k in _arkeys(_c) if _get(k)[2]['name'].startswith('Conquiste mandaloriane')][0]
+_g=_uu([_geo(_get(_mk)[2])]+[_geo(_get(k)[2]).buffer(0.3) for k in _sk]).buffer(0.5).buffer(-0.5)
+_o=dict(_get(_mk)[2]);_o['poly']=_rings(_g);_put(_mk,_o);_drop(_c,_sk);print('sith ai mandaloriani',_sk)
+open(f,'w').write(s)
+
+# La Regola dei Due (L, dopo L'ultimo Sith): il testo non parla di annessioni, stessa carta del capitolo prima
+s=open(f).read()
+_k38=_arkeys('ultimo-sith');_setar('regola-due',_k38)
+m=_maplines('regola-due');l=m.group(0);lg=re.search(r"lgm:\{[^\n]*?\bar:\[([^\]]*)\]",l)
+if lg: s=s.replace(l,l[:lg.start(1)]+','.join(f"'{k}'" for k in _k38)+l[lg.end(1):],1)
+print('regola-due = carta ultimo-sith')
+open(f,'w').write(s)
+
+# Rinascita: mancava lo Spazio neutrale (presente prima e dopo): stessa forma dell'Ultimo Sith, senza sovrapporsi alle altre aree
+s=open(f).read()
+_ks=_arkeys('rinascita');_n=_geo(_get('ev3_ultimo-sith_4')[2])
+for _k in _ks:
+  _ok=_get(_k)[2];_gk=_geo(_ok)
+  if _gk is not None and _gk.intersects(_n):
+    print('  neutrale tolto da',_ok['name'],round(_gk.intersection(_n).area));_ok=dict(_ok);_ok['poly']=_rings(_gk.difference(_n).buffer(0));_put(_k,_ok)
+_o=dict(_get('ev3_ultimo-sith_4')[2]);_o['poly']=_rings(_n.buffer(0))
+_i=s.index('const AREAS={')+len('const AREAS={');s=s[:_i]+'"ev3_rinascita_4":'+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+','+s[_i:]
+_p=_ks.index('ev3_rinascita_3')+1 if 'ev3_rinascita_3' in _ks else len(_ks);_setar('rinascita',_ks[:_p]+['ev3_rinascita_4']+_ks[_p:])
+print('rinascita spazio neutrale',round(_n.area))
+open(f,'w').write(s)
+
+# Volume I, punto A: ogni luogo collegato nel testo ha il suo punto sulla carta (Legends solo dove il testo è Legends)
+s=open(f).read()
+for _c,_v in _j.load(open('/home/claude/build/pts_vol1_A.json')).items(): _addpts(_c,_v['c'],_v['l'])
+open(f,'w').write(s)
+
+# Volume I, punto C: con Legends spento le voci di legenda solo Legends sono in giallo
+s=open(f).read()
+_LGN={'Stati tionesi','Impero Tapani','Krath (Empress Teta)','Onderon dei Sith','Ridotta Argazdana','Impero commerciale herglic','Monarchia del Sangue di Thisspias','Resti rakata','Settore Corporativo'}
+_lk=sorted(set(re.findall(r'"([A-Za-z0-9_-]+)":\{"name":"(?:'+'|'.join(re.escape(n) for n in _LGN)+')"',s)))
+s=s.replace("const LGA=new Set([","const LGA=new Set(["+','.join(f"'{k}'" for k in _lk)+",",1)
+print('legenda gialla vol I',len(_lk))
 open(f,'w').write(s)

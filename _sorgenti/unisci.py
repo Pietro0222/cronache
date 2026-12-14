@@ -7,6 +7,9 @@ VOLS=sys.argv[3:] or sorted(glob.glob('/home/claude/rev/vol*'))
 s=open(BASE).read()
 j=s.index('const PL={');_b=s[j:s.index('};',j)]
 PLID={a or b for a,b in re.findall(r"(?:'([a-z0-9-]+)'|\b([a-z][a-z0-9]*)):\[\"",_b)}|set(re.findall(r"PL\['([a-z0-9-]+)'\]=",s))
+for _f in ('/home/claude/build/pl_prologo.json','/home/claude/build/pl_vol1.json'):
+    try: PLID|=set(json.load(open(_f)))
+    except FileNotFoundError: pass
 GLID=set(json.loads(re.search(r'const GLOSS=(\{.*?\});\n',s,re.S).group(1)).keys()) if re.search(r'const GLOSS=(\{.*?\});\n',s,re.S) else set()
 class Chk(html.parser.HTMLParser):
     VOID={'br','img','hr','meta','link','input','wbr'}
