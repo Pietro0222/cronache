@@ -503,3 +503,430 @@ m=_maplines('caduta-padawan-prescelto');l=m.group(0);lg=re.search(r"lgm:\{[^\n]*
 if lg: s=s.replace(l,l[:lg.start(1)]+','.join(f"'{k}'" for k in _k9)+l[lg.end(1):],1)
 print('padawan-prescelto = carta caduta-tyranus')
 open(f,'w').write(s)
+
+# Volume III: Naboo occupato = tutto il settore Chommell (non più un cerchio), nei capitoli 7 e 8
+s=open(f).read()
+_ng=_SG['chommell'].buffer(0)
+_o=dict(_get('naboo_occ')[2]);_o['name']='Naboo occupato';_o['poly']=_rings(_ng);_put('naboo_occ',_o)
+for _c in ('caduta-blocco-naboo','caduta-battaglia-naboo'):
+  for _k in _arkeys(_c):
+    if _k=='naboo_occ': continue
+    _ok=_get(_k)[2];_gk=_geo(_ok)
+    if _gk is not None and _gk.intersects(_ng): _ok=dict(_ok);_ok['poly']=_rings(_gk.difference(_ng).buffer(0));_put(_k,_ok)
+print('naboo occupato = settore chommell')
+open(f,'w').write(s)
+
+# Volume III, Guerre dei Cloni (capp. 13-35, dalla mille-fronti all'Ordine 66): carte disegnate da Pietro nell'editor (15/12),
+# sistemate: spazi rimasti di nessuno a chi li tiene dopo, niente territori che cambiano e poi tornano indietro,
+# e i cambiamenti raccontati nel testo hanno la precedenza (cw_pietro.json, fatto da /home/claude/cwedit/process.py)
+s=open(f).read()
+_CWP=_j.load(open('/home/claude/build/cw_pietro.json'))
+# chiavi proprie per capitolo (cwa_ = Assedi dell'Orlo con la legenda del capitolo dopo; cwp_ = carte dopo la guerra):
+# ogni chiave nuova copia l'area pubblica da cui nasce, e la carta del capitolo usa le sue chiavi nell'ordine dato
+for _c,_ar in _CWP.items():
+  _ks=list(_ar.keys())
+  if not any(k.startswith(('cwa_','cwp_')) for k in _ks): continue
+  for _nk in _ks:
+    if '"'+_nk+'":{' in s: continue
+    _src=_nk[4:] if _nk.startswith('cwa_') else _nk[len('cwp_'+_c+'_'):]
+    _o=dict(_get(_src)[2])
+    _i=s.index('const AREAS={')+len('const AREAS={');s=s[:_i]+'"'+_nk+'":'+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+','+s[_i:]
+  _setar(_c,_ks)
+_n=0
+for _c,_ar in _CWP.items():
+  for _k,_g in _ar.items():
+    if '"'+_k+'":{' not in s: continue
+    _gg=None
+    for _p in _g:
+      _q=_Pg(_p[0],_p[1:]).buffer(0);_gg=_q if _gg is None else _gg.union(_q)
+    _o=dict(_get(_k)[2])
+    _o['poly']=_rings(_gg) if _gg is not None and not _gg.is_empty else []
+    if not _o['poly']:
+      _setar(_c,[x for x in _arkeys(_c) if x!=_k]);continue
+    if _o.get('name','').startswith('Ex Confederazione'):
+      _o.pop('pat',None);_o['col']='#d97b2b'
+    _put(_k,_o);_n+=1
+# Volume V fino a Endor: stessa carta della fine del Volume IV (Scarif), con Hapes, Centralità, Settore Corporativo,
+# Regioni autonome e Mandalore come lì (le fonti non dicono che passano all'Impero)
+_ks=_arkeys('impero-scarif');_nv5=0
+_v5c=[_m.group(1) for _m in re.finditer(r"\n '?(ribellione-[a-z0-9-]+)'?:\{(?:nc:1,|rgl:1,)?c:'[^\n]*?\bar:\[([^\]]*)\]",s) if ('gcw1e_ab8e3' in _m.group(2) or 'v4e_k_impero-scarif' in _m.group(2))]
+for _c in _v5c: _setar(_c,_ks);_nv5+=1
+print('volume V = fine volume IV:',_nv5)
+# Dopo Endor (Pietro, 15 dic): finché l'Impero esiste (fino a Jakku) i signori della guerra restano Impero; lo Spazio Bothan
+# è Nuova Repubblica; Harrsk nel Nucleo Profondo non è più un cerchio ma i settori che toccava
+_POST=['ribellione-dopo-endor','ribellione-cenere','ribellione-grande-purga','ribellione-alfabeto','ribellione-kashyyyk','ribellione-avanzata','ribellione-jakku']
+for _c in _POST:
+  _ks=_arkeys(_c);_emp=[k for k in _ks if _get(k)[2]['name']=='Impero Galattico'];_wl=[k for k in _ks if _get(k)[2]['name'].startswith('Signori della guerra')]
+  if not _emp or not _wl: continue
+  _o=dict(_get(_emp[0])[2]);_g=_geo(_o)
+  for _k in _wl: _g=_g.union(_geo(_get(_k)[2]))
+  _o['poly']=_rings(_g.buffer(0.3).buffer(-0.3));_put(_emp[0],_o)
+  _setar(_c,[k for k in _ks if k not in _wl])
+_BOT=_SG.get('bothan')
+_vs=s[s.find('VOLS=['):];_vs=_vs[:_vs.find('\n];')]
+_ids=re.findall(r"'([a-z0-9-]+)'(?:,1)?\]",_vs);_ids=_ids[_ids.index('ribellione-dopo-endor'):]
+_nb=0
+for _c in _ids:
+  try: _ks=_arkeys(_c)
+  except Exception: continue
+  _nr=[k for k in _ks if _get(k)[2]['name']=='Nuova Repubblica']
+  if _nr and _BOT is not None:
+    for _k in _ks:
+      _o=dict(_get(_k)[2]);_g=_geo(_o)
+      if _g is None: continue
+      if _k==_nr[0]: _g=_g.union(_BOT).buffer(0)
+      elif _g.intersects(_BOT): _g=_g.difference(_BOT).buffer(0)
+      else: continue
+      _o['poly']=_rings(_g);_put(_k,_o)
+    _nb+=1
+  for _k in [k for k in _ks if k.startswith('nrw_harrsk_')]:
+    _o=dict(_get(_k)[2]);_g=_geo(_o);_cz=_g.centroid
+    _sec=_HDC if '_HDC' in globals() else None
+    if _sec is None:
+      from shapely.ops import voronoi_diagram as _vor0
+      from shapely.geometry import MultiPoint as _MP0, Point as _P0
+      _R0=_Pg(_j.load(open('/home/claude/build/cw_nucleo.json'))).buffer(0)
+      _dcs=[s_ for s_ in _core['systems'] if _R0.contains(_P0(s_['x'],s_['y']))]
+      _cl=[c_.intersection(_R0) for c_ in _vor0(_MP0([(s_['x'],s_['y']) for s_ in _dcs]),envelope=_R0.buffer(30)).geoms]
+      _own=[_P0(s_['x'],s_['y']) for s_ in _dcs if _P0(s_['x'],s_['y']).distance(_cz)<=32 and s_['name']!='Byss']
+      _sec=_uu([c_ for c_ in _cl if any(c_.contains(p_) for p_ in _own)]).buffer(-1.5).buffer(1.5)
+      _HDC=_sec
+    if not _sec.is_empty:
+      _o['poly']=_rings(_sec);_put(_k,_o)
+      for _k2 in _ks:
+        if _k2==_k: continue
+        _o2=dict(_get(_k2)[2]);_g2=_geo(_o2)
+        if _g2 is not None and _g2.intersects(_sec) and _o2['name']!='Ascendenza Chiss':
+          _o2['poly']=_rings(_g2.difference(_sec).buffer(0));_put(_k2,_o2)
+_setar('ribellione-bakura',_arkeys('ribellione-dopo-endor'))
+print('dopo Endor: bothan nella Nuova Repubblica in',_nb,'capitoli')
+# Resti imperiali nelle Regioni Ignote (canon: dopo Jakku, 5 ABY, Sloane e Hux si rifugiano nelle Regioni Ignote;
+# Randd nella Nebulosa di Queluhan; dal 5 al 15 ABY i resti «domano» le Regioni Ignote; nel 21 ABY diventano il Primo Ordine).
+# Celle attorno ai sistemi delle Regioni Ignote, aggiunte a poco a poco dalla Nebulosa di Queluhan e da Ilum verso l'esterno;
+# fuori l'Ascendenza Chiss ed Exegol (Sith Eterni).
+from shapely.ops import voronoi_diagram as _vor
+from shapely.geometry import MultiPoint as _MPt, Point as _Pt
+_UR=_Pg(_j.load(open('/home/claude/build/cw_regioni_ignote.json'))).buffer(0)
+# Spazio noto alla fine dell'Impero (carta di Endor): Impero + Regioni autonome = territorio che passa alla Nuova Repubblica
+_EU=_uu([_geo(_get(k)[2]) for k in _arkeys('ribellione-endor') if _get(k)[2]['name'] in ('Impero Galattico',"Regioni autonome dell'Impero",'Spazio mandaloriano')]).buffer(0)
+_KN=_uu([_geo(_get(k)[2]) for k in _arkeys('ribellione-endor') if _get(k)[2]['name']!='Ascendenza Chiss']).buffer(0)
+_CH=_uu([_geo(_get(k)[2]) for k in _arkeys('ribellione-endor') if _get(k)[2]['name']=='Ascendenza Chiss']).buffer(3)
+# Resti nelle Regioni Ignote: un fronte unico che avanza dal confine dello spazio noto verso l'interno (niente bolle);
+# fuori l'Ascendenza Chiss ed Exegol (Sith Eterni). Dal capitolo sulla nascita del Primo Ordine prende nome e colore del Primo Ordine.
+import math as _m
+from shapely import segmentize as _segz
+_NZ=[(0.031,0.7,1.3,3.1),(0.057,2.1,0.4,2.2),(0.11,4.0,2.7,1.3),(0.19,5.3,1.1,0.8),(0.023,1.7,3.3,2.4)]
+def _nz(x,y,k):
+  return sum(a*_m.sin(f*(x*_m.cos(t+k)+y*_m.sin(t+k))+ph+k) for f,t,ph,a in _NZ)
+def _organic(g):
+  """bordo irregolare, come tracciato a mano: deformazione continua dello spazio (non bolle, non righello)"""
+  if g.is_empty: return g
+  def w(r): 
+    pts=[(x+_nz(x,y,0.0),y+_nz(x,y,1.7)) for x,y in r.coords];return pts
+  gs=getattr(_segz(g,2.0),'geoms',[_segz(g,2.0)]);out=[]
+  for q in gs:
+    if q.geom_type!='Polygon': continue
+    out.append(_Pg(w(q.exterior),[w(i) for i in q.interiors]).buffer(0))
+  return _uu(out).buffer(0.8).buffer(-0.8)
+_excl=_Pt(433,694).buffer(20)
+from shapely.geometry import LineString as _LSz
+from shapely.ops import voronoi_diagram as _vorU
+_LNz=_LSz([(588,994),(560,840),(529,682)])
+_ursys=[(s_['x'],s_['y']) for s_ in _core['systems'] if _UR.contains(_Pt(s_['x'],s_['y']))]
+_ucell=[c_.intersection(_UR).difference(_KN.buffer(1)).difference(_CH).difference(_excl) for c_ in _vorU(_MPt(_ursys),envelope=_UR.buffer(50)).geoms]
+import shapely as _shp
+_uch=_shp.concave_hull(_MPt(_ursys),ratio=0.25).buffer(6,join_style=2)
+_ucell=[c_.intersection(_uch).buffer(0) for c_ in _ucell if not c_.is_empty and c_.area>5 and c_.distance(_LNz)<140]
+_ucell=[c_ for c_ in _ucell if not c_.is_empty and c_.area>5]
+_st=min(range(len(_ucell)),key=lambda i:_ucell[i].distance(_Pt(588,994)))
+from shapely.strtree import STRtree as _STR
+_uhalo=_uu([_Pt(x,y).buffer(40) for x,y in _ursys])
+_tr=_STR(_ucell);_adj=[set(int(j) for j in _tr.query(c_.buffer(0.8)) if j!=i) for i,c_ in enumerate(_ucell)]
+_pri=[c_.centroid.distance(_LNz)+0.3*c_.centroid.distance(_Pt(588,994)) for c_ in _ucell]
+_order=[_st];_in={_st};_fr=set(_adj[_st])
+while _fr:
+  i=min(_fr,key=lambda i:_pri[i]);_fr.discard(i);_order.append(i);_in.add(i);_fr|=(_adj[i]-_in)
+_seq=[c for c in _ids if c.startswith('nuova-')]
+_last=_seq.index('nuova-primo-ordine')
+_nr=0
+for _i,_c in enumerate(_seq):
+  _n=max(3,int(len(_order)*(0.08+0.92*min(1.0,_i/_last))))
+  _g=_uu([_ucell[i] for i in _order[:_n]]).buffer(0.6).buffer(-0.6)
+  _g=max(getattr(_g,'geoms',[_g]),key=lambda q:q.area)
+  _g=_Pg(list(_g.exterior.coords)).difference(_KN.buffer(1)).difference(_CH).buffer(0)
+  _g=max(getattr(_g,'geoms',[_g]),key=lambda q:q.area)
+  _g=_Pg(list(_g.exterior.coords)) if _g.geom_type=='Polygon' else _g
+  _g=_organic(_g).difference(_KN.buffer(1)).difference(_CH).buffer(0)
+  _g=max(getattr(_g,'geoms',[_g]),key=lambda q:q.area)
+  if _g.is_empty: continue
+  _fo=_i>=_last
+  _key='urr_'+_c;_ks=_arkeys(_c)
+  _o={'name':'Primo Ordine' if _fo else 'Resti imperiali nelle Regioni Ignote','col':'#d4213d' if _fo else '#8e2a36','note':"canon: dopo Jakku i resti dell'Impero si ritirano nelle Regioni Ignote (Sloane, Hux, Randd) e le colonizzano dal 5 al 15 ABY; nel 21 ABY diventano il Primo Ordine. I confini sono indicativi: le fonti nominano solo la Nebulosa di Vulpinus, la Nebulosa di Queluhan e, più tardi, Ilum",'poly':_rings(_g)}
+  if '"'+_key+'":{' not in s:
+    _i2=s.index('const AREAS={')+len('const AREAS={');s=s[:_i2]+'"'+_key+'":'+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+','+s[_i2:]
+  else: _put(_key,_o)
+  if _key not in _ks: _setar(_c,_ks+[_key])
+  _nr+=1
+print('resti imperiali nelle Regioni Ignote in',_nr,'capitoli')
+# Fine dell'Impero: niente bolle imperiali sparse nell'Orlo Interno (la Repubblica le assorbe), niente cerchi;
+# la Nuova Repubblica occupa tutto lo spazio che fu dell'Impero alla sua massima espansione tranne ciò che è di altri.
+from shapely.geometry import MultiPoint as _MPz, Point as _Pz
+from shapely.ops import voronoi_diagram as _vorz
+_allsys=[(s_['x'],s_['y']) for s_ in _core['systems']]
+_vcells=list(_vorz(_MPz(_allsys),envelope=_EU.buffer(80)).geoms)
+def _decircle(q):
+  if q.centroid.distance(_Pz(767,945))<25 and '_HDC' in globals(): return _HDC
+  if not _EU.buffer(5).contains(q.centroid):
+    try: return _geo(_get('urr_nuova-concordato')[2])
+    except Exception: return q
+  inn=[_Pz(x,y) for x,y in _allsys if q.buffer(2).contains(_Pz(x,y))]
+  if not inn: return q
+  r=_uu([c_ for c_ in _vcells if any(c_.contains(p_) for p_ in inn)]).intersection(q.buffer(12)).intersection(_EU)
+  return r.buffer(-1.5).buffer(1.5) if not r.is_empty else q
+# Avanzata della Repubblica verso Coruscant (Pietro, 15 dic): le zone dei signori della guerra restano Impero finché
+# l'Impero non cade; il territorio imperiale si restringe a tappe verso Coruscant includendole, senza bolle.
+_W=[]
+for _k in _arkeys('nuova-concordato'):
+  if _get(_k)[2]['name']=='Signori della guerra imperiali':
+    _W.append(_HDC if _k.startswith('nrw_harrsk') and '_HDC' in globals() else _geo(_get(_k)[2]))
+_W=_uu(_W).buffer(0)
+_COR=_Pz(771.84,826.62)
+_v5=[c for c in _ids if c.startswith('ribellione-')]
+for _c in _v5[_v5.index('ribellione-dopo-endor'):_v5.index('ribellione-kashyyyk')]:
+  for _k in [k for k in _arkeys(_c) if _get(k)[2]['name']=='Impero Galattico']:
+    _o=dict(_get(_k)[2]);_g=_geo(_o).union(_W).buffer(1).buffer(-1);_o['poly']=_rings(_g);_put(_k,_o)
+_E33=_uu([_geo(_get(k)[2]) for k in _arkeys('ribellione-alfabeto') if _get(k)[2]['name']=='Impero Galattico']).buffer(0)
+_core33=max(getattr(_E33,'geoms',[_E33]),key=lambda q:q.distance(_COR)==0 and q.area or 0)
+# unità di conquista: i settori (la parte non coperta da settori va al settore più vicino)
+_secs=[(k_,g_) for k_,g_ in _SG.items() if g_ is not None and not g_.is_empty and g_.intersects(_E33)]
+_cov=_uu([g_ for _,g_ in _secs])
+_vs=_vorz(_MPz([g_.representative_point() for _,g_ in _secs]),envelope=_E33.buffer(80))
+_units=[]
+for k_,g_ in _secs:
+  rp=g_.representative_point();cell=[c_ for c_ in _vs.geoms if c_.contains(rp)]
+  u=g_.intersection(_E33)
+  if cell: u=u.union(cell[0].intersection(_E33).difference(_cov))
+  if not u.is_empty: _units.append((u.buffer(0),rp.distance(_COR)))
+def _stage(frac):
+  us=sorted(_units,key=lambda t:t[1]);acc=[];a=0
+  for u,d in us:
+    if a>=frac*_E33.area: break
+    acc.append(u);a+=u.area
+  g=_uu(acc+[_W]).intersection(_E33.union(_W)).buffer(1).buffer(-1)
+  return _uu([q for q in getattr(g,'geoms',[g]) if q.area>150]).union(_W).buffer(0)
+_prevS=_E33
+for _c,_fr in (('ribellione-kashyyyk',0.62),('ribellione-avanzata',0.36)):
+  _g=_stage(_fr).intersection(_prevS.buffer(0.5)).union(_W).buffer(0)
+  _g=_uu([_Pg(list(q.exterior.coords)) for q in getattr(_g,'geoms',[_g])])
+  _oth=[_geo(_get(k)[2]) for k in _arkeys(_c) if _get(k)[2]['name'] not in ('Impero Galattico','Nuova Repubblica')]
+  _g=_g.difference(_uu([q.buffer(1) for q in _oth if q is not None])).buffer(0);_prevS=_g
+  for _k in [k for k in _arkeys(_c) if _get(k)[2]['name']=='Impero Galattico']:
+    _o=dict(_get(_k)[2]);_o['poly']=_rings(_g);_put(_k,_o)
+  print('avanzata',_c,round(_g.area),'su',round(_E33.area))
+_POST2=[c for c in _ids if c.startswith('ribellione-') or c.startswith('nuova-')]
+_POST2=_POST2[_POST2.index('ribellione-kashyyyk'):]
+_nn=0
+for _c in _POST2:
+  _ks=_arkeys(_c)
+  _nrk=[k for k in _ks if _get(k)[2]['name']=='Nuova Repubblica']
+  if not _nrk: continue
+  for _k in [k for k in _ks if _get(k)[2]['name'] in ('Impero Galattico','Signori della guerra imperiali')]:
+    _o=dict(_get(_k)[2]);_g=_geo(_o)
+    if _g is None or _g.is_empty: continue
+    _ps=sorted(getattr(_g,'geoms',[_g]),key=lambda q:-q.area)
+    _out=[]
+    for q in _ps:
+      if q.area>150 and 4*3.14159*q.area/q.length**2>0.8: q=_decircle(q)
+      _out.append(q)
+    _g=_uu(_out).buffer(4).buffer(-4).buffer(0)
+
+    _o['poly']=_rings(_g);_put(_k,_o)
+  _oth=_uu([_geo(_get(k)[2]) for k in _ks if k!=_nrk[0] and _geo(_get(k)[2]) is not None]).buffer(0)
+  _o=dict(_get(_nrk[0])[2]);_g=_EU.difference(_oth).buffer(-1).buffer(1)
+  _g=_uu([q for q in getattr(_g,'geoms',[_g]) if q.area>40])
+  _o['poly']=_rings(_g);_put(_nrk[0],_o);_nn+=1
+print('Nuova Repubblica = Impero alla massima espansione in',_nn,'capitoli')
+# Volume VII: la caccia a BB-8 parte dalla carta della fine del Volume VI (continuità); i resti si chiamano Primo Ordine
+_setar('ordine-bb8',_arkeys('nuova-vigilia'))
+# Volume VII (Pietro, 15 dic): espansione del Primo Ordine dentro la Repubblica, per settori, seguendo il testo:
+# prima di Hosnian solo le Regioni Ignote; dopo Hosnian prende il controllo militare a partire dai confini occidentali;
+# dopo Crait, con Kylo Ren, grandi conquiste (Corellia occupata, Batuu, Kijimi). Il resto della Repubblica: «Resti della Nuova Repubblica».
+_K7=_arkeys('nuova-vigilia')
+_NRk=[k for k in _K7 if _get(k)[2]['name']=='Nuova Repubblica'][0]
+_FOk=[k for k in _K7 if _get(k)[2]['name']=='Primo Ordine'][0]
+_LAND7=_geo(_get(_NRk)[2]).buffer(0);_FO0=_geo(_get(_FOk)[2]).buffer(0)
+from shapely.geometry import shape as _shape
+_MASK7=_shape(_j.load(open('/home/claude/build/fo34.json'))['fo']).buffer(0).intersection(_LAND7).buffer(0)
+_sec7=[(k_,g_.intersection(_LAND7).buffer(0)) for k_,g_ in _SG.items() if g_ is not None and not g_.is_empty and g_.intersects(_LAND7)]
+_sec7=[(k_,g_) for k_,g_ in _sec7 if g_.area>20]
+_cov7=_uu([g_ for _,g_ in _sec7])
+_rest7=_LAND7.difference(_cov7).buffer(0)
+_v7=_vorz(_MPz([g_.representative_point() for _,g_ in _sec7]),envelope=_LAND7.buffer(80))
+_U7=[]
+for k_,g_ in _sec7:
+  rp=g_.representative_point();cell=[c_ for c_ in _v7.geoms if c_.contains(rp)]
+  u=g_.union(cell[0].intersection(_rest7)) if cell else g_
+  u=u.buffer(0)
+  if u.area>5 and u.intersection(_MASK7).area>0.5*u.area: _U7.append([k_,u,rp])
+_MASK7=_uu([u for _,u,_ in _U7]).buffer(0.5).buffer(-0.5)
+def _sysxy(nm):
+  for s_ in _core['systems']:
+    if s_['name'].lower()==nm.lower(): return _Pz(s_['x'],s_['y'])
+_FORCE={}
+_SCHED=[('ordine-hosnian',0.05),('ordine-starkiller',0.08),('ordine-evacuazione',0.15),('ordine-ahch-to',0.20),('ordine-supremacy',0.25),('ordine-crait',0.30),
+        ('ordine-rinascita',0.55),('ordine-alleati',0.65),('ordine-batuu',0.72),('ordine-colossus',0.80),('ordine-palpatine',0.90),('ordine-kef-bir',0.95),('ordine-exegol',1.0)]
+_taken7=set();_FOcur=_FO0
+_order7=sorted(range(len(_U7)),key=lambda i:_U7[i][2].distance(_FO0))
+_newk=[]
+for _c,_fr in _SCHED:
+  for nm in _FORCE.get(_c,[]):
+    p_=_sysxy(nm)
+    if p_ is None: continue
+    for i,(k_,u,rp) in enumerate(_U7):
+      if u.buffer(1).contains(p_): _taken7.add(i)
+  # sempre settori confinanti con ciò che il Primo Ordine ha già (crescita contigua), dal fronte occidentale
+  while sum(_U7[i][1].area for i in _taken7)<_fr*_MASK7.area-1:
+    cur=_uu([_FO0.buffer(45)]+[_U7[i][1].buffer(2) for i in _taken7])
+    cand=[i for i in _order7 if i not in _taken7 and _U7[i][1].intersects(cur)]
+    if not cand: cand=[i for i in _order7 if i not in _taken7]
+    if not cand: break
+    _taken7.add(min(cand,key=lambda i:_U7[i][1].distance(_FO0)))
+  _occ=_uu([_U7[i][1] for i in _taken7]).buffer(0.5).buffer(-0.5)
+  if _fr>=1.0: _occ=_MASK7
+  _nr=_LAND7.difference(_occ).buffer(-1).buffer(1)
+  _nr=_uu([q for q in getattr(_nr,'geoms',[_nr]) if q.area>400]).buffer(0)
+  _fo=_uu([_FO0,_LAND7.difference(_nr).buffer(-0.3).buffer(0.3)]).buffer(0)
+  _ko='fo7_'+_c;_kn='nr7_'+_c
+  for _key,_o in ((_ko,{'name':'Primo Ordine','col':'#d4213d','poly':_rings(_fo)}),(_kn,{'name':'Resti della Nuova Repubblica','col':'#8aa0b4','poly':_rings(_nr)})):
+    if '"'+_key+'":{' not in s:
+      _i2=s.index('const AREAS={')+len('const AREAS={');s=s[:_i2]+'"'+_key+'":'+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+','+s[_i2:]
+    else: _put(_key,_o)
+  _setar(_c,[_kn,_ko]+[k for k in _K7 if k not in (_NRk,_FOk)])
+  print('primo ordine',_c,round(_occ.area/_LAND7.area,2))
+# Jedha distrutta in Rogue One (Pietro, 15 dic): dal capitolo successivo il suo settore non compare più su nessuna carta
+_JP=_Pz(554,853)
+_JS=[_SG['terrabe']] if _SG.get('terrabe') is not None and not _SG['terrabe'].is_empty else [g_ for g_ in _SG.values() if g_ is not None and not g_.is_empty and g_.buffer(0.5).contains(_JP)]
+if _JS:
+  _JS=_JS[0].buffer(0)
+  _vsJ=s[s.find('VOLS=['):];_vsJ=_vsJ[:_vsJ.find('\n];')]
+  _seen=[];[_seen.append(c) for c in re.findall(r"'([a-z0-9-]+)'(?:,1)?\]",_vsJ) if c not in _seen]
+  _i0=_seen.index('impero-scarif')
+  _pre=set()
+  for _c in _seen[:_i0]:
+    try: _pre|=set(_arkeys(_c))
+    except Exception: pass
+  _done=set();_nj=0
+  for _c in _seen[_i0:]:
+    try: _ks=_arkeys(_c)
+    except Exception: continue
+    _new=[]
+    for _k in _ks:
+      _o=_get(_k)[2];_g=_geo(_o)
+      _isl=[q for q in getattr(_g,'geoms',[_g]) if q.distance(_JP)<30 and q.area<3000] if _g is not None else []
+      if _g is None or (not _g.intersects(_JS) and not _isl): _new.append(_k);continue
+      _k2=('nj_'+_k) if _k in _pre else _k
+      if _k2 not in _done:
+        _gg=_uu([q for q in getattr(_g,'geoms',[_g]) if q not in _isl]) if _isl else _g
+        _o2=dict(_o);_o2['poly']=_rings(_gg.difference(_JS).buffer(0))
+        if '"'+_k2+'":{' not in s:
+          _i2=s.index('const AREAS={')+len('const AREAS={');s=s[:_i2]+'"'+_k2+'":'+_j.dumps(_o2,ensure_ascii=False,separators=(',',':'))+','+s[_i2:]
+        else: _put(_k2,_o2)
+        _done.add(_k2)
+      _new.append(_k2)
+    if _new!=_ks: _setar(_c,_new);_nj+=1
+  print('settore di Jedha tolto in',_nj,'capitoli')
+# Allineamento Pentastar (Legends, Kaine): nel 12 ABY annesso dal Resto Imperiale di Pellaeon (Essential Atlas);
+# dal 21 ABY, nascita del Primo Ordine, quei settori passano al Primo Ordine (riempitivo coerente col canon).
+_vsP=s[s.find('VOLS=['):];_vsP=_vsP[:_vsP.find('\n];')]
+_allP=[];[_allP.append(c) for c in re.findall(r"'([a-z0-9-]+)'(?:,1)?\]",_vsP) if c not in _allP]
+_iA=_allP.index('nuova-accademia');_iF=_allP.index('nuova-primo-ordine')
+_np=0
+for _i,_c in enumerate(_allP):
+  if _i<_iA: continue
+  try: _ks=_arkeys(_c)
+  except Exception: continue
+  for _k in _ks:
+    if not _k.startswith('nrw_kainepentastar'): continue
+    _o=dict(_get(_k)[2])
+    if _i>=_iF: _o['name'],_o['col']='Primo Ordine','#d4213d'
+    else: _o['name'],_o['col']='Resto Imperiale','#b0303c'
+    _put(_k,_o);_np+=1
+print('Pentastar rinominato in',_np,'capitoli')
+# Volume VII: i settori ex Pentastar fanno parte del Primo Ordine; da «Il ritorno di Palpatine» il Primo Ordine diventa
+# l'Ordine Finale (Pietro, 16 dic), in viola
+_PAL=_allP.index('ordine-palpatine')
+for _c in [c for c in _allP if c.startswith('ordine-') and c!='ordine-bb8']:
+  _ks=_arkeys(_c);_pk=[k for k in _ks if k.startswith('nrw_kainepentastar')];_fk='fo7_'+_c
+  if _fk not in _ks: continue
+  _o=dict(_get(_fk)[2]);_g=_geo(_o)
+  for _k in _pk: _g=_g.union(_geo(_get(_k)[2]).buffer(0.5))
+  _o['poly']=_rings(_g.buffer(0.5).buffer(-0.5))
+  if _allP.index(_c)>=_PAL: _o['name'],_o['col']='Ordine Finale','#8a4fc9'
+  _put(_fk,_o);_setar(_c,[k for k in _ks if k not in _pk])
+# Exegol: territorio dei Sith Eterni (viola), una cella irregolare attorno al sistema, tolta ai resti e al Primo Ordine
+_EXP=_Pt(433.1,693.7)
+_exc=[c_ for c_ in _vorU(_MPt(_ursys),envelope=_UR.buffer(50)).geoms if c_.contains(_EXP)]
+if _exc:
+  _EXC=_organic(_exc[0].intersection(_uch.buffer(15)).buffer(0)).difference(_CH).buffer(0)
+  _o={'name':'Sith Eterni','col':'#6c3aa8','note':'Exegol, mondo nascosto dei Sith Eterni nelle Regioni Ignote','poly':_rings(_EXC)}
+  if '"sith_exegol":{' not in s:
+    _i2=s.index('const AREAS={')+len('const AREAS={');s=s[:_i2]+'"sith_exegol":'+_j.dumps(_o,ensure_ascii=False,separators=(',',':'))+','+s[_i2:]
+  _done=set();_nx=0
+  for _c in _allP[_allP.index('nuova-concordato'):_allP.index('ordine-exegol')+1]:
+    try: _ks=_arkeys(_c)
+    except Exception: continue
+    for _k in _ks:
+      if _k in _done or not (_k.startswith('urr_') or _k.startswith('fo7_')): continue
+      _o=dict(_get(_k)[2]);_g=_geo(_o)
+      if _g is not None and _g.intersects(_EXC):
+        _o['poly']=_rings(_g.difference(_EXC.buffer(0.3)).buffer(0));_put(_k,_o)
+      _done.add(_k)
+    if 'sith_exegol' not in _ks: _setar(_c,_ks+['sith_exegol'])
+    _nx+=1
+  print('Sith Eterni su Exegol in',_nx,'capitoli')
+# Volume VIII, dopo Exegol (Pietro, 16 dic): i Sith Eterni sono distrutti; la zona del Primo Ordine nelle Regioni Ignote
+# sparisce; i territori che aveva conquistato insorgono (Wookieepedia: rivolta contro il Primo Ordine, vuoto di potere)
+_k8=_arkeys('ordine-exegol');_fk8='fo7_ordine-exegol'
+_g8=_geo(_get(_fk8)[2]).difference(_FO0.buffer(2)).buffer(-0.5).buffer(0.5)
+_g8=_uu([q for q in getattr(_g8,'geoms',[_g8]) if q.area>60])
+_o8={'name':'Sistemi insorti','col':'#d8c9a0','note':"dopo la battaglia di Exegol i mondi occupati dal Primo Ordine insorgono; nessuna fonte dice chi li governi dopo",'poly':_rings(_g8)}
+if '"ins8_jedi":{' not in s:
+  _i2=s.index('const AREAS={')+len('const AREAS={');s=s[:_i2]+'"ins8_jedi":'+_j.dumps(_o8,ensure_ascii=False,separators=(',',':'))+','+s[_i2:]
+_setar('jedi-dopo-exegol',[('ins8_jedi' if k==_fk8 else k) for k in _k8 if k!='sith_exegol'])
+print('volume VIII: sistemi insorti',round(_g8.area))
+
+# Kamino sulla carta di ogni capitolo che lo nomina (Pietro, 15 dic)
+for _c in ['caduta-blocco-naboo','caduta-separatisti','caduta-mille-fronti','caduta-malevolence','caduta-pace-mancata','ordine-66','impero-maschera','impero-mercenari','impero-tantiss','impero-macchina']:
+  _addpts(_c,['kamino'])
+print('guerre dei cloni di Pietro: aree',_n)
+open(f,'w').write(s)
+
+# Pulizia finale del file: via le aree che nessuna carta usa più, e contorni semplificati (le operazioni sulle aree
+# moltiplicano i punti: tolleranza 0,2, invisibile sulla carta)
+s=open(f).read()
+import collections as _co2
+from shapely.geometry import LinearRing as _LR
+_C2=_co2.Counter(re.findall(r"['\"]([A-Za-z0-9_-]+)['\"]",s))
+_keys=re.findall(r'"([A-Za-z0-9_-]+)":\{"name":',s);_rm=0;_sp=0
+out=[];pos=0
+for m in re.finditer(r'"([A-Za-z0-9_-]+)":\{"name":',s):
+  k=m.group(1);st=m.start();i=m.end()-len('{"name":')
+  if st<pos: continue
+  try: o,e=_dec.raw_decode(s[i:])
+  except Exception: continue
+  end=i+e
+  if _C2[k]<=1:
+    out.append(s[pos:st]);pos=end+(1 if s[end:end+1]==',' else 0);_rm+=1;continue
+  P=o.get('poly')
+  if isinstance(P,list) and P and isinstance(P[0],list) and sum(len(r) for r in P)>200:
+    nr=[]
+    for r in P:
+      try:
+        rr=_Pg(r).exterior.simplify(0.2,preserve_topology=False).coords
+        rr=[[round(x,1),round(y,1)] for x,y in rr]
+        if len(rr)>=4: nr.append(rr)
+      except Exception: nr.append(r)
+    o=dict(o);o['poly']=nr;out.append(s[pos:i]+_j.dumps(o,ensure_ascii=False,separators=(',',':')));pos=end;_sp+=1
+out.append(s[pos:]);s=''.join(out)
+print('pulizia finale: aree tolte',_rm,'semplificate',_sp,'dimensione',len(s))
+open(f,'w').write(s)
