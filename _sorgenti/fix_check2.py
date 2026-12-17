@@ -1,0 +1,207 @@
+# ===== Correzioni dal controllo carte ↔ testo (CHECK_MAPPE_2, Pietro 17 dic) =====
+# Eseguito alla fine di fix_alta_giallo.py, prima della pulizia finale. Usa: s, _get, _put, _geo, _rings, _arkeys, _setar,
+# _uu, _Pg, _SG, _j, re.
+import math as _mq
+from shapely.geometry import Point as _Pq, Polygon as _Polq
+from shapely.ops import nearest_points as _npq
+_vsQ=s[s.find('VOLS=['):];_vsQ=_vsQ[:_vsQ.find('\n];')]
+_allQ=[];[_allQ.append(c) for c in re.findall(r"'([a-z0-9-]+)'(?:,1)?\]",_vsQ) if c not in _allQ]
+def _rng(a,b): return _allQ[_allQ.index(a):_allQ.index(b)+1]
+_XY={'geonosis':(1144.63,1219.83),'tatooine':(1142.9,1219.0),'kamino':(1308,1165),'onderon':(987.74,818.52),'anaxes':(1146.56,665.37),
+     'zygerria':(1183.6,506.12),'saleucami':(1200,729),'yavin':(1038.59,596.81),'mizra':(971.1,737.97),'zakuul':(333.67,1031.68),
+     'sterdic':(1012.27,1249.14),'beltire':(672.28,1239.93),'kuat':(877.39,861.14),'serenno':(1014.83,557.22),'coruscant':(771.84,826.62),
+     'ajan-kloss':(811.9,587.0),'ahch-to':(462.0,1018.0),'tevel':(689.65,558.43)}
+def _ok(c):
+  try: _arkeys(c);return True
+  except Exception: return False
+def _usageq():
+  cnt={}
+  for m in re.finditer(r"\bar:\[([^\]]*)\]",s):
+    for k in re.findall(r"'([^']+)'",m.group(1)): cnt[k]=cnt.get(k,0)+1
+  return cnt
+def _newq(key,o):
+  global s
+  if '"'+key+'":{' in s: _put(key,o)
+  else:
+    _i2=s.index('const AREAS={')+len('const AREAS={');s=s[:_i2]+'"'+key+'":'+_j.dumps(o,ensure_ascii=False,separators=(',',':'))+','+s[_i2:]
+def _own(c,k):
+  """chiave propria del capitolo c (copia se la chiave è usata anche da altre carte)"""
+  if k.endswith('__'+c) or _usageq().get(k,0)<=1: return k
+  nk=k+'__'+c;_newq(nk,dict(_get(k)[2]));_setar(c,[nk if x==k else x for x in _arkeys(c)]);return nk
+def _blob(x,y,r=7,k=0.0):
+  """macchia irregolare (non un cerchio) attorno a un luogo"""
+  pts=[]
+  for i in range(18):
+    t=2*_mq.pi*i/18;rr=r*(1+0.16*_mq.sin(3*t+k)+0.09*_mq.sin(5*t+2.3*k))
+    pts.append((x+rr*_mq.cos(t),y+rr*_mq.sin(t)))
+  return _Polq(pts).buffer(0)
+def _keyby(c,names):
+  for k in _arkeys(c):
+    if _get(k)[2]['name'] in names: return k
+def _setg(c,k,g):
+  k2=_own(c,k);o=dict(_get(k2)[2]);o['poly']=_rings(g.buffer(0));_put(k2,o);return k2
+def _move(c,geom,to=None,src=None,add='taken'):
+  """sposta geom nel capitolo c: tolta alle aree (tutte, o quelle coi nomi in src) e data all'area di nome in to"""
+  ks=_arkeys(c);tk=_keyby(c,to) if to else None;taken=None
+  for k in ks:
+    if k==tk: continue
+    o=_get(k)[2]
+    if src and o['name'] not in src: continue
+    g=_geo(o)
+    if g is None or g.is_empty: continue
+    part=g.intersection(geom)
+    if part.area<0.3: continue
+    _setg(c,k,g.difference(geom.buffer(0.2)));taken=part if taken is None else taken.union(part)
+  if tk:
+    gt=_geo(_get(tk)[2]);extra=taken if add=='taken' else geom
+    if extra is not None:
+      if add=='all':
+        oth=_uu([_geo(_get(k)[2]) for k in _arkeys(c) if k!=tk and _geo(_get(k)[2]) is not None])
+        extra=extra.difference(oth.buffer(0.2))
+      _setg(c,tk,gt.union(extra.buffer(0.2)).buffer(0.3).buffer(-0.3))
+  return taken
+def _addk(c,k):
+  ks=_arkeys(c)
+  if k not in ks: _setar(c,ks+[k])
+def _inside(c,p,names):
+  pt=_Pq(*p)
+  for k in _arkeys(c):
+    if _get(k)[2]['name'] in names and _geo(_get(k)[2]) is not None and _geo(_get(k)[2]).buffer(0.01).contains(pt): return k
+_nq=0
+# --- Geonosis: nella Confederazione da quando questa compare fino a «Geonosis», poi alla Repubblica (occupata)
+_CSI=['Confederazione dei Sistemi Indipendenti']
+_REP=['Repubblica Galattica']
+_gx,_gy=_XY['geonosis'];_tx,_ty=_XY['tatooine']
+from shapely.ops import voronoi_diagram as _vdq
+from shapely.geometry import MultiPoint as _MPq
+_vgt=list(_vdq(_MPq([(_gx,_gy),(_tx,_ty)]),envelope=_Pq(_gx,_gy).buffer(40)).geoms)
+_cG=[c_ for c_ in _vgt if c_.contains(_Pq(_gx,_gy))][0];_cT=[c_ for c_ in _vgt if c_.contains(_Pq(_tx,_ty))][0]
+_GEO=_blob(_gx+2.5,_gy+1.2,6,0.4).intersection(_cG).buffer(0)
+_TAT=_blob(_tx-2.5,_ty-1.2,6,1.1).intersection(_cT).buffer(0)
+for _c in _rng('caduta-senatore','caduta-geonosis'):
+  if _ok(_c) and _keyby(_c,_CSI): _move(_c,_GEO,to=_CSI);_nq+=1
+for _c in _rng('caduta-mille-fronti','caduta-malevolence'):
+  if _ok(_c) and not _inside(_c,_XY['geonosis'],_REP+_CSI): _move(_c,_GEO,to=_REP,add='all');_nq+=1
+# --- Tatooine resta degli Hutt per tutte le Guerre dei Cloni
+for _c in _rng('caduta-cacciatori','caduta-cancelliere'):
+  if _ok(_c) and _keyby(_c,['Spazio Hutt']) and _inside(_c,_XY['tatooine'],_REP+_CSI): _move(_c,_TAT,to=['Spazio Hutt']);_nq+=1
+# --- Anaxes: i cantieri restano della Repubblica
+for _c in _rng('caduta-geonosis','caduta-cancelliere'):
+  if _ok(_c) and _inside(_c,_XY['anaxes'],_CSI): _move(_c,_blob(*_XY['anaxes'],7,0.8),to=_REP);_nq+=1
+# --- Kamino: mondo dei cloni della Repubblica (poi dell'Impero), sulla carta dentro l'area di Coruscant
+_KAM=_blob(*_XY['kamino'],8,2.0)
+for _c in _rng('caduta-kamino','caduta-kamino-perduta'):
+  if not _ok(_c): continue
+  _kc=[k for k in _arkeys(_c) if _geo(_get(k)[2]) is not None and _geo(_get(k)[2]).contains(_Pq(*_XY['coruscant']))]
+  if _kc and not any(_geo(_get(k)[2]) is not None and _geo(_get(k)[2]).contains(_Pq(*_XY['kamino'])) for k in _arkeys(_c)):
+    _move(_c,_KAM,to=[_get(_kc[0])[2]['name']],add='all');_nq+=1
+# --- Zygerria con i separatisti in «Umbara e Zygerria»
+if _keyby('caduta-umbara',_CSI): _move('caduta-umbara',_blob(*_XY['zygerria'],7,1.5),to=_CSI);_nq+=1
+print('controllo carte, Guerre dei Cloni:',_nq)
+# --- Vol. I: Impero Tapani già in 023 e in 034; niente Ascendenza nel 7000 BBY; Spazio Sith anche in 030
+def _withkey(c,k,src=None):
+  _addk(c,k);_move(c,_geo(_get(k)[2]),to=[_get(k)[2]['name']],src=src,add='all')
+_withkey('tapani','ev3_mandalore-grande_3')
+_withkey('guerra-civile-jedi','ev3_guerre-mandaloriane_7')
+_setar('centanni-oscurita',[k for k in _arkeys('centanni-oscurita') if _get(k)[2]['name']!='Ascendenza Chiss'])
+_withkey('ascendenza','sithseq_qel-droma',src=['Repubblica Galattica, c. 5000 BBY','Repubblica Galattica'])
+# 040 Saleucami nella Repubblica; 041 Zakuul nell'Impero Eterno; 044 Yavin e Mizra nello Spazio Sith
+_move('guerra-galattica',_blob(*_XY['saleucami'],7,0.3),to=['Repubblica Galattica'])
+_newq('zakuul_eterno',{'name':'Impero Eterno','col':'#c9a227','note':'Zakuul, capitale dell\'Impero Eterno','poly':_rings(_blob(*_XY['zakuul'],13,0.7))})
+_addk('impero-eterno','zakuul_eterno')
+for _p in ('yavin','mizra'):
+  _move('nuove-guerre-sith',_blob(*_XY[_p],7,0.5),to=['Spazio Sith'])
+# 045: Ascendenza Chiss e Sith Eterni come nei capitoli vicini
+for _k in [k for k in _arkeys('frontiera') if _get(k)[2]['name'] in ('Ascendenza Chiss','Sith Eterni')]: _addk('crociate-mandaloriane',_k)
+# 046-048: lo Spazio Hutt non sparisce (dove non è Spazio Sith)
+for _c in ('spada-oscura','sacco-tempio','caduta-coruscant'):
+  for _k in [k for k in _arkeys('ultimo-sith') if _get(k)[2]['name'].startswith('Spazio Hutt')]:
+    _g=_geo(_get(_k)[2]);_sith=_uu([_geo(_get(k)[2]) for k in _arkeys(_c) if _get(k)[2]['name']=='Spazio Sith'])
+    _g=_g.difference(_sith.buffer(0.3)).buffer(-1).buffer(1)
+    _g=_uu([q for q in getattr(_g,'geoms',[_g]) if q.area>300])
+    if _g.is_empty: continue
+    _nk='hutt48_'+_c;_newq(_nk,{'name':'Spazio Hutt','col':'#3fd46a','poly':_rings(_g)});_addk(_c,_nk)
+    _move(_c,_g,to=['Spazio Hutt'],src=['Spazio conteso','Repubblica Galattica'])
+# 014: didascalia con la data del capitolo
+for _k in _arkeys('mondi-fondatori'):
+  _o=_get(_k)[2]
+  if _o['name']=='Spazio Hutt, c. 22.000 BBY':
+    _k2=_own('mondi-fondatori',_k);_o=dict(_get(_k2)[2]);_o['name']='Spazio Hutt, c. 25.000 BBY';_put(_k2,_o)
+print('controllo carte, Vol. I fatto')
+# --- Ex Confederazione in resa: dura due anni (fino a «Nell'ombra del sottomondo»), poi torna all'Impero
+for _c in _allQ[_allQ.index('impero-sottomondo')+1:_allQ.index('impero-kenobi')+1]:
+  if not _ok(_c): continue
+  _ex=[k for k in _arkeys(_c) if _get(k)[2]['name'].startswith('Ex Confederazione')]
+  if not _ex: continue
+  _setar(_c,[k for k in _arkeys(_c) if k not in _ex])
+# --- Dopo Endor: Lothal, Sterdic e Beltire alla Nuova Repubblica; Spazio mandaloriano fino alla Purga
+_NR=['Nuova Repubblica'];_IMP=['Impero Galattico']
+_cen=_arkeys('ribellione-cenere');_nr156=_geo(_get(_keyby('ribellione-cenere',_NR))[2])
+_libs=[]
+for _p in ('sterdic','beltire'):
+  _comp=[q for q in getattr(_nr156,'geoms',[_nr156]) if q.buffer(0.5).contains(_Pq(*_XY[_p]))]
+  if _comp:
+    _cp=_comp[0];_sec=[g_ for g_ in _SG.values() if g_ is not None and not g_.is_empty and g_.buffer(0.5).contains(_Pq(*_XY[_p]))]
+    _libs.append(_cp.intersection(_sec[0]).buffer(0) if _sec and _cp.area>2*_sec[0].area else _cp)
+_libs.append(_geo(_get('lothal_lib')[2]))
+_MANDk=[k for k in _arkeys('ribellione-endor') if _get(k)[2]['name']=='Spazio mandaloriano']
+for _c in _rng('ribellione-dopo-endor','ribellione-cenere'):
+  if not _ok(_c): continue
+  if _keyby(_c,_NR):
+    for _g in _libs: _move(_c,_g,to=_NR,src=_IMP)
+  for _k in _MANDk:
+    _addk(_c,_k);_move(_c,_geo(_get(_k)[2]),to=['Spazio mandaloriano'],src=_IMP)
+# --- Kuat alla Nuova Repubblica da «L'avanzata della Repubblica» in poi
+_KS=_SG.get('kuat')
+if _KS is not None:
+  for _c in _allQ[_allQ.index('ribellione-avanzata'):_allQ.index('nuova-vigilia')+1]:
+    if not _ok(_c) or not _keyby(_c,_NR): continue
+    if any(_get(k)[2]['name'] in ('Impero Galattico','Resti imperiali') and _geo(_get(k)[2]).intersection(_KS).area>1 for k in _arkeys(_c)):
+      _move(_c,_KS,to=_NR,src=['Impero Galattico','Resti imperiali'])
+# --- Serenno base di Zsinj (Legends) finché Zsinj compare
+for _c in _allQ:
+  if not _ok(_c): continue
+  _zk=[k for k in _arkeys(_c) if k.startswith('nrw_zsinj')]
+  if _zk:
+    _gz=_blob(*_XY['serenno'],7,2.2);_move(_c,_gz,src=_NR)
+    _setg(_c,_zk[0],_geo(_get(_zk[0])[2]).union(_gz))
+print('controllo carte, Vol. V-VI fatto')
+# --- Primo Ordine: Castilon (da 34 ABY) e Atterra occupati già nel Vol. VI e nella caccia a BB-8
+_FOn=['Primo Ordine']
+_CAS=_SG.get('tashtor');_ATT=_SG.get('kanz')
+for _c,_gs in (('nuova-colossus-castilon',[_CAS]),('nuova-colossus',[_CAS,_ATT]),('nuova-vigilia',[_CAS,_ATT]),('ordine-bb8',[_CAS,_ATT])):
+  if not _ok(_c) or not _keyby(_c,_FOn): continue
+  for _g in _gs:
+    if _g is not None: _move(_c,_g,to=_FOn,src=['Nuova Repubblica','Borderlands Trans-Hydiane'])
+# --- tacche (mai buchi): un luogo tolto a un'area con un passaggio verso lo spazio vuoto o verso l'area che lo riceve
+_FOALL=('Primo Ordine','Resti imperiali','Ordine Finale')
+def _notch(c,k,p,r,toward):
+  g=_geo(_get(k)[2]);pt=_Pq(*p)
+  if g is None or not g.buffer(0.01).contains(pt): return None
+  b=_blob(p[0],p[1],r,1.3)
+  if toward is None:
+    allg=_uu([_geo(_get(x)[2]) for x in _arkeys(c) if _geo(_get(x)[2]) is not None]).buffer(0)
+    q=_npq(allg.exterior if allg.geom_type=='Polygon' else _uu([pp.exterior for pp in allg.geoms if pp.buffer(0.01).contains(pt)] or [pp.exterior for pp in allg.geoms]),pt)[0]
+  else: q=_npq(toward,pt)[0]
+  cut=_uu([b,_uu([b,q.buffer(r*0.7)]).convex_hull]).buffer(0)
+  taken=g.intersection(cut);_setg(c,k,g.difference(cut));return taken
+_nn=0
+for _c in _allQ:
+  if not _ok(_c): continue
+  for _k in _arkeys(_c):
+    if _get(_k)[2]['name'] in _FOALL and _notch(_c,_k,_XY['ahch-to'],6,None) is not None: _nn+=1
+  # Tatooine resta degli Hutt (Kylo prigioniero di Gardulla): una macchia verde dello Spazio Hutt, non una tacca
+  if _inside(_c,_XY['tatooine'],_FOALL) and _keyby(_c,['Spazio Hutt']):
+    _move(_c,_blob(*_XY['tatooine'],6,1.1),to=['Spazio Hutt'],src=list(_FOALL));_nn+=1
+for _c,_p in [(c,'tevel') for c in _rng('ordine-batuu','ordine-exegol')]:
+  _fk=[k for k in _arkeys(_c) if k.startswith('fo7_'+_c)];_nk=[k for k in _arkeys(_c) if k.startswith('nr7_'+_c)]
+  if not _fk or not _nk: continue
+  _fk,_nk=_fk[0],_nk[0]
+  _t=_notch(_c,_fk,_XY[_p],7,_geo(_get(_nk)[2]))
+  _nk=[k for k in _arkeys(_c) if k.startswith('nr7_'+_c)][0]
+  if _t is not None: _setg(_c,_nk,_geo(_get(_nk)[2]).union(_t.buffer(0.3)).buffer(0.3).buffer(-0.3));_nn+=1
+print('controllo carte, tacche:',_nn)
+# --- 033 Guerre Mandaloriane: Onderon (con Dxun) e Iridonia nelle Conquiste mandaloriane (Pietro, 17 dic)
+for _p,_xy in (('onderon',_XY['onderon']),('iridonia',(704,656))):
+  _move('guerre-mandaloriane',_blob(*_xy,8,0.9),to=['Conquiste mandaloriane'],add='all')
+print('controllo carte, Onderon e Iridonia mandaloriani')

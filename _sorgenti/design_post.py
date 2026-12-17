@@ -155,6 +155,15 @@ CSS=r'''
 .sx{display:flex;align-items:center;gap:8px;width:280px;height:34px;padding:0 10px;margin-left:auto;margin-right:12px;border:1px solid rgba(111,217,255,.28);background:rgba(10,16,27,.85);color:#7f92a6;cursor:text;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);font:500 14px var(--f-r)}
 .sx span{flex:1;text-align:left}.sx kbd{font:700 10.5px 'Saira Condensed',var(--f-d);letter-spacing:.1em;color:#7f92a6;border:1px solid rgba(111,217,255,.25);padding:1px 5px;border-radius:3px}
 .sx svg,.sxb svg{flex:none}
+.sx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (hover:none),(pointer:coarse){.sx kbd{display:none}}
+@media (max-width:1100px){.sx{width:210px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.lgbtn:before{background-image:radial-gradient(ellipse 18% 33% at 27% 50%,#9fb3c2 96%,transparent 100%)!important}
+body.lg .lgbtn:before{background-image:radial-gradient(ellipse 18% 33% at 73% 50%,var(--lg) 96%,transparent 100%)!important}
+html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+@supports (height:100dvh){nav.toc{height:calc(100dvh / var(--zf,1) - 57px)!important}.chead>.cr{max-height:calc(100dvh / var(--zf,1) - 84px)!important}}
+@media (max-height:500px) and (orientation:landscape){.sx{width:190px;height:32px;font-size:13px}}
 .sxb{display:none;width:36px;height:36px;place-items:center;border:1px solid rgba(111,217,255,.3);background:none;cursor:pointer;padding:0}
 #sxr{display:none;position:fixed;z-index:90;top:54px;right:150px;width:480px;max-height:min(70vh,640px);overflow:auto;border:1px solid rgba(111,217,255,.3);border-left:2px solid #6fd9ff;background:#060b14;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:10px 0 12px}
 #sxr.on{display:block}
@@ -594,7 +603,11 @@ def _vh(mm):
 s=_re.sub(r'<style[^>]*>.*?</style>',_vh,s,flags=_re.S)
 s=s.replace('const railOn=()=>innerWidth>=1280;','const railOn=()=>innerWidth>innerHeight;')
 s=s.replace('if(innerWidth>=1024){const r=nm.getBoundingClientRect()','if(innerWidth>innerHeight){const r=nm.getBoundingClientRect()')
+TFJS=r"""<script id="tocfit">(function(){const fit=()=>{const t=document.querySelector('nav.toc');if(!t)return;t.style.removeProperty('height');const cs=getComputedStyle(t);if(cs.position!=='sticky'||cs.display==='none')return;const r=t.getBoundingClientRect(),h=parseFloat(cs.height);if(!h||!r.height)return;const k=r.height/h,vh=window.visualViewport?visualViewport.height:innerHeight,top=parseFloat(cs.top)||0,w=vh/k-top-3;if(w>80&&w<h-1)t.style.setProperty('height',w+'px','important');};addEventListener('load',fit);addEventListener('resize',()=>setTimeout(fit,60));addEventListener('orientationchange',()=>setTimeout(fit,250));window.visualViewport&&visualViewport.addEventListener('resize',()=>setTimeout(fit,60));setTimeout(fit,400);})();</script>"""
 ZJS="""<script id="zoomfit">(function(){const W=1280;const f=()=>{const h=document.documentElement;const land=innerWidth>innerHeight;const z=land?(innerWidth<W?innerWidth/W:1):(innerWidth>600?innerWidth/520:1);h.style.zoom=z===1?'':z.toFixed(4);h.style.setProperty('--zf',z.toFixed(4));};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,150));})();</script>"""
 s=_re.sub(r'<script id="zoomfit">.*?</script>','',s,flags=_re.S)
 s=s.replace('</head>',ZJS+'\n</head>',1)
+s=_re.sub(r'<script id="tocfit">.*?</script>','',s,flags=_re.S)
+s=s.replace('</body>',TFJS+'\n</body>',1)
+import sys as _sy;_sy.path.insert(0,'/home/claude/build');from mobland import mobland as _ml;s=_ml(s)
 open(F,'w').write(s);print('grafica 2 applicata')
