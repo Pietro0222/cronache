@@ -205,3 +205,5 @@ print('controllo carte, tacche:',_nn)
 for _p,_xy in (('onderon',_XY['onderon']),('iridonia',(704,656))):
   _move('guerre-mandaloriane',_blob(*_xy,8,0.9),to=['Conquiste mandaloriane'],add='all')
 print('controllo carte, Onderon e Iridonia mandaloriani')
+# --- La guerra di Notron (200.000 BBY): niente Enclave Gree e Domini kwa, solo i luoghi del capitolo (Pietro, 17 dic)
+s=re.sub(r"(\n '?notron'?:\{[^\n]*?),lgm:\{ar:\['gree','kwa'\]\}",r"\1",s)
