@@ -205,3 +205,19 @@ print('controllo carte, tacche:',_nn)
 for _p,_xy in (('onderon',_XY['onderon']),('iridonia',(704,656))):
   _move('guerre-mandaloriane',_blob(*_xy,8,0.9),to=['Conquiste mandaloriane'],add='all')
 print('controllo carte, Onderon e Iridonia mandaloriani')
+# --- Le carte non cambiano fra Legends acceso e spento: le aree della versione Legends valgono per entrambe (Pietro, 17 dic)
+def _unifq(s):
+  out=[];n=0
+  for line in s.split('\n'):
+    m=re.match(r" '?[a-z0-9-]+'?:\{(?:nc:1,|rgl:1,)?c:'",line)
+    lg=re.search(r",?lgm:\{([^{}]*)\}",line) if m else None
+    if lg and re.search(r"(^|,)ar:\[",lg.group(1)):
+      lar=re.search(r"(?:^|,)ar:\[([^\]]*)\]",lg.group(1)).group(1)
+      rest=re.sub(r"(^|,)ar:\[[^\]]*\]","",lg.group(1)).strip(',')
+      line=line[:lg.start()]+(',lgm:{'+rest+'}' if rest else '')+line[lg.end():]
+      if re.search(r"\bar:\[",line): line=re.sub(r"\bar:\[[^\]]*\]","ar:["+lar+"]",line,1)
+      else: line=re.sub(r"\}\s*(,?)\s*$","",line.rstrip())+",ar:["+lar+"]}"+("," if line.rstrip().endswith(',') else "")
+      n+=1
+    out.append(line)
+  return '\n'.join(out),n
+s,_nu=_unifq(s);print('carte uguali in canon e Legends:',_nu)
