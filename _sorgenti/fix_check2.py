@@ -243,3 +243,5 @@ else: print('ATTENZIONE: carte primi-voli/caduta-rakata non trovate')
 s=_mvpts(s,'primi-voli','caduta-rakata',['neimoidia','byblos','commenor','loronar','new-plympto','ginn-jump','balmorra'])
 _m=_mline(s,'primi-voli')
 if _m: s=s.replace(_m.group(0),_m.group(0).replace("rt:['Rotta Commerciale Perlemiana','Linea Principale di Koros']","rt:['Linea Principale di Koros']",1))
+# --- Lo Spazio mandaloriano nasce con le crociate (Pietro, 18 dic): non ancora in «Mandalore il Grande»
+_setar('mandalore-grande',[k for k in _arkeys('mandalore-grande') if _get(k)[2]['name']!='Spazio mandaloriano'])
