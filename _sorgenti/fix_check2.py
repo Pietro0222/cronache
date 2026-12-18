@@ -335,7 +335,9 @@ def _exarkun(s):
   yav=_Pt(1038.59,596.81).buffer(9,resolution=8)
   ng=_U(small+[yav]).buffer(0)
   put('sithseq_qel-droma',so,ng)
-  ro=g('ev3_qel-droma_2')[2];put('ev3_qel-droma_2',ro,geo(ro).difference(yav).buffer(0))
+  R17=geo(g('ev3_centanni-oscurita_2')[2])
+  ro=g('ev3_qel-droma_2')[2];rg=geo(ro).union(sg.difference(ng).intersection(R17)).buffer(0.3).buffer(-0.3).difference(ng).buffer(0)
+  put('ev3_qel-droma_2',ro,rg)
   return s
 s=_exarkun(s)
 # --- Sith Eterni (Exegol) sulla carta da quando il testo li nomina (cap. 18) (Pietro, 18 dic)
@@ -346,3 +348,6 @@ for _c in ['tempio-coruscant','tribu-perduta','qel-droma','restaurazione']:
 _setar('centanni-oscurita',[k for k in _arkeys('centanni-oscurita') if _get(k)[2]['name']!='Ascendenza Chiss'])
 _k=_arkeys('ascendenza')
 if 'ev3_centanni-oscurita_0' not in _k: _setar('ascendenza',['ev3_centanni-oscurita_0']+_k)
+# --- L'Ascendenza (dopo i Cent'anni): stessa Repubblica dei Cent'anni, senza perdere territorio (Pietro, 18 dic)
+_setar('ascendenza',[('ev3_centanni-oscurita_2' if _get(k)[2]['name'].startswith('Repubblica') else k) for k in _arkeys('ascendenza')])
+_setar('ascendenza',_arkeys('centanni-oscurita')+[k for k in _arkeys('ascendenza') if _get(k)[2]['name']=='Ascendenza Chiss'])
