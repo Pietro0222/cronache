@@ -264,3 +264,46 @@ s=_mergesith(s)
 # --- 20 e 21: «Antico Impero Sith» come nei capitoli prima (commento di Pietro, 18 dic)
 for _k in ['sithseq_qel-droma','sithseq_guerre-jedi-sith']:
   _i=s.index('"'+_k+'":{"name":"Spazio Sith"');s=s[:_i]+s[_i:].replace('"name":"Spazio Sith"','"name":"Antico Impero Sith"',1)
+# --- Ossus mai preso dai Sith (Pietro, 18 dic): i settori a est dello Spazio Sith escono dall'area sith in 18-20;
+#     quelli che nel 17 erano della Repubblica tornano alla Repubblica, gli altri restano vuoti; lo Spazio Sith resta
+def _ossus2(s):
+  import json as _jj
+  from shapely.geometry import Polygon as _P
+  from shapely.ops import unary_union as _U
+  _d=_jj.JSONDecoder()
+  def g(k):
+    st=s.index('"'+k+'":{')+len(k)+3;o,e=_d.raw_decode(s[st:]);return st,e,o
+  def geo(o):
+    P=_jj.loads(o['poly']) if isinstance(o['poly'],str) else o['poly'];R=P if P and isinstance(P[0][0],list) else [P];G=None
+    for r in R:
+      if len(r)<3: continue
+      q=_P(r).buffer(0);G=q if G is None else G.symmetric_difference(q)
+    return G
+  def rings(G):
+    gs=G.geoms if hasattr(G,'geoms') else [G]
+    return [[[round(x,1),round(y,1)] for x,y in r.coords] for p in gs if p.area>1 for r in [p.exterior,*p.interiors]]
+  def put(k,o,G):
+    nonlocal s
+    st,e,_=g(k);ws=isinstance(o['poly'],str);R=rings(G);o['poly']=_jj.dumps(R,separators=(',',':')) if ws else R
+    s=s[:st]+_jj.dumps(o,ensure_ascii=False,separators=(',',':'))+s[st+e:]
+  c=_jj.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+  SG={x['id']:_U([_P(p[0]).buffer(0) for p in x['parts'] if len(p[0])>2]) for x in c['coreSectors'] if x['parts'] and x['parts'][0]}
+  S17=geo(g('ev3_centanni-oscurita_0')[2]);R17=geo(g('ev3_centanni-oscurita_2')[2])
+  for sk,rk in [('sithseq_tempio-coruscant','ev3_tempio-coruscant_2'),('sithseq_qel-droma','ev3_qel-droma_2')]:
+    so=g(sk)[2];sg=geo(so)
+    rem=[q for q in SG.values() if q.intersects(sg) and q.representative_point().x>1090 and not q.intersects(S17.buffer(2))
+         and (q.intersection(R17).area>0.5*q.area or q.representative_point().x>1190)]
+    from shapely.geometry import box as _bx
+    E=_U(rem+[_bx(1205,0,4000,4000)]).buffer(0.5).buffer(-0.5)
+    ro=g(rk)[2];rg=geo(ro).union(sg.intersection(E).intersection(R17)).buffer(0.3).buffer(-0.3)
+    sd=sg.difference(E).buffer(0);sd=_U([q for q in getattr(sd,'geoms',[sd]) if q.representative_point().x<1190 or q.area>2000]).buffer(0)
+    W=_bx(1040,440,1215,730)
+    rg=_U([rg,rg.intersection(W).buffer(4).buffer(-4).intersection(W)]).buffer(0.3).buffer(-0.3)
+    sd=_U([sd.difference(W),sd.intersection(W).buffer(-2).buffer(2).intersection(W)]).buffer(0.2).buffer(-0.2)
+    UU=sd.union(rg);gap=UU.buffer(8).buffer(-8).difference(UU).intersection(W)
+    sd=sd.union(gap).buffer(0.3).buffer(-0.3).difference(rg).buffer(0)
+    hk=rk[:-1]+'1';hg=geo(g(hk)[2]);sd=sd.difference(hg.buffer(6).intersection(W)).buffer(0)
+    sd=_U([q for q in getattr(sd,'geoms',[sd]) if q.area>60]).buffer(0)
+    put(sk,so,sd);put(rk,ro,rg)
+  return s
+s=_ossus2(s)

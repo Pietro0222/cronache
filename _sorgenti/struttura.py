@@ -129,6 +129,8 @@ def insertlg(after,new,f,date,watch):
         mm=re.search(r"(?:'"+re.escape(l)+r"'|\b"+re.escape(l)+r"):\[\"([^\"]+)\"",_blk)
         if mm: _nm.append(mm.group(1))
     if _nm: ns=re.sub(r'(<dt>Luogo</dt><dd>)[^<]*(</dd>)',lambda mm:mm.group(1)+', '.join(_nm[:4])+mm.group(2),ns,count=1)
+    _lt=re.search(r'luogotesto:\s*([^|>]*?)\s*(?:\||-->)',x)
+    if _lt: ns=re.sub(r'(<dt>Luogo</dt><dd>)[^<]*(</dd>)',lambda mm:mm.group(1)+_lt.group(1)+mm.group(2),ns,count=1)
     L=lambda cid,t,cls: f'<a{(" class=\""+cls+"\"") if cls else ""} href="#{cid}">Capitolo <data class="cn" data-s="{cid}">L</data> · Legends<b>{t}</b></a>'
     C=lambda cid,t,cls: f'<a{(" class=\""+cls+"\"") if cls else ""} href="#{cid}">Capitolo <data class="cn" data-s="{cid}"></data><b>{t}</b></a>'
     at=re.search(r"<h1>(.*?)</h1>",sec).group(1)
