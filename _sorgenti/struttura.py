@@ -324,8 +324,32 @@ def movebefore(ch,before):
     B,_=_pg(before)
     _setpager(B,nxt=ch);_setpager(ch,prev=B,nxt=before);_setpager(before,prev=ch)
     riallinea([v])
+def tocmovebefore(ch,before):
+    v=re.search(r"\n '"+re.escape(ch)+r"':\{v:'([^']+)'",s).group(1)
+    parts,_,_=_parse_vol(v)
+    ent=None
+    for p in parts:
+        for x in p['ch']:
+            if x[0]==ch: ent=x;p['ch'].remove(x);break
+    for p in parts:
+        for i,x in enumerate(p['ch']):
+            if x[0]==before: p['ch'].insert(i,ent);break
+    _write_vol(v,parts);riallinea([v])
+def _isl(c): return bool(re.search(r"\['L',[^\]]*'"+re.escape(c)+r"',1\]",s))
+def _plink(cls,tgt,nx=False):
+    c=' class="'+(('nx '+cls) if nx else cls).strip()+'"' if (cls or nx) else ''
+    return f'<a{c} href="#{tgt}">Capitolo <data class="cn" data-s="{tgt}">'+('L</data> · Legends' if _isl(tgt) else '</data>')+f'<b>{_title(tgt)}</b></a>'
+def pagerset(ch,prevs,nexts):
+    global s
+    k,e=_sec(ch);sec=s[k:e]
+    m=re.search(r'<div class="pager">.*?</div>',sec,re.S)
+    inner='\n'.join('      '+_plink(c,t) for c,t in prevs)+'\n'+'\n'.join('      '+_plink(c,t,True) for c,t in nexts)
+    sec=sec[:m.start()]+'<div class="pager">\n'+inner+'\n    </div>'+sec[m.end():]
+    s=s[:k]+sec+s[e:]
 for op in json.load(open('/home/claude/rev/struttura2.json')):
     if op[0]=='movebefore': movebefore(op[1],op[2])
+    elif op[0]=='tocmovebefore': tocmovebefore(op[1],op[2])
+    elif op[0]=='pager': pagerset(op[1],op[2],op[3])
     elif op[0]=='riallinea': riallinea(op[1])
     elif op[0]=='testo':
         assert s.count(op[1])==1,op[1][:60]

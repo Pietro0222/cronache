@@ -307,3 +307,42 @@ def _ossus2(s):
     put(sk,so,sd);put(rk,ro,rg)
   return s
 s=_ossus2(s)
+# --- Il Grande Flagello di Malachor (3966) letto dopo la Restaurazione: stessa carta della Restaurazione, più Exegol (Pietro, 18 dic)
+_setar('guerre-jedi-sith',[k for k in _arkeys('restaurazione') if k!='sith_exegol']+['sith_exegol'])
+# --- 20 La Grande Guerra Sith: niente blocco nord, solo l'impero di Exar Kun (Krath a Empress Teta, Onderon, Yavin 4) (Pietro, 18 dic)
+def _exarkun(s):
+  import json as _jj
+  from shapely.geometry import Polygon as _P,Point as _Pt
+  from shapely.ops import unary_union as _U
+  _d=_jj.JSONDecoder()
+  def g(k):
+    st=s.index('"'+k+'":{')+len(k)+3;o,e=_d.raw_decode(s[st:]);return st,e,o
+  def geo(o):
+    P=_jj.loads(o['poly']) if isinstance(o['poly'],str) else o['poly'];R=P if P and isinstance(P[0][0],list) else [P];G=None
+    for r in R:
+      if len(r)<3: continue
+      q=_P(r).buffer(0);G=q if G is None else G.symmetric_difference(q)
+    return G
+  def rings(G):
+    gs=G.geoms if hasattr(G,'geoms') else [G]
+    return [[[round(x,1),round(y,1)] for x,y in r.coords] for p in gs if p.area>1 for r in [p.exterior,*p.interiors]]
+  def put(k,o,G):
+    nonlocal s
+    st,e,_=g(k);ws=isinstance(o['poly'],str);R=rings(G);o['poly']=_jj.dumps(R,separators=(',',':')) if ws else R
+    s=s[:st]+_jj.dumps(o,ensure_ascii=False,separators=(',',':'))+s[st+e:]
+  so=g('sithseq_qel-droma')[2];sg=geo(so)
+  small=[q for q in getattr(sg,'geoms',[sg]) if q.area<1000]
+  yav=_Pt(1038.59,596.81).buffer(9,resolution=8)
+  ng=_U(small+[yav]).buffer(0)
+  put('sithseq_qel-droma',so,ng)
+  ro=g('ev3_qel-droma_2')[2];put('ev3_qel-droma_2',ro,geo(ro).difference(yav).buffer(0))
+  return s
+s=_exarkun(s)
+# --- Sith Eterni (Exegol) sulla carta da quando il testo li nomina (cap. 18) (Pietro, 18 dic)
+for _c in ['tempio-coruscant','tribu-perduta','qel-droma','restaurazione']:
+  _k=_arkeys(_c)
+  if 'sith_exegol' not in _k: _setar(_c,_k+['sith_exegol'])
+# --- L'Ascendenza dopo i Cent'anni di Oscurità: i Chiss compaiono con l'Ascendenza, lo Spazio Sith resta (Pietro, 18 dic)
+_setar('centanni-oscurita',[k for k in _arkeys('centanni-oscurita') if _get(k)[2]['name']!='Ascendenza Chiss'])
+_k=_arkeys('ascendenza')
+if 'ev3_centanni-oscurita_0' not in _k: _setar('ascendenza',['ev3_centanni-oscurita_0']+_k)
