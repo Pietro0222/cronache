@@ -230,4 +230,29 @@ def _mvpts(s,src,dst,ids):
     l=(l+[x for x in ids if x not in l]) if add else [x for x in l if x not in ids]
     s=s[:m.start(2)]+','.join("'"+x+"'" for x in l)+s[m.end(2):]
   return s
-s=_mvpts(s,'impero-infinito','primi-voli',['tatooine','belsavis'])
+s=_mvpts(s,'impero-infinito','caduta-rakata',['tatooine','belsavis'])
+# --- «I primi voli» diviso: la caduta dei Rakata è un capitolo a sé dopo «La tempesta della Forza» (Pietro, 18 dic)
+def _mline(s,c):
+  return re.search(r"\n '?"+re.escape(c)+r"'?:\{(?:nc:1,|rgl:1,)?c:'[^\n]*",s)
+def _secp(s,c):
+  i=s.find('id="v-'+c+'"');e=s.find('</section>',i)
+  return list(dict.fromkeys(re.findall(r'data-p="([^"]+)"',s[i:e])))
+_pv=_mline(s,'primi-voli');_cr=_mline(s,'caduta-rakata');_vs=_mline(s,'via-stelle')
+if _pv and _cr and _vs:
+  pvl,crl,vsl=_pv.group(0),_cr.group(0),_vs.group(0)
+  pv_pts=re.findall(r"'([^']+)'",re.search(r"pts:\[([^\]]*)\]",pvl).group(1))
+  cr_pts=re.findall(r"'([^']+)'",re.search(r"pts:\[([^\]]*)\]",crl).group(1))
+  in_cr=set(_secp(s,'caduta-rakata'));in_pv=set(_secp(s,'primi-voli'))
+  new_cr=cr_pts+[x for x in pv_pts if x in in_cr and x not in cr_pts]
+  new_pv=[x for x in pv_pts if x in in_pv or x not in in_cr]
+  pv_ar=re.search(r"\bar:\[[^\]]*\]",pvl).group(0);pv_rt=re.search(r"rt:\[[^\]]*\]",pvl)
+  vs_ar=re.search(r"\bar:\[[^\]]*\]",vsl).group(0);vs_dots=re.search(r",dots:RAKD,dl:'(?:[^'\\]|\\.)*',dc:'[^']*'",vsl).group(0)
+  ncr=re.sub(r",dots:RAKD,dl:'(?:[^'\\]|\\.)*',dc:'[^']*'","",crl)
+  ncr=re.sub(r"\bar:\[[^\]]*\]",pv_ar,ncr,1);ncr=re.sub(r"pts:\[[^\]]*\]","pts:["+','.join("'"+x+"'" for x in new_cr)+"]",ncr,1)
+  if pv_rt and 'rt:[' not in ncr: ncr=ncr.replace(',lv:',','+pv_rt.group(0)+',lv:',1)
+  npv=re.sub(r"\bar:\[[^\]]*\]",vs_ar+vs_dots,pvl,1);npv=re.sub(r"pts:\[[^\]]*\]","pts:["+','.join("'"+x+"'" for x in new_pv)+"]",npv,1)
+  s=s.replace(crl,ncr).replace(pvl,npv);print('carte primi voli / caduta rakata',len(new_pv),len(new_cr))
+else: print('ATTENZIONE: carte primi-voli/caduta-rakata non trovate')
+s=_mvpts(s,'primi-voli','caduta-rakata',['neimoidia','byblos','commenor','loronar','new-plympto','ginn-jump','balmorra'])
+_m=_mline(s,'primi-voli')
+if _m: s=s.replace(_m.group(0),_m.group(0).replace("rt:['Rotta Commerciale Perlemiana','Linea Principale di Koros']","rt:['Linea Principale di Koros']",1))
