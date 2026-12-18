@@ -103,25 +103,12 @@ def _withkey(c,k,src=None):
   _addk(c,k);_move(c,_geo(_get(k)[2]),to=[_get(k)[2]['name']],src=src,add='all')
 _withkey('tapani','ev3_mandalore-grande_3')
 _withkey('guerra-civile-jedi','ev3_guerre-mandaloriane_7')
-_setar('centanni-oscurita',[k for k in _arkeys('centanni-oscurita') if _get(k)[2]['name']!='Ascendenza Chiss'])
-_withkey('ascendenza','sithseq_qel-droma',src=['Repubblica Galattica, c. 5000 BBY','Repubblica Galattica'])
 # 040 Saleucami nella Repubblica; 041 Zakuul nell'Impero Eterno; 044 Yavin e Mizra nello Spazio Sith
 _move('guerra-galattica',_blob(*_XY['saleucami'],7,0.3),to=['Repubblica Galattica'])
 _newq('zakuul_eterno',{'name':'Impero Eterno','col':'#c9a227','note':'Zakuul, capitale dell\'Impero Eterno','poly':_rings(_blob(*_XY['zakuul'],13,0.7))})
 _addk('impero-eterno','zakuul_eterno')
 for _p in ('yavin','mizra'):
   _move('nuove-guerre-sith',_blob(*_XY[_p],7,0.5),to=['Spazio Sith'])
-# 045: Ascendenza Chiss e Sith Eterni come nei capitoli vicini
-for _k in [k for k in _arkeys('frontiera') if _get(k)[2]['name'] in ('Ascendenza Chiss','Sith Eterni')]: _addk('crociate-mandaloriane',_k)
-# 046-048: lo Spazio Hutt non sparisce (dove non è Spazio Sith)
-for _c in ('spada-oscura','sacco-tempio','caduta-coruscant'):
-  for _k in [k for k in _arkeys('ultimo-sith') if _get(k)[2]['name'].startswith('Spazio Hutt')]:
-    _g=_geo(_get(_k)[2]);_sith=_uu([_geo(_get(k)[2]) for k in _arkeys(_c) if _get(k)[2]['name']=='Spazio Sith'])
-    _g=_g.difference(_sith.buffer(0.3)).buffer(-1).buffer(1)
-    _g=_uu([q for q in getattr(_g,'geoms',[_g]) if q.area>300])
-    if _g.is_empty: continue
-    _nk='hutt48_'+_c;_newq(_nk,{'name':'Spazio Hutt','col':'#3fd46a','poly':_rings(_g)});_addk(_c,_nk)
-    _move(_c,_g,to=['Spazio Hutt'],src=['Spazio conteso','Repubblica Galattica'])
 # 014: didascalia con la data del capitolo
 for _k in _arkeys('mondi-fondatori'):
   _o=_get(_k)[2]
