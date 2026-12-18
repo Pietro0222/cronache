@@ -245,3 +245,19 @@ _m=_mline(s,'primi-voli')
 if _m: s=s.replace(_m.group(0),_m.group(0).replace("rt:['Rotta Commerciale Perlemiana','Linea Principale di Koros']","rt:['Linea Principale di Koros']",1))
 # --- Lo Spazio mandaloriano nasce con le crociate (Pietro, 18 dic): non ancora in «Mandalore il Grande»
 _setar('mandalore-grande',[k for k in _arkeys('mandalore-grande') if _get(k)[2]['name']!='Spazio mandaloriano'])
+# --- Qel-Droma: Krath e Onderon dei Sith dentro lo Spazio Sith (commento di Pietro, 18 dic)
+def _mergesith(s):
+  import json as _jj,re as _rr
+  _d=_jj.JSONDecoder()
+  def g(k):
+    st=s.index('"'+k+'":{')+len(k)+3;o,e=_d.raw_decode(s[st:]);return st,e,o
+  st,e,o=g('sithseq_qel-droma')
+  _ws=isinstance(o['poly'],str);P=_jj.loads(o['poly']) if _ws else o['poly']
+  for k in ['ev3_qel-droma_6','ev3_qel-droma_7']:
+    q=g(k)[2]['poly'];q=_jj.loads(q) if isinstance(q,str) else q;P+=q if q and isinstance(q[0][0],list) else [q]
+  o['poly']=_jj.dumps(P,separators=(',',':')) if _ws else P
+  s=s[:st]+_jj.dumps(o,ensure_ascii=False,separators=(',',':'))+s[st+e:]
+  m=_rr.search(r"(\n 'qel-droma':\{c:'[^\n]*?\bar:\[)([^\]]*)(\])",s)
+  ks=[k for k in _rr.findall(r"'([^']+)'",m.group(2)) if k not in('ev3_qel-droma_6','ev3_qel-droma_7')]
+  return s[:m.start(2)]+','.join("'"+k+"'" for k in ks)+s[m.end(2):]
+s=_mergesith(s)
