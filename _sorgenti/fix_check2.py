@@ -261,3 +261,6 @@ def _mergesith(s):
   ks=[k for k in _rr.findall(r"'([^']+)'",m.group(2)) if k not in('ev3_qel-droma_6','ev3_qel-droma_7')]
   return s[:m.start(2)]+','.join("'"+k+"'" for k in ks)+s[m.end(2):]
 s=_mergesith(s)
+# --- 20 e 21: «Antico Impero Sith» come nei capitoli prima (commento di Pietro, 18 dic)
+for _k in ['sithseq_qel-droma','sithseq_guerre-jedi-sith']:
+  _i=s.index('"'+_k+'":{"name":"Spazio Sith"');s=s[:_i]+s[_i:].replace('"name":"Spazio Sith"','"name":"Antico Impero Sith"',1)
