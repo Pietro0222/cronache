@@ -119,6 +119,8 @@ def insertlg(after,new,f,date,watch):
     ns=re.sub(r'<div class="aur">.*?</div>',f'<div class="aur">{title}</div>',ns,count=1)
     ns=re.sub(r'<p class="pres">.*?</p>',lambda mm:f'<p class="pres">{pres}</p>',ns,count=1,flags=re.S)
     ns=re.sub(r'(<dt>Data</dt><dd><a class="yr"[^>]*>)[^<]*(</a>)',lambda mm:mm.group(1)+date+mm.group(2),ns,count=1)
+    # date anche quando il capitolo di partenza ha la data senza collegamento (Pietro, 18 dic)
+    ns=re.sub(r'(<dt>Data</dt><dd>)<span class="yr[^"]*">[^<]*</span>(?:<span class="yr[^"]*">[^<]*</span>)?',lambda mm:mm.group(1)+'<span class="yr">'+re.sub(r'\s*-\s*',' – ',date)+'</span>',ns,count=1)
     ns=re.sub(r'(<div class="body" data-ch="[^"]+">)(.*?)(\n\s*<div class="oob">)',lambda mm:mm.group(1)+testo.rstrip()+'\n'+mm.group(3),ns,count=1,flags=re.S)
     ns=re.sub(r'(<h3>Fonte</h3>)(.*?)(</div>\s*<div class="pager">)',lambda mm:mm.group(1)+fonti.strip()+'\n    '+mm.group(3),ns,count=1,flags=re.S)
     if '<h3>Fonte</h3>' not in ns: pass

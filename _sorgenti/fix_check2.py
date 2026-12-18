@@ -221,3 +221,13 @@ def _unifq(s):
     out.append(line)
   return '\n'.join(out),n
 s,_nu=_unifq(s);print('carte uguali in canon e Legends:',_nu)
+# --- Pestilenza e fine dell'Impero Infinito spostate in «I primi voli»: Tatooine e Belsavis passano a quella carta (Pietro, 18 dic)
+def _mvpts(s,src,dst,ids):
+  for c,add in ((src,False),(dst,True)):
+    m=re.search(r"(\n '?"+re.escape(c)+r"'?:\{(?:nc:1,|rgl:1,)?c:'[^\n]*?\bpts:\[)([^\]]*)(\])",s)
+    if not m: print('pts non trovati',c);continue
+    l=re.findall(r"'([^']+)'",m.group(2))
+    l=(l+[x for x in ids if x not in l]) if add else [x for x in l if x not in ids]
+    s=s[:m.start(2)]+','.join("'"+x+"'" for x in l)+s[m.end(2):]
+  return s
+s=_mvpts(s,'impero-infinito','primi-voli',['tatooine','belsavis'])

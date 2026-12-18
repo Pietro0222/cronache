@@ -447,7 +447,7 @@ JS=r'''
     const t=document.createElementNS(NS,'text');if(!isCur)t.setAttribute('class','old');t.textContent=PLC[id][0];gp.appendChild(t);its.push({x,y,r:isCur?3:2.25,t})};
    cur.forEach(id=>{mk(id,true);names.push(PLC[id][0])});old.forEach(id=>{mk(id,false);pn.push(PLC[id][0])});
    declutter(sv,its);
-   cap.innerHTML=(names.length?'Luoghi del paragrafo<b>'+names.join(', ')+'</b>':'Luoghi del capitolo<b>'+all.map(id=>PLC[id][0]).slice(0,8).join(', ')+'</b>')};
+   cap.innerHTML=(names.length?'Luoghi del paragrafo<b>'+names.join(', ')+'</b>':'Luoghi del capitolo<b>'+all.map(id=>PLC[id][0]).join(', ')+'</b>')};
   sv._show([]);return sv};
  let last=null;
  const spy=()=>{if(!railOn())return;const sec=document.querySelector('.view.on');if(!sec)return;const ar=sec.querySelector('article.chap');if(!ar)return;
