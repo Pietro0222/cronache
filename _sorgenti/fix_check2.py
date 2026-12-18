@@ -351,3 +351,20 @@ if 'ev3_centanni-oscurita_0' not in _k: _setar('ascendenza',['ev3_centanni-oscur
 # --- L'Ascendenza (dopo i Cent'anni): stessa Repubblica dei Cent'anni, senza perdere territorio (Pietro, 18 dic)
 _setar('ascendenza',[('ev3_centanni-oscurita_2' if _get(k)[2]['name'].startswith('Repubblica') else k) for k in _arkeys('ascendenza')])
 _setar('ascendenza',_arkeys('centanni-oscurita')+[k for k in _arkeys('ascendenza') if _get(k)[2]['name']=='Ascendenza Chiss'])
+# --- 18 e L19: lo Spazio Hutt tiene l'estensione verso ovest che ha nell'Ascendenza (Pietro, 18 dic)
+_hk=[k for k in _arkeys('ascendenza') if _get(k)[2]['name'].startswith('Spazio Hutt')][0]
+_hg=_geo(_get(_hk)[2])
+for _c in ['tempio-coruscant','tribu-perduta']:
+  _ks=_arkeys(_c)
+  _ks=[(_hk if _get(k)[2]['name'].startswith('Spazio Hutt') else k) for k in _ks]
+  _setar(_c,_ks)
+for _k in set(k for c in ['tempio-coruscant','tribu-perduta'] for k in _arkeys(c) if _get(k)[2]['name'].startswith('Repubblica')):
+  _o=_get(_k)[2];_g=_geo(_o).difference(_hg).buffer(0);_ws=isinstance(_o['poly'],str);_R=_rings(_g)
+  _o['poly']=_j.dumps(_R,separators=(',',':')) if _ws else _R;_put(_k,_o)
+# --- 18 e L19: solo lo Spazio Sith dei Cent'anni (come l'Atlas nella Guerra Iperspaziale); il resto torna alla Repubblica del 17 (Pietro, 19 dic)
+_S17k='ev3_centanni-oscurita_0';_S17=_geo(_get(_S17k)[2]);_R17=_geo(_get('ev3_centanni-oscurita_2')[2])
+for _c in ['tempio-coruscant','tribu-perduta']:
+  _setar(_c,[(_S17k if k=='sithseq_tempio-coruscant' else k) for k in _arkeys(_c)])
+_o=_get('ev3_tempio-coruscant_2')[2]
+_g=_geo(_o).union(_R17).difference(_hg).difference(_S17).buffer(0.3).buffer(-0.3)
+_ws=isinstance(_o['poly'],str);_R=_rings(_g);_o['poly']=_j.dumps(_R,separators=(',',':')) if _ws else _R;_put('ev3_tempio-coruscant_2',_o)
