@@ -368,3 +368,140 @@ for _c in ['tempio-coruscant','tribu-perduta']:
 _o=_get('ev3_tempio-coruscant_2')[2]
 _g=_geo(_o).union(_R17).difference(_hg).difference(_S17).buffer(0.3).buffer(-0.3)
 _ws=isinstance(_o['poly'],str);_R=_rings(_g);_o['poly']=_j.dumps(_R,separators=(',',':')) if _ws else _R;_put('ev3_tempio-coruscant_2',_o)
+# --- Battaglie sulle carte (Pietro, 19 dic): anello rosso sui mondi in cui si combatte nel capitolo
+def _battaglie(s):
+  import re as _r,json as _jj
+  i=s.index('const PL={');blk=s[i:s.index('};',i)]
+  PL={m.group(1):m.group(2) for m in _r.finditer(r"'([a-z0-9-]+)':\[\"([^\"]+)\",[\d.]+,[\d.]+",blk)}
+  nm={}
+  for k,n in PL.items():
+    if len(n)>=4: nm.setdefault(n,k)
+    for suf in [' 4',' IV',' Prime',' Major',' Minor']:
+      if n.endswith(suf) and len(n)-len(suf)>=4: nm.setdefault(n[:-len(suf)],k)
+  nm.update({'Korriban':'moraband','Malachor V':'malachor','Koros Major':'empress-teta'})
+  rx='(?:'+'|'.join(_r.escape(n) for n in sorted(nm,key=len,reverse=True))+')'
+  KW=r"(?:battagli[ae]|assedi[oi]|assediat[aoie]|assalt[oi]|assaltarono|assaltò|attacc(?:o|hi)|attaccarono|attaccò|invasion[ei]|invase(?:ro)?|scontr[oi]|bombardament[oi]|bombardarono|bombardò|si combatté|si combatterono|combattut[aoie]|riconquist(?:a|ò|arono)|sbarc(?:o|arono|ò)|massacr[oi]|campagn[ae]|difesa|caduta|liberazione|occupazione)"
+  PREP=r"(?:di|d'|su|sul|sulla|sullo|a|ad|al|alla|per|contro|presso|in|nel|nella|nello|sopra|tra|fra|verso)"
+  RX=_r.compile(r"\b"+KW+r"\b((?: [\w'’-]+){0,3}? "+PREP+r"(?: (?:il|lo|la|i|gli|le|l'))? ?)("+rx+r")((?:(?:,| e| ed) (?:su |a |di )?(?:"+rx+r"))*)",_r.I)
+  def text(sec,lg):
+    h=_r.search(r'<h1>(.*?)</h1>',sec);b=sec.find('<div class="body"');o=sec.find('<div class="oob">',b)
+    body=sec[b:o if o>0 else len(sec)]
+    body=_r.sub(r'<(p|span|h2|h3|div|li)[^>]*class="[^"]*\b'+('nolg' if lg else 'lgonly')+r'\b[^"]*"[^>]*>.*?</\1>','',body,flags=_r.S)
+    body=_r.sub(r'<blockquote.*?</blockquote>','',body,flags=_r.S)
+    t=(h.group(1) if h else '')+'. '+_r.sub(r'<[^>]+>',' ',body);return _r.sub(r'\s+',' ',t)
+  def bat(t):
+    out=[]
+    for m in RX.finditer(t):
+      pre=t[max(0,m.start()-45):m.start()].lower();kw=t[m.start():m.start()+30].lower()
+      if _r.search(r"(prima|dopo|dalla|dalle|della|fine) (?:la |della |delle )?(?:\w+ )?$",pre) and kw.startswith('battagli'): continue
+      if _r.search(r"(prima|dopo) (?:la |della |l')$|(?:sopravvissut\w*|reduc\w*|veteran\w*|partecipato|ricordo|memoria) (?:a|al|alla|all'|dell\w*|di)? ?$",pre): continue
+      if _r.search(r"(?:aveva|avevano|aver|avesse|avessero) (?:\w+ )?$",pre): continue
+      if _r.search(r"truppe d'|navi d'|nave d'|da $|d'$",pre) and kw.startswith('assalt'): continue
+      for n in [m.group(2)]+_r.findall(rx,m.group(3) or ''):
+        k=nm.get(n)
+        if k and k not in out: out.append(k)
+    return out
+  EXCL={('caduta-padawan-prescelto','naboo'),('caduta-umbara','coruscant'),('caduta-segreti','naboo'),('impero-maschera','onderon'),('impero-ryloth','geonosis'),('impero-scarif','mon-cala'),('impero-atollon','mon-cala'),('nuova-thrawn','lothal'),('nuova-thrawn','mandalore'),('nuova-accademia','mandalore'),('nuova-guerra-fredda','jakku'),('ordine-alleati','endor'),('alta-dentro-zona','naboo'),('alta-piaga','coruscant')}
+  ADD={'tempio-coruscant':(['coruscant','empress-teta'],['coruscant','empress-teta']),
+       'qel-droma':([],['onderon','kuar','iridonia','kemplex-nove','coruscant','ossus','yavin']),
+       'guerre-jedi-sith':(['malachor'],['malachor']),
+       'centanni-oscurita':([],['corbos'])}
+  res={}
+  for m in _r.finditer(r'<section class="view" id="v-([a-z0-9-]+)"',s):
+    cid=m.group(1);e=s.index('</section>',m.start());sec=s[m.start():e]
+    if '<div class="body"' not in sec: continue
+    a=[k for k in bat(text(sec,False)) if (cid,k) not in EXCL];b=[k for k in bat(text(sec,True)) if (cid,k) not in EXCL]
+    if cid in ADD:
+      for k in ADD[cid][0]:
+        if k not in a: a.append(k)
+      for k in ADD[cid][1]:
+        if k not in b: b.append(k)
+    a=[k for k in a if k in PL];b=[k for k in b if k in PL]
+    if a or b: res[cid]=(a,b)
+  for cid,(a,b) in res.items():
+    m=_r.search(r"(\n '"+_r.escape(cid)+r"':\{(?:nc:1,|rgl:1,)?c:'[^\n]*?)(\},?\n)",s)
+    if not m: continue
+    line=m.group(1)
+    def addpts(l,keys,field='pts'):
+      pm=_r.search(r"\b"+field+r":\[([^\]]*)\]",l)
+      if not pm: return l
+      cur=_r.findall(r"'([^']+)'",pm.group(1));new=cur+[k for k in keys if k not in cur]
+      return l[:pm.start(1)]+','.join("'"+k+"'" for k in new)+l[pm.end(1):]
+    # canonico
+    if a:
+      line=addpts(line,a)
+      line=line.replace(",lgm:",",bt:["+','.join("'"+k+"'" for k in a)+"],lgm:",1) if ",lgm:" in line else line+",bt:["+','.join("'"+k+"'" for k in a)+"]"
+    # legends
+    lm=_r.search(r",lgm:\{(.*)\}$",line)
+    btl="bt:["+','.join("'"+k+"'" for k in b)+"]"
+    if lm:
+      inner=lm.group(1)
+      if 'pts:[' in inner:
+        pm=_r.search(r"pts:\[([^\]]*)\]",inner);cur=_r.findall(r"'([^']+)'",pm.group(1));inner=inner[:pm.start(1)]+','.join("'"+k+"'" for k in cur+[k for k in b if k not in cur])+inner[pm.end(1):]
+      inner=(inner+',' if inner.strip() else '')+btl
+      line=line[:lm.start()]+",lgm:{"+inner+"}"
+    else:
+      line=line+",lgm:{"+btl+"}"
+    if b and not lm:
+      line=addpts(line,[k for k in b if k not in a])
+    s=s[:m.start(1)]+line+s[m.end(1):]
+  # disegno e legenda
+  o="+(M.rt||[]).map(k=>{const R=ROUTES[k];return R.lines.map(L=>`<path d=\"M${ps(L)}\" fill=\"none\" stroke=\"${R.col}\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".95\"/>`).join('')}).join('');"
+  if o in s and 'class="btl"' not in s:
+    s=s.replace(o,o[:-1]+"+(M.bt||[]).filter(k=>PL[k]).map(k=>{const [x,y]=gp(PL[k][1],PL[k][2]);return `<g class=\"btl\"><circle cx=\"${x.toFixed(1)}\" cy=\"${y.toFixed(1)}\" r=\"8.5\" fill=\"none\" stroke=\"#ff5a5a\" stroke-width=\"1.8\"/><circle cx=\"${x.toFixed(1)}\" cy=\"${y.toFixed(1)}\" r=\"12\" fill=\"none\" stroke=\"#ff5a5a\" stroke-width=\".8\" stroke-opacity=\".55\"/><title>Battaglia: ${esc(PL[k][0])}</title></g>`}).join('');",1)
+  o2="...(M.rt||[]).map(k=>`<li><i style=\"background:${ROUTES[k].col};height:3px\"></i>${esc(k)}</li>`)]"
+  if o2 in s:
+    s=s.replace(o2,o2[:-1]+",...((M.bt||[]).length?['<li><i style=\"background:none;border:1.8px solid #ff5a5a;border-radius:50%;width:9px;height:9px\"></i>Battaglie</li>']:[])]",1)
+  return s
+s=_battaglie(s)
+# --- Rotte: ogni rotta nominata nel testo del capitolo compare sulla carta (Pietro, 19 dic)
+def _rotte(s):
+  import re as _r,json as _jj
+  core=_jj.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+  CR={r['name']:r for r in core['routes'] if r.get('lines')}
+  AL={'Rotta Perlemiana':'Rotta Commerciale Perlemiana','Rotta di Rimma':'Rotta Commerciale di Rimma'}
+  SKIP={"L'Anello",'Sy-Y','Strada Dead','The Throat','Nightroad'}
+  i=s.index('const ROUTES=')+len('const ROUTES=');R,end=_jj.JSONDecoder().raw_decode(s[i:])
+  names=sorted([n for n in list(CR)+list(AL) if n not in SKIP],key=len,reverse=True)
+  RX=[(n,_r.compile(r'(?<![\w])'+_r.escape(n)+r'(?![\w])')) for n in names]
+  def text(sec,lg):
+    b=sec.find('<div class="body"');o=sec.find('<div class="oob">',b)
+    body=sec[b:o if o>0 else len(sec)]
+    body=_r.sub(r'<(p|span|h2|h3|div|li)[^>]*class="[^"]*\b'+('nolg' if lg else 'lgonly')+r'\b[^"]*"[^>]*>.*?</\1>','',body,flags=_r.S)
+    return _r.sub(r'\s+',' ',_r.sub(r'<[^>]+>',' ',body))
+  def found(t):
+    f=[]
+    for n,rx in RX:
+      if rx.search(t) and not any(n!=g and n in g for g in f): f.append(AL.get(n,n))
+    return f
+  added=0
+  for m in _r.finditer(r'<section class="view" id="v-([a-z0-9-]+)"',s):
+    cid=m.group(1);e=s.index('</section>',m.start());sec=s[m.start():e]
+    if '<div class="body"' not in sec: continue
+    fc=found(text(sec,False));fl=found(text(sec,True))
+    if not fc and not fl: continue
+    lm=_r.search(r"(\n '"+_r.escape(cid)+r"':\{(?:nc:1,|rgl:1,)?c:'[^\n]*?)(\},?\n)",s)
+    if not lm: continue
+    line=lm.group(1)
+    rm=_r.search(r"\brt:\[([^\]]*)\]",line);cur=_r.findall(r"'([^']+)'",rm.group(1)) if rm else []
+    newc=cur+[n for n in fc if n not in cur]
+    for n in fc+fl:
+      if n not in R and n in CR: R[n]={'col':CR[n].get('color','#e8c766'),'lines':CR[n]['lines']}
+    newc=[n for n in newc if n in R]
+    if newc!=cur:
+      added+=len(newc)-len(cur)
+      lst="rt:["+','.join(_jj.dumps(n,ensure_ascii=False) if "'" in n else "'"+n+"'" for n in newc)+"]"
+      line=line[:rm.start()]+lst+line[rm.end():] if rm else line.replace(",lv:",","+lst+",lv:",1) if ",lv:" in line else line+","+lst
+    extra=[n for n in fl if n not in newc and n in R]
+    if extra:
+      lg_rt=newc+extra;lst="rt:["+','.join("'"+n+"'" for n in lg_rt)+"]"
+      mm=_r.search(r",lgm:\{(.*)\}$",line)
+      if mm:
+        inner=mm.group(1);inner=_r.sub(r"\brt:\[[^\]]*\],?","",inner).rstrip(',');inner=(inner+',' if inner else '')+lst
+        line=line[:mm.start()]+",lgm:{"+inner+"}"
+      else: line+=",lgm:{"+lst+"}"
+    s=s[:lm.start(1)]+line+s[lm.end(1):]
+  s=s[:i]+_jj.dumps(R,ensure_ascii=False,separators=(',',':'))+s[i+end:]
+  print('rotte aggiunte',added)
+  return s
+s=_rotte(s)
