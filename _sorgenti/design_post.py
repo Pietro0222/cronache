@@ -428,7 +428,7 @@ JS=r'''
   if(ps.length<2)return null;const a=ps[0],b=ps.find(p=>Math.abs(p[0]-a[0])>5)||ps[1];const k=(b[2]-a[2])/((b[0]-a[0])||1);return{k,ox:a[2]-a[0]*k,oy:a[3]-a[1]*k}};
  const NS='http://www.w3.org/2000/svg';
  const esc2=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- const NAMES=Object.entries(PLC).filter(([id,v])=>v[0].length>3).map(([id,v])=>[id,new RegExp('(^|[^\\p{L}])'+esc2(v[0])+'($|[^\\p{L}])','u')]);
+ const NAMES=Object.entries(PLC).filter(([id,v])=>v[0].length>3).map(([id,v])=>[id,new RegExp('(?<!Lord|esercito di|Jedi di)(^|[^\\p{L}])'+esc2(v[0])+'($|[^\\p{L}])','u')]);
  const build=sec=>{const b=sec.querySelector('.body'),sv=sec.querySelector('.cr .map svg');if(!b||!sv||!sv.querySelector('path'))return null;
   if(sv._show)return sv;const T=fit(sv)||{k:.3638,ox:-280.1,oy:-331.4};
   const gd=document.createElementNS(NS,'g'),gp=document.createElementNS(NS,'g');gd.setAttribute('class','rd');gp.setAttribute('class','rp');sv.appendChild(gd);sv.appendChild(gp);

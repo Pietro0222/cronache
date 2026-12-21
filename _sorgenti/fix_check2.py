@@ -403,8 +403,9 @@ def _battaglie(s):
     return out
   EXCL={('caduta-padawan-prescelto','naboo'),('caduta-umbara','coruscant'),('caduta-segreti','naboo'),('impero-maschera','onderon'),('impero-ryloth','geonosis'),('impero-scarif','mon-cala'),('impero-atollon','mon-cala'),('nuova-thrawn','lothal'),('nuova-thrawn','mandalore'),('nuova-accademia','mandalore'),('nuova-guerra-fredda','jakku'),('ordine-alleati','endor'),('alta-dentro-zona','naboo'),('alta-piaga','coruscant')}
   ADD={'tempio-coruscant':(['coruscant','empress-teta'],['coruscant','empress-teta']),
-       'qel-droma':([],['onderon','kuar','iridonia','kemplex-nove','coruscant','ossus','yavin']),
+       'qel-droma':(['malachor'],['empress-teta','deneba','onderon','kuar','foerost','iridonia','haruun-kal','toprawa','kemplex-nove','coruscant','ossus','yavin']),
        'guerre-jedi-sith':(['malachor'],['malachor']),
+       'restaurazione':([],['malachor']),
        'centanni-oscurita':([],['corbos'])}
   res={}
   for m in _r.finditer(r'<section class="view" id="v-([a-z0-9-]+)"',s):
@@ -445,13 +446,14 @@ def _battaglie(s):
     if b and not lm:
       line=addpts(line,[k for k in b if k not in a])
     s=s[:m.start(1)]+line+s[m.end(1):]
-  # disegno e legenda
-  o="+(M.rt||[]).map(k=>{const R=ROUTES[k];return R.lines.map(L=>`<path d=\"M${ps(L)}\" fill=\"none\" stroke=\"${R.col}\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".95\"/>`).join('')}).join('');"
-  if o in s and 'class="btl"' not in s:
-    s=s.replace(o,o[:-1]+"+(M.bt||[]).filter(k=>PL[k]).map(k=>{const [x,y]=gp(PL[k][1],PL[k][2]);return `<g class=\"btl\"><circle cx=\"${x.toFixed(1)}\" cy=\"${y.toFixed(1)}\" r=\"8.5\" fill=\"none\" stroke=\"#ff5a5a\" stroke-width=\"1.8\"/><circle cx=\"${x.toFixed(1)}\" cy=\"${y.toFixed(1)}\" r=\"12\" fill=\"none\" stroke=\"#ff5a5a\" stroke-width=\".8\" stroke-opacity=\".55\"/><title>Battaglia: ${esc(PL[k][0])}</title></g>`}).join('');",1)
+  # disegno e legenda: punto e nome in rosso (Pietro, 21 dic)
+  o="g+=P.map((p,i)=>`<a href=\"${HM}${PL[p.k][4]||p.k}/${PL[p.k][3]}\" target=\"_blank\" rel=\"noopener\"><title>${esc(p.n)} su HOLOMAP</title><circle class=\"pin\" cx=\"${p.xy[0].toFixed(1)}\" cy=\"${p.xy[1].toFixed(1)}\" r=\"${p.c?5:4}\" fill=\"${p.c?'#ffb85c':'#d9f3ff'}\"/><text x=\"${lab[i].x.toFixed(1)}\" y=\"${lab[i].y.toFixed(1)}\" text-anchor=\"${lab[i].an}\">${esc(p.n)}</text></a>`).join('');"
+  if o in s:
+    n="const BTS=new Set(M.bt||[]);g+=P.map((p,i)=>{const B=BTS.has(p.k);return `<a href=\"${HM}${PL[p.k][4]||p.k}/${PL[p.k][3]}\" target=\"_blank\" rel=\"noopener\"><title>${esc(p.n)}${B?' (battaglia)':''} su HOLOMAP</title><circle class=\"pin${B?' btp':''}\" cx=\"${p.xy[0].toFixed(1)}\" cy=\"${p.xy[1].toFixed(1)}\" r=\"${B?4.5:(p.c?5:4)}\" fill=\"${B?'#ff6b5a':(p.c?'#ffb85c':'#d9f3ff')}\"${B?' stroke=\"#fff\" stroke-width=\"1\"':''}/><text x=\"${lab[i].x.toFixed(1)}\" y=\"${lab[i].y.toFixed(1)}\" text-anchor=\"${lab[i].an}\"${B?' style=\"fill:#ff9a8c\"':''}>${esc(p.n)}</text></a>`}).join('');"
+    s=s.replace(o,n,1)
   o2="...(M.rt||[]).map(k=>`<li><i style=\"background:${ROUTES[k].col};height:3px\"></i>${esc(k)}</li>`)]"
-  if o2 in s:
-    s=s.replace(o2,o2[:-1]+",...((M.bt||[]).length?['<li><i style=\"background:none;border:1.8px solid #ff5a5a;border-radius:50%;width:9px;height:9px\"></i>Battaglie</li>']:[])]",1)
+  if o2 in s and 'Battaglie</li>' not in s:
+    s=s.replace(o2,o2[:-1]+",...((M.bt||[]).length?['<li><i style=\"background:#ff6b5a;border:1px solid #fff;border-radius:50%;width:8px;height:8px\"></i>Battaglie</li>']:[])]",1)
   return s
 s=_battaglie(s)
 # --- Rotte: ogni rotta nominata nel testo del capitolo compare sulla carta (Pietro, 19 dic)
@@ -505,3 +507,131 @@ def _rotte(s):
   print('rotte aggiunte',added)
   return s
 s=_rotte(s)
+# --- Rotta Corelliana e Spina Commerciale Corelliana: si allungano con la Repubblica (Pietro, 21 dic)
+def _rotteprog(s):
+  import re as _r,json as _jj
+  from shapely.geometry import Point as _Pt
+  core=_jj.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+  CR={r['name']:r for r in core['routes']}
+  i=s.index('const ROUTES=')+len('const ROUTES=');R,end=_jj.JSONDecoder().raw_decode(s[i:])
+  NAMES=['Rotta Corelliana','Spina Commerciale Corelliana']
+  full={n:CR[n]['lines'][0] for n in NAMES}
+  base={}
+  for n in NAMES:
+    e=R[n]['lines'][0][-1];F=full[n]
+    base[n]=min(range(len(F)),key=lambda j:(F[j][0]-e[0])**2+(F[j][1]-e[1])**2)
+  # ordine di lettura (Legends acceso) dai pager
+  nxt={}
+  for sm in _r.finditer(r'<section class="view" id="v-([a-z0-9-]+)"',s):
+    e=s.index('</section>',sm.start());pg=_r.search(r'<div class="pager">(.*?)</div>',s[sm.start():e],_r.S)
+    if not pg: continue
+    links=_r.findall(r'<a class="nx( [a-z]+)?" href="#([a-z0-9-]+)"',pg.group(1))
+    lg=[h for c,h in links if c.strip()=='lgonly'];pl=[h for c,h in links if c.strip()=='']
+    if lg or pl: nxt[sm.group(1)]=(lg or pl)[0]
+  order=[];cur='forza-mondi';seen=set()
+  while cur and cur not in seen: order.append(cur);seen.add(cur);cur=nxt.get(cur)
+  pos={c:i for i,c in enumerate(order)}
+  maxcut={n:0 for n in NAMES}
+  lines=sorted([m for m in _r.finditer(r"\n '([a-z0-9-]+)':\{(?:nc:1,|rgl:1,)?c:'[^\n]*",s) if any("'"+x+"'" in m.group(0) for x in NAMES)],key=lambda m:pos.get(m.group(1),10**6))
+  for m in lines:
+    cid=m.group(1);line=m.group(0)
+    rep=None
+    am=_r.search(r"\bar:\[([^\]]*)\]",line)
+    for k in _r.findall(r"'([^']+)'",am.group(1)) if am else []:
+      o=_get(k)[2]
+      if o['name'].startswith('Repubblica'): rep=_geo(o);break
+    if rep is None: continue
+    RB=rep.buffer(20)
+    newline=line
+    for n in NAMES:
+      if "'"+n+"'" not in line: continue
+      F=full[n];last=0;out=0
+      for j,(x,y) in enumerate(F):
+        if RB.contains(_Pt(x,y)): last=j;out=0
+        else:
+          out+=1
+          if out>25: break
+      cut=max(base[n],last+1,maxcut[n]);maxcut[n]=cut
+      key=n+'@'+cid
+      R[key]={'col':R[n]['col'],'lines':[F[:cut]]}
+      newline=newline.replace("'"+n+"'","'"+key+"'")
+    s=s.replace(line,newline,1)
+  s=s[:i]+_jj.dumps(R,ensure_ascii=False,separators=(',',':'))+s[i+end:]
+  s=s.replace("<li><i style=\"background:${ROUTES[k].col};height:3px\"></i>${esc(k)}</li>","<li><i style=\"background:${ROUTES[k].col};height:3px\"></i>${esc(k.split('@')[0])}</li>")
+  return s
+s=_rotteprog(s)
+
+
+
+# --- Concordato di Hapes solo da «I mondi di frontiera» (dove il testo lo racconta); prima torna alla Repubblica, o ai Sith dove la Grande Guerra lo tocca (Pietro, 21 dic)
+_HPC=['restaurazione','guerre-mandaloriane','guerra-civile-jedi','purga-jedi','naboo','hydian','grande-guerra','pace-fredda','guerra-galattica','impero-eterno','terza-guerra']
+_hpn=0
+for _c in _HPC:
+  _ks=_arkeys(_c);_hp=[k for k in _ks if _get(k)[2].get('name','').startswith('Concordato di Hapes')]
+  if not _hp: continue
+  _hg=None
+  for _k in _hp:
+    _g=_geo(_get(_k)[2]);_hg=_g if _hg is None else _hg.union(_g)
+  _cand=[k for k in _ks if k not in _hp and (_get(k)[2].get('name','').startswith(('Repubblica Galattica','Impero Sith','Soggiogati')))]
+  if not _cand: continue
+  _best=max(_cand,key=lambda k:_geo(_get(k)[2]).buffer(3).intersection(_hg.boundary).length)
+  _k2=_own(_c,_best);_o=dict(_get(_k2)[2]);_o['poly']=_rings(_geo(_o).union(_hg.buffer(0.4)).buffer(0.6).buffer(-0.6))
+  _put(_k2,_o);_setar(_c,[k for k in _arkeys(_c) if k not in _hp]);_hpn+=1
+  print('hapes',_c,'->',_o.get('name'))
+# --- L24: il settore Tapani, conquistato da Revan, entra nell'Impero Sith di Revan (Pietro, 21 dic)
+_c='guerra-civile-jedi';_ks=_arkeys(_c);_rv=[k for k in _ks if _get(k)[2].get('name')=='Impero Sith di Revan'];_tp=[k for k in _ks if _get(k)[2].get('name')=='Impero Tapani']
+if _rv and _tp:
+  _k2=_own(_c,_rv[0]);_o=dict(_get(_k2)[2]);_g=_geo(_o)
+  for _k in _tp: _g=_g.union(_geo(_get(_k)[2]))
+  _o['poly']=_rings(_g.buffer(0.6).buffer(-0.6));_put(_k2,_o);_setar(_c,[k for k in _arkeys(_c) if k not in _tp])
+print('tapani in revan',len(_tp))
+
+# --- Via Hydiana (L26): Brentaal sulla carta Legends, dove la Hydiana incrocia la Perlemiana (Pietro, 21 dic)
+_m=re.search(r"(\n 'hydian':\{c:[^\n]*?lgm:\{[^\n]*?pts:\[)([^\]]*)\]",s)
+if _m and "'brentaal'" not in _m.group(2): s=s[:_m.end(2)]+",'brentaal'"+s[_m.end(2):]
+_m=re.search(r"(\n 'hydian':\{c:[^\n]*?lgm:\{[^\n]*?rt:\[)([^\]]*)\]",s)
+if _m and 'Perlemiana' not in _m.group(2): s=s[:_m.end(2)]+",'Rotta Commerciale Perlemiana'"+s[_m.end(2):]
+# --- colori delle rotte come in HOLOMAP, in tutto il sito (Pietro, 21 dic)
+def _colrotte(s):
+  import json as _jj
+  _core=_jj.load(open('/home/claude/pietro0222/pietro0222.github.io/holomap/data/core.json'))
+  _C={r['name']:r.get('color') for r in _core['routes']}
+  _AL={'Strada Mandaloriana':'Strada Mandalorian'}
+  a=s.index('const ROUTES=')+len('const ROUTES=');R,e=_jj.JSONDecoder().raw_decode(s[a:]);n=0
+  for k,v in R.items():
+    b=k.split('@')[0];c=_C.get(_AL.get(b,b))
+    if c and v.get('col')!=c: v['col']=c;n+=1
+  print('colori rotte',n,len(R))
+  return s[:a]+_jj.dumps(R,ensure_ascii=False,separators=(',',':'))+s[a+e:]
+s=_colrotte(s)
+# --- Il Grande Flagello di Malachor non è più un capitolo: sta in fondo al 20 (Legends spento) e nella Restaurazione (Legends acceso) (Pietro, 21 dic)
+def _via_malachor(s):
+  import re as _r
+  C='guerre-jedi-sith'
+  k=s.index('<section class="view" id="v-'+C+'"');e=s.index('</section>',k)+len('</section>')
+  if s[e:e+1]=='\n': e+=1
+  s=s[:k]+s[e:]
+  s=_r.sub(r",\[\d+,'[^']*','"+C+r"'\]","",s,count=1)
+  s=_r.sub(r"\n '"+C+r"':\{v:[^\n]*","",s,count=1)
+  s=_r.sub(r"\n '"+C+r"':\{(?:nc:1,|rgl:1,)?c:'[^\n]*","",s,count=1)
+  T={'qel-droma':'naboo','restaurazione':'guerre-mandaloriane','guerre-mandaloriane':'restaurazione','naboo':'qel-droma'}
+  def title(c):
+    return _r.search(r"\n '"+_r.escape(c)+r"':\{v:'[^']*',p:'[^']*',n:(?:\d+|'[^']*'),t:(\"[^\"]*\"|'(?:[^'\\]|\\.)*')",s).group(1)[1:-1].replace("\\'","'")
+  for sec,tg in T.items():
+    a=s.index('<section class="view" id="v-'+sec+'"');b=s.index('</section>',a)
+    blk=s[a:b]
+    blk=_r.sub(r'href="#'+C+r'">([^<]*)<data class="cn" data-s="'+C+r'">\d*</data>(?: · Legends)?<b>[^<]*</b>',lambda m:'href="#'+tg+'">'+m.group(1)+'<data class="cn" data-s="'+tg+'"></data><b>'+title(tg)+'</b>',blk)
+    s=s[:a]+blk+s[b:]
+  s=_r.sub(r"\n '"+C+r"':\{\"tanis\"[^\n]*","",s,count=1)
+  s=_r.sub(r"\n '"+C+r"':\[\[[^\n]*","",s,count=1)
+  _rb='["star-wars-rebels-271", "Star Wars Rebels – Stagione 2", "serie · il tempio di Malachor e i Jedi e i Sith pietrificati"]'
+  for _c in ('qel-droma','restaurazione'):
+    m=_r.search(r"\n '"+_c+r"':\[(\[[^\n]*)\],?",s)
+    if m and 'star-wars-rebels-271' not in m.group(0):
+      s=s[:m.start(1)]+_rb+', '+s[m.start(1):]
+    elif not m:
+      a=s.index('const WATCH={')+len('const WATCH={')
+      s=s[:a]+"\n '"+_c+"':["+_rb+"],"+s[a:]
+  s=s.replace('"guerre-jedi-sith", "Il Grande Flagello di Malachor"]','"qel-droma", "La Grande Guerra Sith"]')
+  return s
+s=_via_malachor(s)
