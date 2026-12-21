@@ -68,7 +68,7 @@ let prev=CH[location.hash.slice(1)]?location.hash.slice(1):null;
 const anim=(h,from)=>{if(RM)return;const sv=document.querySelector(`#v-${CSS.escape(h)} svg[data-map]`);if(!sv||!sv.innerHTML)return;
  sv.getAnimations({subtree:true}).forEach(a=>a.cancel());sv.querySelectorAll('g.xf').forEach(g=>g.remove());sv.querySelectorAll(':scope > g.nw').forEach(nw=>{while(nw.firstChild)sv.insertBefore(nw.firstChild,nw);nw.remove()});
  if(from&&from!==h){const ps=document.querySelector(`#v-${CSS.escape(from)} svg[data-map]`);
-  if(ps&&ps.innerHTML){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','xf');g.innerHTML=ps.innerHTML;g.querySelectorAll('g.xf').forEach(x=>x.remove());g.querySelectorAll('g.nw').forEach(nw=>{while(nw.firstChild)nw.parentNode.insertBefore(nw.firstChild,nw);nw.remove()});
+  if(ps&&ps.innerHTML){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','xf');g.innerHTML=ps.innerHTML.replace(/\bid="([^"]+)"/g,'id="$1-xf"').replace(/url\(#([^)]+)\)/g,'url(#$1-xf)');g.querySelectorAll('g.xf').forEach(x=>x.remove());g.querySelectorAll('g.nw').forEach(nw=>{while(nw.firstChild)nw.parentNode.insertBefore(nw.firstChild,nw);nw.remove()});
    const nw=document.createElementNS('http://www.w3.org/2000/svg','g');nw.setAttribute('class','nw');while(sv.firstChild)nw.appendChild(sv.firstChild);sv.appendChild(g);sv.appendChild(nw);
    const D={duration:900,easing:'ease-in-out'};const a=g.animate([{opacity:1},{opacity:0}],D);nw.animate([{opacity:0},{opacity:1}],D);
    a.onfinish=a.oncancel=()=>{g.remove();if(nw.parentNode===sv){while(nw.firstChild)sv.insertBefore(nw.firstChild,nw);nw.remove()}}}}

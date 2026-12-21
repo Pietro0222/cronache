@@ -604,6 +604,40 @@ def _colrotte(s):
   print('colori rotte',n,len(R))
   return s[:a]+_jj.dumps(R,ensure_ascii=False,separators=(',',':'))+s[a+e:]
 s=_colrotte(s)
+
+# --- un solo Resto imperiale e un solo Primo Ordine per carta; zone di uno stesso stato che si toccano diventano un solo territorio (Pietro, 21 dic)
+_CAN={'Resto Imperiale':'Resti imperiali','Resti imperiali':'Resti imperiali','Primo Ordine':'Primo Ordine'}
+_allc=re.findall(r"\n '?([a-z0-9-]+)'?:\{(?:nc:1,|rgl:1,)?c:'",s);_nm=0
+for _c in _allc:
+  try: _ks=_arkeys(_c)
+  except Exception: continue
+  _gr={}
+  for _k in _ks:
+    try: _n=_get(_k)[2].get('name','')
+    except Exception: continue
+    if _n in _CAN: _gr.setdefault(_CAN[_n],[]).append(_k)
+  for _n,_g in _gr.items():
+    if len(_g)<2: continue
+    _gs=[_geo(_get(k)[2]) for k in _g];_big=max(range(len(_g)),key=lambda i:_gs[i].area)
+    _k2=_own(_c,_g[_big]);_o=dict(_get(_k2)[2]);_u=_gs[0]
+    for _x in _gs[1:]: _u=_u.union(_x)
+    _o['poly']=_rings(_u.buffer(0.6).buffer(-0.6));_o['name']=_n;_put(_k2,_o)
+    _setar(_c,[k for k in _arkeys(_c) if k==_k2 or k not in _g]);_nm+=1
+print('stati uniti',_nm)
+_fx=0
+for _k in sorted(set(re.findall(r'"([^"]+)":\{"name":',s))):
+  try: _o=dict(_get(_k)[2])
+  except Exception: continue
+  if _o.get('zona') or not isinstance(_o.get('poly'),list) or not _o['poly']: continue
+  _P=_o['poly'];_R=_P if isinstance(_P[0][0],list) else [_P]
+  if len(_R)<2: continue
+  try:
+    _g=_geo(_o);_n=_g.buffer(0.5).buffer(-0.5)
+  except Exception: continue
+  _r=_rings(_n)
+  if len(_r)<len(_R) and abs(_n.area-_g.area)<0.01*max(_g.area,1):
+    _o['poly']=_r if isinstance(_P[0][0],list) else _r[0] if len(_r)==1 else _r;_put(_k,_o);_fx+=1
+print('territori fusi',_fx)
 # --- Il Grande Flagello di Malachor non è più un capitolo: sta in fondo al 20 (Legends spento) e nella Restaurazione (Legends acceso) (Pietro, 21 dic)
 def _via_malachor(s):
   import re as _r
