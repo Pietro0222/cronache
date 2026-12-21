@@ -12,19 +12,12 @@ const decode=(el,dur)=>new Promise(res=>{if(RM||!el){res();return}
   if(e<dur)requestAnimationFrame(tick);else{el.innerHTML=keep;el.removeAttribute('aria-label');res()}};
  requestAnimationFrame(tick)});
 
-/* 1. accesso all'archivio, solo alla prima visita */
-let seen=false;try{seen=localStorage.getItem('cronache-accesso')==='1'}catch(e){}
-if(!seen){try{localStorage.setItem('cronache-accesso','1')}catch(e){}
- if(!RM){const o=document.createElement('div');o.id='acc';o.setAttribute('role','status');
-  o.innerHTML=`<div class="bx"><div class="hd">Rete HoloNet · Nodo di consultazione pubblica</div><div class="tt">Archivio Galattico</div><div class="au" aria-hidden="true">Archivio Galattico</div><ol class="ln"><li>Collegamento al nodo dell'archivio</li><li>Identificazione: lettore pubblico</li><li>Livello di accesso: consultazione</li></ol><div class="ok">Accesso consentito</div><div class="sk">Tocca o premi un tasto per entrare</div></div>`;
-  document.body.appendChild(o);document.body.classList.add('acc-on');
-  let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');document.body.classList.remove('acc-on');setTimeout(()=>o.remove(),600)};
-  o.addEventListener('click',end);addEventListener('keydown',end,{once:true});
-  requestAnimationFrame(()=>o.classList.add('in'));
-  decode(o.querySelector('.tt'),900);
-  o.querySelectorAll('.ln li').forEach((l,i)=>setTimeout(()=>l.classList.add('on'),450+i*380));
-  setTimeout(()=>o.classList.add('okk'),450+3*380+120);
-  setTimeout(end,3400)}}
+/* 1. accesso all'archivio: la schermata è già nella pagina (statica, in cima al body); qui si chiude quando tutto è pronto */
+const accPronto=()=>{const o=document.getElementById('acc');try{performance.mark('cronache-pronto')}catch(e){}if(!o){document.body.classList.remove('acc-on');return}
+ let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');document.body.classList.remove('acc-on');setTimeout(()=>o.remove(),600)};
+ if(o.classList.contains('breve')){setTimeout(end,150);return}
+ o.classList.add('pronto');o.addEventListener('click',end);addEventListener('keydown',end,{once:true});setTimeout(end,2600)};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(accPronto));else requestAnimationFrame(accPronto);
 
 /* 2. schede di catalogo in testa a ogni capitolo */
 const lgIn=b=>!!b.querySelector('.lgonly,.lgp,.lgi,.lgb');

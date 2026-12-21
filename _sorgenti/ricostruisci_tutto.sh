@@ -12,3 +12,4 @@ python3 fix_alta_giallo.py /home/claude/cronache/index.html
 python3 /tmp/err2.py
 python3 design_post.py /home/claude/cronache/index.html
 python3 archivio_post.py /home/claude/cronache/index.html
+python3 avvio_post.py /home/claude/cronache/index.html
