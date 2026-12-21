@@ -81,3 +81,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!CH[h]){pre
  const from=prev;prev=h;setTimeout(()=>{anim(h,from);open(h)},30)});
 if(prev)setTimeout(()=>anim(prev,null),400);
 })();
+/* telefono: ritorno alla Cambusa dentro il menu laterale */
+(()=>{const toc=document.getElementById('toc');if(!toc)return;
+ const add=()=>{if(toc.querySelector('.tochome'))return;const a=document.createElement('a');a.className='tochome';a.href='https://cambusadelfalcon.it/';a.target='_blank';a.rel='noopener';a.textContent='← La Cambusa del Falcon';toc.insertBefore(a,toc.firstChild)};
+ add();new MutationObserver(add).observe(toc,{childList:true})})();
