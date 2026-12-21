@@ -757,7 +757,40 @@ header.top .menu,header.top .sxb,header.top .lgbtn,header.top .home{height:34px!
 </style>
 <script id="zoomfit">(function(){const W=1280;const f=()=>{const h=document.documentElement;const land=innerWidth>innerHeight;const z=land?((innerWidth<W&&innerHeight>500)?innerWidth/W:1):(innerWidth>600?innerWidth/520:1);h.style.zoom=z===1?'':z.toFixed(4);h.style.setProperty('--zf',z.toFixed(4));};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,150));})();</script>
 <meta id="mobland">
-</head>
+<style id="archcss">/* ARCHIVIO GALATTICO */
+.dcd{font-family:'AurebeshCanon',sans-serif;font-size:.78em;letter-spacing:.04em;color:var(--era,#6fd9ff);transition:color .2s}
+.dcd.on{font-family:inherit;font-size:1em;letter-spacing:inherit;color:inherit}
+#acc{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#0b1a2b 0,#04070d 70%);opacity:0;transition:opacity .45s;cursor:pointer}
+#acc.in{opacity:1}#acc.out{opacity:0;pointer-events:none}
+body.acc-on{overflow:hidden}
+#acc .bx{width:min(560px,calc(100vw - 40px));padding:28px 28px 22px;border:1px solid rgba(111,217,255,.28);border-left:2px solid #6fd9ff;background:rgba(4,9,16,.85);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+#acc .hd{font:600 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#6f8399;text-transform:uppercase}
+#acc .tt{margin:18px 0 6px;font:600 clamp(30px,7vw,46px)/1.05 var(--f-d);letter-spacing:.06em;color:#eafaff;min-height:1.1em}
+#acc .au{font:400 12px/1.2 'AurebeshCanon',sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#4d6a82}
+#acc .ln{list-style:none;margin:20px 0 0;padding:0;font:400 13px/1.9 'IBM Plex Mono',ui-monospace,monospace;color:#8fa6bc}
+#acc .ln li{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+#acc .ln li::before{content:'> ';color:#6fd9ff}
+#acc .ln li::after{content:' … ok';color:#4f6a80}
+#acc .ln li.on{opacity:1;transform:none}
+#acc .ok{margin-top:14px;font:700 13px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#7dffb2;opacity:0;transition:opacity .3s}
+#acc.okk .ok{opacity:1}
+#acc .sk{margin-top:18px;font:500 11px/1 var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:#4f6378}
+.chead .cat{display:flex;flex-wrap:wrap;gap:4px 0;margin:6px 0 2px;font:500 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;color:#71879c}
+.chead .cat>span:not(.nolg):not(.lgonly)+span::before,.chead .cat>span+span.st::before,.chead .cat>.lgonly::before,.chead .cat>.nolg::before{content:'·';margin:0 9px;color:#3d5164}
+.chead .cat>span:first-child::before{content:none!important}
+.chead .cat .apo,.chead .cat .lgonly{color:var(--lg,#e6b84a)}
+.chead .cat .st{color:#55697c}
+aside.note .nft,#notepop .nft{display:block;margin-top:7px;padding-top:6px;border-top:1px dashed rgba(143,166,188,.22);font:400 11.5px/1.45 'IBM Plex Mono',ui-monospace,monospace;color:#7d92a6}
+aside.note .nft a,#notepop .nft a{color:#a9c4da;text-decoration:none;border-bottom:1px dotted rgba(169,196,218,.4)}
+#sxr .thd{display:flex;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 14px 8px;border-bottom:1px dashed rgba(111,217,255,.2);font:600 10.5px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6fd9ff}
+#sxr .thd span+span{color:#4f6a80}
+#sxr input{font-family:'IBM Plex Mono',ui-monospace,monospace!important;padding-left:28px!important;background:#0a111c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 2l5 4-5 4' fill='none' stroke='%236fd9ff' stroke-width='1.6'/%3E%3C/svg%3E") 10px 50% no-repeat!important}
+#sxr .no{font-family:'IBM Plex Mono',ui-monospace,monospace}
+#sxr .casc{animation:cascin .28s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+@keyframes cascin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#acc{display:none}#sxr .casc{animation:none}}
+svg[data-map] g.xf{pointer-events:none}
+</style></head>
 <body>
 <header class="top">
   <button class="menu" id="menu" aria-expanded="false" aria-controls="toc">Sommario</button>
@@ -15607,6 +15640,98 @@ const show=()=>{const h=location.hash.slice(1);let id='v-frontespizio';
  crumb(h);numFill();document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 $('#menu').addEventListener('click',()=>{const o=document.body.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+
+
+
+
+
+
+
+
+/*ARCH>*//* ARCHIVIO GALATTICO: accesso, schede di catalogo, schede delle note, ricerca da terminale, carte animate */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
+
+/* decodifica: le lettere passano dall'Aurebesh all'alfabeto comune, in ordine sparso */
+const decode=(el,dur)=>new Promise(res=>{if(RM||!el){res();return}
+ const keep=el.innerHTML,txt=el.textContent;el.setAttribute('aria-label',txt);
+ el.innerHTML=[...txt].map(c=>c===' '?' ':`<span class="dcd">${esc(c)}</span>`).join('');
+ const sp=[...el.querySelectorAll('.dcd')];const t0=performance.now();const at=sp.map(()=>Math.random()*dur*.85);
+ const tick=t=>{const e=t-t0;sp.forEach((s,i)=>{if(e>=at[i])s.classList.add('on')});
+  if(e<dur)requestAnimationFrame(tick);else{el.innerHTML=keep;el.removeAttribute('aria-label');res()}};
+ requestAnimationFrame(tick)});
+
+/* 1. accesso all'archivio, solo alla prima visita */
+let seen=false;try{seen=localStorage.getItem('cronache-accesso')==='1'}catch(e){}
+if(!seen){try{localStorage.setItem('cronache-accesso','1')}catch(e){}
+ if(!RM){const o=document.createElement('div');o.id='acc';o.setAttribute('role','status');
+  o.innerHTML=`<div class="bx"><div class="hd">Rete HoloNet · Nodo di consultazione pubblica</div><div class="tt">Archivio Galattico</div><div class="au" aria-hidden="true">Archivio Galattico</div><ol class="ln"><li>Collegamento al nodo dell'archivio</li><li>Identificazione: lettore pubblico</li><li>Livello di accesso: consultazione</li></ol><div class="ok">Accesso consentito</div><div class="sk">Tocca o premi un tasto per entrare</div></div>`;
+  document.body.appendChild(o);document.body.classList.add('acc-on');
+  let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');document.body.classList.remove('acc-on');setTimeout(()=>o.remove(),600)};
+  o.addEventListener('click',end);addEventListener('keydown',end,{once:true});
+  requestAnimationFrame(()=>o.classList.add('in'));
+  decode(o.querySelector('.tt'),900);
+  o.querySelectorAll('.ln li').forEach((l,i)=>setTimeout(()=>l.classList.add('on'),450+i*380));
+  setTimeout(()=>o.classList.add('okk'),450+3*380+120);
+  setTimeout(end,3400)}}
+
+/* 2. schede di catalogo in testa a ogni capitolo */
+const lgIn=b=>!!b.querySelector('.lgonly,.lgp,.lgi,.lgb');
+document.querySelectorAll('section.view[id^="v-"]').forEach(sec=>{const h=sec.id.slice(2),x=CH[h];if(!x)return;
+ const cl=sec.querySelector('.chead .cl'),k=cl&&cl.querySelector('.k');if(!k)return;
+ const v=VOLS.find(z=>z.id===x.v)||{};const vr=v.pro?'0':(ROM[v.n]||v.n||'');const b=sec.querySelector('.body');
+ const ref=`ASG-${vr}${x.p?'.'+x.p:''}.<data class="cn" data-s="${h}"></data>`;
+ let f;
+ if(x.lg)f='<span class="apo">Fonti apocrife</span>';
+ else if(b&&lgIn(b))f='<span class="nolg">Fonti verificate</span><span class="lgonly">Fonti verificate e apocrife</span>';
+ else f='<span>Fonti verificate</span>';
+ const d=document.createElement('div');d.className='cat';
+ d.innerHTML=`<span>Rif. ${ref}</span>${f}<span class="st">Copia di consultazione</span>`;
+ k.insertAdjacentElement('afterend',d)});
+
+/* 3. note come schede d'archivio: dove il nome ricorre nel libro (calcolato alla prima apertura) */
+const ORD=[];VOLS.forEach(v=>(v.parts||[]).forEach(p=>p.ch.forEach(c=>{if(c[2]&&CH[c[2]]&&!ORD.includes(c[2]))ORD.push(c[2])})));
+let TX=null;const texts=()=>{if(TX)return TX;TX={};ORD.forEach(ch=>{const b=document.querySelector(`.body[data-ch="${CSS.escape(ch)}"]`);if(!b)return;let can='',lg='';
+ const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const p=x.parentElement;if(!p||p.closest('aside,.note,.oob,.src,.lgsrc,.pager,.cidx,.box,.meta2,.map'))continue;if(CH[ch].lg||p.closest('.lgonly,.lgb,.lgp,.lgi'))lg+=' '+x.textContent;else can+=' '+x.textContent}
+ TX[ch]=[can,lg]});return TX};
+const tit=ch=>{const h=document.querySelector(`#v-${CSS.escape(ch)} .chead h1`);return esc(h?h.textContent.trim():CH[ch].t)};
+const card=a=>{if(a.dataset.arc||a.classList.contains('gl'))return;a.dataset.arc=1;const nm=a.querySelector('b');if(!nm)return;const name=nm.textContent.trim();if(name.length<3)return;
+ const T=texts(),can=[],all=[];ORD.forEach(ch=>{const t=T[ch];if(!t)return;const c=t[0].includes(name);if(c)can.push(ch);if(c||t[1].includes(name))all.push(ch)});
+ const foot=(arr,cls)=>{if(!arr.length)return '';const f=arr[0],u=arr[arr.length-1];
+  return `<span class="nft ${cls}">${arr.length==1?'Compare in un solo fascicolo':'Ricorre in '+arr.length+' fascicoli'} · prima menzione: <a href="#${f}">cap. <data class="cn" data-s="${f}"></data>, ${tit(f)}</a>${arr.length>1?` · ultima: <a href="#${u}">cap. <data class="cn" data-s="${u}"></data>, ${tit(u)}</a>`:''}</span>`};
+ a.insertAdjacentHTML('beforeend',foot(can,'nolg')+foot(all,'lgonly'));numFill()};
+const cardFor=nm=>{const n=document.getElementById(nm.getAttribute('aria-describedby')||'');if(n)card(n)};
+document.addEventListener('click',e=>{const nm=e.target.closest&&e.target.closest('.nm');if(nm)cardFor(nm)},true);
+document.addEventListener('pointerover',e=>{const nm=e.target.closest&&e.target.closest('.nm');if(nm)cardFor(nm)},true);
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('nm'))cardFor(e.target)},true);
+numFill();
+
+/* 4. ricerca come terminale di consultazione: risultati in cascata */
+const sxr=()=>{const r=document.getElementById('sxr');if(!r)return false;
+ if(!r.querySelector('.thd'))r.insertAdjacentHTML('afterbegin','<div class="thd"><span>Terminale di consultazione</span><span>Archivio Galattico</span></div>');
+ const res=r.querySelector('.res');if(res&&!RM)new MutationObserver(()=>{[...res.children].forEach((c,i)=>{c.style.setProperty('--i',Math.min(i,14));c.classList.add('casc')})}).observe(res,{childList:true});return true};
+if(!sxr()){const mo=new MutationObserver(()=>{if(sxr())mo.disconnect()});mo.observe(document.body,{childList:true})}
+
+/* 5. carte: dissolvenza dal capitolo precedente e rotte che si disegnano (animazioni Web Animations: non lasciano residui) */
+let prev=CH[location.hash.slice(1)]?location.hash.slice(1):null;
+const anim=(h,from)=>{if(RM)return;const sv=document.querySelector(`#v-${CSS.escape(h)} svg[data-map]`);if(!sv||!sv.innerHTML)return;
+ sv.getAnimations({subtree:true}).forEach(a=>a.cancel());sv.querySelectorAll('g.xf').forEach(g=>g.remove());sv.querySelectorAll(':scope > g.nw').forEach(nw=>{while(nw.firstChild)sv.insertBefore(nw.firstChild,nw);nw.remove()});
+ if(from&&from!==h){const ps=document.querySelector(`#v-${CSS.escape(from)} svg[data-map]`);
+  if(ps&&ps.innerHTML){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','xf');g.innerHTML=ps.innerHTML;g.querySelectorAll('g.xf').forEach(x=>x.remove());g.querySelectorAll('g.nw').forEach(nw=>{while(nw.firstChild)nw.parentNode.insertBefore(nw.firstChild,nw);nw.remove()});
+   const nw=document.createElementNS('http://www.w3.org/2000/svg','g');nw.setAttribute('class','nw');while(sv.firstChild)nw.appendChild(sv.firstChild);sv.appendChild(g);sv.appendChild(nw);
+   const D={duration:900,easing:'ease-in-out'};const a=g.animate([{opacity:1},{opacity:0}],D);nw.animate([{opacity:0},{opacity:1}],D);
+   a.onfinish=a.oncancel=()=>{g.remove();if(nw.parentNode===sv){while(nw.firstChild)sv.insertBefore(nw.firstChild,nw);nw.remove()}}}}
+ [...sv.querySelectorAll('path[fill="none"][stroke-width="2.2"]')].filter(p=>!p.closest('g.xf')).forEach((p,i)=>{let n=0;try{n=p.getTotalLength()}catch(e){}if(!n)return;
+  p.animate([{strokeDasharray:n+' '+n,strokeDashoffset:n},{strokeDasharray:n+' '+n,strokeDashoffset:0}],{duration:1300,delay:300+i*110,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'})})};
+
+/* 6. titolo del capitolo che si decodifica all'apertura */
+const open=h=>{const t=document.querySelector(`#v-${CSS.escape(h)} .chead h1`);if(t&&!document.body.classList.contains('acc-on'))decode(t,650)};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!CH[h]){prev=null;return}
+ const from=prev;prev=h;setTimeout(()=>{anim(h,from);open(h)},30)});
+if(prev)setTimeout(()=>anim(prev,null),400);
+})();
+/*<ARCH*/
 }
 
 </script>
